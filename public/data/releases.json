@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T20:42:26.570Z",
+  "updatedAt": "2026-11-29T01:40:57.479Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -200,7 +200,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11102,
+      "count": 11103,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -285,7 +285,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2556,
+      "count": 2558,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
