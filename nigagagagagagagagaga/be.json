@@ -482,5 +482,11 @@
   "privacyClause4Head": "02 // 1-Click Discord OAuth Reviews",
   "privacyClause4Body": "When posting a review with Discord, only the minimal identify scope (public display name, avatar, and user ID) is requested — no access to email, servers, messages, or passwords. Your draft is HMAC-SHA256 signed in a short-lived 10-minute HttpOnly/Secure cookie (ml_review_draft) and deleted immediately after publishing. The Discord access token is revoked right away and no long-lived sessions are stored. Anti-spam checks require a Discord account at least 14 days old (derived from ID), enforce 1 Discord account = 1 review per project, and publish the comment publicly to GitHub Issues via the BanikikikikiAI bot account.",
   "confClause3Head": "03 // Updating or Removing Discord Reviews",
-  "confClause3Body": "Submitting a new Discord review for the same project automatically updates your previous comment and rating. To permanently delete your Discord review from the public GitHub Issue, contact us on Discord or via baneronetwo@memeware.net."
+  "confClause3Body": "Submitting a new Discord review for the same project automatically updates your previous comment and rating. To permanently delete your Discord review from the public GitHub Issue, contact us on Discord or via baneronetwo@memeware.net.",
+  "loginSpecLabel": "Уваход",
+  "loginFilterLabel": "Уваход:",
+  "loginFilterAll": "Усе тыпы ўваходу",
+  "loginModeLicense": "Ліцэнзія",
+  "loginModeLicenseOffline": "Ліцэнзія/Афлайн",
+  "loginModeMultiAccount": "Мульты-акаўнты"
 }

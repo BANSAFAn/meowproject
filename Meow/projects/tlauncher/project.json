@@ -36,5 +36,8 @@
     "Russia"
   ],
   "screenshots": [],
-  "issueThreadNumber": 52
+  "issueThreadNumber": 52,
+  "loginModes": [
+    "license_offline"
+  ]
 }

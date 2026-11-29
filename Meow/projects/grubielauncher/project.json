@@ -33,5 +33,8 @@
     "Україна"
   ],
   "screenshots": [],
-  "issueThreadNumber": 33
+  "issueThreadNumber": 33,
+  "loginModes": [
+    "license_offline"
+  ]
 }

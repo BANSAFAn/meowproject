@@ -42,5 +42,8 @@
     "/projects/prismlauncher/screen-2.png",
     "/projects/prismlauncher/screen-3.png"
   ],
-  "issueThreadNumber": 29
+  "issueThreadNumber": 29,
+  "loginModes": [
+    "license"
+  ]
 }

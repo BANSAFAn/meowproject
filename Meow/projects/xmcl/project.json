@@ -41,5 +41,9 @@
     "/projects/xmcl/screen-2.png",
     "/projects/xmcl/screen-3.png",
     "/projects/xmcl/screen-4.png"
+  ],
+  "loginModes": [
+    "license_offline",
+    "multi_account"
   ]
 }

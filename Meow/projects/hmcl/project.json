@@ -47,5 +47,9 @@
     "/projects/hmcl/screen-1.webp",
     "/projects/hmcl/screen-2.webp",
     "/projects/hmcl/screen-3.webp"
+  ],
+  "loginModes": [
+    "license",
+    "multi_account"
   ]
 }

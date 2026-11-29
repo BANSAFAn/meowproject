@@ -15,6 +15,7 @@ import { LANG_CODES, type LangCode } from '../i18n/translations';
  */
 
 export type ProjectCategory = 'launcher' | 'client' | 'modpack' | 'mod' | 'server' | 'website' | 'youtuber' | 'project';
+export type LauncherLoginMode = 'license' | 'license_offline' | 'multi_account';
 export const PREFIXES = ['launcher', 'modpack', 'mod', 'client', 'server', 'website', 'youtuber', 'project'] as const;
 export type SourceHost = 'github' | 'gitlab' | 'gitea' | 'sourceforge' | 'gitee' | 'cnb';
 
@@ -64,6 +65,8 @@ export interface ProjectMeta {
   serverOnline?: string;
   primaryLang?: string;
   licenseRequired?: boolean;
+  /** Launcher-only account/login modes */
+  loginModes?: LauncherLoginMode[];
   /** Empty array = proprietary / closed source */
   sourceLinks: ProjectSourceLink[];
   issueThreadNumber: number;

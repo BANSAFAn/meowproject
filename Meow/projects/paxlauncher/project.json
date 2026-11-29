@@ -33,5 +33,8 @@
     "/projects/paxlauncher/screen-3.png",
     "/projects/paxlauncher/screen-4.png",
     "/projects/paxlauncher/screen-5.png"
+  ],
+  "loginModes": [
+    "license_offline"
   ]
 }

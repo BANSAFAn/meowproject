@@ -31,5 +31,8 @@
     "Instances"
   ],
   "screenshots": [],
-  "issueThreadNumber": 34
+  "issueThreadNumber": 34,
+  "loginModes": [
+    "license"
+  ]
 }

@@ -31,5 +31,8 @@
   ],
   "screenshots": [
     "/projects/fluenlauncher/screen-1.png"
+  ],
+  "loginModes": [
+    "license_offline"
   ]
 }

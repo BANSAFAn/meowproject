@@ -919,6 +919,27 @@
 
         const licenseSelect = document.getElementById('catalog-license-select');
         const verifiedSelect = document.getElementById('catalog-verified-select');
+        const loginSelect = document.getElementById('catalog-login-select');
+        const loginFilterBox = document.getElementById('catalog-login-filter-box');
+
+        function syncLoginFilterVisibility() {
+          if (!loginFilterBox) return;
+          const isLauncher = activeCategory === 'launcher';
+          loginFilterBox.style.display = isLauncher ? '' : 'none';
+          if (!isLauncher && loginSelect && loginSelect.value !== 'all') {
+            loginSelect.value = 'all';
+            const dd = loginFilterBox.querySelector('[data-paper-select="catalog-login-select"]');
+            if (dd) {
+              const opts = dd.querySelectorAll('.paper-select-option');
+              const trigText = dd.querySelector('.paper-select-trigger-text');
+              opts.forEach((o) => {
+                const isAll = o.getAttribute('data-value') === 'all';
+                o.classList.toggle('is-selected', isAll);
+                if (isAll && trigText) trigText.textContent = o.getAttribute('data-label') || o.textContent.trim();
+              });
+            }
+          }
+        }
 
         function updateSidebarRecommendations() {
           const recItems = Array.from(document.querySelectorAll('[data-rec-item]'));
@@ -941,6 +962,7 @@
         }
 
         function filterProjects() {
+          syncLoginFilterVisibility();
           if (singleProjectSlug) {
             if (emptyState) emptyState.style.display = 'none';
             return;
@@ -948,6 +970,7 @@
           const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
           const licMode = licenseSelect ? licenseSelect.value : 'all';
           const verMode = verifiedSelect ? verifiedSelect.value : 'all';
+          const loginMode = (activeCategory === 'launcher' && loginSelect) ? loginSelect.value : 'all';
           let shown = 0;
           cards.forEach((card) => {
             const cat = card.getAttribute('data-category');
@@ -958,6 +981,7 @@
             const isOs = card.getAttribute('data-opensource') === 'true';
             const isVer = card.getAttribute('data-verified') === 'true';
             const isDanger = card.getAttribute('data-danger') === 'true';
+            const cardLoginModes = (card.getAttribute('data-login-modes') || '').split(',').map((s) => s.trim()).filter(Boolean);
 
             const okCat = activeCategory === 'all' || cat === activeCategory;
             const okQuery = !q || hay.includes(q);
@@ -977,7 +1001,9 @@
             else if (verMode === 'unverified') okVer = !isVer;
             else if (verMode === 'danger') okVer = isDanger;
 
-            if (okCat && okQuery && okTag && okLic && okVer) {
+            const okLogin = loginMode === 'all' || cardLoginModes.includes(loginMode);
+
+            if (okCat && okQuery && okTag && okLic && okVer && okLogin) {
               card.style.display = '';
               shown++;
             } else {
@@ -992,6 +1018,7 @@
 
         if (licenseSelect) licenseSelect.addEventListener('change', filterProjects);
         if (verifiedSelect) verifiedSelect.addEventListener('change', filterProjects);
+        if (loginSelect) loginSelect.addEventListener('change', filterProjects);
 
         const tagSearchInput = document.getElementById('tag-filter-search');
         const tagToggleBtn = document.getElementById('btn-toggle-all-tags');

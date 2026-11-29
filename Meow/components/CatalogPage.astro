@@ -737,6 +737,35 @@ const clientConfig = {
                 </div>
               </div>
 
+              <div class="catalog-sort-box" id="catalog-login-filter-box" style={initialCategory === 'launcher' ? '' : 'display: none;'}>
+                <label for="catalog-login-trigger" class="sort-label">{t.loginFilterLabel}</label>
+                <div class="paper-select-dropdown" data-paper-select="catalog-login-select">
+                  <input type="hidden" id="catalog-login-select" value="all" />
+                  <button type="button" id="catalog-login-trigger" class="paper-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="paper-select-trigger-text">{t.loginFilterAll}</span>
+                    <svg class="paper-select-chevron" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <polygon points="3,5 13,5 8,11"></polygon>
+                    </svg>
+                  </button>
+                  <div class="paper-select-panel" role="listbox">
+                    <div class="paper-select-list">
+                      <button type="button" class="paper-select-option is-selected" data-value="all" data-label={t.loginFilterAll}>
+                        <span>{t.loginFilterAll}</span>
+                      </button>
+                      <button type="button" class="paper-select-option" data-value="license" data-label={t.loginModeLicense}>
+                        <span>{t.loginModeLicense}</span>
+                      </button>
+                      <button type="button" class="paper-select-option" data-value="license_offline" data-label={t.loginModeLicenseOffline}>
+                        <span>{t.loginModeLicenseOffline}</span>
+                      </button>
+                      <button type="button" class="paper-select-option" data-value="multi_account" data-label={t.loginModeMultiAccount}>
+                        <span>{t.loginModeMultiAccount}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div class="catalog-sort-box">
                 <label for="catalog-sort-trigger" class="sort-label">{t.sortLabel}</label>
                 <div class="paper-select-dropdown" data-paper-select="catalog-sort-select">
@@ -820,6 +849,14 @@ const clientConfig = {
                 ? `https://www.youtube.com/watch?v=${ytChannel.liveVideoId}`
                 : (project.website ? `${project.website.replace(/\/+$/, '')}/live` : primaryProjectLink);
 
+              const loginModeLabels = {
+                license: t.loginModeLicense,
+                license_offline: t.loginModeLicenseOffline,
+                multi_account: t.loginModeMultiAccount,
+              };
+              const projectLoginModes = project.category === 'launcher' ? (project.loginModes || []) : [];
+              const loginSearchText = projectLoginModes.map((m) => loginModeLabels[m] || m).join(' ');
+
               return (
                 <article
                   id={`project-${project.slug}`}
@@ -837,7 +874,8 @@ const clientConfig = {
                   data-verified={project.verified ? 'true' : 'false'}
                   data-danger={project.dangerReport ? 'true' : 'false'}
                   data-sponsor={project.sponsor ? 'true' : 'false'}
-                  data-search={`${project.category}: ${project.name} ${project.shortName} ${tagline} ${cName} ${project.tags.join(' ')}`.toLowerCase()}
+                  data-login-modes={projectLoginModes.join(',')}
+                  data-search={`${project.category}: ${project.name} ${project.shortName} ${tagline} ${cName} ${project.tags.join(' ')} ${loginSearchText}`.toLowerCase()}
                   style={(initialProjectSlug && project.slug !== initialProjectSlug) || (initialCategory && initialCategory !== 'all' && project.category !== initialCategory) ? 'display: none;' : ''}
                 >
                                     <div class="dossier-top-bar">
@@ -1329,6 +1367,19 @@ const clientConfig = {
                         <span class="spec-key">{t.platformsLabel}</span>
                         <span class="spec-val">{project.platforms.join(' / ')}</span>
                       </div>
+
+                      {project.category === 'launcher' && projectLoginModes.length > 0 && (
+                        <div class="spec-cell">
+                          <span class="spec-key">{t.loginSpecLabel}</span>
+                          <span class="spec-val login-mode-pills">
+                            {projectLoginModes.map((mode) => (
+                              <span class={`login-mode-pill login-mode-${mode}`}>
+                                {loginModeLabels[mode] || mode}
+                              </span>
+                            ))}
+                          </span>
+                        </div>
+                      )}
 
                       <div class="spec-cell">
                         <span class="spec-key">{t.officialSite}</span>

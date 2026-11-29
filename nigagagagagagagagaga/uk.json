@@ -480,5 +480,11 @@
   "privacyClause4Head": "02 // 1-клік відгуки через Discord OAuth",
   "privacyClause4Body": "Під час надсилання відгуку через Discord запитується лише базове право identify (публічний нікнейм, аватар та ID) — без доступу до email, серверів, повідомлень чи паролів. Чернетка підписується HMAC-SHA256 у тимчасовій HttpOnly/Secure cookie (ml_review_draft) на 10 хв і видаляється одразу після публікації. Токен Discord негайно відкликається (revoke), довгі сесії не зберігаються. Для захисту від спаму перевіряється вік акаунта (від 14 днів за ID), діє ліміт 1 акаунт Discord = 1 відгук на проєкт, а коментар публікується у відкритий GitHub Issue через бот-акаунт BanikikikikiAI.",
   "confClause3Head": "03 // Оновлення та видалення Discord-відгуків",
-  "confClause3Body": "Повторна відправка відгуку через Discord на той самий проєкт автоматично оновлює ваш попередній коментар і оцінку. Щоб повністю видалити свій відгук із публічного GitHub Issue, зверніться в Discord спільноти або на пошту baneronetwo@memeware.net."
+  "confClause3Body": "Повторна відправка відгуку через Discord на той самий проєкт автоматично оновлює ваш попередній коментар і оцінку. Щоб повністю видалити свій відгук із публічного GitHub Issue, зверніться в Discord спільноти або на пошту baneronetwo@memeware.net.",
+  "loginSpecLabel": "Вхід",
+  "loginFilterLabel": "Вхід:",
+  "loginFilterAll": "Усі типи входу",
+  "loginModeLicense": "Ліцензія",
+  "loginModeLicenseOffline": "Ліцензія/Оффлайн",
+  "loginModeMultiAccount": "Мульти-аккаунти"
 }
