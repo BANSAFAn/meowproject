@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T01:40:57.479Z",
+  "updatedAt": "2026-11-29T09:27:27.987Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -200,7 +200,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11103,
+      "count": 11110,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -265,7 +265,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3911,
+      "count": 3910,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
