@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T18:05:11.992Z",
+  "updatedAt": "2026-11-30T00:06:55.129Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -185,7 +185,7 @@
       "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher"
     },
     "gdlauncher": {
-      "count": 247,
+      "count": 248,
       "platform": "github",
       "url": "https://github.com/gorilla-devs/GDLauncher-Carbon"
     },
@@ -215,12 +215,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11247,
+      "count": 11250,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1729,
+      "count": 1730,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -285,7 +285,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2559,
+      "count": 2560,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
