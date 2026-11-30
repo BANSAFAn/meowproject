@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T00:06:40.721Z",
+  "updatedAt": "2026-11-30T21:22:29.777Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -129,7 +129,7 @@
     "yt-retkon18": {
       "youtubeChannelId": "UC8j8i5D78msRBXL076BuKYw",
       "banner": "/projects/yt-retkon18/banner.jpg",
-      "subscribers": "6.43K",
+      "subscribers": "6.44K",
       "isLive": false,
       "liveVideoId": null,
       "liveTitle": null,
@@ -160,6 +160,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "9tTNYVHcLMA",
+          "title": "КУПИВ НАЙКРАЩИЙ БІЗНЕС В ВЕРБА ОНЛАЙН! СКІЛЬКИ ВІН ПРИНОСЕ ?!",
+          "published": "2026-11-30"
+        },
+        {
           "id": "-aM7ecfCYTI",
           "title": "ЛЕГАЛЬНИЙ СПОСІБ ОТРИМАННЯ ГРОШЕЙ В ГТА ВЕРБА ОНЛАЙН!",
           "published": "2026-11-24"
@@ -168,11 +173,6 @@
           "id": "SMYswzHo5Rs",
           "title": "ВИЦЕПИВ НОВУ ХАТУ В ГТА ВЕРБА ОНЛАЙН!",
           "published": "2026-11-20"
-        },
-        {
-          "id": "H5ivWUzCX-Y",
-          "title": "ЦЕ НАЙКРУТІША МАШИНА В ГТА ВЕРБА ОНЛАЙН!",
-          "published": "2026-11-16"
         }
       ]
     },

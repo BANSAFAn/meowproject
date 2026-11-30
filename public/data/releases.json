@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T08:08:47.711Z",
+  "updatedAt": "2026-11-30T21:22:49.518Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -131,7 +131,7 @@
       "repo": "M0nkeyPr0grammer/Landscapes-Reimagined",
       "tag": "Server-Pack",
       "name": "Version 3.3.0 Server Pack",
-      "publishedAt": "2025-12-14",
+      "publishedAt": "2026-11-30",
       "url": "https://github.com/Landscapes-Reimagined/Landscapes-Reimagined-Genesis/releases/tag/Server-Pack",
       "prerelease": false,
       "changelog": "## **Landscapes Reimagined: Genesis – Server Pack v3.3.0**\n\nThis archive contains the complete dedicated server pack for *Landscapes Reimagined: Genesis* version **3.2.0**, including all required files to initialize and run a server.\n\n---\n\n## **Server Startup Instructions**\n\n### **Requirements**\n- **Java 17 (64-bit)**\n- **6 GB RAM minimum** (8 GB or more recommended)\n- Dedicated machine or VPS strongly recommended\n\n---\n\n### **Setup Steps**\n1. Download and extract the server pack ZIP into a dedicated folder.\n2. Run `start.bat` (Windows) or `start.sh` (Linux/macOS) to generate initial server files.\n3. Open the generated `eula.txt` file and change: eula = false > true\n4. Save the file and run the start script again to launch the server.\n5. Allow the server to complete initial setup and world generation before connecting.\n\n---\n\n### **Notes**\n- First startup may take several minutes while files and configurations are generated.\n- Do **not** interrupt the server during the initial launch.\n- Ensure your firewall or hosting provider allows traffic on the configured server port."
@@ -147,12 +147,12 @@
     },
     "modrinth": {
       "repo": "modrinth/code",
-      "tag": "v0.23.5",
-      "name": "Modrinth App 0.23.5",
-      "publishedAt": "2026-11-24",
-      "url": "https://github.com/modrinth/code/releases/tag/v0.23.5",
+      "tag": "v0.23.6",
+      "name": "Modrinth App 0.23.6",
+      "publishedAt": "2026-11-30",
+      "url": "https://github.com/modrinth/code/releases/tag/v0.23.6",
       "prerelease": false,
-      "changelog": "## Security\n- Modrinth App will now swap out Minecraft libraries on instance launch that don't match what is recorded by the metadata service.\n\n## Added\n- Added a section on the sidebar of Create Aeronautic's page for the Game Awards nomination.\n- **Modrinth Hosting:** Added feature to automatically restart servers when crashing after starting.\n\n## Changed\n- When searching for filter options, a \"No results\" message will now show when there are no filters available for the query.\n- **Modrinth Hosting:** The \"Memory\" card now uses the more accurate Java heap memory number instead of container memory."
+      "changelog": "## Added\n- Added support for Minecraft 26.4 to Sync game settings.\n- Added the Improved fog and Prefer DXGI present video options to Game settings for Minecraft 26.4.\n- Added the Repeat recipe/trade keybinding to Game settings for Minecraft 26.4.\n- Added extra debug information when \"Check java\" action fails in java installation settings page.\n\n## Changed\n- Date formatting now shows smaller units to help show time more accurately, and no longer rounds up.\n- Changed tooltip animation max distance to be half of what it was, so tooltips don't zoom across the screen anymore.\n- Updated the Social interactions keybinding in Game settings to sync with the Other players keybinding in Minecraft 26.4.\n- Updated app analytics to use new system instead of Posthog.\n\n## Fixed\n- Fixed .mrpack exports not using the specified name.\n- Dramatically improved performance of instance content loading and checking for updates.\n- Fixed SVG files being pickable when selecting an instance icon despite not working.\n- Fixed .mrpack exports failing if the instance has invalid characters in its name.\n- Fixed instance import not working when using the app via Flatpak.\n- Fixed cache issue relating to minecraft account information."
     },
     "skyblocker-modpack": {
       "repo": "SkyblockerMod/Skyblocker-modpack",
@@ -200,7 +200,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11118,
+      "count": 11117,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -215,7 +215,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11254,
+      "count": 11259,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -285,7 +285,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2562,
+      "count": 2564,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
