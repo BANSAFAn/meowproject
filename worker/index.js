@@ -359,10 +359,20 @@ async function handleCallback(request, env, url) {
 // ---------------------------------------------------------------------------
 const CANONICAL_HOST = 'meowlab.fun';
 const REDIRECT_HOSTS = new Set(['meowlab.pp.ua', 'www.meowlab.pp.ua', 'www.meowlab.fun']);
+const BLOCKED_BOT_RE = /(AhrefsBot|KeenableBot|SemrushBot|MJ12bot|Bytespider|PetalBot|GPTBot|CCBot|ClaudeBot|DataForSeoBot|sitewatch\/)/i;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const ua = request.headers.get('User-Agent') || '';
+
+    // Block aggressive SEO/AI scrapers at the edge before touching assets
+    if (ua && BLOCKED_BOT_RE.test(ua) && !url.pathname.startsWith('/robots.txt')) {
+      return new Response('Forbidden', {
+        status: 403,
+        headers: { 'Cache-Control': 'public, max-age=86400', 'Content-Type': 'text/plain' },
+      });
+    }
 
     // 301 Permanent Redirect from legacy/www domains to canonical meowlab.fun
     // (Skip OAuth callback so in-flight Discord logins never break)
@@ -390,6 +400,48 @@ export default {
     }
     if (url.pathname.startsWith('/api/')) {
       return json({ ok: false, error: 'not_found' }, 404);
+    }
+
+    // 301 Permanent Redirect for extensionless paths missing trailing slash (avoids uncached 307s)
+    if (
+      (request.method === 'GET' || request.method === 'HEAD') &&
+      url.pathname.length > 1 &&
+      !url.pathname.endsWith('/') &&
+      !/\.[a-z0-9]{1,8}$/i.test(url.pathname)
+    ) {
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: `${url.pathname}/${url.search}`,
+          'Cache-Control': 'public, max-age=86400',
+        },
+      });
+    }
+
+    // Cache static GET/HEAD pages at Cloudflare Edge (boosts Cache Hit Rate on Worker-routed paths)
+    const isCacheable = (request.method === 'GET' || request.method === 'HEAD') && !url.searchParams.has('mlreview');
+    if (isCacheable && typeof caches !== 'undefined' && caches.default) {
+      const cacheKey = new Request(url.toString(), { method: 'GET' });
+      const cached = await caches.default.match(cacheKey);
+      if (cached) {
+        return request.method === 'HEAD'
+          ? new Response(null, { status: cached.status, headers: cached.headers })
+          : cached;
+      }
+
+      const assetRes = await env.ASSETS.fetch(request);
+      if (assetRes.ok) {
+        const headers = new Headers(assetRes.headers);
+        if (!headers.has('Cache-Control')) {
+          headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
+        }
+        const toCache = new Response(assetRes.body, { status: assetRes.status, headers });
+        if (request.method === 'GET') {
+          ctx.waitUntil(caches.default.put(cacheKey, toCache.clone()));
+        }
+        return toCache;
+      }
+      return assetRes;
     }
 
     return env.ASSETS.fetch(request);

@@ -1330,12 +1330,6 @@ const clientConfig = {
                         data-suggest-tags={project.tags.join(', ')}
                         data-suggest-server-ip={project.serverIp || ''}
                         data-suggest-captions={(project.locales[lang]?.screenshotCaptions || project.locales.uk?.screenshotCaptions || []).join('\n')}
-                        data-suggest-desc-uk={project.locales.uk?.description || ''}
-                        data-suggest-desc-en={project.locales.en?.description || ''}
-                        data-suggest-desc-de={project.locales.de?.description || ''}
-                        data-suggest-desc-pl={project.locales.pl?.description || ''}
-                        data-suggest-desc-be={project.locales.be?.description || ''}
-                        data-suggest-desc-kk={project.locales.kk?.description || ''}
                         title={t.suggestChangesBtn}
                       >
                         <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -2761,6 +2755,5 @@ const clientConfig = {
 
     <script id="meow-catalog-config" type="application/json" set:html={JSON.stringify(clientConfig)}></script>
     <script defer src="/scripts/catalog-client.js"></script>
-    <script defer src="/data/secret.js"></script>
   </body>
 </html>
