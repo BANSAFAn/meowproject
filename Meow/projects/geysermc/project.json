@@ -1,0 +1,38 @@
+{
+  "slug": "geysermc",
+  "category": "project",
+  "name": "GeyserMC",
+  "shortName": "Geyser",
+  "icon": "/projects/geysermc/icon.webp",
+  "website": "https://geysermc.org/",
+  "country": "GLOBAL",
+  "isOpenSource": true,
+  "license": "MIT",
+  "developer": "GeyserMC",
+  "verified": true,
+  "issueSearchTerm": "Geyser",
+  "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Java",
+    "Bedrock"
+  ],
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/GeyserMC/Geyser"
+    }
+  ],
+  "tags": [
+    "Crossplay",
+    "Bedrock",
+    "Java",
+    "Minecraft Server",
+    "Open Source",
+    "MIT"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "earthmc",
+  "name": "EarthMC",
+  "shortName": "EarthMC",
+  "category": "server",
+  "icon": "/projects/earthmc/icon.webp",
+  "country": "GLOBAL",
+  "developer": "EarthMC Team",
+  "license": "Ліцензійний сервер",
+  "licenseRequired": true,
+  "platforms": [
+    "Java Edition Velocity 1.7.2-26.3"
+  ],
+  "website": "https://earthmc.net/",
+  "serverIp": "play.earthmc.net",
+  "serverOnline": "~403 онлайн",
+  "primaryLang": "English",
+  "sourceLinks": [],
+  "issueSearchTerm": "EarthMC",
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Ліцензія",
+    "Earth Map",
+    "Towny",
+    "Geopolitics"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

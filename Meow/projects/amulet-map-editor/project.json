@@ -1,0 +1,36 @@
+{
+  "slug": "amulet-map-editor",
+  "category": "project",
+  "name": "Amulet Map Editor",
+  "shortName": "Amulet",
+  "icon": "/projects/amulet-map-editor/icon.webp",
+  "website": "https://www.amuletmc.com/",
+  "country": "GLOBAL",
+  "isOpenSource": true,
+  "license": "Open Source",
+  "developer": "Amulet-Team",
+  "verified": true,
+  "issueSearchTerm": "Amulet",
+  "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+  ],
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
+    }
+  ],
+  "tags": [
+    "World Editor",
+    "3D",
+    "Java",
+    "Bedrock",
+    "Open Source",
+    "Tool"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

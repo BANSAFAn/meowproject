@@ -1,0 +1,10 @@
+{
+  "tagline": "Drop-in open-source Paper fork focused on deep server customization and performance",
+  "description": "Purpur is an open-source Minecraft server built on Paper and Pufferfish, offering hundreds of toggleable gameplay, mob, and performance configuration options while keeping full Paper plugin compatibility.",
+  "features": [
+    "Includes Paper and Pufferfish performance patches",
+    "Hundreds of gameplay and mob customization toggles",
+    "MIT licensed with full Paper/Spigot plugin support"
+  ],
+  "screenshotCaptions": []
+}

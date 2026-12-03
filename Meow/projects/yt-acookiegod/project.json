@@ -1,0 +1,46 @@
+{
+  "slug": "yt-acookiegod",
+  "category": "youtuber",
+  "name": "aCookieGod",
+  "shortName": "aCookieGod",
+  "icon": "/projects/yt-acookiegod/icon.webp",
+  "banner": null,
+  "website": "https://www.youtube.com/@aCookieGod",
+  "youtubeUrl": "https://www.youtube.com/@aCookieGod",
+  "youtubeChannelId": "UCIVSqoHCUN1XdEpiVItxfoQ",
+  "latestVideos": [
+    {
+      "id": "Q2yOBzD7QqY",
+      "title": "I Survived 10,000 Days in Minecraft Hardcore [FULL MOVIE]",
+      "published": "2026-12-02"
+    },
+    {
+      "id": "uTHyb0oL8mc",
+      "title": "i found la peace",
+      "published": "2026-11-29"
+    },
+    {
+      "id": "c5Ij6Dl5n84",
+      "title": "I Survived 100 Days in EXPANDING BIOMES in Minecraft Hardcore",
+      "published": "2026-11-29"
+    }
+  ],
+  "country": "US",
+  "isOpenSource": false,
+  "license": "YouTube",
+  "developer": "@aCookieGod",
+  "verified": false,
+  "issueSearchTerm": "aCookieGod",
+  "platforms": [
+    "YouTube"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "YouTube",
+    "Creator",
+    "Minecraft",
+    "aCookieGod"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

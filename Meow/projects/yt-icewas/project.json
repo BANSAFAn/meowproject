@@ -1,0 +1,46 @@
+{
+  "slug": "yt-icewas",
+  "category": "youtuber",
+  "name": "ICEWAS",
+  "shortName": "ICEWAS",
+  "icon": "/projects/yt-icewas/icon.webp",
+  "banner": null,
+  "website": "https://www.youtube.com/@icewas",
+  "youtubeUrl": "https://www.youtube.com/@icewas",
+  "youtubeChannelId": "UC1HXf9JM6kmn7mmQv-p6HhQ",
+  "latestVideos": [
+    {
+      "id": "gSZBAHR1wpE",
+      "title": "Огляд Майнкрафт Аніматорів (Фінал)",
+      "published": "2026-12-01"
+    },
+    {
+      "id": "j3cKKnCumXE",
+      "title": "🎃 IT’S SPOOKY MONTH!!! 🎃 #minecraft #memes #minecraftanimation",
+      "published": "2026-10-01"
+    },
+    {
+      "id": "KqvR_aArcrg",
+      "title": "Today I’m gonna turn into a cute little slime #minecraft #trending #memes #minecraftanimation",
+      "published": "2026-08-17"
+    }
+  ],
+  "country": "GLOBAL",
+  "isOpenSource": false,
+  "license": "YouTube",
+  "developer": "@icewas",
+  "verified": false,
+  "issueSearchTerm": "ICEWAS",
+  "platforms": [
+    "YouTube"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "YouTube",
+    "Creator",
+    "Minecraft",
+    "ICEWAS"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

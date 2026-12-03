@@ -1,0 +1,10 @@
+{
+  "tagline": "Сучасний відкритий 3D-редактор світів Minecraft Java та Bedrock (наступник MCEdit)",
+  "description": "Amulet Map Editor — потужний відкритий 3D-редактор карт Minecraft для Java та Bedrock Edition. Дозволяє редагувати великі ділянки світу, переносити будівлі між версіями, конвертувати світи Java ↔ Bedrock і чистити чанки.",
+  "features": [
+    "Підтримка сучасних версій Minecraft Java та Bedrock Edition",
+    "Конвертація світів між Java і Bedrock, імпорт/експорт схем",
+    "Кросплатформний відкритий редактор із 3D-переглядом"
+  ],
+  "screenshotCaptions": []
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "yt-imikin",
+  "category": "youtuber",
+  "name": "Imi Kin",
+  "shortName": "Imi Kin",
+  "icon": "/projects/yt-imikin/icon.webp",
+  "banner": null,
+  "website": "https://www.youtube.com/@ImiKin-n2x",
+  "youtubeUrl": "https://www.youtube.com/@ImiKin-n2x",
+  "youtubeChannelId": "UCAxNc9n3GTKUhksZSl1F_kQ",
+  "latestVideos": [
+    {
+      "id": "9GgYigM-hbQ",
+      "title": "I Survived 100 Days Building a Cozy Castle in Hardcore Minecraft",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "iHGUA0n2bJM",
+      "title": "I Survived 100 Days Building the ULTIMATE BASE in Minecraft Hardcore",
+      "published": "2026-11-12"
+    },
+    {
+      "id": "USbZcuwlWrY",
+      "title": "I Survived 100 Days in the Forest in Hardcore Minecraft!",
+      "published": "2026-10-28"
+    }
+  ],
+  "country": "GLOBAL",
+  "isOpenSource": false,
+  "license": "YouTube",
+  "developer": "@ImiKin-n2x",
+  "verified": false,
+  "issueSearchTerm": "Imi Kin",
+  "platforms": [
+    "YouTube"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "YouTube",
+    "Creator",
+    "Minecraft",
+    "Imi Kin"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

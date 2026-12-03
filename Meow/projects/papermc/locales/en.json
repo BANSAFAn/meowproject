@@ -1,0 +1,10 @@
+{
+  "tagline": "The most widely used high-performance open-source Minecraft server software",
+  "description": "Paper is a high-performance fork of Spigot designed to improve server performance, fix gameplay and security bugs, and provide a rich plugin API for Minecraft Java Edition servers.",
+  "features": [
+    "Major TPS and chunk loading optimizations over Vanilla/Spigot",
+    "Broad Bukkit, Spigot, and Paper plugin compatibility",
+    "Fast security patches and open-source development"
+  ],
+  "screenshotCaptions": []
+}

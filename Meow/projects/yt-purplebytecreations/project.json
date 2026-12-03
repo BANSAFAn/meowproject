@@ -1,0 +1,30 @@
+{
+  "slug": "yt-purplebytecreations",
+  "category": "youtuber",
+  "name": "PurpleByte Studio",
+  "shortName": "PurpleByte Studio",
+  "icon": "/projects/yt-purplebytecreations/icon.webp",
+  "banner": null,
+  "website": "https://www.youtube.com/@PurpleByteCreations",
+  "youtubeUrl": "https://www.youtube.com/@PurpleByteCreations",
+  "youtubeChannelId": "UCowNUQt3aDoIEQTFLuyQMGg",
+  "latestVideos": [],
+  "country": "GLOBAL",
+  "isOpenSource": false,
+  "license": "YouTube",
+  "developer": "@PurpleByteCreations",
+  "verified": false,
+  "issueSearchTerm": "PurpleByte Studio",
+  "platforms": [
+    "YouTube"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "YouTube",
+    "Creator",
+    "Minecraft",
+    "PurpleByte Studio"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

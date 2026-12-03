@@ -1,0 +1,10 @@
+{
+  "tagline": "Modern open-source 3D Minecraft world editor for Java and Bedrock Edition",
+  "description": "Amulet Map Editor is the open-source spiritual successor to MCEdit supporting modern Minecraft Java and Bedrock worlds, enabling 3D editing, chunk pruning, schematic transfers, and Java ↔ Bedrock conversion.",
+  "features": [
+    "Supports modern Java and Bedrock Edition worlds",
+    "World conversion, chunk pruning, and schematic import/export",
+    "Cross-platform open-source 3D editor"
+  ],
+  "screenshotCaptions": []
+}

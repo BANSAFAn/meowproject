@@ -1,0 +1,30 @@
+{
+  "slug": "origin-realms",
+  "name": "Origin Realms",
+  "shortName": "Origin Realms",
+  "category": "server",
+  "icon": "/projects/origin-realms/icon.webp",
+  "country": "US",
+  "developer": "Origin Realms Team",
+  "license": "Ліцензійний сервер",
+  "licenseRequired": true,
+  "platforms": [
+    "Java Edition Velocity 1.7.2-26.3"
+  ],
+  "website": "https://originrealms.com/",
+  "serverIp": "play.originrealms.com",
+  "serverOnline": "~99 онлайн",
+  "primaryLang": "English",
+  "sourceLinks": [],
+  "issueSearchTerm": "Origin Realms",
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Ліцензія",
+    "Enhanced Vanilla",
+    "SMP",
+    "Custom"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

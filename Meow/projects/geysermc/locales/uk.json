@@ -1,0 +1,10 @@
+{
+  "tagline": "Open-source міст, що дозволяє гравцям Minecraft Bedrock заходити на Java-сервери",
+  "description": "GeyserMC — відкритий перекладач протоколів (плагін або окремий проксі), який дозволяє гравцям із Minecraft Bedrock Edition (телефони, консолі, Windows) підключатися та грати на серверах Java Edition.",
+  "features": [
+    "Повноцінний кросплей між Java та Bedrock Edition",
+    "Працює як плагін Paper/Purpur/Velocity або окремий проксі",
+    "Відкритий код під ліцензією MIT"
+  ],
+  "screenshotCaptions": []
+}

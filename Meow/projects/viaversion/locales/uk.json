@@ -1,0 +1,10 @@
+{
+  "tagline": "Open-source плагін для підключення новіших версій клієнта Minecraft до сервера",
+  "description": "ViaVersion — найпопулярніший відкритий плагін для Paper, Purpur, Spigot, Velocity та Fabric, що дозволяє гравцям із новіших версій Minecraft заходити на сервер без негайного оновлення ядра (а в парі з ViaBackwards — і зі старіших).",
+  "features": [
+    "Підтримка входу з новіших версій Minecraft у день релізу",
+    "Сумісний із Paper, Purpur, Velocity, BungeeCord і Fabric",
+    "Відкритий вихідний код (GPL-3.0)"
+  ],
+  "screenshotCaptions": []
+}

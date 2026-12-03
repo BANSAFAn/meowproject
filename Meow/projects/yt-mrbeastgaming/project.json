@@ -1,0 +1,46 @@
+{
+  "slug": "yt-mrbeastgaming",
+  "category": "youtuber",
+  "name": "MrBeast Gaming",
+  "shortName": "MrBeast Gaming",
+  "icon": "/projects/yt-mrbeastgaming/icon.webp",
+  "banner": null,
+  "website": "https://www.youtube.com/@MrBeastGaming",
+  "youtubeUrl": "https://www.youtube.com/@MrBeastGaming",
+  "youtubeChannelId": "UCIPPMRA040LQr5QPyJEbmXA",
+  "latestVideos": [
+    {
+      "id": "bpHpXic_LOQ",
+      "title": "Walking Across The Entire Map In GTA 6!",
+      "published": "2026-11-22"
+    },
+    {
+      "id": "Ra6sNe8s2Hc",
+      "title": "If You Steal a Car in GTA 6, I’ll Pay For It!",
+      "published": "2026-11-21"
+    },
+    {
+      "id": "XUTsngATFUk",
+      "title": "$1 v $1,000,000 Car In GTA 6",
+      "published": "2026-11-21"
+    }
+  ],
+  "country": "US",
+  "isOpenSource": false,
+  "license": "YouTube",
+  "developer": "@MrBeastGaming",
+  "verified": false,
+  "issueSearchTerm": "MrBeast Gaming",
+  "platforms": [
+    "YouTube"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "YouTube",
+    "Creator",
+    "Minecraft",
+    "MrBeast Gaming"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

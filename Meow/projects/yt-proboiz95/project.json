@@ -1,0 +1,46 @@
+{
+  "slug": "yt-proboiz95",
+  "category": "youtuber",
+  "name": "ProBoiz 95",
+  "shortName": "ProBoiz 95",
+  "icon": "/projects/yt-proboiz95/icon.webp",
+  "banner": null,
+  "website": "https://www.youtube.com/@ProBoiz95",
+  "youtubeUrl": "https://www.youtube.com/@ProBoiz95",
+  "youtubeChannelId": "UCSncGB_s0tuWN-4l-58mmvQ",
+  "latestVideos": [
+    {
+      "id": "y8ccGvuywug",
+      "title": "DARKHEROES: SHENG HAS ARRIVED!! [Season 4 Episode 1]",
+      "published": "2026-11-14"
+    },
+    {
+      "id": "L08ty_UG1Xo",
+      "title": "I Can Turn Any BLOCK into GUN in Minecraft!",
+      "published": "2026-11-08"
+    },
+    {
+      "id": "ls0FQdzVxko",
+      "title": "Testing Trending Minecraft Scary Myths To See If They Are Real!",
+      "published": "2026-10-28"
+    }
+  ],
+  "country": "IN",
+  "isOpenSource": false,
+  "license": "YouTube",
+  "developer": "@ProBoiz95",
+  "verified": false,
+  "issueSearchTerm": "ProBoiz 95",
+  "platforms": [
+    "YouTube"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "YouTube",
+    "Creator",
+    "Minecraft",
+    "ProBoiz 95"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

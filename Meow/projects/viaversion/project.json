@@ -1,0 +1,36 @@
+{
+  "slug": "viaversion",
+  "category": "project",
+  "name": "ViaVersion",
+  "shortName": "ViaVersion",
+  "icon": "/projects/viaversion/icon.webp",
+  "website": "https://viaversion.com/",
+  "country": "GLOBAL",
+  "isOpenSource": true,
+  "license": "GPL-3.0",
+  "developer": "ViaVersion",
+  "verified": true,
+  "issueSearchTerm": "ViaVersion",
+  "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Java"
+  ],
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/ViaVersion/ViaVersion"
+    }
+  ],
+  "tags": [
+    "Plugin",
+    "Multi-Version",
+    "Minecraft Server",
+    "Open Source",
+    "GPL-3.0"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

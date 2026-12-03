@@ -1,0 +1,30 @@
+{
+  "slug": "pvp-legacy",
+  "name": "PvP Legacy",
+  "shortName": "PvP Legacy",
+  "category": "server",
+  "icon": "/projects/pvp-legacy/icon.webp",
+  "country": "US",
+  "developer": "PvP Legacy",
+  "license": "Ліцензійний сервер",
+  "licenseRequired": true,
+  "platforms": [
+    "Java Edition Velocity 1.7.2-26.2"
+  ],
+  "website": "https://pvplegacy.net/",
+  "serverIp": "play.pvplegacy.net",
+  "serverOnline": "~229 онлайн",
+  "primaryLang": "English",
+  "sourceLinks": [],
+  "issueSearchTerm": "PvP Legacy",
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Ліцензія",
+    "PvP",
+    "Duels",
+    "1.9+ Combat"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

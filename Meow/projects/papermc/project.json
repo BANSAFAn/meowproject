@@ -1,0 +1,36 @@
+{
+  "slug": "papermc",
+  "category": "project",
+  "name": "PaperMC (Paper)",
+  "shortName": "Paper",
+  "icon": "/projects/papermc/icon.webp",
+  "website": "https://papermc.io/",
+  "country": "GLOBAL",
+  "isOpenSource": true,
+  "license": "GPL-3.0",
+  "developer": "PaperMC",
+  "verified": true,
+  "issueSearchTerm": "Paper",
+  "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Java"
+  ],
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/PaperMC/Paper"
+    }
+  ],
+  "tags": [
+    "Server Software",
+    "Minecraft Server",
+    "Open Source",
+    "Performance",
+    "Plugins"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

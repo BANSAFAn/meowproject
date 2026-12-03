@@ -1,0 +1,46 @@
+{
+  "slug": "yt-lockdownlife",
+  "category": "youtuber",
+  "name": "LockDownLife",
+  "shortName": "LockDownLife",
+  "icon": "/projects/yt-lockdownlife/icon.webp",
+  "banner": null,
+  "website": "https://www.youtube.com/@LockDownLife",
+  "youtubeUrl": "https://www.youtube.com/@LockDownLife",
+  "youtubeChannelId": "UCIYI7DDUMDgJLODyyjM2SWQ",
+  "latestVideos": [
+    {
+      "id": "nTvnkOSC1P0",
+      "title": "Can I Die In Minecraft's Safest Room? (again)",
+      "published": "2026-11-28"
+    },
+    {
+      "id": "O_uBIWUBlN4",
+      "title": "Can I Die In Minecraft's Safest Room?",
+      "published": "2026-11-14"
+    },
+    {
+      "id": "Tp_TupyO2Kg",
+      "title": "I Redesigned Every OLD Minecraft Map!",
+      "published": "2026-11-01"
+    }
+  ],
+  "country": "US",
+  "isOpenSource": false,
+  "license": "YouTube",
+  "developer": "@LockDownLife",
+  "verified": false,
+  "issueSearchTerm": "LockDownLife",
+  "platforms": [
+    "YouTube"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "YouTube",
+    "Creator",
+    "Minecraft",
+    "LockDownLife"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

@@ -1885,147 +1885,129 @@ const clientConfig = {
       </div>
 
             <div id="view-guide" class="tab-view-panel">
-        <section class="paper-sheet-box guide-sheet">
-          <div class="hero-kicker">{t.guideTabKicker}</div>
-          <h1 class="hero-title">{t.guideTabTitle}</h1>
-          <p class="hero-subtitle">{t.guideTabSubtitle}</p>
-
-          <div class="section-head">
-            <span class="section-title">{t.guidePrefixTitle}</span>
-          </div>
-          <p style="font-size: 0.9rem; color: var(--ink-muted);">
-            {t.guidePrefixDesc}
-          </p>
-
-          <div class="prefix-showcase-grid">
-            <div class="prefix-sample-card">
-              <strong>launcher:</strong> X Minecraft Launcher
+        <section class="ml-tab-shell">
+          <div class="ml-tab-banner">
+            <div class="ml-tab-banner-copy">
+              <span class="ml-kicker mono">{t.guideTabKicker}</span>
+              <h1 class="ml-tab-title">{t.guideTabTitle}</h1>
+              <p class="ml-tab-sub">{t.guideTabSubtitle}</p>
             </div>
-            <div class="prefix-sample-card">
-              <strong>modpack:</strong> All The Mods 9
-            </div>
-            <div class="prefix-sample-card">
-              <strong>mod:</strong> Sodium
-            </div>
-            <div class="prefix-sample-card">
-              <strong>client:</strong> Custom Client
-            </div>
-            <div class="prefix-sample-card">
-              <strong>service:</strong> SkinSystem
-            </div>
-            <div class="prefix-sample-card">
-              <strong>project:</strong> Назва Проєкту
+            <div class="ml-tab-banner-actions">
+              <button type="button" class="paper-btn paper-btn-accent" data-switch-view="submit">
+                {t.guideGoToSubmitBtn} →
+              </button>
+              <button type="button" class="paper-btn" data-switch-view="catalog">
+                ← {t.navCatalog}
+              </button>
             </div>
           </div>
 
-          <div class="section-head">
-            <span class="section-title">{t.guideRulesTitle}</span>
-          </div>
-
-          <div class="guide-rules-grid">
-            <div class="guide-rule-card">
-              <span class="stamp" style="align-self: flex-start;">RULE 01</span>
-              <h3>{t.guideRule1Title}</h3>
-              <p style="font-size: 0.86rem; color: var(--ink-muted);">{t.guideRule1Desc}</p>
+          <div class="ml-compact-block">
+            <div class="ml-block-head">
+              <span class="ml-block-title mono">{t.guidePrefixTitle}</span>
+              <span class="ml-block-hint">{t.guidePrefixDesc}</span>
             </div>
-
-            <div class="guide-rule-card">
-              <span class="stamp" style="align-self: flex-start;">RULE 02</span>
-              <h3>{t.guideRule2Title}</h3>
-              <p style="font-size: 0.86rem; color: var(--ink-muted);">{t.guideRule2Desc}</p>
-            </div>
-
-            <div class="guide-rule-card">
-              <span class="stamp" style="align-self: flex-start;">RULE 03</span>
-              <h3>{t.guideRule3Title}</h3>
-              <p style="font-size: 0.86rem; color: var(--ink-muted);">{t.guideRule3Desc}</p>
-            </div>
-
-            <div class="guide-rule-card">
-              <span class="stamp" style="align-self: flex-start;">RULE 04</span>
-              <h3>{t.guideRule4Title}</h3>
-              <p style="font-size: 0.86rem; color: var(--ink-muted);">{t.guideRule4Desc}</p>
-            </div>
-
-            <div class="guide-rule-card">
-              <span class="stamp" style="align-self: flex-start;">RULE 05</span>
-              <h3>{t.guideSectionFieldsTitle}</h3>
-              <p style="font-size: 0.86rem; color: var(--ink-muted);">{t.guideSectionFieldsDesc}</p>
+            <div class="ml-prefix-strip">
+              <span class="ml-prefix-chip mono"><strong>launcher:</strong> XMCL</span>
+              <span class="ml-prefix-chip mono"><strong>modpack:</strong> ATM 9</span>
+              <span class="ml-prefix-chip mono"><strong>mod:</strong> Sodium</span>
+              <span class="ml-prefix-chip mono"><strong>client:</strong> Lunar</span>
+              <span class="ml-prefix-chip mono"><strong>server:</strong> Hypixel</span>
+              <span class="ml-prefix-chip mono"><strong>website:</strong> Modrinth</span>
+              <span class="ml-prefix-chip mono"><strong>youtuber:</strong> Channel</span>
+              <span class="ml-prefix-chip mono"><strong>project:</strong> Tool</span>
             </div>
           </div>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
-            <button
-              type="button"
-              class="paper-btn paper-btn-accent"
-              data-switch-view="submit"
-            >
-              {t.guideGoToSubmitBtn}
-            </button>
-            <button
-              type="button"
-              class="paper-btn"
-              data-switch-view="catalog"
-            >
-              ← {t.navCatalog}
-            </button>
+          <div class="ml-compact-block">
+            <div class="ml-block-head">
+              <span class="ml-block-title mono">{t.guideRulesTitle}</span>
+            </div>
+            <div class="ml-bento-rules">
+              <article class="ml-rule-tile">
+                <span class="ml-rule-num mono">01</span>
+                <div>
+                  <h3>{t.guideRule1Title}</h3>
+                  <p>{t.guideRule1Desc}</p>
+                </div>
+              </article>
+              <article class="ml-rule-tile">
+                <span class="ml-rule-num mono">02</span>
+                <div>
+                  <h3>{t.guideRule2Title}</h3>
+                  <p>{t.guideRule2Desc}</p>
+                </div>
+              </article>
+              <article class="ml-rule-tile">
+                <span class="ml-rule-num mono">03</span>
+                <div>
+                  <h3>{t.guideRule3Title}</h3>
+                  <p>{t.guideRule3Desc}</p>
+                </div>
+              </article>
+              <article class="ml-rule-tile">
+                <span class="ml-rule-num mono">04</span>
+                <div>
+                  <h3>{t.guideRule4Title}</h3>
+                  <p>{t.guideRule4Desc}</p>
+                </div>
+              </article>
+              <article class="ml-rule-tile ml-rule-tile-wide">
+                <span class="ml-rule-num mono">05</span>
+                <div>
+                  <h3>{t.guideSectionFieldsTitle}</h3>
+                  <p>{t.guideSectionFieldsDesc}</p>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
       </div>
 
             <div id="view-submit" class="tab-view-panel">
-        <section class="paper-sheet-box submit-sheet">
-          <div class="hero-kicker">{t.submitTabKicker}</div>
-          <h1 class="hero-title">{t.submitTabTitle}</h1>
-          <p class="hero-subtitle">{t.submitTabSubtitle}</p>
-
-                    <div class="simple-guide-box">
-            <div style="display: flex; align-items: center; gap: 0.6rem; border-bottom: 1.5px solid var(--border-ink); padding-bottom: 0.75rem; margin-bottom: 1rem;">
-              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" style="color: var(--accent);">
-                <path d="M1 1h14v14H1V1zm2 2v10h10V3H3zm4 2h2v2H7V5zm0 3h2v4H7V8z" />
-              </svg>
-              <h2 style="font-size: 1.15rem; font-weight: 900; margin: 0; color: var(--ink);">
-                {t.guideSimpleTitle || 'Покрокова інструкція: від заповнення до публікації на сайті'}
-              </h2>
+        <section class="ml-tab-shell">
+          <div class="ml-tab-banner">
+            <div class="ml-tab-banner-copy">
+              <span class="ml-kicker mono">{t.submitTabKicker}</span>
+              <h1 class="ml-tab-title">{t.submitTabTitle}</h1>
+              <p class="ml-tab-sub">{t.submitTabSubtitle}</p>
             </div>
+          </div>
 
-            <div class="guide-steps-grid">
-              <div class="guide-step-card">
-                <span class="guide-step-num">{t.guideStepWord} 01</span>
-                <span class="guide-step-title">{t.guideStep1Title || 'Заповнення форми'}</span>
-                <p class="guide-step-desc">{t.guideStep1Desc || 'Оберіть категорію проєкту (launcher, mod, server тощо), введіть назву, сайт і опис українською або іншими мовами.'}</p>
+          <div class="ml-stepper-bar" aria-label={t.guideSimpleTitle || 'Steps'}>
+            <div class="ml-step-pill">
+              <span class="ml-step-idx mono">01</span>
+              <div>
+                <strong>{t.guideStep1Title || 'Заповнення форми'}</strong>
+                <span>{t.guideStep1Desc}</span>
               </div>
-
-              <div class="guide-step-card">
-                <span class="guide-step-num">{t.guideStepWord} 02</span>
-                <span class="guide-step-title">{t.guideStep2Title || 'Автоматична валідація'}</span>
-                <p class="guide-step-desc">{t.guideStep2Desc || 'Форма автоматично перевіряє правильність посилань, формат логотипу та описи перед відправкою.'}</p>
+            </div>
+            <div class="ml-step-pill">
+              <span class="ml-step-idx mono">02</span>
+              <div>
+                <strong>{t.guideStep2Title || 'Автоматична валідація'}</strong>
+                <span>{t.guideStep2Desc}</span>
               </div>
-
-              <div class="guide-step-card">
-                <span class="guide-step-num">{t.guideStepWord} 03</span>
-                <span class="guide-step-title">{t.guideStep3Title || 'Створення заявки на GitHub'}</span>
-                <p class="guide-step-desc">{t.guideStep3Desc || 'Натисніть кнопку переходу — система відкриє повністю готову заявку на GitHub з усіма заповненими даними.'}</p>
+            </div>
+            <div class="ml-step-pill">
+              <span class="ml-step-idx mono">03</span>
+              <div>
+                <strong>{t.guideStep3Title || 'Створення заявки'}</strong>
+                <span>{t.guideStep3Desc}</span>
               </div>
-
-              <div class="guide-step-card">
-                <span class="guide-step-num">{t.guideStepWord} 04</span>
-                <span class="guide-step-title">{t.guideStep4Title || 'Публікація ботом'}</span>
-                <p class="guide-step-desc">{t.guideStep4Desc || 'GitHub-бот перевіряє дані, автоматично створює Pull Request, і після підтвердження проєкт зʼявляється на сайті!'}</p>
+            </div>
+            <div class="ml-step-pill">
+              <span class="ml-step-idx mono">04</span>
+              <div>
+                <strong>{t.guideStep4Title || 'Публікація ботом'}</strong>
+                <span>{t.guideStep4Desc}</span>
               </div>
             </div>
           </div>
 
-                    <div class="section-head">
-            <span class="section-title">{t.formTitle}</span>
-          </div>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 1.25rem;">
-            {t.formSubtitle}
-          </p>
-
-          <div class="validator-grid">
-            <div class="form-card">
-                            <div class="field-group">
+          <div class="ml-workspace-grid">
+            <div class="ml-form-panel">
+              <div class="field-group">
                 <span class="field-label" id="sub-prefix-label">{t.fieldTypeLabel}</span>
                 <input type="hidden" id="sub-prefix" value="launcher" />
                 <div class="prefix-picker" role="radiogroup" aria-labelledby="sub-prefix-label">
@@ -2049,7 +2031,7 @@ const clientConfig = {
               <div id="sub-category-fields" class="sub-cat-fields-panel">
                 <div class="sub-cat-fields-title">{t.subCatSpecTitle}</div>
 
-                <div data-cat-group="launcher client" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem;">
+                <div data-cat-group="launcher client" class="ml-row-2">
                   <div class="field-group" style="margin-bottom: 0;">
                     <label class="field-label" for="sub-cat-fork">{t.subCatForkLabel}</label>
                     <input type="text" id="sub-cat-fork" class="paper-input" placeholder={t.subCatForkPh} />
@@ -2060,7 +2042,7 @@ const clientConfig = {
                   </div>
                 </div>
 
-                <div data-cat-group="mod modpack" style="display: none; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem;">
+                <div data-cat-group="mod modpack" class="ml-row-2" style="display: none;">
                   <div class="field-group" style="margin-bottom: 0;">
                     <label class="field-label" for="sub-cat-loaders">{t.subCatLoadersLabel}</label>
                     <input type="text" id="sub-cat-loaders" class="paper-input" placeholder="Fabric, NeoForge, Forge, Quilt" />
@@ -2071,7 +2053,7 @@ const clientConfig = {
                   </div>
                 </div>
 
-                <div data-cat-group="server" style="display: none; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem;">
+                <div data-cat-group="server" class="ml-row-3" style="display: none;">
                   <div class="field-group" style="margin-bottom: 0;">
                     <label class="field-label" for="sub-cat-server-ip">{t.subCatServerIpLabel}</label>
                     <input type="text" id="sub-cat-server-ip" class="paper-input" placeholder="play.example.net" />
@@ -2086,7 +2068,7 @@ const clientConfig = {
                   </div>
                 </div>
 
-                <div data-cat-group="website project" style="display: none; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem;">
+                <div data-cat-group="website project" class="ml-row-2" style="display: none;">
                   <div class="field-group" style="margin-bottom: 0;">
                     <label class="field-label" for="sub-cat-web-purpose">{t.subCatWebPurposeLabel}</label>
                     <input type="text" id="sub-cat-web-purpose" class="paper-input" placeholder={t.subCatWebPurposePh} />
@@ -2098,54 +2080,41 @@ const clientConfig = {
                 </div>
               </div>
 
-              <div class="field-group">
-                <label class="field-label" for="sub-name">{t.fieldNameLabel}</label>
-                <input
-                  type="text"
-                  id="sub-name"
-                  class="paper-input"
-                  maxlength="80"
-                  autocomplete="off"
-                  placeholder={t.fieldNamePlaceholder}
-                />
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="sub-country">{t.fieldCountryLabel}</label>
-                <input
-                  type="text"
-                  id="sub-country"
-                  class="paper-input"
-                  list="country-datalist"
-                  autocomplete="off"
-                  maxlength="60"
-                  placeholder={t.fieldCountryPlaceholder}
-                />
-                <datalist id="country-datalist">
-                  {REGION_VALUES.map((r) => <option value={r} />)}
-                  {countryList.map((c) => <option value={c} />)}
-                </datalist>
-                <div class="region-row">
-                  <span class="region-hint">{t.fieldCountryRegionHint}</span>
-                  {REGION_VALUES.map((r) => (
-                    <button type="button" class="region-pill mono" data-region-value={r}>{r}</button>
-                  ))}
+              <div class="ml-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="sub-name">{t.fieldNameLabel}</label>
+                  <input type="text" id="sub-name" class="paper-input" maxlength="80" autocomplete="off" placeholder={t.fieldNamePlaceholder} />
                 </div>
-                <span class="field-error" id="err-country">{t.errCountry}</span>
+                <div class="field-group">
+                  <label class="field-label" for="sub-country">{t.fieldCountryLabel}</label>
+                  <input type="text" id="sub-country" class="paper-input" list="country-datalist" autocomplete="off" maxlength="60" placeholder={t.fieldCountryPlaceholder} />
+                  <datalist id="country-datalist">
+                    {REGION_VALUES.map((r) => <option value={r} />)}
+                    {countryList.map((c) => <option value={c} />)}
+                  </datalist>
+                  <div class="region-row">
+                    {REGION_VALUES.map((r) => (
+                      <button type="button" class="region-pill mono" data-region-value={r}>{r}</button>
+                    ))}
+                  </div>
+                  <span class="field-error" id="err-country">{t.errCountry}</span>
+                </div>
               </div>
 
-              <div class="field-group">
-                <label class="field-label" for="sub-site">{t.fieldSiteLabel}</label>
-                <input
-                  type="url"
-                  id="sub-site"
-                  class="paper-input"
-                  placeholder={t.fieldSitePlaceholder}
-                />
-                <span class="field-error" id="err-site">{t.errSite}</span>
+              <div class="ml-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="sub-site">{t.fieldSiteLabel}</label>
+                  <input type="url" id="sub-site" class="paper-input" placeholder={t.fieldSitePlaceholder} />
+                  <span class="field-error" id="err-site">{t.errSite}</span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sub-icon">{t.fieldIconUrlLabel}</label>
+                  <input type="url" id="sub-icon" class="paper-input" placeholder="https://example.com/icon.svg" />
+                  <span class="field-error" id="err-icon">{t.errIcon}</span>
+                </div>
               </div>
 
-              <div class="form-row-2col">
+              <div class="ml-row-2">
                 <div class="field-group">
                   <label class="field-label" for="sub-source-host">{t.fieldSourceTypeLabel}</label>
                   <select id="sub-source-host" class="paper-select">
@@ -2155,84 +2124,46 @@ const clientConfig = {
                     <option value="proprietary">{t.fieldSourceProprietary}</option>
                   </select>
                 </div>
-
                 <div class="field-group" id="sub-repo-group">
                   <label class="field-label" for="sub-repo">{t.fieldRepoUrlLabel}</label>
-                  <input
-                    type="url"
-                    id="sub-repo"
-                    class="paper-input"
-                    placeholder={t.fieldRepoUrlPlaceholder}
-                  />
+                  <input type="url" id="sub-repo" class="paper-input" placeholder={t.fieldRepoUrlPlaceholder} />
                 </div>
               </div>
               <span class="field-error" id="err-repo">{t.errRepoHost}</span>
 
               <div class="field-group">
-                <label class="field-label" for="sub-icon">{t.fieldIconUrlLabel}</label>
-                <input
-                  type="url"
-                  id="sub-icon"
-                  class="paper-input"
-                  placeholder="https://example.com/icon.svg"
-                />
-                <span class="field-error" id="err-icon">{t.errIcon}</span>
-              </div>
-
-              <div class="field-group">
                 <label class="field-label" for="sub-platforms">{t.fieldPlatformsLabel}</label>
-                <input
-                  type="text"
-                  id="sub-platforms"
-                  class="paper-input"
-                  placeholder={t.fieldPlatformsPlaceholder}
-                />
+                <input type="text" id="sub-platforms" class="paper-input" placeholder={t.fieldPlatformsPlaceholder} />
               </div>
 
-              <div class="field-group">
-                <label class="field-label" for="sub-screens">{t.fieldScreenshotsLabel}</label>
-                <textarea
-                  id="sub-screens"
-                  class="paper-textarea paper-textarea-sm"
-                  placeholder="https://example.com/screen-1.png&#10;https://example.com/screen-2.jpg"
-                ></textarea>
-                <span class="field-error" id="err-screens" data-template={t.errScreens}></span>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="sub-captions">{t.fieldCaptionsLabel}</label>
-                <textarea
-                  id="sub-captions"
-                  class="paper-textarea paper-textarea-sm"
-                  placeholder={t.fieldCaptionsPlaceholder}
-                ></textarea>
+              <div class="ml-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="sub-screens">{t.fieldScreenshotsLabel}</label>
+                  <textarea id="sub-screens" class="paper-textarea paper-textarea-sm" placeholder="https://example.com/screen-1.png&#10;https://example.com/screen-2.jpg"></textarea>
+                  <span class="field-error" id="err-screens" data-template={t.errScreens}></span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sub-captions">{t.fieldCaptionsLabel}</label>
+                  <textarea id="sub-captions" class="paper-textarea paper-textarea-sm" placeholder={t.fieldCaptionsPlaceholder}></textarea>
+                </div>
               </div>
 
               <div class="field-group">
                 <label class="field-label" for="sub-features">{t.fieldFeaturesLabel}</label>
-                <textarea
-                  id="sub-features"
-                  class="paper-textarea paper-textarea-sm"
-                  placeholder={t.fieldFeaturesPlaceholder}
-                ></textarea>
+                <textarea id="sub-features" class="paper-textarea paper-textarea-sm" placeholder={t.fieldFeaturesPlaceholder}></textarea>
               </div>
 
-                            <div class="field-group">
+              <div class="field-group" style="margin-bottom: 0;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
                   <span class="field-label">{t.fieldDescLabel}</span>
                   <span id="sub-char-count" class="char-stamp">0 / 2000</span>
                 </div>
                 <span class="region-hint">{t.selectDescLangs}</span>
 
-                                <div class="lang-selector-row" role="group" aria-label="Languages selection">
+                <div class="lang-selector-row" role="group" aria-label="Languages selection">
                   {langList.map((l) => (
                     <label class={`lang-chip ${l.code === lang ? 'selected' : ''}`} data-lang-toggle-label={l.code}>
-                      <input
-                        type="checkbox"
-                        class="lang-checkbox-hidden"
-                        data-lang-checkbox={l.code}
-                        checked={l.code === lang}
-                      />
+                      <input type="checkbox" class="lang-checkbox-hidden" data-lang-checkbox={l.code} checked={l.code === lang} />
                       <span class="lang-chip-flag"><LangFlag code={l.code} /></span>
                       <span class="lang-chip-code mono">{l.short}</span>
                       <span class="lang-chip-label">{l.label}</span>
@@ -2272,61 +2203,32 @@ const clientConfig = {
               </div>
             </div>
 
-                        <div class="checklist-card">
+            <aside class="ml-sticky-aside checklist-card">
               <div>
                 <div class="field-label" style="margin-bottom: 0.35rem;">{t.previewTitleLabel}</div>
-                <div id="preview-issue-title" class="generated-title-box">
-                  launcher: [Назва]
-                </div>
+                <div id="preview-issue-title" class="generated-title-box">launcher: [Назва]</div>
               </div>
 
               <div>
                 <div class="field-label" style="margin-bottom: 0.45rem;">{t.validationStatusTitle}</div>
                 <ul class="check-list">
-                  <li id="check-name" class="check-item">
-                    <span class="check-box-mark">[ ]</span>
-                    <span>{t.valCheckName}</span>
-                  </li>
-                  <li id="check-country" class="check-item">
-                    <span class="check-box-mark">[ ]</span>
-                    <span>{t.valCheckCountry}</span>
-                  </li>
-                  <li id="check-link" class="check-item">
-                    <span class="check-box-mark">[ ]</span>
-                    <span>{t.valCheckSourceUrl}</span>
-                  </li>
-                  <li id="check-media" class="check-item">
-                    <span class="check-box-mark">[ ]</span>
-                    <span>{t.valCheckMedia}</span>
-                  </li>
-                  <li id="check-desc" class="check-item">
-                    <span class="check-box-mark">[ ]</span>
-                    <span>{t.valCheckDesc}</span>
-                  </li>
+                  <li id="check-name" class="check-item"><span class="check-box-mark">[ ]</span><span>{t.valCheckName}</span></li>
+                  <li id="check-country" class="check-item"><span class="check-box-mark">[ ]</span><span>{t.valCheckCountry}</span></li>
+                  <li id="check-link" class="check-item"><span class="check-box-mark">[ ]</span><span>{t.valCheckSourceUrl}</span></li>
+                  <li id="check-media" class="check-item"><span class="check-box-mark">[ ]</span><span>{t.valCheckMedia}</span></li>
+                  <li id="check-desc" class="check-item"><span class="check-box-mark">[ ]</span><span>{t.valCheckDesc}</span></li>
                 </ul>
               </div>
 
-              <div style="display: flex; flex-direction: column; gap: 0.65rem; padding-top: 0.5rem; border-top: 1px dashed var(--rule-line);">
-                <a
-                  id="proceed-github-issue-btn"
-                  href={defaultSubmitIssueUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="paper-btn paper-btn-accent disabled"
-                >
+              <div style="display: flex; flex-direction: column; gap: 0.55rem; padding-top: 0.5rem; border-top: 1px dashed var(--rule-line);">
+                <a id="proceed-github-issue-btn" href={defaultSubmitIssueUrl} target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-accent disabled">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
                     <path d="M9 1h6v6h-2V4.4l-5.3 5.3-1.4-1.4L11.6 3H9V1z" />
                     <path d="M2 3h5v2H4v7h7V9h2v5H2V3z" />
                   </svg>
                   <span>{t.proceedGithubIssueBtn}</span>
                 </a>
-
-                <a
-                  href={submitPrUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="paper-btn"
-                >
+                <a href={submitPrUrl} target="_blank" rel="noopener noreferrer" class="paper-btn">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
                     <rect x="2" y="2" width="4" height="4" />
                     <rect x="10" y="10" width="4" height="4" />
@@ -2335,7 +2237,7 @@ const clientConfig = {
                   <span>{t.proceedGithubPrBtn}</span>
                 </a>
               </div>
-            </div>
+            </aside>
           </div>
         </section>
       </div>
@@ -2456,63 +2358,42 @@ const clientConfig = {
       </div>
 
             <div id="view-report" class="tab-view-panel">
-        <section class="paper-sheet-box submit-sheet">
-          <div class="hero-kicker">{t.reportTabKicker || 'БЕЗПЕКА // РЕЄСТР ЗАГРОЗ'}</div>
-          <h1 class="hero-title">{t.reportTabTitle || 'Повідомити про небезпечний проєкт'}</h1>
-          <p class="hero-subtitle">
-            {t.reportTabSubtitle || 'Виявили вірус, стілер, крадіжку даних, шахрайство або серйозні проблеми з репутацією? Подайте обґрунтовану скаргу з доказами (до 20 000 символів у Markdown) будь-якою мовою через GitHub Issues.'}
-          </p>
-
-          <div class="simple-guide-box" style="border-left: 4px solid var(--stamp-red);">
-            <div style="display: flex; align-items: center; gap: 0.6rem; border-bottom: 1.5px solid var(--border-ink); padding-bottom: 0.75rem; margin-bottom: 1rem;">
-              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" style="color: var(--stamp-red);">
-                <polygon points="8,1 15,14 1,14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"></polygon>
-                <rect x="7.2" y="5.5" width="1.6" height="4.5"></rect>
-                <rect x="7.2" y="11" width="1.6" height="1.6"></rect>
-              </svg>
-              <h2 style="font-size: 1.1rem; font-weight: 900; margin: 0; color: var(--ink);">
-                {t.reportHowTitle}
-              </h2>
-            </div>
-
-            <div class="guide-steps-grid">
-              <div class="guide-step-card">
-                <span class="guide-step-num" style="color: var(--stamp-red);">{t.guideStepWord} 01</span>
-                <span class="guide-step-title">{t.reportStep1Title}</span>
-                <p class="guide-step-desc">{t.reportStep1Desc}</p>
-              </div>
-              <div class="guide-step-card">
-                <span class="guide-step-num" style="color: var(--stamp-red);">{t.guideStepWord} 02</span>
-                <span class="guide-step-title">{t.reportStep2Title}</span>
-                <p class="guide-step-desc">{t.reportStep2Desc}</p>
-              </div>
-              <div class="guide-step-card">
-                <span class="guide-step-num" style="color: var(--stamp-red);">{t.guideStepWord} 03</span>
-                <span class="guide-step-title">{t.reportStep3Title}</span>
-                <p class="guide-step-desc">{t.reportStep3Desc}</p>
-              </div>
-              <div class="guide-step-card">
-                <span class="guide-step-num" style="color: var(--stamp-red);">{t.guideStepWord} 04</span>
-                <span class="guide-step-title">{t.reportStep4Title}</span>
-                <p class="guide-step-desc">{t.reportStep4Desc}</p>
-              </div>
+        <section class="ml-tab-shell ml-tab-shell-danger">
+          <div class="ml-tab-banner ml-tab-banner-danger">
+            <div class="ml-tab-banner-copy">
+              <span class="ml-kicker ml-kicker-danger mono">{t.reportTabKicker || 'БЕЗПЕКА // РЕЄСТР ЗАГРОЗ'}</span>
+              <h1 class="ml-tab-title">{t.reportTabTitle || 'Повідомити про небезпечний проєкт'}</h1>
+              <p class="ml-tab-sub">{t.reportTabSubtitle}</p>
             </div>
           </div>
 
-          <div class="form-card" style="max-width: 820px;">
+          <div class="ml-stepper-bar ml-stepper-danger">
+            <div class="ml-step-pill">
+              <span class="ml-step-idx mono">01</span>
+              <div><strong>{t.reportStep1Title}</strong><span>{t.reportStep1Desc}</span></div>
+            </div>
+            <div class="ml-step-pill">
+              <span class="ml-step-idx mono">02</span>
+              <div><strong>{t.reportStep2Title}</strong><span>{t.reportStep2Desc}</span></div>
+            </div>
+            <div class="ml-step-pill">
+              <span class="ml-step-idx mono">03</span>
+              <div><strong>{t.reportStep3Title}</strong><span>{t.reportStep3Desc}</span></div>
+            </div>
+            <div class="ml-step-pill">
+              <span class="ml-step-idx mono">04</span>
+              <div><strong>{t.reportStep4Title}</strong><span>{t.reportStep4Desc}</span></div>
+            </div>
+          </div>
+
+          <div class="ml-form-panel">
             <form id="report-danger-form">
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem;">
+              <div class="ml-row-2">
                 <div class="suggest-form-field">
                   <label for="report-project-trigger">{t.reportProjectLabel}</label>
                   <div class="paper-select-dropdown" id="report-project-dropdown" data-paper-select="report-project-select">
                     <input type="hidden" id="report-project-select" required />
-                    <button
-                      type="button"
-                      id="report-project-trigger"
-                      class="paper-select-trigger"
-                      aria-haspopup="listbox"
-                      aria-expanded="false"
-                    >
+                    <button type="button" id="report-project-trigger" class="paper-select-trigger" aria-haspopup="listbox" aria-expanded="false">
                       <span class="paper-select-trigger-text">{t.reportProjectPlaceholder}</span>
                       <svg class="paper-select-chevron" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                         <polygon points="3,5 13,5 8,11" />
@@ -2520,25 +2401,14 @@ const clientConfig = {
                     </button>
                     <div class="paper-select-panel" role="listbox">
                       <div class="paper-select-search-wrap">
-                        <input
-                          type="text"
-                          class="paper-select-search"
-                          placeholder={t.reportProjectSearchPlaceholder}
-                          aria-label={t.reportProjectSearchPlaceholder}
-                        />
+                        <input type="text" class="paper-select-search" placeholder={t.reportProjectSearchPlaceholder} aria-label={t.reportProjectSearchPlaceholder} />
                       </div>
                       <div class="paper-select-list">
                         <button type="button" class="paper-select-option is-selected" data-value="" data-label={t.reportProjectPlaceholder} data-search="select project">
                           <span>{t.reportProjectPlaceholder}</span>
                         </button>
                         {PROJECTS.map((p) => (
-                          <button
-                            type="button"
-                            class="paper-select-option"
-                            data-value={p.slug}
-                            data-label={`${p.name} (${p.category})`}
-                            data-search={`${p.name} ${p.slug} ${p.category}`.toLowerCase()}
-                          >
+                          <button type="button" class="paper-select-option" data-value={p.slug} data-label={`${p.name} (${p.category})`} data-search={`${p.name} ${p.slug} ${p.category}`.toLowerCase()}>
                             <span>{p.name}</span>
                             <span class="paper-select-opt-meta">{p.category}</span>
                           </button>
@@ -2553,13 +2423,7 @@ const clientConfig = {
                   <label for="report-reason-trigger">{t.reportReasonLabel}</label>
                   <div class="paper-select-dropdown" id="report-reason-dropdown" data-paper-select="report-reason-type">
                     <input type="hidden" id="report-reason-type" value="Malware / Virus / Stealer" required />
-                    <button
-                      type="button"
-                      id="report-reason-trigger"
-                      class="paper-select-trigger"
-                      aria-haspopup="listbox"
-                      aria-expanded="false"
-                    >
+                    <button type="button" id="report-reason-trigger" class="paper-select-trigger" aria-haspopup="listbox" aria-expanded="false">
                       <span class="paper-select-trigger-text">{t.reportReasonMalware}</span>
                       <svg class="paper-select-chevron" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                         <polygon points="3,5 13,5 8,11" />
@@ -2567,26 +2431,11 @@ const clientConfig = {
                     </button>
                     <div class="paper-select-panel" role="listbox">
                       <div class="paper-select-list">
-                        <button type="button" class="paper-select-option is-selected" data-value="Malware / Virus / Stealer" data-label={t.reportReasonMalware}>
-                          <span>{t.reportReasonMalware}</span>
-                          <span class="paper-select-opt-meta">Malware</span>
-                        </button>
-                        <button type="button" class="paper-select-option" data-value="Theft / Scam / Fraud" data-label={t.reportReasonScam}>
-                          <span>{t.reportReasonScam}</span>
-                          <span class="paper-select-opt-meta">Scam</span>
-                        </button>
-                        <button type="button" class="paper-select-option" data-value="Bad Reputation / Doxxing / Abuse" data-label={t.reportReasonAbuse}>
-                          <span>{t.reportReasonAbuse}</span>
-                          <span class="paper-select-opt-meta">Abuse</span>
-                        </button>
-                        <button type="button" class="paper-select-option" data-value="Fake Online / Bottled Players" data-label={t.reportReasonFakeOnline}>
-                          <span>{t.reportReasonFakeOnline}</span>
-                          <span class="paper-select-opt-meta">Fake Online</span>
-                        </button>
-                        <button type="button" class="paper-select-option" data-value="Other Security Issue" data-label={t.reportReasonOther}>
-                          <span>{t.reportReasonOther}</span>
-                          <span class="paper-select-opt-meta">Security</span>
-                        </button>
+                        <button type="button" class="paper-select-option is-selected" data-value="Malware / Virus / Stealer" data-label={t.reportReasonMalware}><span>{t.reportReasonMalware}</span><span class="paper-select-opt-meta">Malware</span></button>
+                        <button type="button" class="paper-select-option" data-value="Theft / Scam / Fraud" data-label={t.reportReasonScam}><span>{t.reportReasonScam}</span><span class="paper-select-opt-meta">Scam</span></button>
+                        <button type="button" class="paper-select-option" data-value="Bad Reputation / Doxxing / Abuse" data-label={t.reportReasonAbuse}><span>{t.reportReasonAbuse}</span><span class="paper-select-opt-meta">Abuse</span></button>
+                        <button type="button" class="paper-select-option" data-value="Fake Online / Bottled Players" data-label={t.reportReasonFakeOnline}><span>{t.reportReasonFakeOnline}</span><span class="paper-select-opt-meta">Fake Online</span></button>
+                        <button type="button" class="paper-select-option" data-value="Other Security Issue" data-label={t.reportReasonOther}><span>{t.reportReasonOther}</span><span class="paper-select-opt-meta">Security</span></button>
                       </div>
                     </div>
                   </div>
@@ -2595,14 +2444,7 @@ const clientConfig = {
 
               <div class="suggest-form-field">
                 <label for="report-summary">{t.reportSummaryLabel}</label>
-                <input
-                  type="text"
-                  id="report-summary"
-                  class="suggest-form-input"
-                  maxlength="140"
-                  placeholder={t.reportSummaryPlaceholder}
-                  required
-                />
+                <input type="text" id="report-summary" class="suggest-form-input" maxlength="140" placeholder={t.reportSummaryPlaceholder} required />
               </div>
 
               <div class="suggest-form-field">
@@ -2617,28 +2459,15 @@ const clientConfig = {
                   </div>
                   <span id="report-char-counter" class="report-char-counter">0 / 20 000</span>
                 </div>
-                <textarea
-                  id="report-markdown"
-                  class="suggest-form-textarea"
-                  style="min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;"
-                  maxlength="20000"
-                  placeholder={t.reportMarkdownPlaceholder}
-                  required
-                ></textarea>
+                <textarea id="report-markdown" class="suggest-form-textarea" style="min-height: 170px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;" maxlength="20000" placeholder={t.reportMarkdownPlaceholder} required></textarea>
               </div>
 
-              <div class="suggest-form-field">
-                <label for="report-links">{t.reportLinksLabel}</label>
-                <textarea
-                  id="report-links"
-                  class="suggest-form-textarea"
-                  style="min-height: 75px;"
-                  placeholder="https://www.virustotal.com/...\nhttps://imgur.com/..."
-                ></textarea>
-              </div>
-
-              <div style="margin-top: 1rem; display: flex; justify-content: flex-end; gap: 0.75rem;">
-                <button type="submit" class="paper-btn" style="background: #991b1b; color: #fff; border-color: #ef4444; font-weight: 900;">
+              <div class="ml-report-footer">
+                <div class="suggest-form-field" style="flex: 1 1 320px; margin-bottom: 0;">
+                  <label for="report-links">{t.reportLinksLabel}</label>
+                  <textarea id="report-links" class="suggest-form-textarea" style="min-height: 62px;" placeholder="https://www.virustotal.com/...&#10;https://youtu.be/..."></textarea>
+                </div>
+                <button type="submit" class="paper-btn ml-btn-danger-submit">
                   {t.reportSubmitBtn}
                 </button>
               </div>
@@ -2648,90 +2477,77 @@ const clientConfig = {
       </div>
 
       <div id="view-discussions" class="tab-view-panel">
-        <section class="hero-wrap">
-          <div class="paper-sheet-box hero-dossier">
-            <div class="hero-inner-card">
-              <div class="hero-kicker">{t.discussionsKicker}</div>
-              <h1 class="hero-title">{t.discussionsTitle}</h1>
-              <p class="hero-subtitle">{t.discussionsSubtitle}</p>
+        <section class="ml-tab-shell">
+          <div class="ml-tab-banner">
+            <div class="ml-tab-banner-copy">
+              <span class="ml-kicker mono">{t.discussionsKicker}</span>
+              <h1 class="ml-tab-title">{t.discussionsTitle}</h1>
+              <p class="ml-tab-sub">{t.discussionsSubtitle}</p>
             </div>
-          </div>
-        </section>
-
-        <section style="margin-bottom: 2rem;">
-          <h2 style="font-size: 1.15rem; font-weight: 900; margin-bottom: 0.9rem;">{t.discussionsWhereTitle}</h2>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem;">
-            <div class="form-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;">
-              <div>
-                <div style="font-weight: 900; font-size: 0.98rem; margin-bottom: 0.35rem;">{t.discussionsIdeaTitle}</div>
-                <p style="font-size: 0.84rem; color: var(--ink-muted); line-height: 1.45;">{t.discussionsIdeaDesc}</p>
-              </div>
-              <a href={`${SITE_REPO_URL}/discussions/new?category=ideas`} target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-primary" style="text-align: center; justify-content: center;">
-                {t.discussionsIdeaBtn} ↗
-              </a>
-            </div>
-
-            <div class="form-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;">
-              <div>
-                <div style="font-weight: 900; font-size: 0.98rem; margin-bottom: 0.35rem;">{t.discussionsBugTitle}</div>
-                <p style="font-size: 0.84rem; color: var(--ink-muted); line-height: 1.45;">{t.discussionsBugDesc}</p>
-              </div>
-              <a href={`${SITE_REPO_URL}/issues/new`} target="_blank" rel="noopener noreferrer" class="paper-btn" style="text-align: center; justify-content: center;">
-                {t.discussionsBugBtn} ↗
-              </a>
-            </div>
-
-            <div class="form-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;">
-              <div>
-                <div style="font-weight: 900; font-size: 0.98rem; margin-bottom: 0.35rem;">{t.discussionsQaTitle}</div>
-                <p style="font-size: 0.84rem; color: var(--ink-muted); line-height: 1.45;">{t.discussionsQaDesc}</p>
-              </div>
-              <a href={`${SITE_REPO_URL}/discussions/new?category=q-a`} target="_blank" rel="noopener noreferrer" class="paper-btn" style="text-align: center; justify-content: center;">
-                {t.discussionsQaBtn} ↗
-              </a>
-            </div>
-
-            <div class="form-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;">
-              <div>
-                <div style="font-weight: 900; font-size: 0.98rem; margin-bottom: 0.35rem;">{t.discussionsGeneralTitle}</div>
-                <p style="font-size: 0.84rem; color: var(--ink-muted); line-height: 1.45;">{t.discussionsGeneralDesc}</p>
-              </div>
-              <a href={`${SITE_REPO_URL}/discussions/new?category=general`} target="_blank" rel="noopener noreferrer" class="paper-btn" style="text-align: center; justify-content: center;">
-                {t.discussionsGeneralBtn} ↗
+            <div class="ml-tab-banner-actions">
+              <a href={`${SITE_REPO_URL}/discussions`} target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-accent">
+                {t.discussionsOpenAllBtn} ↗
               </a>
             </div>
           </div>
-        </section>
 
-        <section>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem;">
-            <h2 style="font-size: 1.15rem; font-weight: 900;">{t.discussionsActiveTitle}</h2>
-            <a href={`${SITE_REPO_URL}/discussions`} target="_blank" rel="noopener noreferrer" class="paper-btn">
-              {t.discussionsOpenAllBtn} ↗
+          <div class="ml-disc-actions">
+            <a href={`${SITE_REPO_URL}/discussions/new?category=ideas`} target="_blank" rel="noopener noreferrer" class="ml-disc-action-card ml-disc-action-accent">
+              <div class="ml-disc-action-top">
+                <strong>💡 {t.discussionsIdeaTitle}</strong>
+                <span class="mono">↗</span>
+              </div>
+              <p>{t.discussionsIdeaDesc}</p>
+              <span class="ml-disc-cta mono">{t.discussionsIdeaBtn}</span>
+            </a>
+
+            <a href={`${SITE_REPO_URL}/issues/new`} target="_blank" rel="noopener noreferrer" class="ml-disc-action-card">
+              <div class="ml-disc-action-top">
+                <strong>🐛 {t.discussionsBugTitle}</strong>
+                <span class="mono">↗</span>
+              </div>
+              <p>{t.discussionsBugDesc}</p>
+              <span class="ml-disc-cta mono">{t.discussionsBugBtn}</span>
+            </a>
+
+            <a href={`${SITE_REPO_URL}/discussions/new?category=q-a`} target="_blank" rel="noopener noreferrer" class="ml-disc-action-card">
+              <div class="ml-disc-action-top">
+                <strong>❓ {t.discussionsQaTitle}</strong>
+                <span class="mono">↗</span>
+              </div>
+              <p>{t.discussionsQaDesc}</p>
+              <span class="ml-disc-cta mono">{t.discussionsQaBtn}</span>
+            </a>
+
+            <a href={`${SITE_REPO_URL}/discussions/new?category=general`} target="_blank" rel="noopener noreferrer" class="ml-disc-action-card">
+              <div class="ml-disc-action-top">
+                <strong>💬 {t.discussionsGeneralTitle}</strong>
+                <span class="mono">↗</span>
+              </div>
+              <p>{t.discussionsGeneralDesc}</p>
+              <span class="ml-disc-cta mono">{t.discussionsGeneralBtn}</span>
             </a>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-            {initialDiscussions.map((disc: any) => (
-              <a
-                href={disc.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="form-card"
-                style="display: flex; flex-direction: column; gap: 0.4rem; text-decoration: none; color: inherit; transition: border-color 0.15s ease, transform 0.15s ease;"
-              >
-                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--ink-muted);">
-                  <span class="stamp">{disc.category}</span>
-                  <span>#{disc.number}</span>
-                  <span>@{disc.author}</span>
-                  <span>{String(disc.createdAt || '').slice(0, 10)}</span>
-                  <span style="margin-left: auto; font-weight: 800;">{disc.commentsCount ?? 0} {t.discussionsCommentsLabel}</span>
-                </div>
-                <div style="font-size: 1.02rem; font-weight: 900; color: var(--ink);">{disc.title}</div>
-                {disc.excerpt && (
-                  <p style="font-size: 0.84rem; color: var(--ink-muted); line-height: 1.45;">{disc.excerpt}</p>
-                )}
-              </a>
-            ))}
+
+          <div class="ml-compact-block">
+            <div class="ml-block-head">
+              <span class="ml-block-title mono">{t.discussionsActiveTitle}</span>
+            </div>
+            <div class="ml-disc-feed">
+              {initialDiscussions.map((disc: any) => (
+                <a href={disc.url} target="_blank" rel="noopener noreferrer" class="ml-disc-item">
+                  <div class="ml-disc-item-meta mono">
+                    <span class="stamp">{disc.category}</span>
+                    <span>#{disc.number}</span>
+                    <span>@{disc.author}</span>
+                    <span>{String(disc.createdAt || '').slice(0, 10)}</span>
+                    <span class="ml-disc-comments">{disc.commentsCount ?? 0} {t.discussionsCommentsLabel}</span>
+                  </div>
+                  <div class="ml-disc-item-title">{disc.title}</div>
+                  {disc.excerpt && <p class="ml-disc-item-excerpt">{disc.excerpt}</p>}
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       </div>

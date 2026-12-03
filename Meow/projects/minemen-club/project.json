@@ -1,0 +1,30 @@
+{
+  "slug": "minemen-club",
+  "name": "Minemen Club",
+  "shortName": "Minemen Club",
+  "category": "server",
+  "icon": "/projects/minemen-club/icon.webp",
+  "country": "US",
+  "developer": "Minemen Club",
+  "license": "Ліцензійний сервер",
+  "licenseRequired": true,
+  "platforms": [
+    "Java Edition XeBungee 1.7.10 - 1.8.9, 1.21.4+"
+  ],
+  "website": "https://minemen.club/",
+  "serverIp": "minemen.club",
+  "serverOnline": "~2911 онлайн",
+  "primaryLang": "English",
+  "sourceLinks": [],
+  "issueSearchTerm": "Minemen Club",
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Ліцензія",
+    "PvP",
+    "Practice",
+    "Competitive"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

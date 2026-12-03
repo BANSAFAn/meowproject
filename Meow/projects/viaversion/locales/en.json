@@ -1,0 +1,10 @@
+{
+  "tagline": "Open-source plugin allowing newer Minecraft client versions to join your server",
+  "description": "ViaVersion is the standard open-source multi-version protocol plugin for Paper, Purpur, Spigot, Velocity, and Fabric, allowing newer Minecraft clients to connect without immediately upgrading the server.",
+  "features": [
+    "Day-one support for newer Minecraft versions",
+    "Works on Paper, Purpur, Velocity, BungeeCord, and Fabric",
+    "Open-source under GPL-3.0"
+  ],
+  "screenshotCaptions": []
+}

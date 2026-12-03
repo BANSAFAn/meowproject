@@ -1,0 +1,36 @@
+{
+  "slug": "purpur",
+  "category": "project",
+  "name": "Purpur",
+  "shortName": "Purpur",
+  "icon": "/projects/purpur/icon.webp",
+  "website": "https://purpurmc.org/",
+  "country": "GLOBAL",
+  "isOpenSource": true,
+  "license": "MIT",
+  "developer": "PurpurMC",
+  "verified": true,
+  "issueSearchTerm": "Purpur",
+  "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Java"
+  ],
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/PurpurMC/Purpur"
+    }
+  ],
+  "tags": [
+    "Server Software",
+    "Minecraft Server",
+    "Open Source",
+    "Paper Fork",
+    "Customizable"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

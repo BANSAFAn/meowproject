@@ -1,0 +1,10 @@
+{
+  "tagline": "Open-source bridge allowing Minecraft Bedrock Edition players to join Java servers",
+  "description": "GeyserMC is an open-source protocol translator that enables Minecraft: Bedrock Edition players on mobile, consoles, and Windows to join and play on Minecraft: Java Edition servers.",
+  "features": [
+    "Seamless crossplay between Bedrock and Java Edition",
+    "Runs as a Paper/Purpur/Velocity plugin or standalone proxy",
+    "Open-source under the MIT license"
+  ],
+  "screenshotCaptions": []
+}
