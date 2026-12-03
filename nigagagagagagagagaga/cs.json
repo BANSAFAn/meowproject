@@ -486,5 +486,13 @@
   "loginFilterAll": "Všechny režimy",
   "loginModeLicense": "Licence",
   "loginModeLicenseOffline": "Licence/Offline",
-  "loginModeMultiAccount": "Více účtů"
+  "loginModeMultiAccount": "Více účtů",
+  "safeAltTitle": "Bezpečné open-source alternativy k",
+  "safeAltSubtitle": "Doporučujeme ověřené open-source launchery bez skrytých modulů:",
+  "safeAltCompareLink": "Porovnat s Prism Launcherem →",
+  "badgeBtnLabel": "Odznak pro README",
+  "badgeHint": "Přidejte tento odznak do GitHub README pro odkaz na stránku projektu na MeowLab:",
+  "badgeCopyMd": "Kopírovat Markdown",
+  "badgeCopyHtml": "Kopírovat HTML",
+  "compareHubLink": "Srovnání projektů (X vs Y)"
 }

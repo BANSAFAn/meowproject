@@ -488,5 +488,13 @@
   "loginFilterAll": "Wszystkie tryby",
   "loginModeLicense": "Licencja",
   "loginModeLicenseOffline": "Licencja/Offline",
-  "loginModeMultiAccount": "Wiele kont"
+  "loginModeMultiAccount": "Wiele kont",
+  "safeAltTitle": "Bezpieczne otwartoźródłowe alternatywy dla",
+  "safeAltSubtitle": "Polecamy sprawdzone launchery open-source bez ukrytych modułów:",
+  "safeAltCompareLink": "Porównaj z Prism Launcher →",
+  "badgeBtnLabel": "Odznaka README",
+  "badgeHint": "Dodaj tę odznakę do README na GitHub, aby podlinkować stronę projektu w MeowLab:",
+  "badgeCopyMd": "Kopiuj Markdown",
+  "badgeCopyHtml": "Kopiuj HTML",
+  "compareHubLink": "Porównania projektów (X vs Y)"
 }

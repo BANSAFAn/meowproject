@@ -354,6 +354,53 @@ async function handleCallback(request, env, url) {
   return redirect(withResult(back, existingId ? 'updated' : 'ok'), true);
 }
 
+function escapeXml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function handleBadgeSvg(env, url, slug) {
+  const cleanSlug = String(slug || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  if (!cleanSlug) return new Response('Not Found', { status: 404 });
+
+  const idx = await loadReviewsIndex(env, url.origin);
+  const rev = idx?.projects?.[cleanSlug];
+  const hasRating = rev && typeof rev.averageRating === 'number' && rev.totalRatings > 0;
+
+  const leftText = 'MeowLab';
+  const rightText = hasRating ? `★ ${rev.averageRating}/100` : 'Listed';
+  const leftW = 86;
+  const rightW = hasRating ? 78 : 54;
+  const totalW = leftW + rightW;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="24" role="img" aria-label="${escapeXml(leftText)}: ${escapeXml(rightText)}">
+  <title>${escapeXml(leftText)} — ${escapeXml(rightText)}</title>
+  <rect x="0.75" y="0.75" width="${totalW - 1.5}" height="22.5" rx="4" fill="#171714" stroke="#f59e0b" stroke-width="1.5"/>
+  <path d="M1.5 4.5A3 3 0 0 1 4.5 1.5H${leftW}V22.5H4.5A3 3 0 0 1 1.5 19.5Z" fill="#1d1d19"/>
+  <rect x="${leftW}" y="1.5" width="${rightW - 1.5}" height="21" rx="2.5" fill="${hasRating ? '#f59e0b' : '#22c55e'}"/>
+  <rect x="${leftW}" y="1.5" width="4" height="21" fill="${hasRating ? '#f59e0b' : '#22c55e'}"/>
+  <g fill="#f3efe4" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="800">
+    <circle cx="12" cy="12" r="3.2" fill="#f59e0b"/>
+    <text x="21" y="15.5">${escapeXml(leftText)}</text>
+  </g>
+  <g fill="#11110f" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="900" text-anchor="middle">
+    <text x="${leftW + rightW / 2}" y="15.5">${escapeXml(rightText)}</text>
+  </g>
+</svg>`;
+
+  return new Response(svg, {
+    status: 200,
+    headers: {
+      'Content-Type': 'image/svg+xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400',
+    },
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Router
 // ---------------------------------------------------------------------------
@@ -385,6 +432,11 @@ export default {
           'Cache-Control': 'public, max-age=86400',
         },
       });
+    }
+
+    if (url.pathname.startsWith('/badge/') && url.pathname.endsWith('.svg')) {
+      const slug = url.pathname.slice('/badge/'.length, -'.svg'.length);
+      return handleBadgeSvg(env, url, slug);
     }
 
     if (url.pathname === '/api/review/start') {

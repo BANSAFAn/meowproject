@@ -486,5 +486,13 @@
   "loginFilterAll": "Toate modurile",
   "loginModeLicense": "Licență",
   "loginModeLicenseOffline": "Licență/Offline",
-  "loginModeMultiAccount": "Multi-conturi"
+  "loginModeMultiAccount": "Multi-conturi",
+  "safeAltTitle": "Alternative open-source sigure pentru",
+  "safeAltSubtitle": "Recomandăm launchere open-source verificate fără module ascunse:",
+  "safeAltCompareLink": "Compară cu Prism Launcher →",
+  "badgeBtnLabel": "Insignă README",
+  "badgeHint": "Adaugă această insignă în GitHub README pentru a afișa pagina și ratingul pe MeowLab:",
+  "badgeCopyMd": "Copiază Markdown",
+  "badgeCopyHtml": "Copiază HTML",
+  "compareHubLink": "Comparații de proiecte (X vs Y)"
 }

@@ -6290,3 +6290,73 @@ html[data-theme="light"] .login-mode-multi_account {
   border-color: rgba(3, 105, 161, 0.45);
   color: #0369a1;
 }
+
+/* Safe Alternatives SEO Callout */
+.safe-alternatives-box {
+  margin-top: 0.9rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 9px;
+  border: 2px solid rgba(34, 197, 94, 0.5);
+  border-left: 5px solid #22c55e;
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.safe-alt-title {
+  font-weight: 900;
+  font-size: 0.92rem;
+  margin-bottom: 0.28rem;
+  color: var(--ink);
+}
+
+.safe-alt-sub {
+  margin: 0 0 0.7rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.safe-alt-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* README Badge Widget */
+.readme-badge-box {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border: 1.5px dashed var(--border-ink);
+  background: var(--paper-inset);
+}
+
+.readme-badge-box summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.readme-badge-body {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.readme-badge-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.readme-badge-preview {
+  display: flex;
+  align-items: center;
+}
+
+.readme-badge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}

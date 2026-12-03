@@ -42,6 +42,9 @@ const { t, brandDisplay, monobankUrl: MONOBANK_URL, youtubeJoinUrl: YOUTUBE_JOIN
               <button type="button" class="footer-legal-btn" data-switch-view="report" style="color: var(--stamp-red);">
                 {t.footerReportThreatLink}
               </button>
+              <a href="/compare/" class="footer-legal-btn" style="text-decoration: none; color: var(--accent);">
+                ⚖️ {(t as any).compareHubLink || 'Порівняння проєктів (X vs Y)'}
+              </a>
             </div>
           </div>
 

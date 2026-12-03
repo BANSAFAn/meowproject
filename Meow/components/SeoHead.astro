@@ -42,6 +42,10 @@ const {
 const currentLangMeta = LANGUAGES[lang];
 const allLangList = Object.values(LANGUAGES);
 const toHreflang = (code: string) => (code === 'mo' ? 'ro-MD' : code);
+const isUntranslatedFallback = Boolean(selectedProject && !selectedProject.availableLangs.includes(lang));
+const hreflangLangs = selectedProject
+  ? allLangList.filter((l) => selectedProject.availableLangs.includes(l.code))
+  : allLangList;
 
 function localizedPathFor(targetLang: LangCode): string {
   const prefix = targetLang === 'uk' ? '' : `/${targetLang}`;
@@ -205,14 +209,17 @@ const jsonLdSchema = {
 <meta name="description" content={pageDescription} />
 <meta name="keywords" content={seoKeywords} />
 <meta name="author" content="Baneronetwo (MeowLab)" />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta
+  name="robots"
+  content={isUntranslatedFallback ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+/>
 <link rel="canonical" href={canonicalUrl} />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <link rel="alternate" type="application/rss+xml" title="MeowLab RSS" href="/rss.xml" />
 
 <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${localizedPathFor('uk')}`} />
 {
-  allLangList.map((l) => (
+  hreflangLangs.map((l) => (
     <link
       rel="alternate"
       hreflang={toHreflang(l.code)}

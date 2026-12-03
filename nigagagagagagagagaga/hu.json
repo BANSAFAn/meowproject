@@ -486,5 +486,13 @@
   "loginFilterAll": "Összes mód",
   "loginModeLicense": "Licenc",
   "loginModeLicenseOffline": "Licenc/Offline",
-  "loginModeMultiAccount": "Több fiók"
+  "loginModeMultiAccount": "Több fiók",
+  "safeAltTitle": "Biztonságos nyílt forráskódú alternatívák:",
+  "safeAltSubtitle": "Ellenőrzött, rejtett modulok nélküli open-source indítókat ajánlunk:",
+  "safeAltCompareLink": "Összehasonlítás a Prism Launcherrel →",
+  "badgeBtnLabel": "README jelvény",
+  "badgeHint": "Add hozzá ezt a jelvényt a GitHub README-hez a MeowLab oldal és értékelés megjelenítéséhez:",
+  "badgeCopyMd": "Markdown másolása",
+  "badgeCopyHtml": "HTML másolása",
+  "compareHubLink": "Projekt összehasonlítások (X vs Y)"
 }

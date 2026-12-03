@@ -1390,6 +1390,51 @@ const clientConfig = {
                       </div>
                     </div>
 
+                    {project.dangerReport && project.category === 'launcher' && (
+                      <aside class="safe-alternatives-box">
+                        <div class="safe-alt-title">
+                          🛡️ {(t as any).safeAltTitle || 'Чим безпечно замінити'} {project.name}
+                        </div>
+                        <p class="safe-alt-sub">{(t as any).safeAltSubtitle || 'Рекомендуємо перевірені відкриті (open-source) альтернативи:'}</p>
+                        <div class="safe-alt-links">
+                          <a class="paper-btn" href={getProjectHref(lang, 'prismlauncher')}>Prism Launcher (GPL-3.0)</a>
+                          <a class="paper-btn" href={getProjectHref(lang, 'xmcl')}>XMCL (MIT)</a>
+                          <a class="paper-btn" href={getProjectHref(lang, 'hmcl')}>HMCL (GPL-3.0)</a>
+                          <a class="paper-btn paper-btn-accent" href={`/compare/${project.slug}-vs-prismlauncher/`}>
+                            {(t as any).safeAltCompareLink || 'Порівняти з Prism Launcher →'}
+                          </a>
+                        </div>
+                      </aside>
+                    )}
+
+                    {initialProjectSlug === project.slug && !project.dangerReport && (
+                      <details class="readme-badge-box">
+                        <summary class="mono">🏷️ {(t as any).badgeBtnLabel || 'Бейдж для README'}</summary>
+                        <div class="readme-badge-body">
+                          <p class="readme-badge-hint">{(t as any).badgeHint}</p>
+                          <div class="readme-badge-preview">
+                            <img src={`/badge/${project.slug}.svg`} alt={`Listed on MeowLab — ${project.name}`} height="24" loading="lazy" />
+                          </div>
+                          <div class="readme-badge-actions">
+                            <button
+                              type="button"
+                              class="paper-btn mono"
+                              data-copy-badge={`[![Listed on MeowLab](https://meowlab.fun/badge/${project.slug}.svg)](https://meowlab.fun/project/${project.slug}/)`}
+                            >
+                              {(t as any).badgeCopyMd || 'Копіювати Markdown'}
+                            </button>
+                            <button
+                              type="button"
+                              class="paper-btn mono"
+                              data-copy-badge={`<a href="https://meowlab.fun/project/${project.slug}/"><img src="https://meowlab.fun/badge/${project.slug}.svg" alt="Listed on MeowLab" /></a>`}
+                            >
+                              {(t as any).badgeCopyHtml || 'Копіювати HTML'}
+                            </button>
+                          </div>
+                        </div>
+                      </details>
+                    )}
+
                     {ghRelease && (project.category === 'launcher' || project.category === 'client' || project.category === 'project' || initialProjectSlug === project.slug) && (
                       <div class="gh-release-card" data-gh-release-box={project.slug}>
                         <div class="gh-release-top">

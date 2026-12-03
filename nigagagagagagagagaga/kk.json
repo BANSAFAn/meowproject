@@ -488,5 +488,13 @@
   "loginFilterAll": "Барлық кіру түрлері",
   "loginModeLicense": "Лицензия",
   "loginModeLicenseOffline": "Лицензия/Офлайн",
-  "loginModeMultiAccount": "Мульти-аккаунттар"
+  "loginModeMultiAccount": "Мульти-аккаунттар",
+  "safeAltTitle": "Қауіпсіз ашық кодты баламалар:",
+  "safeAltSubtitle": "Жасырын модульдері жоқ тексерілген open-source лаунчерлерді ұсынамыз:",
+  "safeAltCompareLink": "Prism Launcher-мен салыстыру →",
+  "badgeBtnLabel": "README белгішесі",
+  "badgeHint": "MeowLab беті мен рейтингін көрсету үшін осы белгішені GitHub README-ге қосыңыз:",
+  "badgeCopyMd": "Markdown көшіру",
+  "badgeCopyHtml": "HTML көшіру",
+  "compareHubLink": "Жобаларды салыстыру (X vs Y)"
 }

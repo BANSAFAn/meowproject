@@ -2155,6 +2155,17 @@
           }
         }
 
+        document.querySelectorAll('[data-copy-badge]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const snippet = btn.getAttribute('data-copy-badge') || '';
+            if (!snippet) return;
+            navigator.clipboard?.writeText(snippet).catch(() => {});
+            const prev = btn.textContent;
+            btn.textContent = `✓ ${uiStrings.copiedToast || 'Скопійовано!'}`;
+            setTimeout(() => { btn.textContent = prev; }, 1800);
+          });
+        });
+
         let cachedSuggestDescs = null;
         async function loadSuggestDescs() {
           if (cachedSuggestDescs) return cachedSuggestDescs;

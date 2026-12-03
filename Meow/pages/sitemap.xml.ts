@@ -1,49 +1,57 @@
 import type { APIRoute } from 'astro';
 import { LANGUAGES } from '../i18n/translations';
 import { PROJECTS, PREFIXES } from '../data/projects';
+import { COMPARE_PAIRS } from '../data/comparisons';
 
 export const GET: APIRoute = ({ site, url }) => {
   const origin = site?.origin || url.origin || 'https://meowlab.fun';
   const langs = Object.keys(LANGUAGES);
   const lastmod = new Date().toISOString().split('T')[0];
 
-  const makeAlternates = (pathSuffix: string) =>
+  const makeAlternates = (pathSuffix: string, allowedLangs: string[]) =>
     [
       `<xhtml:link rel="alternate" hreflang="x-default" href="${origin}${pathSuffix}" />`,
-      ...langs.map((l) => {
+      ...allowedLangs.map((l) => {
         const href = l === 'uk' ? `${origin}${pathSuffix}` : `${origin}/${l}${pathSuffix}`;
         const hreflang = l === 'mo' ? 'ro-MD' : l;
         return `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`;
       }),
     ].join('\n    ');
 
-  const urls: { loc: string; priority: string; pathSuffix: string }[] = [
-    { loc: `${origin}/`, priority: '1.0', pathSuffix: '/' },
+  const urls: { loc: string; priority: string; pathSuffix: string; allowedLangs?: string[] }[] = [
+    { loc: `${origin}/`, priority: '1.0', pathSuffix: '/', allowedLangs: langs },
     ...langs
       .filter((l) => l !== 'uk')
-      .map((l) => ({ loc: `${origin}/${l}/`, priority: '0.95', pathSuffix: '/' })),
+      .map((l) => ({ loc: `${origin}/${l}/`, priority: '0.95', pathSuffix: '/', allowedLangs: langs })),
   ];
 
-  // Categories
+  // Categories (UI fully translated in all 13 languages)
   PREFIXES.forEach((cat) => {
     const suffix = `/category/${cat}/`;
-    urls.push({ loc: `${origin}${suffix}`, priority: '0.85', pathSuffix: suffix });
+    urls.push({ loc: `${origin}${suffix}`, priority: '0.85', pathSuffix: suffix, allowedLangs: langs });
     langs
       .filter((l) => l !== 'uk')
       .forEach((l) => {
-        urls.push({ loc: `${origin}/${l}${suffix}`, priority: '0.8', pathSuffix: suffix });
+        urls.push({ loc: `${origin}/${l}${suffix}`, priority: '0.8', pathSuffix: suffix, allowedLangs: langs });
       });
   });
 
-  // Projects
+  // Projects: ONLY include languages that actually have a translation (avoids thin/duplicate fallback pages in Google index)
   PROJECTS.forEach((p) => {
     const suffix = `/project/${p.slug}/`;
-    urls.push({ loc: `${origin}${suffix}`, priority: '0.85', pathSuffix: suffix });
-    langs
+    const available = p.availableLangs?.length ? p.availableLangs : ['uk'];
+    urls.push({ loc: `${origin}${suffix}`, priority: '0.85', pathSuffix: suffix, allowedLangs: available });
+    available
       .filter((l) => l !== 'uk')
       .forEach((l) => {
-        urls.push({ loc: `${origin}/${l}${suffix}`, priority: '0.8', pathSuffix: suffix });
+        urls.push({ loc: `${origin}/${l}${suffix}`, priority: '0.8', pathSuffix: suffix, allowedLangs: available });
       });
+  });
+
+  // Static X vs Y Comparison SEO Pages
+  urls.push({ loc: `${origin}/compare/`, priority: '0.85', pathSuffix: '/compare/' });
+  COMPARE_PAIRS.forEach((cp) => {
+    urls.push({ loc: `${origin}/compare/${cp.pair}/`, priority: '0.85', pathSuffix: `/compare/${cp.pair}/` });
   });
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -52,8 +60,7 @@ export const GET: APIRoute = ({ site, url }) => {
 ${urls
   .map(
     (u) => `  <url>
-    <loc>${u.loc}</loc>
-    ${makeAlternates(u.pathSuffix)}
+    <loc>${u.loc}</loc>${u.allowedLangs ? `\n    ${makeAlternates(u.pathSuffix, u.allowedLangs)}` : ''}
     <lastmod>${lastmod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>${u.priority}</priority>

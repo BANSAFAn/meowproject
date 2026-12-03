@@ -486,5 +486,13 @@
   "loginFilterAll": "Tüm giriş türleri",
   "loginModeLicense": "Lisanslı",
   "loginModeLicenseOffline": "Lisanslı/Çevrimdışı",
-  "loginModeMultiAccount": "Çoklu hesap"
+  "loginModeMultiAccount": "Çoklu hesap",
+  "safeAltTitle": "Güvenli açık kaynak alternatifler:",
+  "safeAltSubtitle": "Gizli modül içermeyen doğrulanmış açık kaynak başlatıcıları öneriyoruz:",
+  "safeAltCompareLink": "Prism Launcher ile karşılaştır →",
+  "badgeBtnLabel": "README Rozeti",
+  "badgeHint": "MeowLab proje sayfanızı ve puanınızı göstermek için bu rozeti GitHub README dosyanıza ekleyin:",
+  "badgeCopyMd": "Markdown Kopyala",
+  "badgeCopyHtml": "HTML Kopyala",
+  "compareHubLink": "Proje Karşılaştırmaları (X vs Y)"
 }

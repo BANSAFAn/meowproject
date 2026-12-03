@@ -1,0 +1,109 @@
+---
+import { COMPARE_PAIRS } from '../../data/comparisons';
+import { UI_TRANSLATIONS } from '../../i18n/translations';
+import reviewsData from '../../../public/data/reviews.json';
+
+const t = UI_TRANSLATIONS.uk;
+const siteOrigin = Astro.site?.origin || 'https://meowlab.fun';
+const canonicalUrl = `${siteOrigin}/compare/`;
+const title = `${(t as any).compareHubLink || 'Порівняння проєктів (X vs Y)'} | MeowLab`;
+const description =
+  'Об\'єктивні порівняння популярних лаунчерів, клієнтів і модів Minecraft: Prism Launcher vs XMCL, TLauncher vs Prism Launcher, HMCL vs XMCL, Lunar Client vs LabyMod та інші.';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'MeowLab', item: `${siteOrigin}/` },
+    { '@type': 'ListItem', position: 2, name: 'Порівняння', item: canonicalUrl },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="uk" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+    <style>
+      :root {
+        --bg: #11110f; --sheet: #171714; --inset: #1d1d19; --ink: #f3efe4; --muted: #a8a296;
+        --border: #34332d; --shadow: #050504; --accent: #f59e0b; --green: #22c55e; --red: #ef4444;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+        background-image: linear-gradient(to right, rgba(255,248,230,.035) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(255,248,230,.035) 1px, transparent 1px);
+        background-size: 36px 36px; min-height: 100vh;
+      }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+      .topbar {
+        display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+        background: var(--sheet); border: 2px solid var(--border); border-radius: 10px;
+        box-shadow: 4px 4px 0 var(--shadow); padding: 0.8rem 1.1rem; margin-bottom: 1.5rem;
+      }
+      .btn {
+        display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.85rem; border-radius: 7px;
+        border: 1.5px solid var(--border); background: var(--inset); color: var(--ink);
+        text-decoration: none; font-weight: 800; font-size: 0.84rem; box-shadow: 2px 2px 0 var(--shadow);
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent); }
+      h1 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 900; }
+      .sub { margin: 0 0 1.4rem; color: var(--muted); line-height: 1.6; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.9rem; }
+      .card {
+        display: flex; flex-direction: column; gap: 0.7rem; background: var(--sheet);
+        border: 2px solid var(--border); border-radius: 10px; padding: 1rem;
+        text-decoration: none; color: var(--ink); box-shadow: 4px 4px 0 var(--shadow);
+        transition: border-color 120ms ease, transform 120ms ease;
+      }
+      .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+      .vs-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+      .side { display: flex; align-items: center; gap: 0.45rem; font-weight: 800; font-size: 0.92rem; }
+      .side img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; }
+      .vs-pill {
+        padding: 0.15rem 0.45rem; border-radius: 5px; background: rgba(245,158,11,.15);
+        color: var(--accent); border: 1px solid rgba(245,158,11,.45); font-weight: 900; font-size: 0.72rem;
+      }
+      .meta { font-size: 0.76rem; color: var(--muted); display: flex; justify-content: space-between; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="btn" href="/">← MeowLab Каталог</a>
+        <span class="mono" style="color: var(--accent); font-weight: 900;">MEOWLAB // COMPARE HUB</span>
+      </header>
+      <h1>Порівняння лаунчерів, клієнтів та модів Minecraft</h1>
+      <p class="sub">{description}</p>
+      <div class="grid">
+        {COMPARE_PAIRS.map(({ pair, left, right }) => {
+          const rL = (reviewsData as any)?.projects?.[left.slug]?.averageRating;
+          const rR = (reviewsData as any)?.projects?.[right.slug]?.averageRating;
+          return (
+            <a class="card" href={`/compare/${pair}/`}>
+              <div class="vs-row">
+                <span class="side"><img src={left.icon} alt={left.name} loading="lazy" />{left.shortName}</span>
+                <span class="vs-pill mono">VS</span>
+                <span class="side">{right.shortName}<img src={right.icon} alt={right.name} loading="lazy" /></span>
+              </div>
+              <div class="meta mono">
+                <span>{left.dangerReport ? '⚠ НЕБЕЗПЕЧНИЙ' : (left.isOpenSource ? 'Open-Source' : 'Closed')}{rL ? ` · ★${rL}` : ''}</span>
+                <span>{right.dangerReport ? '⚠ НЕБЕЗПЕЧНИЙ' : (right.isOpenSource ? 'Open-Source' : 'Closed')}{rR ? ` · ★${rR}` : ''}</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </body>
+</html>

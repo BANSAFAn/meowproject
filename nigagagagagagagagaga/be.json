@@ -488,5 +488,13 @@
   "loginFilterAll": "Усе тыпы ўваходу",
   "loginModeLicense": "Ліцэнзія",
   "loginModeLicenseOffline": "Ліцэнзія/Афлайн",
-  "loginModeMultiAccount": "Мульты-акаўнты"
+  "loginModeMultiAccount": "Мульты-акаўнты",
+  "safeAltTitle": "Чым бяспечна замяніць",
+  "safeAltSubtitle": "Рэкамендуем правераныя адкрытыя (open-source) альтэрнатывы:",
+  "safeAltCompareLink": "Параўнаць з Prism Launcher →",
+  "badgeBtnLabel": "Бэйдж для README",
+  "badgeHint": "Дадайце гэты бэйдж у README на GitHub, каб паказаць старонку і рэйтынг на MeowLab:",
+  "badgeCopyMd": "Капіраваць Markdown",
+  "badgeCopyHtml": "Капіраваць HTML",
+  "compareHubLink": "Параўнанні праектаў (X vs Y)"
 }
