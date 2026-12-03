@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T07:57:39.752Z",
+  "updatedAt": "2026-12-03T09:50:17.703Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -129,7 +129,7 @@
     "yt-retkon18": {
       "youtubeChannelId": "UC8j8i5D78msRBXL076BuKYw",
       "banner": "/projects/yt-retkon18/banner.jpg",
-      "subscribers": "6.44K",
+      "subscribers": "6.45K",
       "isLive": false,
       "liveVideoId": null,
       "liveTitle": null,
@@ -254,7 +254,7 @@
     "farmer_fox": {
       "youtubeChannelId": "UC3KhtTM7rLrKznvWwJlgjHA",
       "banner": "/projects/farmer_fox/banner.jpg",
-      "subscribers": "147",
+      "subscribers": "148",
       "isLive": false,
       "liveVideoId": null,
       "liveTitle": null,

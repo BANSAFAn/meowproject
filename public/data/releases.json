@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T07:58:00.282Z",
+  "updatedAt": "2026-12-03T09:50:37.708Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -147,12 +147,12 @@
     },
     "modrinth": {
       "repo": "modrinth/code",
-      "tag": "v0.23.6",
-      "name": "Modrinth App 0.23.6",
-      "publishedAt": "2026-11-30",
-      "url": "https://github.com/modrinth/code/releases/tag/v0.23.6",
+      "tag": "v0.24.0",
+      "name": "Modrinth App 0.24.0",
+      "publishedAt": "2026-12-02",
+      "url": "https://github.com/modrinth/code/releases/tag/v0.24.0",
       "prerelease": false,
-      "changelog": "## Added\n- Added support for Minecraft 26.4 to Sync game settings.\n- Added the Improved fog and Prefer DXGI present video options to Game settings for Minecraft 26.4.\n- Added the Repeat recipe/trade keybinding to Game settings for Minecraft 26.4.\n- Added extra debug information when \"Check java\" action fails in java installation settings page.\n\n## Changed\n- Date formatting now shows smaller units to help show time more accurately, and no longer rounds up.\n- Changed tooltip animation max distance to be half of what it was, so tooltips don't zoom across the screen anymore.\n- Updated the Social interactions keybinding in Game settings to sync with the Other players keybinding in Minecraft 26.4.\n- Updated app analytics to use new system instead of Posthog.\n\n## Fixed\n- Fixed .mrpack exports not using the specified name.\n- Dramatically improved performance of instance content loading and checking for updates.\n- Fixed SVG files being pickable when selecting an instance icon despite not working.\n- Fixed .mrpack exports failing if the instance has invalid characters in its name.\n- Fixed instance import not working when using the app via Flatpak.\n- Fixed cache issue relating to minecraft account information."
+      "changelog": "## Added\n- Sandboxing, which launches instances in an isolated environment that limits what mods can access on Windows, macOS, and Linux.\n\t- The Sandboxing tab under Instance defaults in the app settings modal turns the sandbox on for all instances.\n\t- Sandboxed instances can use the network and read the Downloads folder by default unless you turn these options off.\n\t- Read-only access to the Documents folder and access to other folders you choose are available as toggle options.\n\t- Turning off the sandbox opens a confirmation modal that lists what a malicious mod could do.\n\t- Mods in a sandboxed instance can't read browser data, Discord data, SSH keys, or other launchers' account files.\n\t- File pickers, links, opening folders, and dragging files into the game work in sandboxed instances.\n\t- Multiplayer sign-in and Realms work in sandboxed instances, including on Minecraft 1.15 and older.\n\t- For more information, read the news article.\n\n## Changed\n- The Java and memory, Window, Launch hooks, and Sandboxing tabs of instance settings show whether the instance uses your app defaults.\n\t- Select \\`Customize\\` to change these settings for that instance only.\n\t- Select \\`Reset to app defaults\\` to go back to the defaults from the Settings modal.\n\t- \\`App settings\\` replaces \\`Manage default settings\\` and opens the matching tab of the Settings modal.\n- Changes in the Settings modal, i"
     },
     "skyblocker-modpack": {
       "repo": "SkyblockerMod/Skyblocker-modpack",
@@ -200,12 +200,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11124,
+      "count": 11132,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4705,
+      "count": 4706,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -215,12 +215,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11265,
+      "count": 11280,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1727,
+      "count": 1730,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -255,17 +255,17 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1189,
+      "count": 1190,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "ferritecore": {
-      "count": 415,
+      "count": 416,
       "platform": "github",
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3908,
+      "count": 3909,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -285,7 +285,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2567,
+      "count": 2570,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -300,7 +300,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5873,
+      "count": 5875,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     }
