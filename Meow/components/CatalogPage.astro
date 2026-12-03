@@ -885,7 +885,7 @@ const clientConfig = {
 
                   {project.banner && (
                     <div class="youtuber-banner-wrap">
-                      <img src={project.banner} alt={`${project.name} banner`} loading="lazy" decoding="async" />
+                      <img src={project.banner} alt={`${project.name} banner`} loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'" />
                     </div>
                   )}
 

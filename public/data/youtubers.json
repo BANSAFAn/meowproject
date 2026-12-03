@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T09:50:17.703Z",
+  "updatedAt": "2026-12-03T19:13:29.254Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -85,6 +85,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "mr3u7sQXT0g",
+          "title": "ЗІГРАВ В НАЙСТРАШНІШИЙ МОД на ПАВУКІВ в МАЙНКРАФТ",
+          "published": "2026-12-03"
+        },
+        {
           "id": "QWPzZ0YNUpg",
           "title": "Вижив у СВІТІ ЯКИЙ ГЕНЕРУЄТЬСЯ ВІД МОЇХ КРОКІВ",
           "published": "2026-11-26"
@@ -93,11 +98,6 @@
           "id": "zeqFr8ANvE8",
           "title": "майнкрафт АЛЕ, я ВЧУ ПОЛЬСКУ",
           "published": "2026-11-24"
-        },
-        {
-          "id": "PLP5mpfYG58",
-          "title": "Вижив У ЗАКРИТОМУ ХОРРОР КОЛІ в Майнкрафт",
-          "published": "2026-11-21"
         }
       ]
     },
@@ -185,6 +185,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "nCCcOFLYdww",
+          "title": "🇺🇦 Я ЗРОБИВ УСІХ МОБІВ СХОЖИМИ НА МІКУ І ЗАТРОЛИВ ЇЇ В МАЙНКРАФТІ! БАКІ І МІКА",
+          "published": "2026-12-03"
+        },
+        {
           "id": "deOSduQVAeQ",
           "title": "🇺🇦 МИ ЗБУДУВАЛИ БУНКЕР УСЕРЕДИНІ ЧЕРЕПАХИ ПРОТИ ПОТОПУ В МАЙНКРАФТІ! БАКІ І МІКА",
           "published": "2026-12-01"
@@ -193,11 +198,6 @@
           "id": "ZKH9u5ubhPc",
           "title": "🇺🇦 ПРАЦЮЄМО У НІЧНУ ЗМІНУ В МАГАЗИНІ В МАЙНКРАФТІ! БАКІ І МІКА",
           "published": "2026-11-29"
-        },
-        {
-          "id": "qyRle4XCv-M",
-          "title": "🇺🇦 МИ СТАЛИ РИБАМИ В МАЙНКРАФТІ! БАКІ І МІКА",
-          "published": "2026-11-27"
         }
       ]
     },
@@ -254,7 +254,7 @@
     "farmer_fox": {
       "youtubeChannelId": "UC3KhtTM7rLrKznvWwJlgjHA",
       "banner": "/projects/farmer_fox/banner.jpg",
-      "subscribers": "148",
+      "subscribers": "147",
       "isLive": false,
       "liveVideoId": null,
       "liveTitle": null,
@@ -267,28 +267,219 @@
       ]
     },
     "yt-mrbeastgaming": {
+      "youtubeChannelId": "UCIPPMRA040LQr5QPyJEbmXA",
+      "banner": "/projects/yt-mrbeastgaming/banner.jpg",
       "subscribers": "63.1M",
-      "isLive": false
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
+      "latestVideos": [
+        {
+          "id": "Ra6sNe8s2Hc",
+          "title": "If You Steal a Car in GTA 6, I’ll Pay For It!",
+          "published": "2026-11-21"
+        },
+        {
+          "id": "QQV-0OUGxGs",
+          "title": "Whatever You Steal in GTA 6, You Keep!",
+          "published": "2026-11-20"
+        },
+        {
+          "id": "ymCHX_Dcc-U",
+          "title": "I Survived 100 Hours In GTA 6",
+          "published": "2026-11-19"
+        }
+      ]
     },
     "yt-icewas": {
+      "youtubeChannelId": "UC1HXf9JM6kmn7mmQv-p6HhQ",
+      "banner": "/projects/yt-icewas/banner.jpg",
       "subscribers": "199",
-      "isLive": false
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
+      "latestVideos": [
+        {
+          "id": "gSZBAHR1wpE",
+          "title": "Огляд Майнкрафт Аніматорів (Фінал)",
+          "published": "2026-12-01"
+        },
+        {
+          "id": "i7AO_AtBaM4",
+          "title": "ОГЛЯД УКРАЇНСЬКИХ АНІМАТОРІВ [2 Частина]",
+          "published": "2026-07-27"
+        },
+        {
+          "id": "805vJ_Sb2T0",
+          "title": "ОГЛЯД УКРАЇНСЬКИХ АНІМАТОРІВ [1 Частина]",
+          "published": "2026-07-16"
+        }
+      ]
     },
     "yt-purplebytecreations": {
-      "subscribers": "796",
-      "isLive": false
+      "youtubeChannelId": "UCowNUQt3aDoIEQTFLuyQMGg",
+      "banner": "/projects/yt-purplebytecreations/banner.jpg",
+      "subscribers": "803",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
+      "latestVideos": [
+        {
+          "id": "uz-M8leyha0",
+          "title": "Fabricate Add-On | Official Trailer 1",
+          "published": "2026-12-03"
+        }
+      ]
     },
     "yt-proboiz95": {
+      "youtubeChannelId": "UCSncGB_s0tuWN-4l-58mmvQ",
+      "banner": "/projects/yt-proboiz95/banner.jpg",
       "subscribers": "9.58M",
-      "isLive": false
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
+      "latestVideos": [
+        {
+          "id": "y8ccGvuywug",
+          "title": "DARKHEROES: SHENG HAS ARRIVED!! [Season 4 Episode 1]",
+          "published": "2026-11-14"
+        },
+        {
+          "id": "L08ty_UG1Xo",
+          "title": "I Can Turn Any BLOCK into GUN in Minecraft!",
+          "published": "2026-11-08"
+        },
+        {
+          "id": "ls0FQdzVxko",
+          "title": "Testing Trending Minecraft Scary Myths To See If They Are Real!",
+          "published": "2026-10-28"
+        }
+      ]
     },
     "yt-lockdownlife": {
+      "youtubeChannelId": "UCIYI7DDUMDgJLODyyjM2SWQ",
+      "banner": "/projects/yt-lockdownlife/banner.jpg",
       "subscribers": "2.47M",
-      "isLive": false
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
+      "latestVideos": [
+        {
+          "id": "nTvnkOSC1P0",
+          "title": "Can I Die In Minecraft's Safest Room? (again)",
+          "published": "2026-11-28"
+        },
+        {
+          "id": "O_uBIWUBlN4",
+          "title": "Can I Die In Minecraft's Safest Room?",
+          "published": "2026-11-14"
+        },
+        {
+          "id": "Tp_TupyO2Kg",
+          "title": "I Redesigned Every OLD Minecraft Map!",
+          "published": "2026-11-01"
+        }
+      ]
     },
     "yt-cryptozoology": {
+      "youtubeChannelId": "UCBbRBOG2sZHqEtIAf4iVFDg",
+      "banner": "/projects/yt-cryptozoology/banner.jpg",
       "subscribers": "577K",
-      "isLive": false
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
+      "latestVideos": [
+        {
+          "id": "DvEhASnSuLU",
+          "title": "I Survived 1000 Days on an ISLAND in Minecraft Hardcore [FULL MOVIE]",
+          "published": "2026-11-29"
+        },
+        {
+          "id": "NU8aC7BTe0Y",
+          "title": "I Survived 100 Days in Minecraft’s NEW Forest!",
+          "published": "2026-11-22"
+        },
+        {
+          "id": "TX0Qj4zy0cI",
+          "title": "I Built a WOOD FACTORY in Minecraft Hardcore",
+          "published": "2026-11-15"
+        }
+      ]
+    },
+    "yt-acookiegod": {
+      "youtubeChannelId": "UCIVSqoHCUN1XdEpiVItxfoQ",
+      "banner": "/projects/yt-acookiegod/banner.jpg",
+      "subscribers": "8.2M",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
+      "latestVideos": [
+        {
+          "id": "Q2yOBzD7QqY",
+          "title": "I Survived 10,000 Days in Minecraft Hardcore [FULL MOVIE]",
+          "published": "2026-12-02"
+        },
+        {
+          "id": "c5Ij6Dl5n84",
+          "title": "I Survived 100 Days in EXPANDING BIOMES in Minecraft Hardcore",
+          "published": "2026-11-29"
+        },
+        {
+          "id": "GcHFIEkf2Kg",
+          "title": "I Survived 100 Days In GTA 6",
+          "published": "2026-11-23"
+        }
+      ]
+    },
+    "yt-imikin": {
+      "youtubeChannelId": "UCAxNc9n3GTKUhksZSl1F_kQ",
+      "banner": "/projects/yt-imikin/banner.jpg",
+      "subscribers": "45.7K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
+      "latestVideos": [
+        {
+          "id": "9GgYigM-hbQ",
+          "title": "I Survived 100 Days Building a Cozy Castle in Hardcore Minecraft",
+          "published": "2026-12-03"
+        },
+        {
+          "id": "iHGUA0n2bJM",
+          "title": "I Survived 100 Days Building the ULTIMATE BASE in Minecraft Hardcore",
+          "published": "2026-11-12"
+        },
+        {
+          "id": "USbZcuwlWrY",
+          "title": "I Survived 100 Days in the Forest in Hardcore Minecraft!",
+          "published": "2026-10-28"
+        }
+      ]
+    },
+    "yt-playzknoxy": {
+      "youtubeChannelId": "UCIFf3obhbXcDu1_U3aHjz-A",
+      "banner": "/projects/yt-playzknoxy/banner.jpg",
+      "subscribers": "4.83M",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
+      "latestVideos": [
+        {
+          "id": "_25NhiZu9BA",
+          "title": "Nobody Can SAVE JJ In Minecraft!",
+          "published": "2026-12-03"
+        },
+        {
+          "id": "a_8wpATqq_E",
+          "title": "I Found GLITCHED JJ & Mikey in REAL LIFE!",
+          "published": "2026-12-02"
+        },
+        {
+          "id": "DudNLX0dc8o",
+          "title": "JJ & Mikey Separated At Birth",
+          "published": "2026-12-01"
+        }
+      ]
     }
   }
 }

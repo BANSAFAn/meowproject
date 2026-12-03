@@ -706,7 +706,9 @@ async function handlePushOrDispatch() {
       if (meta.category !== 'youtuber') continue;
 
       const publicDir = path.resolve(process.cwd(), 'public', 'projects', slug);
-      const needsEnrich = !meta.youtubeChannelId || !meta.youtubeChannelId.startsWith('UC') || !meta.icon || meta.icon === '/favicon.svg' || !meta.banner;
+      const iconFileExists = Boolean(meta.icon && meta.icon !== '/favicon.svg' && fs.existsSync(path.resolve(process.cwd(), 'public', meta.icon.replace(/^\/+/, ''))));
+      const bannerFileExists = Boolean(meta.banner && fs.existsSync(path.resolve(process.cwd(), 'public', meta.banner.replace(/^\/+/, ''))));
+      const needsEnrich = !meta.youtubeChannelId || !meta.youtubeChannelId.startsWith('UC') || !iconFileExists || !bannerFileExists;
 
       if (needsEnrich && (meta.website || meta.youtubeHandle)) {
         const ytUrl = meta.website || `https://www.youtube.com/${meta.youtubeHandle}`;
@@ -727,7 +729,7 @@ async function handlePushOrDispatch() {
             meta.shortName = info.channelName;
             modifiedMeta = true;
           }
-          if (info.avatarUrl && (!meta.icon || meta.icon === '/favicon.svg')) {
+          if (info.avatarUrl && !iconFileExists) {
             const ok = await downloadImage(info.avatarUrl, path.join(publicDir, 'icon.jpg'));
             if (ok) {
               meta.icon = `/projects/${slug}/icon.jpg`;
@@ -735,7 +737,7 @@ async function handlePushOrDispatch() {
               ytChanged = true;
             }
           }
-          if (info.bannerUrl && !meta.banner) {
+          if (info.bannerUrl && !bannerFileExists) {
             const ok = await downloadImage(info.bannerUrl, path.join(publicDir, 'banner.jpg'));
             if (ok) {
               meta.banner = `/projects/${slug}/banner.jpg`;
@@ -855,7 +857,7 @@ async function handlePushOrDispatch() {
     const status = execSync('git status --porcelain').toString().trim();
     if (status.length > 0) {
       configureBotGitAuthor();
-      execSync('git add public/data/reviews.json public/data/discussions.json public/data/repo-stats.json Meow/projects/*/project.json');
+      execSync('git add public/data/reviews.json public/data/discussions.json public/data/repo-stats.json public/data/youtubers.json public/projects/ Meow/projects/*/project.json');
       execSync('git commit -m "chore(bot): sync issues, discussions and community reviews"');
       execSync('git push origin main');
       appendSummary('✅ Successfully committed changes to main branch.');
