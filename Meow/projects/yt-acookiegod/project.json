@@ -4,7 +4,7 @@
   "name": "aCookieGod",
   "shortName": "aCookieGod",
   "icon": "/projects/yt-acookiegod/icon.webp",
-  "banner": null,
+  "banner": "/projects/yt-acookiegod/banner.jpg",
   "website": "https://www.youtube.com/@aCookieGod",
   "youtubeUrl": "https://www.youtube.com/@aCookieGod",
   "youtubeChannelId": "UCIVSqoHCUN1XdEpiVItxfoQ",
@@ -15,14 +15,14 @@
       "published": "2026-12-02"
     },
     {
-      "id": "uTHyb0oL8mc",
-      "title": "i found la peace",
-      "published": "2026-11-29"
-    },
-    {
       "id": "c5Ij6Dl5n84",
       "title": "I Survived 100 Days in EXPANDING BIOMES in Minecraft Hardcore",
       "published": "2026-11-29"
+    },
+    {
+      "id": "GcHFIEkf2Kg",
+      "title": "I Survived 100 Days In GTA 6",
+      "published": "2026-11-23"
     }
   ],
   "country": "US",
@@ -42,5 +42,6 @@
     "aCookieGod"
   ],
   "screenshots": [],
-  "issueThreadNumber": 0
+  "issueThreadNumber": 112,
+  "youtubeHandle": "@aCookieGod"
 }

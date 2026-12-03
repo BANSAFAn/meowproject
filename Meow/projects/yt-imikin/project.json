@@ -4,7 +4,7 @@
   "name": "Imi Kin",
   "shortName": "Imi Kin",
   "icon": "/projects/yt-imikin/icon.webp",
-  "banner": null,
+  "banner": "/projects/yt-imikin/banner.jpg",
   "website": "https://www.youtube.com/@ImiKin-n2x",
   "youtubeUrl": "https://www.youtube.com/@ImiKin-n2x",
   "youtubeChannelId": "UCAxNc9n3GTKUhksZSl1F_kQ",
@@ -42,5 +42,6 @@
     "Imi Kin"
   ],
   "screenshots": [],
-  "issueThreadNumber": 0
+  "issueThreadNumber": 115,
+  "youtubeHandle": "@ImiKin-n2x"
 }

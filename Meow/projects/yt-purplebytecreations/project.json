@@ -4,11 +4,17 @@
   "name": "PurpleByte Studio",
   "shortName": "PurpleByte Studio",
   "icon": "/projects/yt-purplebytecreations/icon.webp",
-  "banner": null,
+  "banner": "/projects/yt-purplebytecreations/banner.jpg",
   "website": "https://www.youtube.com/@PurpleByteCreations",
   "youtubeUrl": "https://www.youtube.com/@PurpleByteCreations",
   "youtubeChannelId": "UCowNUQt3aDoIEQTFLuyQMGg",
-  "latestVideos": [],
+  "latestVideos": [
+    {
+      "id": "uz-M8leyha0",
+      "title": "Fabricate Add-On | Official Trailer 1",
+      "published": "2026-12-03"
+    }
+  ],
   "country": "GLOBAL",
   "isOpenSource": false,
   "license": "YouTube",
@@ -26,5 +32,6 @@
     "PurpleByte Studio"
   ],
   "screenshots": [],
-  "issueThreadNumber": 0
+  "issueThreadNumber": 120,
+  "youtubeHandle": "@PurpleByteCreations"
 }

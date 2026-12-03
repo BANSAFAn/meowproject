@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T17:11:41.519Z",
+  "updatedAt": "2026-12-03T18:40:25.286Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -157,6 +157,14 @@
       "commentsCount": 0,
       "reviews": []
     },
+    "amulet-map-editor": {
+      "issueNumber": 103,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/103",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "ardacraft": {
       "issueNumber": 82,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/82",
@@ -261,6 +269,14 @@
     "donutsmp": {
       "issueNumber": 18,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/18",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "earthmc": {
+      "issueNumber": 104,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/104",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -417,6 +433,14 @@
     "gdlauncher": {
       "issueNumber": 49,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/49",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "geysermc": {
+      "issueNumber": 105,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/105",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -605,6 +629,14 @@
       "commentsCount": 0,
       "reviews": []
     },
+    "minemen-club": {
+      "issueNumber": 106,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/106",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "modmenu": {
       "issueNumber": 65,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/65",
@@ -632,6 +664,22 @@
     "multimc": {
       "issueNumber": 34,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/34",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "origin-realms": {
+      "issueNumber": 107,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/107",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "papermc": {
+      "issueNumber": 108,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/108",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -688,6 +736,22 @@
     "prismlinux": {
       "issueNumber": 73,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/73",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "purpur": {
+      "issueNumber": 109,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/109",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "pvp-legacy": {
+      "issueNumber": 110,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/110",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -757,9 +821,25 @@
       "commentsCount": 0,
       "reviews": []
     },
+    "viaversion": {
+      "issueNumber": 111,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/111",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "wynncraft": {
       "issueNumber": 31,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/31",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "yt-acookiegod": {
+      "issueNumber": 112,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/112",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -781,9 +861,33 @@
       "commentsCount": 0,
       "reviews": []
     },
+    "yt-cryptozoology": {
+      "issueNumber": 113,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/113",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "yt-dauross": {
       "issueNumber": 67,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/67",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "yt-icewas": {
+      "issueNumber": 114,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/114",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "yt-imikin": {
+      "issueNumber": 115,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/115",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -797,9 +901,49 @@
       "commentsCount": 0,
       "reviews": []
     },
+    "yt-lockdownlife": {
+      "issueNumber": 116,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/116",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "yt-mrbeastgaming": {
+      "issueNumber": 117,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/117",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "yt-playzknoxy": {
+      "issueNumber": 118,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/118",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "yt-potomkich": {
       "issueNumber": 75,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/75",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "yt-proboiz95": {
+      "issueNumber": 119,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/119",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "yt-purplebytecreations": {
+      "issueNumber": 120,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/120",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,

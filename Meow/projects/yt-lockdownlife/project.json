@@ -4,7 +4,7 @@
   "name": "LockDownLife",
   "shortName": "LockDownLife",
   "icon": "/projects/yt-lockdownlife/icon.webp",
-  "banner": null,
+  "banner": "/projects/yt-lockdownlife/banner.jpg",
   "website": "https://www.youtube.com/@LockDownLife",
   "youtubeUrl": "https://www.youtube.com/@LockDownLife",
   "youtubeChannelId": "UCIYI7DDUMDgJLODyyjM2SWQ",
@@ -42,5 +42,6 @@
     "LockDownLife"
   ],
   "screenshots": [],
-  "issueThreadNumber": 0
+  "issueThreadNumber": 116,
+  "youtubeHandle": "@LockDownLife"
 }

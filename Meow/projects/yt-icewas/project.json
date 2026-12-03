@@ -4,7 +4,7 @@
   "name": "ICEWAS",
   "shortName": "ICEWAS",
   "icon": "/projects/yt-icewas/icon.webp",
-  "banner": null,
+  "banner": "/projects/yt-icewas/banner.jpg",
   "website": "https://www.youtube.com/@icewas",
   "youtubeUrl": "https://www.youtube.com/@icewas",
   "youtubeChannelId": "UC1HXf9JM6kmn7mmQv-p6HhQ",
@@ -15,14 +15,14 @@
       "published": "2026-12-01"
     },
     {
-      "id": "j3cKKnCumXE",
-      "title": "🎃 IT’S SPOOKY MONTH!!! 🎃 #minecraft #memes #minecraftanimation",
-      "published": "2026-10-01"
+      "id": "i7AO_AtBaM4",
+      "title": "ОГЛЯД УКРАЇНСЬКИХ АНІМАТОРІВ [2 Частина]",
+      "published": "2026-07-27"
     },
     {
-      "id": "KqvR_aArcrg",
-      "title": "Today I’m gonna turn into a cute little slime #minecraft #trending #memes #minecraftanimation",
-      "published": "2026-08-17"
+      "id": "805vJ_Sb2T0",
+      "title": "ОГЛЯД УКРАЇНСЬКИХ АНІМАТОРІВ [1 Частина]",
+      "published": "2026-07-16"
     }
   ],
   "country": "GLOBAL",
@@ -42,5 +42,6 @@
     "ICEWAS"
   ],
   "screenshots": [],
-  "issueThreadNumber": 0
+  "issueThreadNumber": 114,
+  "youtubeHandle": "@icewas"
 }

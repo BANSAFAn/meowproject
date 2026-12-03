@@ -4,7 +4,7 @@
   "name": "Knoxy",
   "shortName": "Knoxy",
   "icon": "/projects/yt-playzknoxy/icon.webp",
-  "banner": null,
+  "banner": "/projects/yt-playzknoxy/banner.jpg",
   "website": "https://www.youtube.com/@PlayzKnoxy",
   "youtubeUrl": "https://www.youtube.com/@PlayzKnoxy",
   "youtubeChannelId": "UCIFf3obhbXcDu1_U3aHjz-A",
@@ -42,5 +42,6 @@
     "Knoxy"
   ],
   "screenshots": [],
-  "issueThreadNumber": 0
+  "issueThreadNumber": 118,
+  "youtubeHandle": "@PlayzKnoxy"
 }

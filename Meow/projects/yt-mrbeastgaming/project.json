@@ -4,25 +4,25 @@
   "name": "MrBeast Gaming",
   "shortName": "MrBeast Gaming",
   "icon": "/projects/yt-mrbeastgaming/icon.webp",
-  "banner": null,
+  "banner": "/projects/yt-mrbeastgaming/banner.jpg",
   "website": "https://www.youtube.com/@MrBeastGaming",
   "youtubeUrl": "https://www.youtube.com/@MrBeastGaming",
   "youtubeChannelId": "UCIPPMRA040LQr5QPyJEbmXA",
   "latestVideos": [
-    {
-      "id": "bpHpXic_LOQ",
-      "title": "Walking Across The Entire Map In GTA 6!",
-      "published": "2026-11-22"
-    },
     {
       "id": "Ra6sNe8s2Hc",
       "title": "If You Steal a Car in GTA 6, I’ll Pay For It!",
       "published": "2026-11-21"
     },
     {
-      "id": "XUTsngATFUk",
-      "title": "$1 v $1,000,000 Car In GTA 6",
-      "published": "2026-11-21"
+      "id": "QQV-0OUGxGs",
+      "title": "Whatever You Steal in GTA 6, You Keep!",
+      "published": "2026-11-20"
+    },
+    {
+      "id": "ymCHX_Dcc-U",
+      "title": "I Survived 100 Hours In GTA 6",
+      "published": "2026-11-19"
     }
   ],
   "country": "US",
@@ -42,5 +42,6 @@
     "MrBeast Gaming"
   ],
   "screenshots": [],
-  "issueThreadNumber": 0
+  "issueThreadNumber": 117,
+  "youtubeHandle": "@MrBeastGaming"
 }

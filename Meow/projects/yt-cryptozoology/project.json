@@ -4,25 +4,25 @@
   "name": "Cryptozoology",
   "shortName": "Cryptozoology",
   "icon": "/projects/yt-cryptozoology/icon.webp",
-  "banner": null,
+  "banner": "/projects/yt-cryptozoology/banner.jpg",
   "website": "https://www.youtube.com/@Cryptozoology",
   "youtubeUrl": "https://www.youtube.com/@Cryptozoology",
   "youtubeChannelId": "UCBbRBOG2sZHqEtIAf4iVFDg",
   "latestVideos": [
-    {
-      "id": "YcHJanACbt0",
-      "title": "Playing Some Cozy Hardcore Minecraft! (Day 3150)",
-      "published": "2026-12-03"
-    },
     {
       "id": "DvEhASnSuLU",
       "title": "I Survived 1000 Days on an ISLAND in Minecraft Hardcore [FULL MOVIE]",
       "published": "2026-11-29"
     },
     {
-      "id": "6p4qoZ-NWmY",
-      "title": "Cozy Winter Vibes in Hardcore Minecraft!",
-      "published": "2026-11-27"
+      "id": "NU8aC7BTe0Y",
+      "title": "I Survived 100 Days in Minecraft’s NEW Forest!",
+      "published": "2026-11-22"
+    },
+    {
+      "id": "TX0Qj4zy0cI",
+      "title": "I Built a WOOD FACTORY in Minecraft Hardcore",
+      "published": "2026-11-15"
     }
   ],
   "country": "US",
@@ -42,5 +42,6 @@
     "Cryptozoology"
   ],
   "screenshots": [],
-  "issueThreadNumber": 0
+  "issueThreadNumber": 113,
+  "youtubeHandle": "@Cryptozoology"
 }

@@ -4,7 +4,7 @@
   "name": "ProBoiz 95",
   "shortName": "ProBoiz 95",
   "icon": "/projects/yt-proboiz95/icon.webp",
-  "banner": null,
+  "banner": "/projects/yt-proboiz95/banner.jpg",
   "website": "https://www.youtube.com/@ProBoiz95",
   "youtubeUrl": "https://www.youtube.com/@ProBoiz95",
   "youtubeChannelId": "UCSncGB_s0tuWN-4l-58mmvQ",
@@ -42,5 +42,6 @@
     "ProBoiz 95"
   ],
   "screenshots": [],
-  "issueThreadNumber": 0
+  "issueThreadNumber": 119,
+  "youtubeHandle": "@ProBoiz95"
 }
