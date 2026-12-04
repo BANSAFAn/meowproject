@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T19:18:12.160Z",
+  "updatedAt": "2026-12-04T09:34:15.947Z",
   "projects": {
     "xmcl": {
       "issueNumber": 121,
@@ -207,8 +207,8 @@
       "reviews": []
     },
     "cubecraft": {
-      "issueNumber": 25,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/25",
+      "issueNumber": 129,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/129",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -255,26 +255,12 @@
       "reviews": []
     },
     "fabulously-optimized": {
-      "issueNumber": 28,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/28",
+      "issueNumber": 130,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/130",
       "averageRating": null,
       "totalRatings": 0,
-      "commentsCount": 2,
+      "commentsCount": 1,
       "reviews": [
-        {
-          "id": 6900909684,
-          "source": "github",
-          "author": "BANSAFAn",
-          "avatar": "https://avatars.githubusercontent.com/u/86590991?v=4",
-          "date": "2026-11-15",
-          "body": "Зараз граю на цьому модпаці і скажу ідеально",
-          "score": null,
-          "reactions": {
-            "+1": 1
-          },
-          "url": "https://github.com/BANSAFAn/meowproject/issues/28#issuecomment-6900909684",
-          "issueNum": 28
-        },
         {
           "id": "gl-4279318968",
           "source": "gitlab",
@@ -306,48 +292,12 @@
       "reviews": []
     },
     "fluenlauncher": {
-      "issueNumber": 19,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/19",
+      "issueNumber": 131,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/131",
       "averageRating": 80,
-      "totalRatings": 2,
-      "commentsCount": 6,
+      "totalRatings": 1,
+      "commentsCount": 3,
       "reviews": [
-        {
-          "id": 6822271226,
-          "source": "github",
-          "author": "BANSAFAn",
-          "avatar": "https://avatars.githubusercontent.com/u/86590991?v=4",
-          "date": "2026-11-12",
-          "body": "Жаль що пійшов на покой....упс точніше в архів",
-          "score": 80,
-          "reactions": {},
-          "url": "https://github.com/BANSAFAn/meowproject/issues/19#issuecomment-6822271226",
-          "issueNum": 19
-        },
-        {
-          "id": 6958925147,
-          "source": "github",
-          "author": "BANSAFAn",
-          "avatar": "https://avatars.githubusercontent.com/u/86590991?v=4",
-          "date": "2026-11-17",
-          "body": "Тепер він в архівчику...:(",
-          "score": null,
-          "reactions": {},
-          "url": "https://github.com/BANSAFAn/meowproject/issues/19#issuecomment-6958925147",
-          "issueNum": 19
-        },
-        {
-          "id": 6958952650,
-          "source": "github",
-          "author": "BANSAFAn",
-          "avatar": "https://avatars.githubusercontent.com/u/86590991?v=4",
-          "date": "2026-11-17",
-          "body": "А в мене ще 3 PR на нього залишилось :3",
-          "score": null,
-          "reactions": {},
-          "url": "https://github.com/BANSAFAn/meowproject/issues/19#issuecomment-6958952650",
-          "issueNum": 19
-        },
         {
           "id": "gl-4279318674",
           "source": "gitlab",
@@ -432,8 +382,8 @@
       ]
     },
     "gommehd": {
-      "issueNumber": 20,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/20",
+      "issueNumber": 132,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/132",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -537,24 +487,12 @@
       "reviews": []
     },
     "mcc-island": {
-      "issueNumber": 22,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/22",
+      "issueNumber": 133,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/133",
       "averageRating": 100,
-      "totalRatings": 2,
-      "commentsCount": 2,
+      "totalRatings": 1,
+      "commentsCount": 1,
       "reviews": [
-        {
-          "id": 6822315810,
-          "source": "github",
-          "author": "BANSAFAn",
-          "avatar": "https://avatars.githubusercontent.com/u/86590991?v=4",
-          "date": "2026-11-12",
-          "body": "міні ігри, стиль і головне цікавість дуже чудова",
-          "score": 100,
-          "reactions": {},
-          "url": "https://github.com/BANSAFAn/meowproject/issues/22#issuecomment-6822315810",
-          "issueNum": 22
-        },
         {
           "id": "gl-4279318743",
           "source": "gitlab",
@@ -586,8 +524,8 @@
       "reviews": []
     },
     "minehut": {
-      "issueNumber": 23,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/23",
+      "issueNumber": 134,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/134",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
