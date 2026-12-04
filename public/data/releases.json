@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T15:54:54.191Z",
+  "updatedAt": "2026-12-04T22:56:53.966Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -241,7 +241,7 @@
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4707,
+      "count": 4708,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -251,7 +251,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11295,
+      "count": 11300,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -346,7 +346,7 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 5985,
+      "count": 5986,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
