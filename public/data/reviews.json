@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T09:34:15.947Z",
+  "updatedAt": "2026-12-04T17:39:04.820Z",
   "projects": {
     "xmcl": {
       "issueNumber": 121,
@@ -361,25 +361,12 @@
       "reviews": []
     },
     "gilealauncher": {
-      "issueNumber": 32,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/32",
-      "averageRating": 67,
-      "totalRatings": 1,
-      "commentsCount": 1,
-      "reviews": [
-        {
-          "id": 7190744130,
-          "source": "discord",
-          "author": "Asina",
-          "avatar": "https://cdn.discordapp.com/avatars/614392313325551618/198d2eb2e3656c0292775d91046dacd3.png?size=64",
-          "date": "2026-11-26",
-          "body": "Багато треба його зробити",
-          "score": 67,
-          "reactions": {},
-          "url": "https://github.com/BANSAFAn/meowproject/issues/32#issuecomment-7190744130",
-          "issueNum": 32
-        }
-      ]
+      "issueNumber": 137,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/137",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
     },
     "gommehd": {
       "issueNumber": 132,
@@ -390,8 +377,8 @@
       "reviews": []
     },
     "grubielauncher": {
-      "issueNumber": 33,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/33",
+      "issueNumber": 138,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/138",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -564,8 +551,8 @@
       "reviews": []
     },
     "multimc": {
-      "issueNumber": 34,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/34",
+      "issueNumber": 139,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/139",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -628,8 +615,8 @@
       "reviews": []
     },
     "prismlauncher": {
-      "issueNumber": 29,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/29",
+      "issueNumber": 140,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/140",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -684,8 +671,8 @@
       "reviews": []
     },
     "sklauncher": {
-      "issueNumber": 30,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/30",
+      "issueNumber": 141,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/141",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -732,8 +719,8 @@
       "reviews": []
     },
     "wynncraft": {
-      "issueNumber": 31,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/31",
+      "issueNumber": 142,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/142",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
