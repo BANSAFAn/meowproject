@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T07:03:29.881Z",
+  "updatedAt": "2026-12-04T15:54:54.191Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -174,12 +174,12 @@
     },
     "amulet-map-editor": {
       "repo": "Amulet-Team/Amulet-Map-Editor",
-      "tag": "0.10.67",
-      "name": "0.10.67",
-      "publishedAt": "2026-11-02",
-      "url": "https://github.com/Amulet-Team/Amulet-Map-Editor/releases/tag/0.10.67",
+      "tag": "0.10.68",
+      "name": "0.10.68",
+      "publishedAt": "2026-12-04",
+      "url": "https://github.com/Amulet-Team/Amulet-Map-Editor/releases/tag/0.10.68",
       "prerelease": false,
-      "changelog": "## Downloads\nSee https://www.amuletmc.com/ for downloads.\n\n## What's Changed\n* Add support for compressed mcstructure files by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Map-Editor/pull/1406 and https://github.com/Amulet-Team/Amulet-Core/pull/479\n* Implement Bedrock 26.60 by @gentlegiantJGC in https://github.com/Amulet-Team/PyMCTranslate/pull/84\n\n**Full Changelog**: https://github.com/Amulet-Team/Amulet-Map-Editor/compare/0.10.66...0.10.67"
+      "changelog": "## What's Changed\n* Improve about page by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Map-Editor/pull/1410\n* Fix and improve inspect widget by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Map-Editor/pull/1413\n* Fix OpenGL 2 initialisation by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Map-Editor/pull/1414\n* Improve level detection by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Core/pull/481\n* Fix chunk coordinates by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Core/pull/483\n* Update leveldb library\n\n**Full Changelog**: https://github.com/Amulet-Team/Amulet-Map-Editor/compare/0.10.67...0.10.68"
     },
     "papermc": {
       "repo": "PaperMC/Paper",
@@ -236,7 +236,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11135,
+      "count": 11137,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -251,7 +251,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11286,
+      "count": 11295,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -321,7 +321,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2572,
+      "count": 2573,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -351,12 +351,12 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12849,
+      "count": 12851,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2444,
+      "count": 2445,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
