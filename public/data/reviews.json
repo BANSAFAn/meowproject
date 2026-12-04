@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T17:39:04.820Z",
+  "updatedAt": "2026-12-04T20:34:06.312Z",
   "projects": {
     "xmcl": {
       "issueNumber": 121,
@@ -146,25 +146,12 @@
       "reviews": []
     },
     "bbsmc": {
-      "issueNumber": 38,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/38",
-      "averageRating": 76,
-      "totalRatings": 1,
-      "commentsCount": 1,
-      "reviews": [
-        {
-          "id": 7170509639,
-          "source": "discord",
-          "author": "Asina",
-          "avatar": "https://cdn.discordapp.com/avatars/614392313325551618/198d2eb2e3656c0292775d91046dacd3.png?size=64",
-          "date": "2026-11-25",
-          "body": "чудовий сервіс, чудовий форк також, єдине це зборки які не можно встановити без Wepay та китайського диску :(",
-          "score": 76,
-          "reactions": {},
-          "url": "https://github.com/BANSAFAn/meowproject/issues/38#issuecomment-7170509639",
-          "issueNum": 38
-        }
-      ]
+      "issueNumber": 143,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/143",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
     },
     "brasil-cobblemon-mobile": {
       "issueNumber": 84,
@@ -175,8 +162,8 @@
       "reviews": []
     },
     "clegendary-launcher": {
-      "issueNumber": 37,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/37",
+      "issueNumber": 144,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/144",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -215,8 +202,8 @@
       "reviews": []
     },
     "curseforge": {
-      "issueNumber": 39,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/39",
+      "issueNumber": 145,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/145",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -535,8 +522,8 @@
       "reviews": []
     },
     "modrinth": {
-      "issueNumber": 40,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/40",
+      "issueNumber": 146,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/146",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -599,8 +586,8 @@
       "reviews": []
     },
     "planetminecraft": {
-      "issueNumber": 41,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/41",
+      "issueNumber": 147,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/147",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
