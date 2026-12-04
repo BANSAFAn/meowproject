@@ -1,0 +1,23 @@
+{
+  "slug": "topmclist",
+  "name": "topmclist",
+  "shortName": "topmclist",
+  "category": "website",
+  "icon": "/favicon.svg",
+  "country": "Global",
+  "developer": "Community",
+  "license": "Open Source",
+  "platforms": [
+    "Web / Browser"
+  ],
+  "website": "https://topmclist.net/",
+  "sourceLinks": [],
+  "issueThreadNumber": 135,
+  "issueSearchTerm": "topmclist",
+  "tags": [
+    "website",
+    "Web / Browser",
+    "Global"
+  ],
+  "screenshots": []
+}
