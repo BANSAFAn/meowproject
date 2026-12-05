@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T20:34:06.312Z",
+  "updatedAt": "2026-12-05T02:49:37.337Z",
   "projects": {
     "xmcl": {
       "issueNumber": 121,
@@ -570,8 +570,8 @@
       "reviews": []
     },
     "paxlauncher": {
-      "issueNumber": 46,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/46",
+      "issueNumber": 148,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/148",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
