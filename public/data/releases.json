@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T22:56:53.966Z",
+  "updatedAt": "2026-12-05T04:02:35.777Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -236,12 +236,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11137,
+      "count": 11139,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4708,
+      "count": 4709,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -251,12 +251,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11300,
+      "count": 11301,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1731,
+      "count": 1734,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -296,7 +296,7 @@
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "ferritecore": {
-      "count": 416,
+      "count": 417,
       "platform": "github",
       "url": "https://github.com/malte0811/FerriteCore"
     },
@@ -351,7 +351,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12851,
+      "count": 12850,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
