@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T04:02:35.777Z",
+  "updatedAt": "2026-12-05T13:16:28.010Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -236,7 +236,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11139,
+      "count": 11142,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -251,7 +251,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11301,
+      "count": 11306,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -321,7 +321,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2573,
+      "count": 2574,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -336,12 +336,12 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5875,
+      "count": 5876,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2262,
+      "count": 2263,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
@@ -351,7 +351,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12850,
+      "count": 12849,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
