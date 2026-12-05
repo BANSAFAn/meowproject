@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T13:16:28.010Z",
+  "updatedAt": "2026-12-05T21:23:29.951Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -66,12 +66,12 @@
     },
     "xmcl": {
       "repo": "Voxelum/x-minecraft-launcher",
-      "tag": "v0.74.0",
-      "name": "v0.74.0",
-      "publishedAt": "2026-11-28",
-      "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.74.0",
+      "tag": "v0.75.0",
+      "name": "v0.75.0",
+      "publishedAt": "2026-12-05",
+      "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.75.0",
       "prerelease": false,
-      "changelog": "## 0.74.0\n### 🚀 Features\n\n- add per-mod update and version shortcuts (#1874) (2df0edd58f5aa018a0be90593dbf1cbb8405e582)\n- add AI translation for shader pack language files (#1871) (808d8141c70e18226e7eb503e2179c864f79c718)\n- add automatic build repair (#1873) (259cb566cec5c84ac401954ec7967281de28ee7b)\n- folder customization auto group (#1850) (829c3f26c8ef635908921088812e1ef95ca76f86)\n- add java profiles and java installer (archive) (#1859) (52ac42bf6b89350e46c1a93956f695e0c2e40fc1)\n### 🐛 Bug Fixes & Patches\n\n- **backup**: handle Windows drive roots and archive flushing (d29c6998bef5233efb60b5343ef33745b75bdb30)\n- **ui**: remember split pane sizes (#1863) (ebe22a0a77fe4337da7e0d0fad4d8dc7f0ba2d0e)\n- fix dedicated gpu detection on linux (#1864) (2ae3fa503fff15ad8d5f36f83c3a5eb9361dc1dd)\n- **unzip**: prepare a corrected npm package (#1867) (a9a175a35d04e7a41fd19c594040805230066be2)\n- fall back to original CurseForge search card images (#1868) (d019d1bf1a5997f6937b206336fd01a57077c7ff)\n- fix video player configuration error 153 on youtube embedds (#1865) (2dfe67b289772bb9214b49d019cc43a5f9a035f0)\n- respect system settings for date display (#1858) (14b1ac11e52377ee0ab34f5485d1e2758495b34f)\n- **i18n**: improve Polish translations and fix font character issues (#1855) (07af86bb0760016d087142e35fcce7ea5e679ea4)\n- **instance**: display playtime in hours and minutes (#1854) (5f7b3d0b6"
+      "changelog": "## 0.75.0\n### 🚀 Features\n\n- **ui**: show global JVM and prepend command in Java settings with per-version override dialog (3ee9ac0edc5067e9d997a57967559039615c0000)\n- restore global prependCommand and vmOptions with cascading overrides (76839699b05c9bc79eb7eda8f1e71b81852ecdc7)\n- **agent-control**: expose mods_diagnose MCP tool using shared @xmcl/instance logic (aa2e3fb6b167eb9bd8f3141b6d65aaf320797206)\n- add an embedded MCP server for XMCL (#1883) (088743c9433c42197f8f1a70436fff5f54e4fb74)\n### 🐛 Bug Fixes & Patches\n\n- **agent-control**: wait for watched mod state to settle before mods_diagnose (f95b991d1f95748b247481ac901a23181a745363)\n- **backup**: canonicalize symlinked system ancestors for restore and screenshot safety (a4f4005b418919896dd1ad32333afe3b21bfe474)\n- preserve installed mod removals in pending updates (16ea8d16531c99ac3c11792bd7e6e50dbcd1ab80)\n- **backup**: open staged restore files writable for Windows fsync (#1880) (3dfd9841ef8f45088a93aac65a25cc18774e8483)\n- migrate legacy JVM options to the selected Java profile (603f346e6fe03996b68b3e1df2b76d53fa2dcdac)\n- refresh HTTP proxy routes and discover Mojang runtimes (255ec7389cb8504ff0fa23aa2faf86a64f20742f)\n### 🏗️ Refactors\n\n- share remote mod dependency collection and deduplication via @xmcl/instance (4cb07f5f7b135a52e629ee6e912143f569d38243)\n- move shared loader version and mod compatibility utilities to @xm"
     },
     "aged": {
       "repo": "xR4YM0ND/Aged",
@@ -236,12 +236,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11142,
+      "count": 11145,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4709,
+      "count": 4708,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -251,7 +251,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11306,
+      "count": 11308,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -291,7 +291,7 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1191,
+      "count": 1190,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -301,7 +301,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3909,
+      "count": 3910,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -321,7 +321,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2574,
+      "count": 2576,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -336,12 +336,12 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5876,
+      "count": 5877,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2263,
+      "count": 2264,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
@@ -351,7 +351,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12849,
+      "count": 12852,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
