@@ -1,0 +1,125 @@
+---
+import { PROJECTS, SITE_REPO_URL } from '../data/projects';
+
+const siteOrigin = Astro.site?.origin || 'https://meowlab.fun';
+const canonicalUrl = `${siteOrigin}/about/`;
+const title = 'Про MeowLab та контакти (About & Contact) | MeowLab';
+const description =
+  'MeowLab — відкритий незалежний каталог лаунчерів, модів, модпаків, серверів і ютуберів Minecraft із прозорими перевірками безпеки, рейтингами спільноти та відкритим кодом (GPL-3.0).';
+---
+
+<!doctype html>
+<html lang="uk" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="google-adsense-account" content="ca-pub-1971537508108235" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971537508108235"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      :root {
+        --bg: #11110f; --sheet: #171714; --inset: #1d1d19; --ink: #f3efe4; --muted: #a8a296;
+        --border: #34332d; --shadow: #050504; --accent: #f59e0b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+        background-image: linear-gradient(to right, rgba(255,248,230,.035) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(255,248,230,.035) 1px, transparent 1px);
+        background-size: 36px 36px; min-height: 100vh; line-height: 1.65;
+      }
+      a { color: var(--accent); }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 64px; }
+      .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 6px;
+        border: 1.5px solid var(--border); background: var(--sheet); color: var(--ink);
+        font-weight: 700; font-size: .85rem; text-decoration: none;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent); }
+      .card {
+        background: var(--sheet); border: 1.5px solid var(--border); border-radius: 10px;
+        padding: 26px 24px; box-shadow: 4px 4px 0 var(--shadow); margin-bottom: 18px;
+      }
+      .kicker {
+        display: inline-block; font-family: ui-monospace, monospace; font-size: .74rem;
+        font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+        color: var(--accent); border: 1px solid rgba(245,158,11,.35);
+        background: rgba(245,158,11,.08); padding: 3px 9px; border-radius: 4px; margin-bottom: 10px;
+      }
+      h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.02em; }
+      h2 { margin: 22px 0 8px; font-size: 1.12rem; color: var(--ink); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+      p, li { color: var(--muted); font-size: .94rem; }
+      ul { padding-left: 20px; margin: 8px 0 12px; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+      .stat {
+        background: var(--inset); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+      }
+      .stat b { display: block; font-size: 1.35rem; color: var(--accent); font-family: ui-monospace, monospace; }
+      .stat span { font-size: .82rem; color: var(--muted); }
+      .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
+          <span>MeowLab</span>
+        </a>
+        <div class="nav-links">
+          <a href="/" class="btn">← Каталог</a>
+          <a href="/compare/" class="btn">Порівняння</a>
+          <a href="/privacy/" class="btn">Privacy Policy</a>
+        </div>
+      </div>
+
+      <article class="card">
+        <span class="kicker">ABOUT // MEOWLAB</span>
+        <h1>Про проєкт MeowLab (About & Contact)</h1>
+        <p>
+          <strong>MeowLab</strong> — це відкритий незалежний каталог екосистеми Minecraft, створений спільнотою для швидкого й безпечного пошуку лаунчерів, клієнтів, модів, модпаків, серверів, сайтів, проєктів та ютуберів.
+        </p>
+        <p>
+          <em>English:</em> MeowLab is an open-source, community-driven Minecraft directory helping players discover verified launchers, mods, modpacks, servers, and creators while warning about unsafe or malicious software.
+        </p>
+
+        <div class="stats">
+          <div class="stat"><b>{PROJECTS.length}+</b><span>Проєктів у каталозі</span></div>
+          <div class="stat"><b>13</b><span>Мов інтерфейсу</span></div>
+          <div class="stat"><b>GPL-3.0</b><span>Повністю відкритий код</span></div>
+        </div>
+
+        <h2>Наші принципи</h2>
+        <ul>
+          <li><strong>Безпека на першому місці:</strong> небезпечні або скомпрометовані лаунчери позначаються попередженням із публічними доказами та рекомендаціями безпечних open-source альтернатив.</li>
+          <li><strong>Чесні рейтинги:</strong> оцінки формуються виключно на основі відгуків спільноти без платного просування чи накруток.</li>
+          <li><strong>Прозорість:</strong> весь код каталогу, звіти та витрати проєкту відкриті у GitHub.</li>
+        </ul>
+
+        <h2>Контакти та зворотний зв'язок / Contact</h2>
+        <ul>
+          <li><strong>Email:</strong> <a href="mailto:baneronetwo@memeware.net">baneronetwo@memeware.net</a></li>
+          <li><strong>GitHub (код, пропозиції, скарги):</strong> <a href={SITE_REPO_URL} target="_blank" rel="noopener noreferrer">github.com/BANSAFAn/meowproject</a></li>
+          <li><strong>Discord-спільнота:</strong> <a href="https://discord.com/invite/FEyMjn3mtA" target="_blank" rel="noopener noreferrer">discord.com/invite/FEyMjn3mtA</a></li>
+          <li><strong>YouTube:</strong> <a href="https://www.youtube.com/@Baneronetwo" target="_blank" rel="noopener noreferrer">@Baneronetwo</a></li>
+        </ul>
+
+        <p style="font-size: .84rem; margin-top: 18px;">
+          MeowLab не є офіційним продуктом Minecraft і не схвалений компанією Mojang AB або Microsoft.
+        </p>
+      </article>
+    </div>
+  </body>
+</html>

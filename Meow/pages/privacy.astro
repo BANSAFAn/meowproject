@@ -1,0 +1,136 @@
+---
+import { SITE_REPO_URL } from '../data/projects';
+
+const siteOrigin = Astro.site?.origin || 'https://meowlab.fun';
+const canonicalUrl = `${siteOrigin}/privacy/`;
+const title = 'Privacy Policy / Політика конфіденційності | MeowLab';
+const description =
+  'Політика конфіденційності MeowLab (meowlab.fun): використання файлів cookie, реклама Google AdSense, одноразова авторизація Discord для відгуків та захист даних користувачів.';
+---
+
+<!doctype html>
+<html lang="uk" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="google-adsense-account" content="ca-pub-1971537508108235" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971537508108235"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      :root {
+        --bg: #11110f; --sheet: #171714; --inset: #1d1d19; --ink: #f3efe4; --muted: #a8a296;
+        --border: #34332d; --shadow: #050504; --accent: #f59e0b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+        background-image: linear-gradient(to right, rgba(255,248,230,.035) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(255,248,230,.035) 1px, transparent 1px);
+        background-size: 36px 36px; min-height: 100vh; line-height: 1.65;
+      }
+      a { color: var(--accent); }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 64px; }
+      .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 6px;
+        border: 1.5px solid var(--border); background: var(--sheet); color: var(--ink);
+        font-weight: 700; font-size: .85rem; text-decoration: none;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent); }
+      .card {
+        background: var(--sheet); border: 1.5px solid var(--border); border-radius: 10px;
+        padding: 26px 24px; box-shadow: 4px 4px 0 var(--shadow); margin-bottom: 18px;
+      }
+      .kicker {
+        display: inline-block; font-family: ui-monospace, monospace; font-size: .74rem;
+        font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+        color: var(--accent); border: 1px solid rgba(245,158,11,.35);
+        background: rgba(245,158,11,.08); padding: 3px 9px; border-radius: 4px; margin-bottom: 10px;
+      }
+      h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.02em; }
+      h2 { margin: 22px 0 8px; font-size: 1.12rem; color: var(--ink); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+      p, li { color: var(--muted); font-size: .94rem; }
+      ul { padding-left: 20px; margin: 8px 0 12px; }
+      .meta { font-family: ui-monospace, monospace; font-size: .78rem; color: var(--muted); }
+      .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
+          <span>MeowLab</span>
+        </a>
+        <div class="nav-links">
+          <a href="/" class="btn">← Каталог</a>
+          <a href="/about/" class="btn">Про проєкт / About</a>
+          <a href="/compare/" class="btn">Порівняння</a>
+        </div>
+      </div>
+
+      <article class="card">
+        <span class="kicker">LEGAL // PRIVACY POLICY</span>
+        <h1>Політика конфіденційності (Privacy Policy)</h1>
+        <p class="meta">Останнє оновлення / Last updated: 2026-12-06 · Домен: https://meowlab.fun</p>
+
+        <h2>1. Загальні положення / Overview</h2>
+        <p>
+          <strong>MeowLab</strong> (<a href="https://meowlab.fun/">meowlab.fun</a>) — це незалежний відкритий каталог лаунчерів, модпаків, модів, серверів, клієнтів і спільноти Minecraft.
+          Ми поважаємо вашу приватність: сайт не вимагає реєстрації, не створює особистих профілів і не продає дані користувачів третім особам.
+        </p>
+        <p>
+          <em>English:</em> MeowLab is an independent open-source Minecraft catalog. No user account is required to browse the site, and we never sell personal data to third parties.
+        </p>
+
+        <h2>2. Реклама та файли cookie (Google AdSense)</h2>
+        <p>
+          Для покриття витрат на домен і розвиток проєкту сайт може використовувати рекламну мережу <strong>Google AdSense</strong>.
+          Сторонні постачальники, зокрема Google, використовують файли cookie для показу оголошень на основі ваших попередніх відвідувань цього або інших вебсайтів.
+        </p>
+        <ul>
+          <li>Використання Google рекламних файлів cookie дає змогу Google і його партнерам показувати оголошення на основі ваших відвідувань сайтів в інтернеті.</li>
+          <li>Ви можете вимкнути персоналізовану рекламу в <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Налаштуваннях реклами Google (Google Ads Settings)</a>.</li>
+          <li>Також можна відмовитися від рекламних cookie сторонніх постачальників на сторінці <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
+          <li>Докладніше про те, як Google обробляє дані на сайтах партнерів: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google Partner Sites Policy</a>.</li>
+        </ul>
+
+        <h2>3. Локальне сховище браузера (localStorage)</h2>
+        <p>
+          Для вашої зручності сайт зберігає виключно локально у вашому браузері: обрану тему оформлення (темна/світла), обрану мову інтерфейсу та список улюблених проєктів («Пухнастики»). Ці дані не передаються на наші сервери.
+        </p>
+
+        <h2>4. Відгуки через GitHub та Discord OAuth</h2>
+        <ul>
+          <li><strong>GitHub Issues:</strong> публічні відгуки та заявки на додавання проєктів зберігаються у відкритому репозиторії <a href={SITE_REPO_URL} target="_blank" rel="noopener noreferrer">BANSAFAn/meowproject</a> відповідно до політики конфіденційності GitHub.</li>
+          <li><strong>Одноразовий вхід через Discord:</strong> при надсиланні відгуку через Discord використовується тимчасовий підписаний HttpOnly cookie (термін дії до 10 хвилин) для захисту від CSRF. Після публікації відгуку cookie одразу видаляється, а довгострокові сесії чи токени Discord не зберігаються.</li>
+        </ul>
+
+        <h2>5. Хостинг та безпека (Cloudflare)</h2>
+        <p>
+          Сайт працює на інфраструктурі Cloudflare. Cloudflare може обробляти технічні метадані запитів (IP-адресу, User-Agent, країну) для захисту від DDoS-атак, кешування та агрегованої анонімної аналітики трафіку.
+        </p>
+
+        <h2>6. Контакти / Contact</h2>
+        <p>
+          З питань конфіденційності, видалення відгуків або запитів щодо контенту звертайтеся:
+          <br />
+          Email: <a href="mailto:baneronetwo@memeware.net">baneronetwo@memeware.net</a> ·
+          GitHub: <a href={`${SITE_REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">BANSAFAn/meowproject</a> ·
+          Discord: <a href="https://discord.com/invite/FEyMjn3mtA" target="_blank" rel="noopener noreferrer">MeowLab Community</a>
+        </p>
+      </article>
+    </div>
+  </body>
+</html>
