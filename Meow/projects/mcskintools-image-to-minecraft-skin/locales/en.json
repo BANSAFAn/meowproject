@@ -1,0 +1,15 @@
+{
+  "tagline": "Converts an uploaded character image or photo into a standard 64x64 Minecraft skin.",
+  "description": "MCSkinTools Image to Minecraft Skin is a browser tool for Minecraft players starting a custom skin from a photo or character reference. It converts the image into a standard 64x64 skin and provides crop controls and a 3D preview. New accounts get 3 welcome credits, with 1 credit used per conversion. Welcome credits allow generation and preview; downloading the full PNG requires a $1.90 unlock or a purchased credit pack. Images are sent to the generation service. Complex patterns may need manual editing, and 128x128 skin export is not supported.",
+  "features": [
+    "Converts an uploaded character image or photo into a standard 64x64 Minecraft skin.",
+    "Offers cropping and a rotatable 3D preview before export.",
+    "New accounts receive 3 welcome credits; each conversion uses 1 credit.",
+    "Welcome credits cover generation and preview. Full PNG download requires a $1.90 per-skin unlock or purchased credits; packs currently start at $2.99 for 10 credits.",
+    "Reference images are sent to an AI generation service; avoid sensitive or private images.",
+    "Does not export 128x128 skins."
+  ],
+  "screenshotCaptions": [
+    "—"
+  ]
+}
