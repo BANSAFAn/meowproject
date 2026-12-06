@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T10:53:30.181Z",
+  "updatedAt": "2026-12-06T18:59:29.632Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -251,7 +251,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11311,
+      "count": 11312,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -301,7 +301,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3911,
+      "count": 3912,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -321,7 +321,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2580,
+      "count": 2585,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -346,12 +346,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 5986,
+      "count": 5987,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12852,
+      "count": 12853,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
