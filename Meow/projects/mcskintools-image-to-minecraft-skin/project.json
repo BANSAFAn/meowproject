@@ -1,0 +1,23 @@
+{
+  "slug": "mcskintools-image-to-minecraft-skin",
+  "name": "MCSkinTools Image to Minecraft Skin",
+  "shortName": "MCSkinTools Image to Minecraft Skin",
+  "category": "website",
+  "icon": "/favicon.svg",
+  "country": "Asia",
+  "developer": "Community",
+  "license": "Open Source",
+  "platforms": [
+    "Web / Browser"
+  ],
+  "website": "https://mcskintools.com/image-to-minecraft-skin",
+  "sourceLinks": [],
+  "issueThreadNumber": 149,
+  "issueSearchTerm": "MCSkinTools Image to Minecraft Skin",
+  "tags": [
+    "website",
+    "Web / Browser",
+    "Asia"
+  ],
+  "screenshots": []
+}
