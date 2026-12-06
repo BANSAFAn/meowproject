@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T02:53:07.110Z",
+  "updatedAt": "2026-12-06T02:53:49.434Z",
   "projects": {
     "xmcl": {
       "issueNumber": 121,
@@ -433,8 +433,8 @@
       "reviews": []
     },
     "legacy-launcher": {
-      "issueNumber": 51,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/51",
+      "issueNumber": 153,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/153",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -678,8 +678,8 @@
       "reviews": []
     },
     "tlauncher": {
-      "issueNumber": 52,
-      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/52",
+      "issueNumber": 154,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/154",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
