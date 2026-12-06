@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T02:31:34.153Z",
+  "updatedAt": "2026-12-06T10:53:30.181Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -21,12 +21,12 @@
     },
     "grubielauncher": {
       "repo": "MOJI6416/grubielauncher",
-      "tag": "2.3.2",
-      "name": "2.3.2",
-      "publishedAt": "2026-11-21",
-      "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.2",
+      "tag": "2.3.3",
+      "name": "2.3.3",
+      "publishedAt": "2026-12-06",
+      "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.3",
       "prerelease": false,
-      "changelog": "## Grubie Launcher 2.3.2\n\nMod translation that keeps you posted and a tidier instance settings screen.\n\n### Highlights\n- Improved mod translation: progress now shows in the Now block, and the translation panel keeps its status at the top without flickering.\n- Added a button next to the companion mod that opens its page on the website.\n\n### Fixed\n- Large modpack texts such as the ATM9 quest book no longer get stuck in the AI translation queue.\n- Instance settings scroll when there are unsaved changes, and “Use launcher value” for memory sits next to the title."
+      "changelog": "## Grubie Launcher 2.3.3\n\nA new look for the whole launcher, plus sign-in through authlib-injector servers, moving progress between accounts and better themes.\n\n### Highlights\n- Improved the whole interface: new icons, glass menus and dialogs, shorter texts, and Settings in 7 sections with icons instead of 13.\n- Added Catalog to the sidebar. The sidebar changes width when you drag its edge and folds to icons when you drag it far left, and search now sits in the middle of the top bar.\n- Improved the instance screen and New instance: a compact header and all tabs in one row, and New instance has a tab for each source, a version grid and a summary.\n- Added sign-in through authlib-injector servers such as Blessing Skin sites: enter the address or drag its button in, and pick a player if the account has several.\n- Added Move progress in Profile → Achievements: achievements and play time come over from your other account in this launcher.\n- Added a quick drive choice for the data folder: the launcher lists other drives with their free space and suggests one with room for instances, Java and worlds.\n- Improved themes: a Tooltips colour in the editor, an “As in theme” accent, and a readability check that also covers the picture and marks cards that are hard to read.\n- Improved the Content tab: updates are green with the old and new version, mods have a right-click menu, All in the cata"
     },
     "hmcl": {
       "repo": "HMCL-dev/HMCL",
@@ -236,7 +236,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11145,
+      "count": 11148,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -251,7 +251,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11309,
+      "count": 11311,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -286,7 +286,7 @@
       "url": "https://github.com/shedaniel/ClothConfig"
     },
     "entityculling": {
-      "count": 344,
+      "count": 345,
       "platform": "github",
       "url": "https://github.com/tr7zw/EntityCulling"
     },
@@ -321,7 +321,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2577,
+      "count": 2580,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
