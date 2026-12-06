@@ -414,6 +414,8 @@ export class ProjectStatsDO extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.active = new Map();
+    this.siteActive = new Map();
+    this._lastCleanupDay = '';
     ctx.blockConcurrencyWhile(async () => {
       this.ctx.storage.sql.exec(`
         CREATE TABLE IF NOT EXISTS project_views (
@@ -421,7 +423,32 @@ export class ProjectStatsDO extends DurableObject {
           views INTEGER NOT NULL DEFAULT 0
         )
       `);
+      this.ctx.storage.sql.exec(`
+        CREATE TABLE IF NOT EXISTS site_daily (
+          day TEXT PRIMARY KEY,
+          pageviews INTEGER NOT NULL DEFAULT 0,
+          unique_visitors INTEGER NOT NULL DEFAULT 0
+        )
+      `);
+      this.ctx.storage.sql.exec(`
+        CREATE TABLE IF NOT EXISTS site_daily_sids (
+          day TEXT NOT NULL,
+          sid TEXT NOT NULL,
+          PRIMARY KEY (day, sid)
+        )
+      `);
+      this.ctx.storage.sql.exec(`
+        CREATE TABLE IF NOT EXISTS site_totals (
+          key TEXT PRIMARY KEY,
+          val INTEGER NOT NULL DEFAULT 0
+        )
+      `);
     });
+  }
+
+  _todayKey(now) {
+    // Kyiv-friendly UTC+2 date string (YYYY-MM-DD)
+    return new Date(now + 2 * 3600 * 1000).toISOString().slice(0, 10);
   }
 
   _prune(slug, now) {
@@ -435,6 +462,57 @@ export class ProjectStatsDO extends DurableObject {
       return 0;
     }
     return map.size;
+  }
+
+  _pruneSite(now) {
+    for (const [sid, ts] of this.siteActive.entries()) {
+      if (now - ts > LIVE_VIEWER_TTL_MS) this.siteActive.delete(sid);
+    }
+    return this.siteActive.size;
+  }
+
+  _recordSiteActivity(sid, hit, now) {
+    this.siteActive.set(sid, now);
+    const day = this._todayKey(now);
+
+    if (this._lastCleanupDay !== day) {
+      this._lastCleanupDay = day;
+      const cutoff = this._todayKey(now - 2 * 86400 * 1000);
+      this.ctx.storage.sql.exec('DELETE FROM site_daily_sids WHERE day < ?', cutoff);
+    }
+
+    const exists = this.ctx.storage.sql.exec(
+      'SELECT 1 FROM site_daily_sids WHERE day = ? AND sid = ? LIMIT 1',
+      day,
+      sid
+    ).toArray();
+
+    let isNewUnique = false;
+    if (exists.length === 0) {
+      this.ctx.storage.sql.exec('INSERT OR IGNORE INTO site_daily_sids (day, sid) VALUES (?, ?)', day, sid);
+      isNewUnique = true;
+    }
+
+    const pvInc = hit ? 1 : 0;
+    const uvInc = isNewUnique ? 1 : 0;
+    if (pvInc > 0 || uvInc > 0) {
+      this.ctx.storage.sql.exec(
+        `INSERT INTO site_daily (day, pageviews, unique_visitors)
+         VALUES (?, ?, ?)
+         ON CONFLICT(day) DO UPDATE SET
+           pageviews = pageviews + excluded.pageviews,
+           unique_visitors = unique_visitors + excluded.unique_visitors`,
+        day,
+        pvInc,
+        uvInc
+      );
+    }
+    if (pvInc > 0) {
+      this.ctx.storage.sql.exec(
+        `INSERT INTO site_totals (key, val) VALUES ('pageviews', 1)
+         ON CONFLICT(key) DO UPDATE SET val = val + 1`
+      );
+    }
   }
 
   _getViews(slug) {
@@ -464,6 +542,8 @@ export class ProjectStatsDO extends DurableObject {
         return json({ ok: false, error: 'invalid_params' }, 400);
       }
 
+      this._recordSiteActivity(sid, hit, now);
+
       let map = this.active.get(slug);
       if (!map) {
         map = new Map();
@@ -475,6 +555,19 @@ export class ProjectStatsDO extends DurableObject {
       return json({ ok: true, slug, views, watching });
     }
 
+    if (url.pathname === '/site-ping' && request.method === 'POST') {
+      let body = {};
+      try { body = await request.json(); } catch {}
+      const sid = String(body.sid || '').trim();
+      const hit = Boolean(body.hit);
+      if (!VALID_SID_RE.test(sid)) {
+        return json({ ok: false, error: 'invalid_params' }, 400);
+      }
+      this._recordSiteActivity(sid, hit, now);
+      const onlineNow = this._pruneSite(now);
+      return json({ ok: true, onlineNow });
+    }
+
     if (url.pathname === '/leave' && request.method === 'POST') {
       let body = {};
       try {
@@ -483,11 +576,14 @@ export class ProjectStatsDO extends DurableObject {
       } catch {}
       const slug = String(body.slug || '').trim().toLowerCase();
       const sid = String(body.sid || '').trim();
-      if (VALID_SLUG_RE.test(slug) && VALID_SID_RE.test(sid)) {
-        const map = this.active.get(slug);
-        if (map) {
-          map.delete(sid);
-          if (map.size === 0) this.active.delete(slug);
+      if (VALID_SID_RE.test(sid)) {
+        if (body.siteLeave) this.siteActive.delete(sid);
+        if (VALID_SLUG_RE.test(slug)) {
+          const map = this.active.get(slug);
+          if (map) {
+            map.delete(sid);
+            if (map.size === 0) this.active.delete(slug);
+          }
         }
       }
       return json({ ok: true });
@@ -507,6 +603,76 @@ export class ProjectStatsDO extends DurableObject {
       return json({ ok: true, views, watching }, 200, {
         'Cache-Control': 'public, max-age=5, s-maxage=10',
       });
+    }
+
+    if (url.pathname === '/dashboard' && request.method === 'GET') {
+      const onlineNow = this._pruneSite(now);
+      const today = this._todayKey(now);
+
+      const todayRows = this.ctx.storage.sql.exec(
+        'SELECT pageviews, unique_visitors FROM site_daily WHERE day = ?',
+        today
+      ).toArray();
+      const todayPageviews = todayRows.length > 0 ? Number(todayRows[0].pageviews || 0) : 0;
+      const todayVisitors = todayRows.length > 0 ? Number(todayRows[0].unique_visitors || 0) : 0;
+
+      const totalRows = this.ctx.storage.sql.exec(
+        "SELECT val FROM site_totals WHERE key = 'pageviews'"
+      ).toArray();
+      const totalPageviews = totalRows.length > 0 ? Number(totalRows[0].val || 0) : 0;
+
+      const last7Days = this.ctx.storage.sql.exec(
+        'SELECT day, pageviews, unique_visitors FROM site_daily ORDER BY day DESC LIMIT 7'
+      ).toArray().reverse().map((r) => ({
+        day: String(r.day),
+        pageviews: Number(r.pageviews || 0),
+        uniqueVisitors: Number(r.unique_visitors || 0),
+      }));
+
+      const viewMap = new Map();
+      let totalProjectViews = 0;
+      const projRows = this.ctx.storage.sql.exec('SELECT slug, views FROM project_views ORDER BY views DESC').toArray();
+      for (const r of projRows) {
+        const s = String(r.slug);
+        const v = Number(r.views || 0);
+        viewMap.set(s, v);
+        totalProjectViews += v;
+      }
+
+      const watchMap = new Map();
+      for (const slug of Array.from(this.active.keys())) {
+        const count = this._prune(slug, now);
+        if (count > 0) watchMap.set(slug, count);
+      }
+
+      const topLiveProjects = Array.from(watchMap.entries())
+        .map(([slug, watching]) => ({ slug, watching, views: viewMap.get(slug) || 0 }))
+        .sort((a, b) => b.watching - a.watching || b.views - a.views)
+        .slice(0, 15);
+
+      const topViewedProjects = projRows.slice(0, 20).map((r) => {
+        const slug = String(r.slug);
+        return {
+          slug,
+          views: Number(r.views || 0),
+          watching: watchMap.get(slug) || 0,
+        };
+      });
+
+      return json({
+        ok: true,
+        updatedAt: new Date(now).toISOString(),
+        site: {
+          onlineNow,
+          todayVisitors,
+          todayPageviews,
+          totalPageviews,
+          totalProjectViews,
+          last7Days,
+        },
+        topLiveProjects,
+        topViewedProjects,
+      }, 200, { 'Cache-Control': 'no-store' });
     }
 
     return json({ ok: false, error: 'not_found' }, 404);
@@ -563,6 +729,12 @@ export default {
       try { return await stub.fetch('https://stats.internal/ping', { method: 'POST', body: request.body, headers: request.headers }); }
       catch { return json({ ok: false, error: 'stats_error' }, 500); }
     }
+    if (url.pathname === '/api/views/site-ping' && request.method === 'POST') {
+      const stub = getStatsStub(env);
+      if (!stub) return json({ ok: true, onlineNow: 1 });
+      try { return await stub.fetch('https://stats.internal/site-ping', { method: 'POST', body: request.body, headers: request.headers }); }
+      catch { return json({ ok: true, onlineNow: 0 }); }
+    }
     if (url.pathname === '/api/views/leave' && request.method === 'POST') {
       const stub = getStatsStub(env);
       if (!stub) return json({ ok: true });
@@ -574,6 +746,20 @@ export default {
       if (!stub) return json({ ok: true, views: {}, watching: {} });
       try { return await stub.fetch('https://stats.internal/summary', { method: 'GET' }); }
       catch { return json({ ok: true, views: {}, watching: {} }); }
+    }
+    if (url.pathname === '/api/views/dashboard' && request.method === 'GET') {
+      const stub = getStatsStub(env);
+      if (!stub) {
+        return json({
+          ok: true,
+          updatedAt: new Date().toISOString(),
+          site: { onlineNow: 0, todayVisitors: 0, todayPageviews: 0, totalPageviews: 0, totalProjectViews: 0, last7Days: [] },
+          topLiveProjects: [],
+          topViewedProjects: [],
+        });
+      }
+      try { return await stub.fetch('https://stats.internal/dashboard', { method: 'GET' }); }
+      catch { return json({ ok: false, error: 'dashboard_error' }, 500); }
     }
 
     if (url.pathname === '/api/review/start') {

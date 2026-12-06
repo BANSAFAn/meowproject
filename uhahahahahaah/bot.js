@@ -530,13 +530,20 @@ async function handlePushOrDispatch() {
     return;
   }
 
-  const { status, ok, data: issues } = await githubApi(`/repos/${GITHUB_REPOSITORY}/issues?state=all&per_page=100`);
-  if (!ok) {
-    appendSummary(`❌ Failed to fetch issues (HTTP ${status}): ${JSON.stringify(issues)}`);
-    return;
+  const issues = [];
+  for (let page = 1; page <= 20; page++) {
+    const { status, ok, data: pageData } = await githubApi(`/repos/${GITHUB_REPOSITORY}/issues?state=all&per_page=100&page=${page}`);
+    if (!ok) {
+      appendSummary(`❌ Failed to fetch issues page ${page} (HTTP ${status}): ${JSON.stringify(pageData)}`);
+      if (page === 1) return;
+      break;
+    }
+    if (!Array.isArray(pageData) || pageData.length === 0) break;
+    issues.push(...pageData);
+    if (pageData.length < 100) break;
   }
 
-  appendSummary(`Found ${issues.length} existing issues in repository.`);
+  appendSummary(`Found ${issues.length} total existing issues/PRs across all pages in repository.`);
 
   // Ensure repository labels are colorful and have emojis!
   await ensureRepositoryLabels();
@@ -567,23 +574,31 @@ async function handlePushOrDispatch() {
   appendSummary(`Catalog projects to check: \`${slugs.join(', ')}\``);
 
   let modifiedMeta = false;
+  const canonicalIssueNumbers = new Set();
 
   for (const slug of slugs) {
     const metaPath = path.join(projectsDir, slug, 'project.json');
     const meta = readJsonFile(metaPath);
     const expectedTitle = `${meta.category}: ${meta.name}`;
 
-    const existing = issues.find(iss => {
+    const matches = issues.filter(iss => {
       if (iss.pull_request) return false;
       const isBotAuthor = (iss.user?.login || '').includes('github-actions') || iss.user?.type === 'Bot';
-      const t = (iss.title || '').toLowerCase();
+      const t = (iss.title || '').trim().toLowerCase();
       const titleMatches = t === expectedTitle.toLowerCase() || t === meta.name.toLowerCase();
       return isBotAuthor && (titleMatches || (meta.issueThreadNumber && iss.number === meta.issueThreadNumber));
     });
 
+    // Prefer issue with the most comments (preserve reviews), then the oldest (lowest issue number)
+    matches.sort((a, b) => ((b.comments || 0) - (a.comments || 0)) || (a.number - b.number));
+
+    const existing = matches[0] || null;
+    const duplicates = matches.slice(1);
+
     let targetIssueNumber = existing ? existing.number : null;
 
     if (existing) {
+      canonicalIssueNumbers.add(existing.number);
       appendSummary(`ℹ️ Official discussion issue already exists: #${existing.number} ([${existing.title}](${existing.html_url}))`);
       if (existing.state === 'closed') {
         appendSummary(`Reopening catalog discussion issue #${existing.number} for **${meta.name}**...`);
@@ -592,6 +607,21 @@ async function handlePushOrDispatch() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ state: 'open' })
         });
+        existing.state = 'open';
+      }
+      // Close any duplicate bot-created open issues for this same project
+      for (const dup of duplicates) {
+        if (dup.state === 'open') {
+          appendSummary(`🧹 Closing duplicate bot issue #${dup.number} (keeping canonical #${existing.number}) for **${meta.name}**...`);
+          try {
+            await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${dup.number}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ state: 'closed', state_reason: 'not_planned' })
+            });
+            dup.state = 'closed';
+          } catch (_) {}
+        }
       }
     } else {
       appendSummary(`Creating official discussion issue for **${meta.name}**...`);
@@ -655,6 +685,7 @@ async function handlePushOrDispatch() {
 
       if (createRes.ok) {
         targetIssueNumber = createRes.data.number;
+        canonicalIssueNumbers.add(targetIssueNumber);
         issues.push(createRes.data);
         appendSummary(`✅ Created Issue #${targetIssueNumber}: [${expectedTitle}](${createRes.data.html_url})`);
 
@@ -686,6 +717,26 @@ async function handlePushOrDispatch() {
       fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
       modifiedMeta = true;
     }
+  }
+
+  // Close orphaned bot-created catalog discussion issues whose project was removed or duplicated
+  const catalogPrefixRe = /^(launcher|modpack|mod|client|server|website|youtuber|project):\s/i;
+  for (const iss of issues) {
+    if (iss.pull_request || iss.state !== 'open') continue;
+    if (canonicalIssueNumbers.has(iss.number)) continue;
+    const isBotAuthor = (iss.user?.login || '').includes('github-actions') || iss.user?.type === 'Bot';
+    if (!isBotAuthor) continue;
+    if (!catalogPrefixRe.test((iss.title || '').trim())) continue;
+    if ((iss.comments || 0) > 0) continue;
+    appendSummary(`🧹 Closing orphaned/duplicate bot catalog issue #${iss.number} ("${iss.title}")...`);
+    try {
+      await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${iss.number}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ state: 'closed', state_reason: 'not_planned' })
+      });
+      iss.state = 'closed';
+    } catch (_) {}
   }
 
   // Compile reviews.json from real comments!

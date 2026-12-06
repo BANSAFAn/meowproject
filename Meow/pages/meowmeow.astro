@@ -1,0 +1,347 @@
+---
+import { PROJECTS } from '../data/projects';
+
+const projectIndex = Object.fromEntries(
+  PROJECTS.map((p) => [
+    p.slug,
+    { name: p.name, category: p.category, icon: p.icon },
+  ])
+);
+---
+
+<!doctype html>
+<html lang="uk" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>MeowMeow // Live Telemetry</title>
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <style>
+      :root {
+        --bg: #11110f; --sheet: #171714; --inset: #1d1d19; --ink: #f3efe4; --muted: #a8a296;
+        --border: #34332d; --shadow: #050504; --accent: #f59e0b; --green: #22c55e; --red: #ef4444;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+        background-image: linear-gradient(to right, rgba(255,248,230,.035) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(255,248,230,.035) 1px, transparent 1px);
+        background-size: 36px 36px; min-height: 100vh;
+      }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 56px; }
+      .topbar {
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        flex-wrap: wrap; margin-bottom: 20px;
+      }
+      .brand {
+        display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+        font-weight: 900; font-size: 1.05rem;
+      }
+      .secret-pill {
+        font-size: .72rem; font-weight: 800; color: var(--accent);
+        background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.4);
+        padding: 3px 8px; border-radius: 999px;
+      }
+      .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .status-text { font-size: .78rem; color: var(--muted); }
+      .btn {
+        cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+        padding: 7px 13px; border-radius: 6px; border: 1.5px solid var(--border);
+        background: var(--sheet); color: var(--ink); font-weight: 700; font-size: .82rem;
+        text-decoration: none;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+      .kpi-grid {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px; margin-bottom: 18px;
+      }
+      .kpi-card {
+        background: var(--sheet); border: 1.5px solid var(--border); border-radius: 10px;
+        padding: 16px 18px; box-shadow: 4px 4px 0 var(--shadow);
+        display: flex; flex-direction: column; gap: 6px;
+      }
+      .kpi-card.is-live { border-color: rgba(34,197,94,.5); }
+      .kpi-label {
+        font-size: .74rem; font-weight: 800; text-transform: uppercase;
+        letter-spacing: .06em; color: var(--muted); display: flex; align-items: center; gap: 6px;
+      }
+      .kpi-val {
+        font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; line-height: 1.1; color: var(--ink);
+      }
+      .kpi-card.is-live .kpi-val { color: #4ade80; }
+      .kpi-sub { font-size: .76rem; color: var(--muted); }
+
+      .live-dot {
+        width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+        display: inline-block; box-shadow: 0 0 0 0 rgba(34,197,94,.75);
+        animation: pulse 1.7s infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(34,197,94,.75); }
+        70% { box-shadow: 0 0 0 7px rgba(34,197,94,0); }
+        100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+      }
+
+      .panel {
+        background: var(--sheet); border: 1.5px solid var(--border); border-radius: 10px;
+        padding: 18px; box-shadow: 4px 4px 0 var(--shadow); margin-bottom: 18px;
+      }
+      .panel-head {
+        display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      }
+      .panel-title { margin: 0; font-size: 1rem; font-weight: 900; }
+      .panel-badge {
+        font-size: .72rem; font-weight: 800; color: var(--muted);
+        background: var(--inset); border: 1px solid var(--border);
+        padding: 2px 8px; border-radius: 999px;
+      }
+
+      .cols-2 {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+      }
+
+      .chart-bars {
+        display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 10px; align-items: end; height: 140px; padding-top: 12px;
+      }
+      .chart-col {
+        display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end;
+      }
+      .chart-bar-wrap {
+        width: 100%; flex: 1; display: flex; align-items: flex-end; justify-content: center;
+        background: var(--inset); border-radius: 6px; padding: 4px; border: 1px solid var(--border);
+      }
+      .chart-bar {
+        width: 100%; min-height: 4px; border-radius: 4px;
+        background: linear-gradient(180deg, #f59e0b 0%, #22c55e 100%);
+        transition: height .3s ease;
+      }
+      .chart-nums { font-size: .7rem; color: var(--ink); font-weight: 800; text-align: center; }
+      .chart-day { font-size: .68rem; color: var(--muted); }
+
+      .proj-list { display: flex; flex-direction: column; gap: 8px; }
+      .proj-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 9px 11px; border-radius: 8px; background: var(--inset);
+        border: 1px solid var(--border); text-decoration: none; color: var(--ink);
+        transition: border-color .15s ease, transform .15s ease;
+      }
+      .proj-row:hover { border-color: var(--accent); transform: translateY(-1px); }
+      .proj-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+      .proj-rank {
+        width: 22px; text-align: center; font-size: .74rem; font-weight: 900; color: var(--muted); flex-shrink: 0;
+      }
+      .proj-icon {
+        width: 30px; height: 30px; border-radius: 6px; object-fit: cover;
+        border: 1px solid var(--border); background: var(--sheet); flex-shrink: 0;
+      }
+      .proj-meta { min-width: 0; flex: 1; }
+      .proj-name {
+        font-size: .88rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .proj-cat { font-size: .68rem; color: var(--muted); text-transform: uppercase; }
+      .proj-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .stat-chip {
+        display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; font-weight: 800;
+        padding: 3px 8px; border-radius: 999px; background: var(--sheet); border: 1px solid var(--border);
+      }
+      .stat-chip.live {
+        border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.12); color: #4ade80;
+      }
+      .empty {
+        padding: 18px 12px; text-align: center; font-size: .84rem; color: var(--muted);
+        border: 1px dashed var(--border); border-radius: 8px;
+      }
+
+      @media (max-width: 900px) {
+        .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cols-2 { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 520px) {
+        .kpi-grid { grid-template-columns: 1fr; }
+        .chart-bars { gap: 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="MeowLab" width="28" height="28" />
+          <span>MeowLab</span>
+          <span class="secret-pill mono">/meowmeow</span>
+        </a>
+        <div class="controls">
+          <span id="mm-updated" class="status-text mono">Завантаження…</span>
+          <button type="button" id="mm-refresh-btn" class="btn">↻ Оновити</button>
+          <a href="/" class="btn">← На сайт</a>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+        <div class="kpi-card is-live">
+          <span class="kpi-label mono"><span class="live-dot"></span> Зараз на сайті</span>
+          <span id="kpi-online" class="kpi-val mono">—</span>
+          <span class="kpi-sub">Активні сесії за останні 45 с</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label mono">👤 За сьогодні</span>
+          <span id="kpi-today-visitors" class="kpi-val mono">—</span>
+          <span class="kpi-sub">Унікальних відвідувачів сьогодні</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label mono">👁 Показів сьогодні</span>
+          <span id="kpi-today-pv" class="kpi-val mono">—</span>
+          <span class="kpi-sub">Усього відкриттів сторінок за день</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label mono">📊 Усього показів</span>
+          <span id="kpi-total-pv" class="kpi-val mono">—</span>
+          <span id="kpi-proj-pv" class="kpi-sub">Проєктів переглянуто: —</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Динаміка за останні 7 днів</h2>
+          <span class="panel-badge mono">покази / унікальні</span>
+        </div>
+        <div id="mm-chart" class="chart-bars">
+          <div class="empty" style="grid-column: 1 / -1;">Завантаження графіка…</div>
+        </div>
+      </section>
+
+      <section class="cols-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">🟢 Зараз дивляться проєкти</h2>
+            <span id="mm-live-count" class="panel-badge mono">0 активних</span>
+          </div>
+          <div id="mm-live-list" class="proj-list">
+            <div class="empty">Завантаження…</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">🔥 Топ проєктів за переглядами</h2>
+            <span id="mm-top-count" class="panel-badge mono">TOP 20</span>
+          </div>
+          <div id="mm-top-list" class="proj-list">
+            <div class="empty">Завантаження…</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script is:inline define:vars={{ projectIndex }}>
+      (function () {
+        const $ = (id) => document.getElementById(id);
+
+        function esc(s) {
+          return String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function renderProjectRow(item, idx, showLivePrimary) {
+          const meta = projectIndex[item.slug] || { name: item.slug, category: 'project', icon: '/favicon.svg' };
+          const liveChip = item.watching > 0
+            ? `<span class="stat-chip live mono"><span class="live-dot" style="width:6px;height:6px;"></span>${item.watching}</span>`
+            : '';
+          const viewsChip = `<span class="stat-chip mono">👁 ${(item.views || 0).toLocaleString()}</span>`;
+          return `
+            <a href="/project/${encodeURIComponent(item.slug)}/" class="proj-row">
+              <div class="proj-left">
+                <span class="proj-rank mono">#${idx + 1}</span>
+                <img class="proj-icon" src="${esc(meta.icon)}" alt="" loading="lazy" />
+                <div class="proj-meta">
+                  <div class="proj-name">${esc(meta.name)}</div>
+                  <div class="proj-cat mono">${esc(meta.category)}</div>
+                </div>
+              </div>
+              <div class="proj-right">
+                ${showLivePrimary ? liveChip + viewsChip : viewsChip + liveChip}
+              </div>
+            </a>
+          `;
+        }
+
+        function renderChart(days) {
+          const box = $('mm-chart');
+          if (!box) return;
+          if (!Array.isArray(days) || days.length === 0) {
+            box.innerHTML = '<div class="empty" style="grid-column: 1 / -1;">Поки що немає даних по днях</div>';
+            return;
+          }
+          const maxPv = Math.max(1, ...days.map((d) => d.pageviews || 0));
+          box.innerHTML = days.map((d) => {
+            const pct = Math.max(4, Math.round(((d.pageviews || 0) / maxPv) * 100));
+            const label = String(d.day || '').slice(5);
+            return `
+              <div class="chart-col" title="${esc(d.day)}: ${d.pageviews} показів, ${d.uniqueVisitors} унікальних">
+                <div class="chart-nums mono">${d.pageviews} <span style="color:var(--muted);">/ ${d.uniqueVisitors}</span></div>
+                <div class="chart-bar-wrap">
+                  <div class="chart-bar" style="height: ${pct}%;"></div>
+                </div>
+                <div class="chart-day mono">${esc(label)}</div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        async function loadDashboard() {
+          const btn = $('mm-refresh-btn');
+          if (btn) btn.disabled = true;
+          try {
+            const res = await fetch('/api/views/dashboard', { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            if (!data || !data.ok) throw new Error('Bad payload');
+
+            const s = data.site || {};
+            $('kpi-online').textContent = (s.onlineNow || 0).toLocaleString();
+            $('kpi-today-visitors').textContent = (s.todayVisitors || 0).toLocaleString();
+            $('kpi-today-pv').textContent = (s.todayPageviews || 0).toLocaleString();
+            $('kpi-total-pv').textContent = (s.totalPageviews || 0).toLocaleString();
+            $('kpi-proj-pv').textContent = `Переглядів проєктів: ${(s.totalProjectViews || 0).toLocaleString()}`;
+
+            renderChart(s.last7Days || []);
+
+            const liveList = Array.isArray(data.topLiveProjects) ? data.topLiveProjects : [];
+            $('mm-live-count').textContent = `${liveList.length} активних`;
+            $('mm-live-list').innerHTML = liveList.length > 0
+              ? liveList.map((it, i) => renderProjectRow(it, i, true)).join('')
+              : '<div class="empty">Зараз ніхто не відкрив окрему сторінку проєкту</div>';
+
+            const topList = Array.isArray(data.topViewedProjects) ? data.topViewedProjects : [];
+            $('mm-top-count').textContent = `TOP ${topList.length}`;
+            $('mm-top-list').innerHTML = topList.length > 0
+              ? topList.map((it, i) => renderProjectRow(it, i, false)).join('')
+              : '<div class="empty">Статистика переглядів щойно почала збиратися</div>';
+
+            const t = new Date();
+            $('mm-updated').textContent = `Оновлено: ${t.toLocaleTimeString()} (авто 10с)`;
+          } catch (err) {
+            $('mm-updated').textContent = 'Помилка завантаження: ' + (err?.message || 'network');
+          } finally {
+            if (btn) btn.disabled = false;
+          }
+        }
+
+        $('mm-refresh-btn')?.addEventListener('click', loadDashboard);
+        loadDashboard();
+        setInterval(() => {
+          if (!document.hidden) loadDashboard();
+        }, 10000);
+      })();
+    </script>
+  </body>
+</html>

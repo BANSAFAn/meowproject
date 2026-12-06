@@ -3197,9 +3197,9 @@
             } catch (_) {}
           }
 
-          function leaveProject(slug) {
-            if (!slug || !sid) return;
-            const payload = JSON.stringify({ slug, sid });
+          function leaveProject(slug, siteLeave) {
+            if (!sid) return;
+            const payload = JSON.stringify({ slug: slug || '', sid, siteLeave: Boolean(siteLeave) });
             try {
               if (navigator.sendBeacon) {
                 navigator.sendBeacon('/api/views/leave', new Blob([payload], { type: 'text/plain' }));
@@ -3211,13 +3211,28 @@
             } catch (_) {}
           }
 
+          function pingSite(hit) {
+            fetch('/api/views/site-ping', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ sid, hit: Boolean(hit) }),
+            }).catch(() => {});
+          }
+
+          if (!window.__meowViewsLeaveBound) {
+            window.__meowViewsLeaveBound = true;
+            window.addEventListener('pagehide', () => {
+              leaveProject(window.__meowActiveViewSlug || '', true);
+            });
+          }
+
           // Detect dedicated project page slug from config or URL path (/project/<slug>/)
           const pathMatch = window.location.pathname.match(/\/project\/([a-z0-9_-]+)\/?$/i);
           const activeSlug = (CFG && CFG.initialProjectSlug) || (pathMatch && pathMatch[1]) || '';
 
           if (activeSlug) {
             if (window.__meowActiveViewSlug && window.__meowActiveViewSlug !== activeSlug) {
-              leaveProject(window.__meowActiveViewSlug);
+              leaveProject(window.__meowActiveViewSlug, false);
             }
             window.__meowActiveViewSlug = activeSlug;
             pingProject(activeSlug, true);
@@ -3227,19 +3242,19 @@
                 pingProject(window.__meowActiveViewSlug, false);
               }
             }, 25000);
-
-            if (!window.__meowViewsLeaveBound) {
-              window.__meowViewsLeaveBound = true;
-              window.addEventListener('pagehide', () => {
-                if (window.__meowActiveViewSlug) leaveProject(window.__meowActiveViewSlug);
-              });
-            }
           } else {
-            // Catalog / category page: load summary counts for all visible projects
+            // Catalog / category page: track site presence + load summary counts for all visible projects
             if (window.__meowActiveViewSlug) {
-              leaveProject(window.__meowActiveViewSlug);
+              leaveProject(window.__meowActiveViewSlug, false);
               window.__meowActiveViewSlug = '';
             }
+            pingSite(true);
+            window.__meowViewsTimer = setInterval(() => {
+              if (!document.hidden && !window.__meowActiveViewSlug) {
+                pingSite(false);
+              }
+            }, 25000);
+
             fetch('/api/views/summary')
               .then((r) => (r.ok ? r.json() : null))
               .then((data) => {
