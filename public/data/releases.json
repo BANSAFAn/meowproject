@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T21:23:29.951Z",
+  "updatedAt": "2026-12-06T02:31:34.153Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -241,7 +241,7 @@
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4708,
+      "count": 4709,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -251,7 +251,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11308,
+      "count": 11309,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -301,7 +301,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3910,
+      "count": 3911,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -321,7 +321,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2576,
+      "count": 2577,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
