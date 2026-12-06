@@ -1,77 +1,533 @@
 {
-  "updatedAt": "2026-12-06T18:59:29.632Z",
+  "updatedAt": "2026-12-06T19:10:43.092Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
+      "source": "github",
       "tag": "v2.3.9.0",
       "name": "refs/tags/v2.3.9.0",
       "publishedAt": "2026-03-21",
       "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/releases/tag/v2.3.9.0",
       "prerelease": false,
-      "changelog": "**Full Changelog**: https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/compare/v2.3.8.0...v2.3.9.0"
+      "changelog": "**Full Changelog**: https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/compare/v2.3.8.0...v2.3.9.0",
+      "history": [
+        {
+          "tag": "v2.3.9.0",
+          "name": "refs/tags/v2.3.9.0",
+          "publishedAt": "2026-03-21",
+          "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/releases/tag/v2.3.9.0",
+          "prerelease": false,
+          "changelog": "**Full Changelog**: https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/compare/v2.3.8.0...v2.3.9.0",
+          "source": "github"
+        },
+        {
+          "tag": "pre-release-v2.3.8.3",
+          "name": "pre-release-v2.3.8.3",
+          "publishedAt": "2026-03-21",
+          "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/releases/tag/pre-release-v2.3.8.3",
+          "prerelease": true,
+          "changelog": "``` json\n{\n  \"commit\": \"7ab93c4\",\n  \"build\": 3,\n  \"releaseTime\": \"2026-03-21T08:09:08\",\n  \"currentPreviewVersion\": \"2.3.8.3\",\n  \"previousStableVersion\": \"2.3.8.0\",\n  \"hashes\": {\n    \"updatePackage-x64.zip\": \"cab48158c27f8c479c89843a53566f51\",\n    \"updatePackage-arm64.zip\": \"2ac95113ccca28dabe1915cc760c200f\"\n  }\n}\n```\n\n**Full Changelog**: https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/compare/pre-release-v2.3.8.2...pre-release-v2.3.8.3",
+          "source": "github"
+        },
+        {
+          "tag": "pre-release-v2.3.8.2",
+          "name": "pre-release-v2.3.8.2",
+          "publishedAt": "2025-09-15",
+          "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/releases/tag/pre-release-v2.3.8.2",
+          "prerelease": true,
+          "changelog": "``` json\n{\n  \"commit\": \"1bad9f1\",\n  \"build\": 2,\n  \"releaseTime\": \"2025-09-15T13:18:07\",\n  \"currentPreviewVersion\": \"2.3.8.2\",\n  \"previousStableVersion\": \"2.3.8.0\",\n  \"enableLoadExtensions\": true,\n  \"hashes\": {\n    \"updatePackage-x64.zip\": \"fcda07ef2818487e415357f79654fbbd\",\n    \"updatePackage-arm64.zip\": \"4b4c8e197206db7163538fc391ee9cf5\"\n  }\n}\n```\n\n**Full Changelog**: https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/compare/pre-release-v2.3.8.1...pre-release-v2.3.8.2",
+          "source": "github"
+        },
+        {
+          "tag": "pre-release-v2.3.8.1",
+          "name": "pre-release-v2.3.8.1",
+          "publishedAt": "2025-08-31",
+          "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/releases/tag/pre-release-v2.3.8.1",
+          "prerelease": true,
+          "changelog": "``` json\n{\n  \"commit\": \"414ffd8\",\n  \"build\": 1,\n  \"releaseTime\": \"2025-08-31T04:42:40\",\n  \"currentPreviewVersion\": \"2.3.8.1\",\n  \"previousStableVersion\": \"2.3.8.0\",\n  \"enableLoadExtensions\": true,\n  \"hashes\": {\n    \"updatePackage-x64.zip\": \"44f5e698047952aaa54261454ea484c6\",\n    \"updatePackage-arm64.zip\": \"f8b39eb7a461f2ac9aca2ac38c374591\"\n  }\n}\n```\n\n**Full Changelog**: https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/compare/pre-release-v2.3.8.0...pre-release-v2.3.8.1",
+          "source": "github"
+        },
+        {
+          "tag": "pre-release-v2.3.8.0",
+          "name": "pre-release-v2.3.8.0",
+          "publishedAt": "2025-08-29",
+          "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/releases/tag/pre-release-v2.3.8.0",
+          "prerelease": true,
+          "changelog": "``` json\n{\n  \"commit\": \"5fc09d9\",\n  \"build\": 0,\n  \"releaseTime\": \"2025-08-29T08:36:54\",\n  \"currentPreviewVersion\": \"2.3.8.0\",\n  \"previousStableVersion\": \"2.3.8.0\",\n  \"hashes\": {\n    \"updatePackage-x64.zip\": \"be12bcbf8d402a3283595f2fa01c6f61\",\n    \"updatePackage-arm64.zip\": \"1cb3a1b2900a1958d60cea7e813984d9\"\n  }\n}\n```\n\n**Full Changelog**: https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/compare/v2.3.8.0...pre-release-v2.3.8.0",
+          "source": "github"
+        },
+        {
+          "tag": "v2.3.8.0",
+          "name": "v2.3.8.0",
+          "publishedAt": "2025-08-26",
+          "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/releases/tag/v2.3.8.0",
+          "prerelease": false,
+          "changelog": "## 八月更新\n\n### 功能更新\n+ 现在任务管理页面（启动、下载）支持重试、删除已结束的任务\n+ 现在启动任务页面能快捷转到启动任务对应的实例管理页面\n+ 现在启动任务页面的任务支持创建本次任务对应的命令行启动脚本\n+ 现在下载任务页面的任务支持快捷打开实例/文件所在文件夹\n+ 现在所有的下载相关操作都支持重试、并在设置中提供最大重试次数设置\n+ 现在支持导入 CurseForge\\Modrinth 格式的整合包 #194\n+ 现在支持更多种类的资源下载、包括整合包、材质包、光影\n+ 现在整合包下载页面支持直接安装该整合包到当前 Minecraft 数据文件夹\n+ 现在各个种类的资源下载时提供下载到对应常用目录的选项\n+ 现在使用中文模组资源时会弹出对应模组资源的中文建议选项 #172\n+ 现在日志系统会记录所有不成功的 HTTP 请求\n+ 现在设置中提供更多下载行为设置、包括下载分片数量与最大重试次数\n+ 现在支持启动实例后自动最小化启动器主窗口等窗口行为\n\n### 错误修复\n+ 修复了模组列表页面卡顿的问题\n+ 修复了部分 UI 异常不能被捕获的问题\n+ 修复了有时窗口无法被调到最前台的问题\n+ 修复模组搜索页面无法加载图标引起的崩溃问题\n+ 修复了修改下载设置时不生效的问题\n+ 修复了部分删除按钮边框颜色不正确的问题\n+ 修复了部分 Minecraft 进程在命令行模式下输出乱码的问题\n+ 修复了任务栏中固定的实例无法取消固定的问题\n+ 修复了多个可恢复异常抛出时的 UI 显示问题\n+ 修复了修改语言后导航回退报错的问题\n+ 移除了对一些快捷引用的 Java 的支持\n\n### 外观修改\n+ 重绘了任务页面的大部分 UI\n+ 现在启动实例任务的复制启动参数按钮被移除\n+ 现在实例安装任务的各项任务名称都添加了本地化资源\n+ 现在实例安装任务的各项任务被跳过时对应的项会从 UI 上被移除\n+ 现在资源下载任务会显示文件的具体下载进度\n+ 调整了下载任务创建时的通知提示样式\n+ 调整了关于 “版本独立” 的本地化翻译\n+ 现在\"快速启动\"下的任务栏最近项目数量设置移动到了启动器设置页面下的\"系统集成\"中\n+ 现在\"缓存设置\"移动到了启动器设置页面下的\"启动器存储\"中\n+ 现在\"外观设置\"下的主页按钮行为设置移动到了启动器设置页面下的\"启动器行为\"中\n+ 添加了对 MCIM 的致谢\n\n### 技术更新\n+ 添加了启动器日志记录系统\n\n## What's Changed\n* Refactor/add logger by @natsurainko in https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/pull/355\n* Refactor/task views by @natsurainko in https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/pull/357\n* Feature/install modpack by @natsurainko in https://github.com/Xcube-Studio/Natsurainko.FluentLauncher/pull/359\n\n**Full Changel",
+          "source": "github"
+        }
+      ]
     },
     "gilealauncher": {
       "repo": "TensaCraft/GileaLauncher",
+      "source": "github",
       "tag": "v0.1.5",
       "name": "GileaLauncher 0.1.5",
       "publishedAt": "2026-11-20",
       "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.5",
       "prerelease": false,
-      "changelog": "# v0.1.5\n\nChanges since `v0.1.4`.\n\n## New Features\n\n- **Net:** A host the system's DNS cannot find is looked up through Cloudflare and Google over HTTPS\n\n## Fixes\n\n- **Net:** A download waits up to a minute for a dropped network before the files left fail\n- **Install:** An install the network cut off tells the player plainly that a retry goes on"
+      "changelog": "# v0.1.5\n\nChanges since `v0.1.4`.\n\n## New Features\n\n- **Net:** A host the system's DNS cannot find is looked up through Cloudflare and Google over HTTPS\n\n## Fixes\n\n- **Net:** A download waits up to a minute for a dropped network before the files left fail\n- **Install:** An install the network cut off tells the player plainly that a retry goes on",
+      "history": [
+        {
+          "tag": "v0.1.5",
+          "name": "GileaLauncher 0.1.5",
+          "publishedAt": "2026-11-20",
+          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.5",
+          "prerelease": false,
+          "changelog": "# v0.1.5\n\nChanges since `v0.1.4`.\n\n## New Features\n\n- **Net:** A host the system's DNS cannot find is looked up through Cloudflare and Google over HTTPS\n\n## Fixes\n\n- **Net:** A download waits up to a minute for a dropped network before the files left fail\n- **Install:** An install the network cut off tells the player plainly that a retry goes on",
+          "source": "github"
+        },
+        {
+          "tag": "v0.1.4",
+          "name": "GileaLauncher 0.1.4",
+          "publishedAt": "2026-11-10",
+          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.4",
+          "prerelease": false,
+          "changelog": "# v0.1.4\n\nChanges since `v0.1.3`.\n\n## New Features\n\n- **Content:** A module's game lists and switches its own mods and shader pack in the launcher\n- **Horizon:** Horizon builds get content mods and switchable packs from a source named just Horizon",
+          "source": "github"
+        },
+        {
+          "tag": "v0.1.3",
+          "name": "GileaLauncher 0.1.3",
+          "publishedAt": "2026-11-07",
+          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.3",
+          "prerelease": false,
+          "changelog": "# v0.1.3\n\nChanges since `v0.1.2`.\n\n## New Features\n\n- **Horizon:** A nightly is checked by its own build's signature, and Windows on ARM gets its build\n- **Content:** A module's game lists and takes its own shader packs\n- **Content:** An engine build shows the tabs a source made for it serves, never a loader offer\n- **Horizon:** Horizon builds get shader packs and resource packs from Horizon's registry",
+          "source": "github"
+        },
+        {
+          "tag": "v0.1.2",
+          "name": "GileaLauncher 0.1.2",
+          "publishedAt": "2026-11-03",
+          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.2",
+          "prerelease": false,
+          "changelog": "# v0.1.2\n\nChanges since `v0.1.1`.\n\n## Fixes\n\n- **Horizon:** The nightly's checksums are fetched anew at each daily look, so a newer build gets installed",
+          "source": "github"
+        },
+        {
+          "tag": "v0.1.1",
+          "name": "GileaLauncher 0.1.1",
+          "publishedAt": "2026-11-03",
+          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.1",
+          "prerelease": false,
+          "changelog": "# v0.1.1\n\nChanges since `v0.1.0`.\n\n## New Features\n\n- **Horizon:** The preparer is asked which options it takes, and a build of another Minecraft is refused\n\n## Fixes\n\n- **Launch:** A module's game goes to the build's own server too, unless Play asks elsewhere",
+          "source": "github"
+        },
+        {
+          "tag": "v0.1.0",
+          "name": "GileaLauncher 0.1.0",
+          "publishedAt": "2026-11-02",
+          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.0",
+          "prerelease": false,
+          "changelog": "# v0.1.0\n\nChanges since `v0.0.19`.\n\n## New Features\n\n- **Theme:** Every colour is a token of tokens.css and follows the accent, with a guard in xtask\n- **Settings:** Backups go under Files, reports under Launcher, Tensa under Interface, About links the code\n- **Builds:** Set_loader puts a mod loader on a build or takes it back to vanilla, never under a running game\n- **Builds:** Vanilla builds offer a mod loader in their mods and shaders, and settings change it with a warning\n- **Builds:** A module may keep the loader of the builds it sets, and a server's build hides Change\n- **Accounts:** Profile cards with the whole figure, and Ely.by accounts launched through authlib-injector\n- **Skins:** An account on another auth server wears that server's skin, never a stranger's\n- **Accounts:** A module may add a kind of account its site signs in, played as an offline player\n- **Builds:** Vanilla builds take a mod loader, and a build changes its loader in settings\n- **Drops:** Files dropped on the window go where they land: mods, resource packs, shaders, skins, the build picture\n- **Launch:** A build may name a game a module brings, which installs it and gives the command that starts it\n- **Builds:** A module may offer another kind of build in the wizard, whose builds show only what their game takes\n- **Horizon:** Horizon 26.3 as an experimental build, installed signed, prepared and star",
+          "source": "github"
+        }
+      ]
     },
     "grubielauncher": {
       "repo": "MOJI6416/grubielauncher",
+      "source": "github",
       "tag": "2.3.3",
       "name": "2.3.3",
       "publishedAt": "2026-12-06",
       "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.3",
       "prerelease": false,
-      "changelog": "## Grubie Launcher 2.3.3\n\nA new look for the whole launcher, plus sign-in through authlib-injector servers, moving progress between accounts and better themes.\n\n### Highlights\n- Improved the whole interface: new icons, glass menus and dialogs, shorter texts, and Settings in 7 sections with icons instead of 13.\n- Added Catalog to the sidebar. The sidebar changes width when you drag its edge and folds to icons when you drag it far left, and search now sits in the middle of the top bar.\n- Improved the instance screen and New instance: a compact header and all tabs in one row, and New instance has a tab for each source, a version grid and a summary.\n- Added sign-in through authlib-injector servers such as Blessing Skin sites: enter the address or drag its button in, and pick a player if the account has several.\n- Added Move progress in Profile → Achievements: achievements and play time come over from your other account in this launcher.\n- Added a quick drive choice for the data folder: the launcher lists other drives with their free space and suggests one with room for instances, Java and worlds.\n- Improved themes: a Tooltips colour in the editor, an “As in theme” accent, and a readability check that also covers the picture and marks cards that are hard to read.\n- Improved the Content tab: updates are green with the old and new version, mods have a right-click menu, All in the cata"
+      "changelog": "## Grubie Launcher 2.3.3\n\nA new look for the whole launcher, plus sign-in through authlib-injector servers, moving progress between accounts and better themes.\n\n### Highlights\n- Improved the whole interface: new icons, glass menus and dialogs, shorter texts, and Settings in 7 sections with icons instead of 13.\n- Added Catalog to the sidebar. The sidebar changes width when you drag its edge and folds to icons when you drag it far left, and search now sits in the middle of the top bar.\n- Improved the instance screen and New instance: a compact header and all tabs in one row, and New instance has a tab for each source, a version grid and a summary.\n- Added sign-in through authlib-injector servers such as Blessing Skin sites: enter the address or drag its button in, and pick a player if the account has several.\n- Added Move progress in Profile → Achievements: achievements and play time come over from your other account in this launcher.\n- Added a quick drive choice for the data folder: the launcher lists other drives with their free space and suggests one with room for instances, Java and worlds.\n- Improved themes: a Tooltips colour in the editor, an “As in theme” accent, and a readability check that also covers the picture and marks cards that are hard to read.\n- Improved the Content tab: updates are green with the old and new version, mods have a right-click menu, All in the cata",
+      "history": [
+        {
+          "tag": "2.3.3",
+          "name": "2.3.3",
+          "publishedAt": "2026-12-06",
+          "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.3",
+          "prerelease": false,
+          "changelog": "## Grubie Launcher 2.3.3\n\nA new look for the whole launcher, plus sign-in through authlib-injector servers, moving progress between accounts and better themes.\n\n### Highlights\n- Improved the whole interface: new icons, glass menus and dialogs, shorter texts, and Settings in 7 sections with icons instead of 13.\n- Added Catalog to the sidebar. The sidebar changes width when you drag its edge and folds to icons when you drag it far left, and search now sits in the middle of the top bar.\n- Improved the instance screen and New instance: a compact header and all tabs in one row, and New instance has a tab for each source, a version grid and a summary.\n- Added sign-in through authlib-injector servers such as Blessing Skin sites: enter the address or drag its button in, and pick a player if the account has several.\n- Added Move progress in Profile → Achievements: achievements and play time come over from your other account in this launcher.\n- Added a quick drive choice for the data folder: the launcher lists other drives with their free space and suggests one with room for instances, Java and worlds.\n- Improved themes: a Tooltips colour in the editor, an “As in theme” accent, and a readability check that also covers the picture and marks cards that are hard to read.\n- Improved the Content tab: updates are green with the old and new version, mods have a right-click menu, All in the cata",
+          "source": "github"
+        },
+        {
+          "tag": "2.3.2",
+          "name": "2.3.2",
+          "publishedAt": "2026-11-21",
+          "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.2",
+          "prerelease": false,
+          "changelog": "## Grubie Launcher 2.3.2\n\nMod translation that keeps you posted and a tidier instance settings screen.\n\n### Highlights\n- Improved mod translation: progress now shows in the Now block, and the translation panel keeps its status at the top without flickering.\n- Added a button next to the companion mod that opens its page on the website.\n\n### Fixed\n- Large modpack texts such as the ATM9 quest book no longer get stuck in the AI translation queue.\n- Instance settings scroll when there are unsaved changes, and “Use launcher value” for memory sits next to the title.",
+          "source": "github"
+        },
+        {
+          "tag": "2.3.1",
+          "name": "2.3.1",
+          "publishedAt": "2026-11-21",
+          "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.1",
+          "prerelease": false,
+          "changelog": "## Grubie Launcher 2.3.1\n\nFixes for mod translation and for starting the game where GitHub is blocked.\n\n### Fixed\n- With mod translation turned on, mods and maps show text instead of raw keys, and the instance loads faster.\n- Ely.by, Discord and LittleSkin accounts start the game even when GitHub is unreachable.",
+          "source": "github"
+        },
+        {
+          "tag": "2.3.0",
+          "name": "2.3.0",
+          "publishedAt": "2026-11-21",
+          "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.0",
+          "prerelease": false,
+          "changelog": "## Grubie Launcher 2.3.0\n\nThe biggest update yet: direct play with friends, a companion mod in the game, mod translation and much more.\n\n### Highlights\n- Added direct connections in Play together with the Grubie server as a backup, and opening your own server to friends with host controls right in the launcher.\n- Added Microsoft friends in People, joining friends on their servers, a screenshot feed and toasts over the game.\n- Added the Grubie Companion mod: invites, messages, voice chat and a friends panel right in the game. New instances get it automatically.\n- Added translation of mods and modpacks into Russian and Ukrainian, including guide books, quests and data packs.\n- Added Culprit search: it splits your mods in half until it finds the one that breaks the game.\n- Added update channels, mod relations, the modpack a mod came from and a mod catalog you can browse outside an instance.\n- Added moving instances over from nine other launchers, including Prism, CurseForge and Modrinth App, and export with the folders and worlds you choose or as a Modrinth .mrpack.\n- Added game settings shared between instances: keys, video and sound settings follow you to every instance.\n- Added optional files and a look at the contents before installing a modpack, plus modpack updates from an archive or a link.\n- Added a catalog of maps and data packs in the Worlds tab, advancement progress, a ",
+          "source": "github"
+        },
+        {
+          "tag": "2.2.6",
+          "name": "2.2.6",
+          "publishedAt": "2026-11-12",
+          "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.2.6",
+          "prerelease": false,
+          "changelog": "## Grubie Launcher 2.2.6\n\nTheme pictures placed the way you want, coloured panels, resource metrics for instances and easier drag and drop in the Mod Manager.\n\n### Highlights\n- Added Placement for the theme picture: Fill, with the visible part chosen by dragging the preview, Whole, with a blurred copy along the edges, or Stretch.\n- Added Panel colours to the theme editor: the sidebar and the top bar can have their own colour, and the text on them adjusts automatically.\n- Added Resources to an instance’s Statistics tab: game memory, process RAM, loading time and stutters for every launch, what changed between launches and memory advice.\n- Added a hint on the Shaders tab of the Mod Manager when the instance has no Iris or Oculus, with a button to install it.\n- Improved drag and drop in the Mod Manager library: the list scrolls when a mod reaches its edge, and all your groups appear at the bottom as drop targets.\n- Improved theme cards: each one now shows a small copy of the launcher in the theme’s colours and picture.\n\n### Fixed\n- The window buttons on Windows now follow the theme instead of staying dark in the Light theme.\n- My server on NeoForge 26.1 now starts on Linux and macOS.\n- Publishing an instance whose icon is a web link no longer stops at the logo upload.",
+          "source": "github"
+        },
+        {
+          "tag": "2.2.5",
+          "name": "2.2.5",
+          "publishedAt": "2026-11-03",
+          "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.2.5",
+          "prerelease": false,
+          "changelog": "## Grubie Launcher 2.2.5\n\nMake the launcher your own: themes and a theme gallery, interface scale, your own layout and deleting an instance from the menu.\n\n### Highlights\n- Added themes in Settings → Themes: the built-in OLED and Light, or your own from four colours and a background picture. A readability check keeps text legible.\n- Added the theme gallery: install a player’s theme in one click or publish yours from its card’s “…” menu; a moderator checks every theme. Themes can also be shared as a file or a code.\n- Added Interface scale from 80% to 150% in Settings → Interface (also Ctrl+=, Ctrl+−, Ctrl+0 and Ctrl+mouse wheel) and a separate Log text size for game logs and the server console.\n- Added Settings → Layout: hide and reorder sidebar items, collapse the sidebar to icons with Ctrl+B, choose the Play screen blocks and instance tabs, or pick a ready-made set.\n- Added Animations, High contrast, Background grain, Cover glow, notification volume, Start screen and what the launcher does when the game starts; Who’s talking can now pick its corner and monitor.\n- Added “Delete instance” to the right-click menu of instances in the library and the sidebar and to the “…” menu on the Play screen; the Delete key works in the library too.\n- Improved memory use: JVM optimization is now off by default for new players, so the game takes about 1 GB less RAM. It can be turned on in Setti",
+          "source": "github"
+        }
+      ]
     },
     "hmcl": {
       "repo": "HMCL-dev/HMCL",
+      "source": "github",
       "tag": "v3.17.3",
       "name": "v3.17.3",
       "publishedAt": "2026-11-27",
       "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.17.3",
       "prerelease": false,
-      "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.17.3.exe | `1e5141a1bf2385a5300d0229747cbd615c6cc76b10baedb4240caac752adb5a0` |\n| HMCL-3.17.3.jar | `81bbcb6004f751c139cffbef0eb3d641f5e82b4c402b07da3eb3e806fbe58a4a` |\n| HMCL-3.17.3.sh   | `71e5043b098d2bde41a9e00e610887f7903e4ace1a90ce4c2a2565578eff4e61` |\n| HMCL-3.17.3.deb | `f8135f8cbc01c2c0689ff9532a5e865ccde8e50c659b2f5627e505bf5a11ba12` |"
+      "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.17.3.exe | `1e5141a1bf2385a5300d0229747cbd615c6cc76b10baedb4240caac752adb5a0` |\n| HMCL-3.17.3.jar | `81bbcb6004f751c139cffbef0eb3d641f5e82b4c402b07da3eb3e806fbe58a4a` |\n| HMCL-3.17.3.sh   | `71e5043b098d2bde41a9e00e610887f7903e4ace1a90ce4c2a2565578eff4e61` |\n| HMCL-3.17.3.deb | `f8135f8cbc01c2c0689ff9532a5e865ccde8e50c659b2f5627e505bf5a11ba12` |",
+      "history": [
+        {
+          "tag": "v3.18.0.369",
+          "name": "v3.18.0.369",
+          "publishedAt": "2026-11-27",
+          "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.18.0.369",
+          "prerelease": true,
+          "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.18.0.369.exe | `f139f080a8c9ced2e871ca50135b9c8835eeb8b597501edf00f76b02a96fb026` |\n| HMCL-3.18.0.369.jar | `0797f2047873faa8f2c4e462a93b4f59ada14dd46150139359b9071af6185db4` |\n| HMCL-3.18.0.369.sh   | `dd39f8d8356cd94ac8ed60effb85cd217e5e7cb806394d110d52c59580c77ed3` |\n| HMCL-3.18.0.369.deb | `381971e1140f18c03f8c84a2baeddb041a8cee8f9aa0b7dda913bee06e6df68e` |",
+          "source": "github"
+        },
+        {
+          "tag": "v3.17.3",
+          "name": "v3.17.3",
+          "publishedAt": "2026-11-27",
+          "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.17.3",
+          "prerelease": false,
+          "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.17.3.exe | `1e5141a1bf2385a5300d0229747cbd615c6cc76b10baedb4240caac752adb5a0` |\n| HMCL-3.17.3.jar | `81bbcb6004f751c139cffbef0eb3d641f5e82b4c402b07da3eb3e806fbe58a4a` |\n| HMCL-3.17.3.sh   | `71e5043b098d2bde41a9e00e610887f7903e4ace1a90ce4c2a2565578eff4e61` |\n| HMCL-3.17.3.deb | `f8135f8cbc01c2c0689ff9532a5e865ccde8e50c659b2f5627e505bf5a11ba12` |",
+          "source": "github"
+        },
+        {
+          "tag": "v3.18.0.368",
+          "name": "v3.18.0.368",
+          "publishedAt": "2026-11-26",
+          "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.18.0.368",
+          "prerelease": true,
+          "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.18.0.368.exe | `90e74a9bed2f1743b4f014bf2b26354cd29e6a1d8ee60a90b572f08a9ca124e3` |\n| HMCL-3.18.0.368.jar | `08787c34c0431e717239f43fe57d6e788b57fc9c9f302c01c49dd7f8193a40a4` |\n| HMCL-3.18.0.368.sh   | `ee91795e0770a24dfe1d4543155c52139d4650cec3e22a62d77bebacb0855289` |\n| HMCL-3.18.0.368.deb | `fadc26a9310ffc8574f60c1eab3f7db0523209b3d11f37042d3260ee081d0ba8` |",
+          "source": "github"
+        },
+        {
+          "tag": "v3.17.2",
+          "name": "v3.17.2",
+          "publishedAt": "2026-11-19",
+          "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.17.2",
+          "prerelease": false,
+          "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.17.2.exe | `43ad42f37519243b117c7430f3f4a193eacab84d4cb266090ca425a7a3c09847` |\n| HMCL-3.17.2.jar | `00f7a2d59ca06079c0afb44cbb46b49775d9ce255fa21f9a1e6ea3bde7301e29` |\n| HMCL-3.17.2.sh   | `111b438b85b6652e2707810fdc37ea222318d28823e54dd63f18b5f347a1e8ab` |\n| HMCL-3.17.2.deb | `395dbbdee65941bf54f991b1083e9f4664ecf73be750a3e4f63061cc0e6076c7` |",
+          "source": "github"
+        },
+        {
+          "tag": "v3.18.0.367",
+          "name": "v3.18.0.367",
+          "publishedAt": "2026-11-18",
+          "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.18.0.367",
+          "prerelease": true,
+          "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.18.0.367.exe | `6fd2902f135fe502827e8fdf66be22e9849a4b0eae33103d807b27caad42d496` |\n| HMCL-3.18.0.367.jar | `10f6cf30ea5dda7c50cfeef458e8348a618710c638e2d5ffa5c1f368222dd6bb` |\n| HMCL-3.18.0.367.sh   | `176a86a876af23b5dc574c208d4ac163ab17a1c9712d80f108f33480c341c46d` |\n| HMCL-3.18.0.367.deb | `b8a914574183f13505796e08cb259028b06e967a0aaf2e215046c1bed590519b` |",
+          "source": "github"
+        },
+        {
+          "tag": "v3.18.0.366",
+          "name": "v3.18.0.366",
+          "publishedAt": "2026-11-15",
+          "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.18.0.366",
+          "prerelease": true,
+          "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.18.0.366.exe | `5c263b6141285029a0d1b1ad6bdffc87f036d7863992ef88758d1a679944a274` |\n| HMCL-3.18.0.366.jar | `b8897c77415d4ca3655960635da69b93d368b478e86fcb58775e7909979456aa` |\n| HMCL-3.18.0.366.sh   | `623fff51eb8891dc0ac3a19f005e83bad76cf23676d5ec96f10367048709a126` |\n| HMCL-3.18.0.366.deb | `1a0af1aef3bdccff520f9e1d32d48db7c8e8d7ff8fb6d114577fa4763737f6b4` |",
+          "source": "github"
+        }
+      ]
     },
     "multimc": {
       "repo": "MultiMC/Launcher",
+      "source": "github",
       "tag": "0.6.14",
       "name": "0.6.14",
       "publishedAt": "2021-12-09",
       "url": "https://github.com/MultiMC/Launcher/releases/tag/0.6.14",
       "prerelease": false,
-      "changelog": "Go to multimc.org to get the binaries.\nSee changelog for changes."
+      "changelog": "Go to multimc.org to get the binaries.\nSee changelog for changes.",
+      "history": [
+        {
+          "tag": "0.6.14",
+          "name": "0.6.14",
+          "publishedAt": "2021-12-09",
+          "url": "https://github.com/MultiMC/Launcher/releases/tag/0.6.14",
+          "prerelease": false,
+          "changelog": "Go to multimc.org to get the binaries.\nSee changelog for changes.",
+          "source": "github"
+        },
+        {
+          "tag": "0.6.13",
+          "name": "Microsoft account integration",
+          "publishedAt": "2021-09-24",
+          "url": "https://github.com/MultiMC/Launcher/releases/tag/0.6.13",
+          "prerelease": false,
+          "changelog": "This release brings initial support for Microsoft accounts, along with a nice pile of modpack platform changes and improved Java runtime detection.\n\nWhat comes next:\n\n- Bug fixes for Microsoft authentication (broken offline play, overzealous token refreshing, etc.).\n- Fixes for the current issues with Forge 1.17.x and newer.\n- Complete rework of Java runtime management. The game now requires different versions of the JRE and our current approach no longer works.\n- Full debranding of the MultiMC codebase and removal of API keys.\n\n### Microsoft accounts\n\nThis is the first release with Microsoft accounts in.\n\nImplementation is loosely based on documentation available from wiki.vg with some notable changes:\n\n- More complete implementation including getting and displaying GamerTags (see XR-046).\n\n- Using the OAuth Device Flow instead of closely integrating with a browser engine.\n\n    MultiMC asks you to open a Microsoft login web page and put in a code that lets MultiMC authenticate.\n\n    This lets you authenticate on a completely separate device like your phone, leaving code we ship and the computer you may not even trust out of the picture.\n\nAs part of this, the skin fetching no longer uses a third party service and instead gets skins directly from Mojang.\n\nCapes can also be selected in MultiMC now. With how many people will now get one for migrating their accounts, it only makes ",
+          "source": "github"
+        },
+        {
+          "tag": "0.6.12",
+          "name": "Spring cleaning and modpack platforms",
+          "publishedAt": "2021-03-21",
+          "url": "https://github.com/MultiMC/Launcher/releases/tag/0.6.12",
+          "prerelease": false,
+          "changelog": "After roughly one year of maintenance and development work by various contributors, we're just calling it a good time to release.\n\nWhat got added since the last time? Quite a bit! But in general, this is more of a spring cleaning before the major changes that we need to make come in.\n\nWhat comes next after this:\n\n- Rework of the account system to add support for Microsoft accounts\n- Rework of the Mojang accounts to allow them to co-exist with Microsoft accounts\n- General fixes to dealing with account state and skins -- currently, we use a third party service to fetch skins and we only do it on application start.\n- Complete rework of Java runtime management. The game will soon require different versions of the JRE and our approach will no longer work in that environment.\n\nWe'll probably call it 0.7 once all these are in place.\n\n### Modpack platforms\n\nWe've added a whole bunch of new modpack platforms to pick from right into the new instance dialog. If you run into any unusual issues with the imported packs, report them on the bug tracker.\n\n- Added a CurseForge pack browser\n\n- GH-3095: Added an FTB pack browser\n\n    Temporarily, MultiMC ignores download failures for FTB packs (GH-3304). This is because the platform has consistency issues.\n\n- GH-469: Added a Technic/Solder pack browser\n\n- GH-405: Added a ATLauncher pack browser\n\n### Other changes\n\n- Added the option to not use Ope",
+          "source": "github"
+        },
+        {
+          "tag": "0.6.11",
+          "name": "Forge 1.13+ support",
+          "publishedAt": "2020-03-29",
+          "url": "https://github.com/MultiMC/Launcher/releases/tag/0.6.11",
+          "prerelease": false,
+          "changelog": "Yep. That is all.",
+          "source": "github"
+        },
+        {
+          "tag": "0.6.8",
+          "name": "Translations, Twitch and little things",
+          "publishedAt": "2020-02-09",
+          "url": "https://github.com/MultiMC/Launcher/releases/tag/0.6.8",
+          "prerelease": false,
+          "changelog": "* Translation workflow has been completely changed to use crowdin.\n* Half-broken twitch URL import has been removed - download the zip files and import them manually instead.\n* Also, bugfixes, and a pile of small changes!\n\nSee full changelog:\nhttps://github.com/MultiMC/MultiMC5/blob/d58481e0de15ec4f1eb60de9a42c6cc9ec330d86/changelog.md",
+          "source": "github"
+        },
+        {
+          "tag": "0.6.7",
+          "name": "UI fixes and improvements",
+          "publishedAt": "2019-08-11",
+          "url": "https://github.com/MultiMC/Launcher/releases/tag/0.6.7",
+          "prerelease": false,
+          "changelog": "- Mod list performance massively improved\n- MultiMC now uses toolbars instead of layouts with large buttons in the various options/instance pages\n\nSee full changelog:\nhttps://github.com/MultiMC/MultiMC5/blob/c291946d2a8c3e03940da4070533e124283d303c/changelog.md",
+          "source": "github"
+        }
+      ]
     },
     "paxlauncher": {
       "repo": "Kryp-s/PaxLauncher",
+      "source": "github",
       "tag": "v1.0.26",
       "name": "PaxLauncher 1.0.26 Beta ",
       "publishedAt": "2026-11-15",
       "url": "https://github.com/Kryp-s/PaxLauncher/releases/tag/v1.0.26",
       "prerelease": false,
-      "changelog": "1. Змінено розміщення кнопок в головному меню\n2. Частково змінено дизайн лаунчера"
+      "changelog": "1. Змінено розміщення кнопок в головному меню\n2. Частково змінено дизайн лаунчера",
+      "history": [
+        {
+          "tag": "v1.0.26",
+          "name": "PaxLauncher 1.0.26 Beta ",
+          "publishedAt": "2026-11-15",
+          "url": "https://github.com/Kryp-s/PaxLauncher/releases/tag/v1.0.26",
+          "prerelease": false,
+          "changelog": "1. Змінено розміщення кнопок в головному меню\n2. Частково змінено дизайн лаунчера",
+          "source": "github"
+        },
+        {
+          "tag": "v1.0.25",
+          "name": "PaxLauncher 1.0.25 Beta ",
+          "publishedAt": "2026-10-19",
+          "url": "https://github.com/Kryp-s/PaxLauncher/releases/tag/v1.0.25",
+          "prerelease": false,
+          "changelog": "",
+          "source": "github"
+        },
+        {
+          "tag": "v1.0.21",
+          "name": "PaxLauncher 1.0.21 Beta ",
+          "publishedAt": "2026-10-15",
+          "url": "https://github.com/Kryp-s/PaxLauncher/releases/tag/v1.0.21",
+          "prerelease": false,
+          "changelog": "1. Виправлено проблема із запуском старіших версій у збірках",
+          "source": "github"
+        },
+        {
+          "tag": "v1.0.20",
+          "name": "PaxLauncher 1.0.20 Beta ",
+          "publishedAt": "2026-10-14",
+          "url": "https://github.com/Kryp-s/PaxLauncher/releases/tag/v1.0.20",
+          "prerelease": false,
+          "changelog": "",
+          "source": "github"
+        },
+        {
+          "tag": "v1.0.19",
+          "name": "PaxLauncher 1.0.19 Beta ",
+          "publishedAt": "2026-10-14",
+          "url": "https://github.com/Kryp-s/PaxLauncher/releases/tag/v1.0.19",
+          "prerelease": false,
+          "changelog": "1. Додано підтримку linux\n2. Додано можливість імпорту шейдерів\n3. Прибрано деякі непотрібні підказки\n4. Виправлено деякі баги",
+          "source": "github"
+        },
+        {
+          "tag": "v1.0.18",
+          "name": "PaxLauncher 1.0.18 Beta ",
+          "publishedAt": "2026-10-14",
+          "url": "https://github.com/Kryp-s/PaxLauncher/releases/tag/v1.0.18",
+          "prerelease": false,
+          "changelog": "1. Додано підтримку CurseForge\n2. Додано можливість завантажити мапи з CurseForge\n3. Додано можливість імпортувати ресурс паки в збірку\n4. Змінено та видалено деякі кнопки.",
+          "source": "github"
+        }
+      ]
     },
     "prismlauncher": {
       "repo": "PrismLauncher/PrismLauncher",
+      "source": "github",
       "tag": "12.0.0",
       "name": "Prism Launcher 12.0.0",
       "publishedAt": "2026-12-01",
       "url": "https://github.com/PrismLauncher/PrismLauncher/releases/tag/12.0.0",
       "prerelease": false,
-      "changelog": "Hello there! This release - focusing on quality-of-life improvements - is our third major release of 2026, more than we've had in any other year!\n\nIt might not be quite so ground-breaking as 10.0.0, but we do have some long-awaited features - such as support for an instance template folder and the ability to lock updates for individual mods!\n\nYou can now get this version on our downloads page, or using the update button inside the launcher if available!\n\n---\n\n## Added\n\n- feat(launch): add pre-load command by @Trial97 in #6041\n- feat: add configurable world tools to instance toolbar by @Trial97 in #6023\n- Add Modrinth meta header `dependent_on` by @Octol1ttle in #5831\n- Add action to lock mod updates by @Trial97 in #4470\n- Add checkbox to disable profiler on next launch by @TheKodeToad in #6024\n- Add confirm dialog for updating modpack by @TheKodeToad in #6079, #6317 and #6118\n- Add conflict prompt to the Install Loader dialog by @frapank and @Trial97 in #5758\n- Add enabled mod count to mod window title. Fixes #5955 by @NandoBF in #5984\n- Add native library toggle for SDL by @henriquekirchheck in #5889\n- Add option for template folder that gets copied to newly created instances by @alcremieow in #6001\n- Add option to disable the cat by @relic4063 in #5883\n- Add option whether to count instance in total playtime by @arch1t3cht in #5765\n- Add restart button to instance window by @"
+      "changelog": "Hello there! This release - focusing on quality-of-life improvements - is our third major release of 2026, more than we've had in any other year!\n\nIt might not be quite so ground-breaking as 10.0.0, but we do have some long-awaited features - such as support for an instance template folder and the ability to lock updates for individual mods!\n\nYou can now get this version on our downloads page, or using the update button inside the launcher if available!\n\n---\n\n## Added\n\n- feat(launch): add pre-load command by @Trial97 in #6041\n- feat: add configurable world tools to instance toolbar by @Trial97 in #6023\n- Add Modrinth meta header `dependent_on` by @Octol1ttle in #5831\n- Add action to lock mod updates by @Trial97 in #4470\n- Add checkbox to disable profiler on next launch by @TheKodeToad in #6024\n- Add confirm dialog for updating modpack by @TheKodeToad in #6079, #6317 and #6118\n- Add conflict prompt to the Install Loader dialog by @frapank and @Trial97 in #5758\n- Add enabled mod count to mod window title. Fixes #5955 by @NandoBF in #5984\n- Add native library toggle for SDL by @henriquekirchheck in #5889\n- Add option for template folder that gets copied to newly created instances by @alcremieow in #6001\n- Add option to disable the cat by @relic4063 in #5883\n- Add option whether to count instance in total playtime by @arch1t3cht in #5765\n- Add restart button to instance window by @",
+      "history": [
+        {
+          "tag": "12.0.0",
+          "name": "Prism Launcher 12.0.0",
+          "publishedAt": "2026-12-01",
+          "url": "https://github.com/PrismLauncher/PrismLauncher/releases/tag/12.0.0",
+          "prerelease": false,
+          "changelog": "Hello there! This release - focusing on quality-of-life improvements - is our third major release of 2026, more than we've had in any other year!\n\nIt might not be quite so ground-breaking as 10.0.0, but we do have some long-awaited features - such as support for an instance template folder and the ability to lock updates for individual mods!\n\nYou can now get this version on our downloads page, or using the update button inside the launcher if available!\n\n---\n\n## Added\n\n- feat(launch): add pre-load command by @Trial97 in #6041\n- feat: add configurable world tools to instance toolbar by @Trial97 in #6023\n- Add Modrinth meta header `dependent_on` by @Octol1ttle in #5831\n- Add action to lock mod updates by @Trial97 in #4470\n- Add checkbox to disable profiler on next launch by @TheKodeToad in #6024\n- Add confirm dialog for updating modpack by @TheKodeToad in #6079, #6317 and #6118\n- Add conflict prompt to the Install Loader dialog by @frapank and @Trial97 in #5758\n- Add enabled mod count to mod window title. Fixes #5955 by @NandoBF in #5984\n- Add native library toggle for SDL by @henriquekirchheck in #5889\n- Add option for template folder that gets copied to newly created instances by @alcremieow in #6001\n- Add option to disable the cat by @relic4063 in #5883\n- Add option whether to count instance in total playtime by @arch1t3cht in #5765\n- Add restart button to instance window by @",
+          "source": "github"
+        },
+        {
+          "tag": "12.0.0-pre1",
+          "name": "Prism Launcher 12.0.0-pre1",
+          "publishedAt": "2026-11-14",
+          "url": "https://github.com/PrismLauncher/PrismLauncher/releases/tag/12.0.0-pre1",
+          "prerelease": true,
+          "changelog": "It hasn't been too long, has it? Well hopefully it was worth the wait (and just a little bit more!), because we're excited to give everyone the first look at 12.0!\n\nThis is going to be our biggest release since 10.0, focusing primarily on QoL improvements, bug fixes, getting rid of small annoyances, and modernizing our codebase and tooling\n\nThese changes still aren't quite ready yet, though - and that's where you come in! Download these builds, **make backups of your data**, test them out, and report any issues to us in the issue tracker or our Discord server\n\nSee you again soon :)\n\n# Changelog\n\nYou can find a full list of changes here: https://github.com/PrismLauncher/PrismLauncher/compare/11.1.1...12.0.0-pre1\n\n## Added\n\n-  Add pre-load command  by @Trial97 in #6041\n-  Add configurable world tools to instance toolbar by @Trial97 in #6023\n- Add Modrinth meta header `dependent_on` by @Octol1ttle in #5831\n- Add a lock update icon by @Trial97 in #4470\n- Add checkbox to disable profiler on next launch by @TheKodeToad in #6024\n- Add confirm dialog for updating modpack by @TheKodeToad in #6079, #6317 and #6118\n- Add conflict prompt to the Install Loader dialog by @Trial97 and @frapank in #5758\n- Add enabled mod count to mod window title. Fixes #5955 by @NandoBF in #5984\n- Add native library toggle for SDL by @henriquekirchheck in #5889\n- Add option for template folder that gets copie",
+          "source": "github"
+        },
+        {
+          "tag": "11.1.1",
+          "name": "Prism Launcher 11.1.1",
+          "publishedAt": "2026-09-28",
+          "url": "https://github.com/PrismLauncher/PrismLauncher/releases/tag/11.1.1",
+          "prerelease": false,
+          "changelog": "We're back!\n\nThis is a hotfix release for a security vulnerability that appeared in 11.1.0.  We'll disclose more information about this in the upcoming week. Special thanks to @OpenNerdz for reporting it!\n\n# Changelog\n\nYou can find a full list of changes here: https://github.com/PrismLauncher/PrismLauncher/compare/11.1.0...11.1.1\n\n## Fixed\n\n- Prevent path traversal in CurseForge modpack overrides by @Trial97 in #6183",
+          "source": "github"
+        },
+        {
+          "tag": "11.1.0",
+          "name": "Prism Launcher 11.1.0",
+          "publishedAt": "2026-09-03",
+          "url": "https://github.com/PrismLauncher/PrismLauncher/releases/tag/11.1.0",
+          "prerelease": false,
+          "changelog": "Greetings! This release includes a fairly small update - the main change being some extra safety with a warning for embedded mods when manually importing Modrinth or CurseForge modpacks.\n\nSome issues with excessive disk activity should also be fixed now - you might find this especially reduces freezing when closing the launcher settings or launching an instance.\n\n## Added\n\n- Add warning for untrusted mods in imported modpacks by @TheKodeToad in #5886\n\n## Fixed\n\n- Added missing tab stops and/or fixed their order by @D00NIK in #5662\n- Avoid excessive config writes (less freezing especially on HDD!) by @TheKodeToad and @Octol1ttle in #5858, #5945 and #5913\n- Cache resource hard link count by @TheKodeToad in #5860\n- Fix existing instance shortcuts not being detected by @Octol1ttle in #5818\n- Fix hard to read menu bar colors on MacOS by @frigtear in #4997\n- Fix instance shortcuts breaking when the instance is renamed by @Vishrut2403 and @TheKodeToad in #5816, #5930 and #5887\n- Prevent renaming instance folder while instance is running by @Vishrut2403 in #5822\n- fix: crash when trying to install a disabled modloader by @Trial97 in #5779",
+          "source": "github"
+        },
+        {
+          "tag": "11.1.0-pre1",
+          "name": "Prism Launcher 11.1.0-pre1",
+          "publishedAt": "2026-08-18",
+          "url": "https://github.com/PrismLauncher/PrismLauncher/releases/tag/11.1.0-pre1",
+          "prerelease": true,
+          "changelog": "Greetings! This pre-release includes a fairly small update - the main change being some extra safety with a warning for embedded mods when manually importing Modrinth or CurseForge modpacks. \n\nSome issues with excessive disk activity should also be fixed now - you might find this especially reduces freezing when closing the launcher settings or launching an instance.\n\nWe will be getting people to test this in our Discord server - and if everything goes to plan, this version shall be released as Prism Launcher 11.1.0!\n\n## Added\n\n- Add warning for untrusted mods in imported modpacks by @TheKodeToad in #5886\n\n## Fixed\n\n- Added missing tab stops and/or fixed their order by @D00NIK in #5662\n- Avoid excessive config writes (less freezing especially on HDD!) by @Octol1ttle and @TheKodeToad in #5858, #5945 and #5913\n- Cache resource hard link count by @TheKodeToad in #5860\n- Fix existing instance shortcuts not being detected by @Octol1ttle in #5818\n- Fix hard to read menu bar colors on MacOS by @frigtear in #4997\n- Fix instance shortcuts breaking when the instance is renamed by @Vishrut2403 in #5816\n- Prevent renaming instance folder while instance is running by @Vishrut2403 in #5822\n- fix: crash when trying to install a disabled modloader by @Trial97 in #5779",
+          "source": "github"
+        },
+        {
+          "tag": "11.0.3",
+          "name": "Prism Launcher 11.0.3",
+          "publishedAt": "2026-07-11",
+          "url": "https://github.com/PrismLauncher/PrismLauncher/releases/tag/11.0.3",
+          "prerelease": false,
+          "changelog": "Hi again!\nIn this new release we fixed a few bugs, we made offline mode more easy to use when authentication servers are down and we fixed CurseForge support after July 16th.\n\nGrab the latest download here, and read on to see the full list of changes.\n\n# Added\n\n- Add modrinth headers for download source (standalone, modpack, dependency) by @Trial97 in #5506\n- Log components in instance logs by @Octol1ttle in #5560\n\n## Changed\n\n- Include Flame API key in CDN downloads by @Octol1ttle in #5671\n- When auth is down, launch into offline mode by @TayouVR in #5647\n\n## Fixed\n\n- AccountList: Skip refresh when !shouldRefresh by @catfromplan9 in #5614\n- Do not open account select dialog if there are no accounts by @Octol1ttle in #5535\n- Don't delete base directories when evicting metacache by @Octol1ttle in #5513\n- Don't remove old Microslop accounts until they're successfully reauthenticated by @Octol1ttle in #5620\n- Fix Cmd+Q on macOS closing active window instead of quitting by @dannydjdk in #5427\n- Fix Copy/Upload buttons not working in ScreenshotsPage by @Octol1ttle in #5387\n- Fix infinite loop in SkinManageDialog by @Octol1ttle in #5388\n- Fix memory leak and crash with data packs modal by @TheKodeToad in #5551\n- Fix offline accounts not being refreshed during launch by @Octol1ttle in #5542\n- Fix wrong Xbox failure string by @Octol1ttle in #5492\n- Fix: Remove trademark and special cha",
+          "source": "github"
+        }
+      ]
     },
     "xmcl": {
       "repo": "Voxelum/x-minecraft-launcher",
+      "source": "github",
       "tag": "v0.75.0",
       "name": "v0.75.0",
       "publishedAt": "2026-12-05",
       "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.75.0",
       "prerelease": false,
-      "changelog": "## 0.75.0\n### 🚀 Features\n\n- **ui**: show global JVM and prepend command in Java settings with per-version override dialog (3ee9ac0edc5067e9d997a57967559039615c0000)\n- restore global prependCommand and vmOptions with cascading overrides (76839699b05c9bc79eb7eda8f1e71b81852ecdc7)\n- **agent-control**: expose mods_diagnose MCP tool using shared @xmcl/instance logic (aa2e3fb6b167eb9bd8f3141b6d65aaf320797206)\n- add an embedded MCP server for XMCL (#1883) (088743c9433c42197f8f1a70436fff5f54e4fb74)\n### 🐛 Bug Fixes & Patches\n\n- **agent-control**: wait for watched mod state to settle before mods_diagnose (f95b991d1f95748b247481ac901a23181a745363)\n- **backup**: canonicalize symlinked system ancestors for restore and screenshot safety (a4f4005b418919896dd1ad32333afe3b21bfe474)\n- preserve installed mod removals in pending updates (16ea8d16531c99ac3c11792bd7e6e50dbcd1ab80)\n- **backup**: open staged restore files writable for Windows fsync (#1880) (3dfd9841ef8f45088a93aac65a25cc18774e8483)\n- migrate legacy JVM options to the selected Java profile (603f346e6fe03996b68b3e1df2b76d53fa2dcdac)\n- refresh HTTP proxy routes and discover Mojang runtimes (255ec7389cb8504ff0fa23aa2faf86a64f20742f)\n### 🏗️ Refactors\n\n- share remote mod dependency collection and deduplication via @xmcl/instance (4cb07f5f7b135a52e629ee6e912143f569d38243)\n- move shared loader version and mod compatibility utilities to @xm"
+      "changelog": "## 0.75.0\n### 🚀 Features\n\n- **ui**: show global JVM and prepend command in Java settings with per-version override dialog (3ee9ac0edc5067e9d997a57967559039615c0000)\n- restore global prependCommand and vmOptions with cascading overrides (76839699b05c9bc79eb7eda8f1e71b81852ecdc7)\n- **agent-control**: expose mods_diagnose MCP tool using shared @xmcl/instance logic (aa2e3fb6b167eb9bd8f3141b6d65aaf320797206)\n- add an embedded MCP server for XMCL (#1883) (088743c9433c42197f8f1a70436fff5f54e4fb74)\n### 🐛 Bug Fixes & Patches\n\n- **agent-control**: wait for watched mod state to settle before mods_diagnose (f95b991d1f95748b247481ac901a23181a745363)\n- **backup**: canonicalize symlinked system ancestors for restore and screenshot safety (a4f4005b418919896dd1ad32333afe3b21bfe474)\n- preserve installed mod removals in pending updates (16ea8d16531c99ac3c11792bd7e6e50dbcd1ab80)\n- **backup**: open staged restore files writable for Windows fsync (#1880) (3dfd9841ef8f45088a93aac65a25cc18774e8483)\n- migrate legacy JVM options to the selected Java profile (603f346e6fe03996b68b3e1df2b76d53fa2dcdac)\n- refresh HTTP proxy routes and discover Mojang runtimes (255ec7389cb8504ff0fa23aa2faf86a64f20742f)\n### 🏗️ Refactors\n\n- share remote mod dependency collection and deduplication via @xmcl/instance (4cb07f5f7b135a52e629ee6e912143f569d38243)\n- move shared loader version and mod compatibility utilities to @xm",
+      "history": [
+        {
+          "tag": "v0.75.0",
+          "name": "v0.75.0",
+          "publishedAt": "2026-12-05",
+          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.75.0",
+          "prerelease": false,
+          "changelog": "## 0.75.0\n### 🚀 Features\n\n- **ui**: show global JVM and prepend command in Java settings with per-version override dialog (3ee9ac0edc5067e9d997a57967559039615c0000)\n- restore global prependCommand and vmOptions with cascading overrides (76839699b05c9bc79eb7eda8f1e71b81852ecdc7)\n- **agent-control**: expose mods_diagnose MCP tool using shared @xmcl/instance logic (aa2e3fb6b167eb9bd8f3141b6d65aaf320797206)\n- add an embedded MCP server for XMCL (#1883) (088743c9433c42197f8f1a70436fff5f54e4fb74)\n### 🐛 Bug Fixes & Patches\n\n- **agent-control**: wait for watched mod state to settle before mods_diagnose (f95b991d1f95748b247481ac901a23181a745363)\n- **backup**: canonicalize symlinked system ancestors for restore and screenshot safety (a4f4005b418919896dd1ad32333afe3b21bfe474)\n- preserve installed mod removals in pending updates (16ea8d16531c99ac3c11792bd7e6e50dbcd1ab80)\n- **backup**: open staged restore files writable for Windows fsync (#1880) (3dfd9841ef8f45088a93aac65a25cc18774e8483)\n- migrate legacy JVM options to the selected Java profile (603f346e6fe03996b68b3e1df2b76d53fa2dcdac)\n- refresh HTTP proxy routes and discover Mojang runtimes (255ec7389cb8504ff0fa23aa2faf86a64f20742f)\n### 🏗️ Refactors\n\n- share remote mod dependency collection and deduplication via @xmcl/instance (4cb07f5f7b135a52e629ee6e912143f569d38243)\n- move shared loader version and mod compatibility utilities to @xm",
+          "source": "github"
+        },
+        {
+          "tag": "v0.74.0",
+          "name": "v0.74.0",
+          "publishedAt": "2026-11-28",
+          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.74.0",
+          "prerelease": false,
+          "changelog": "## 0.74.0\n### 🚀 Features\n\n- add per-mod update and version shortcuts (#1874) (2df0edd58f5aa018a0be90593dbf1cbb8405e582)\n- add AI translation for shader pack language files (#1871) (808d8141c70e18226e7eb503e2179c864f79c718)\n- add automatic build repair (#1873) (259cb566cec5c84ac401954ec7967281de28ee7b)\n- folder customization auto group (#1850) (829c3f26c8ef635908921088812e1ef95ca76f86)\n- add java profiles and java installer (archive) (#1859) (52ac42bf6b89350e46c1a93956f695e0c2e40fc1)\n### 🐛 Bug Fixes & Patches\n\n- **backup**: handle Windows drive roots and archive flushing (d29c6998bef5233efb60b5343ef33745b75bdb30)\n- **ui**: remember split pane sizes (#1863) (ebe22a0a77fe4337da7e0d0fad4d8dc7f0ba2d0e)\n- fix dedicated gpu detection on linux (#1864) (2ae3fa503fff15ad8d5f36f83c3a5eb9361dc1dd)\n- **unzip**: prepare a corrected npm package (#1867) (a9a175a35d04e7a41fd19c594040805230066be2)\n- fall back to original CurseForge search card images (#1868) (d019d1bf1a5997f6937b206336fd01a57077c7ff)\n- fix video player configuration error 153 on youtube embedds (#1865) (2dfe67b289772bb9214b49d019cc43a5f9a035f0)\n- respect system settings for date display (#1858) (14b1ac11e52377ee0ab34f5485d1e2758495b34f)\n- **i18n**: improve Polish translations and fix font character issues (#1855) (07af86bb0760016d087142e35fcce7ea5e679ea4)\n- **instance**: display playtime in hours and minutes (#1854) (5f7b3d0b6",
+          "source": "github"
+        },
+        {
+          "tag": "v0.73.1",
+          "name": "v0.73.1",
+          "publishedAt": "2026-11-03",
+          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.73.1",
+          "prerelease": false,
+          "changelog": "## 0.73.1\n### 🐛 Bug Fixes & Patches\n\n- preserve instance synchronization after visiting settings (#1835) (34867d137b7dec03be34a773327af25b110d6c2c)\n- preserve normal window bounds across restart (#1830) (#1833) (e542d93ef0b2f05a13563c211ca9d2778ebe9672)\n- **ftb**: harden manifest conversion and install error handling (#1832) (1c343bb14f7d4cf87cbf013a2a13446dc03bc930)\n- make AppImage update ownership explicit (#1831) (e6bba84eb58fd7d56f9f7d9750aeb24288cb2c77)\n- make agent URL and API key settings reliable (c51bea03ec114015c0b7f86983e5dc7b5aef7e24)\n\n## Downloads\n\n- Windows (x64): zip\n- Linux (x64): AppImage deb tar.xz rpm\n- Linux (arm64): AppImage deb tar.xz rpm\n- Mac (x64): dmg\n- Mac (arm64): dmg\n\n### DeskGap Windows x64 — UNSIGNED PREVIEW\n\nDownload the DeskGap EXE for **manual installation only**.\nThis preview is not Authenticode-signed. Production DeskGap signing and automatic updates are not enabled; the launcher intentionally rejects unsigned EXEs as automatic updates.\nElectron/APPX signing and publishing are unchanged. This preview is not evidence of a completed signed DeskGap update workflow.",
+          "source": "github"
+        },
+        {
+          "tag": "v0.73.0",
+          "name": "v0.73.0",
+          "publishedAt": "2026-10-31",
+          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.73.0",
+          "prerelease": false,
+          "changelog": "## 0.73.0\n### 🚀 Features\n\n- add backup & restore system with background auto-backup (#1815) (8d931e235bf7786abc5286683645a26cc02c777f)\n- add screenshot manager with safe editing and file operations (625ec3c18cce9152294a6c196013f5c51bb0d2fd)\n- redesign mod market and preserve search state correctness (967f147a9189c0600d1dc0b49a94b5e0a1c0fbfd)\n- add validated packwiz export and modpack builder improvements (c7ac605dfe2e28a1e050a5200096b880a035f66b)\n- add quick account switcher menu on sidebar avatar right click (#1808) (6d6998c0080899c68d7828b1e14bfef47f84bdc9)\n### 🐛 Bug Fixes & Patches\n\n- **ui**: polish screenshot dialogs and complete Chinese translations (#1824) (e54a4fdeb5a3613f9849a2bf777f25e07c56fb3d)\n- integrate launcher feedback fixes and telemetry safeguards (1044d1b36eb3decbcec9aac76868166f272c8300)\n- **core**: use published public imports for installer consumers (3bb21033024e132254df2d24ac290a83fdb44d9d)\n- **java**: install the Java required by the requested runtime (ecc1369131e216c9f7b5fc834d9ed2390c1310e9)\n- avoid deep-watching agent chat transcript (#1812) (b4fa79b70ac03a083bf434b32153e2fbec225bdf)\n- **deskgap**: shim idle callbacks and expose platform update capability (b64e90f69bda9c4c049af27c63c488489784c72c)\n- clear stale login errors when switching authority (029f9ba466c181aebe5884439e4c65b481b175e3)\n- hide Java detect consoles and accept Microsoft OAuth loopb",
+          "source": "github"
+        },
+        {
+          "tag": "v0.72.0",
+          "name": "v0.72.0",
+          "publishedAt": "2026-10-17",
+          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.72.0",
+          "prerelease": false,
+          "changelog": "## 0.72.0\n### 🚀 Features\n\n- **big-picture**: add Big Picture mode, gamepad navigation, folder management, and controller support (#1790) (b7d6ddb2225aabb34debfa4eaf5321413f479ed5)\n### 🐛 Bug Fixes & Patches\n\n- **mods**: preserve selection icons and localize group collapse (478504b70fcdeeb0ba2c7fe2a89afc67a7e9a87e)\n- **installer**: restore vanilla and Forge server profiles (651ad006a8221784c9f212872f79449377fd9255)\n- **big-picture**: prevent unwanted auto-launch on PC and restrict startup to gamepads and consoles (#1793) (efd022e9759bc4c740e617353ede17dab780e45e)\n- **java**: discover host JDKs when running inside Flatpak (#1795) (32270cce5853e233870742963b057e9b8a46c647)\n- **installer**: avoid treating processor output directories as files (0379941d1997e92b079fdc21e8692c8e45cd8cd7)\n- use thumbnails for CurseForge modpack icons (c723e1e3c9c25f363ec9188f47182d7b457df3d9)\n- lower Unicode property regex for DeskGap runtime (064ee9d64c1893bf5e117fc5c5fdf8408d1700cd)\n- configure Linux sandbox during package installation (5450e271c08159ada3e4f0699a4a592e258038e6)\n\n## Downloads\n\n- Windows (x64): zip\n- Linux (x64): AppImage deb tar.xz rpm\n- Linux (arm64): AppImage deb tar.xz rpm\n- Mac (x64): dmg\n- Mac (arm64): dmg\n\n### DeskGap Windows x64 — UNSIGNED PREVIEW\n\nDownload the DeskGap EXE for **manual installation only**.\nThis preview is not Authenticode-signed. Production DeskGap signing and",
+          "source": "github"
+        },
+        {
+          "tag": "v0.71.0",
+          "name": "v0.71.0",
+          "publishedAt": "2026-10-03",
+          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.71.0",
+          "prerelease": false,
+          "changelog": "## 0.71.0\n### 🚀 Features\n\n- **saves**: add progress, advancements, and quest viewers (5c9bfcbb689bf2d151e59e82a43bf097008a4670)\n- **instances**: improve deletion confirmation and feedback (3b5a04618a06e24837112e47e8cb5236102aeb06)\n- **tasks**: add item icons and detailed progress reporting (938d90df04edfe7ca7c9ab7e3cf3d3c6d2061957)\n- add import modpack via URL. (Source: ALL ) (#1686) (10cae66869efeaefddf306d621ad6a67c7568aff)\n- **ui**: redesign P2P multiplayer login dialog with modern glassmorphism and brand provider styles (#1768) (74e2dc900806052ec413b101797f34b230d97c62)\n- sync launcher language to minecraft game settings (#1757) (32580ef7b50c83baaf238bd412b687b545921165)\n### 🐛 Bug Fixes & Patches\n\n- keep save progress regex ASCII for DeskGap packaging (bd872b19125803b4399933095fe2a51417b56699)\n- bound auth retries and telemetry overhead (#1780) (a5a8fa82fb3aa42ae4542ad612e920ab6dc117fe)\n- declare macOS local network usage (4e712f90cb485a79e7c12ec73f88673e9be330ef)\n- honor disabled range splitting for database downloads (49c43133cc1e3d481dd2655425b9af7e0274c139)\n- detect Adoptium Java and expose manual imports (cfba8b4dbb790bc825735d693b3da1f8affb454e)\n- resolve Windows server service paths and await elevation (894a6e64fb4f537deca6c38f3d6bf13d0e78b5cc)\n- **saves**: persist data pack origins and refresh save state (b2f0461833138b2f5cd9bd7aec67250054682728)\n- **market**: kee",
+          "source": "github"
+        }
+      ]
     },
     "aged": {
       "repo": "xR4YM0ND/Aged",
@@ -92,13 +548,70 @@
       "changelog": "### Bug Fixes\n- Fixed bugged generation\n- Fixed some skinwalker bugs\n- Fixed some other bugs that I'm probably forgetting\n\n### New Features\n- Added an option for integrated servers to change the exit spawn radius (the default is now 300 blocks instead of 1,000)\n- Added a dedicated server option for changing the exit spawn radius (backrooms-exit-spawn-radius)\n- Added an option to disable hints on world join\n\n### Optimizations\n- Scaled down textures (242mb -> 112mb)\n- Reworked level transitions\n- Reworked PBR materials\n\n### Translations\n- French\n- Spanish (Spain, Mexico, and Catalan)\n- Turkish\n- Updated Russian"
     },
     "entityculling": {
-      "repo": "tr7zw/EntityCulling",
+      "repo": "modrinth:entityculling",
+      "source": "modrinth",
       "tag": "1.12.2",
-      "name": "1.12.2(26.3.x-1.19.4)",
+      "name": "1.12.2-26.3 - Fabric",
       "publishedAt": "2026-11-22",
-      "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.12.2",
+      "url": "https://modrinth.com/mod/entityculling/version/42iHT1ru",
       "prerelease": false,
-      "changelog": "## What's Changed\n* Clamp velocity size. Fix #363 Prevents the culling from crashing due to abnormal velocities\n* Improve logging on issues. #363\n* Make sure (block) entities dynamicly whitelisted are visibles by @maDU59 in https://github.com/tr7zw/EntityCulling/pull/362\n\n## New Contributors\n* @maDU59 made their first contribution in https://github.com/tr7zw/EntityCulling/pull/362\n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.12.1...1.12.2"
+      "changelog": "## What's Changed\n* Clamp velocity size. Fix #363 Prevents the culling from crashing due to abnormal velocities\n* Improve logging on issues. #363\n* Make sure (block) entities dynamicly whitelisted are visibles by @maDU59 in https://github.com/tr7zw/EntityCulling/pull/362\n\n## New Contributors\n* @maDU59 made their first contribution in https://github.com/tr7zw/EntityCulling/pull/362\n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.12.1...1.12.2",
+      "history": [
+        {
+          "tag": "1.12.2",
+          "name": "1.12.2-26.3 - Fabric",
+          "publishedAt": "2026-11-22",
+          "url": "https://modrinth.com/mod/entityculling/version/42iHT1ru",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Clamp velocity size. Fix #363 Prevents the culling from crashing due to abnormal velocities\n* Improve logging on issues. #363\n* Make sure (block) entities dynamicly whitelisted are visibles by @maDU59 in https://github.com/tr7zw/EntityCulling/pull/362\n\n## New Contributors\n* @maDU59 made their first contribution in https://github.com/tr7zw/EntityCulling/pull/362\n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.12.1...1.12.2",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.12.1",
+          "name": "1.12.1-26.3 - NeoForge",
+          "publishedAt": "2026-11-13",
+          "url": "https://modrinth.com/mod/entityculling/version/NufSZnZp",
+          "prerelease": false,
+          "changelog": "## What's Changed\n- Add api for other mods to do custom culling without mixins #358\n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.12.0...1.12.1",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.12.0",
+          "name": "1.12.0-26.3 - NeoForge",
+          "publishedAt": "2026-11-12",
+          "url": "https://modrinth.com/mod/entityculling/version/n1qBlB3R",
+          "prerelease": false,
+          "changelog": "This is a pretty big release, including many performance improvements and bugfixes by multiple people. The internals of the mod also got cleaned up and modulized a bit, to allow alternative culling implementations and optimizations in the future. \n\n## What's Changed\n* Expand the entity culling box based on velocity. Fix #281\n* Switch to an improved cache by @BonsUnleashed\n* Correctly hide nametags from discrete non-living entities. Fix #355\n* Update entity attributes of tick culled entities #350\n* Add box around player that disables tick-culling. Fix #347\n* improve pos allocations by @Wyvest in https://github.com/tr7zw/EntityCulling/pull/343\n* Rework BlockEntityRenderFabricExtension to support alternative implementations by @BluSpring in https://github.com/tr7zw/EntityCulling/pull/342 (fix issues Kilt)\n* cache `currentTimeMillis` by @Wyvest in https://github.com/tr7zw/EntityCulling/pull/344\n* lang: Czech Translation by @MayaqqDev in https://github.com/tr7zw/EntityCulling/pull/345\n* Mob interpolation occurs before aiStep on 26.3 by @MWHunter in https://github.com/tr7zw/EntityCulling/pull/349\n* tick shulker peek amount even when culled by @MWHunter in https://github.com/tr7zw/EntityCulling/pull/351\n* Fix Spanish translations in es_ar.json by @miqueaslell-code in https://github.com/tr7zw/EntityCulling/pull/354\n* Modulize by @tr7zw in https://github.com/tr7zw/EntityCulling/pull/356",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.11.3",
+          "name": "1.11.3-26.3 - NeoForge",
+          "publishedAt": "2026-10-08",
+          "url": "https://modrinth.com/mod/entityculling/version/YWSFNKio",
+          "prerelease": false,
+          "changelog": "## What's Changed\n- Fix frustumculling not using whitelist, Fix frustum-culling using the uninflated hitbox. Fix #341. This should fix any weird pop-in/outs happening when just turning the camera\n- Make the entity reference weak to prevent leaks caused by Fabric API. Fix #6 . Over multiple corners, TRansition(one of my libs) with FabricAPI caused a leak of the entire level when leaving a world, wasting memory. \n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.11.2...1.11.3",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.11.2",
+          "name": "1.11.2-26.3 - NeoForge",
+          "publishedAt": "2026-09-21",
+          "url": "https://modrinth.com/mod/entityculling/version/V9D2X186",
+          "prerelease": false,
+          "changelog": "## Hotfix 1.11.2\n* Use own var to store BlockPos.\n   * Fixes older mc versions < 1.21.1? not culling BlockEntities at all due to silent failure in prod envs\n   * Fixes game crashing with \"Kaleidoscope Cookery Refabricated\"\n   \nCompatibility note: Create: Nowheel 2.0.0 needs to be updated to be compatible with 1.11.0+ of EntityCulling\n\n## Hotfix 1.11.1\n* Missing interpolation of tick culled entities in 26.3 causes invisibility and fast movements. Fix #330 Fix #328 Fix #326\n* Fix older Neoforge versions. Fix #329\n* Never cull the local player, preventing crashing, for example, during freecam in 26.3\n\n## What's Changed 1.11.0\n* Add 26.3 Fabric/NeoForge\n* Add 26.2 NeoForge\n* Fully unhooked the Cull Thread from the Entity gamelogic (see below)\n* Fix NeoForge not using the getRenderBoundingBox method for BlockEntities\n* Add getRenderBoundingBox method for fabric. Fix #313\n* Fix debug flag confusion\n* Formatting, optimize icon #309\n* Create en_ud.json by @Fhilips613 in https://github.com/tr7zw/EntityCulling/pull/310\n* Update id_id.json by @nunoguevara in https://github.com/tr7zw/EntityCulling/pull/308\n* Respect name display distances for culled entities by @artegoser in https://github.com/tr7zw/EntityCulling/pull/316\n* All builds <= 1.12.2 got moved into a repo located at https://github.com/tr7zw/Legacy_EntityCulling\n\n## New Contributors\n* @nunoguevara made their first contribution in",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.11.1",
+          "name": "1.11.1-26.3 - NeoForge",
+          "publishedAt": "2026-09-20",
+          "url": "https://modrinth.com/mod/entityculling/version/QA5fog9j",
+          "prerelease": false,
+          "changelog": "## Hotfix 1.11.1\n* Missing interpolation of tick culled entities in 26.3 causes invisibility and fast movements. Fix #330 Fix #328 Fix #326\n* Fix older Neoforge versions. Fix #329\n* Never cull the local player, preventing crashing, for example, during freecam in 26.3\n\n## What's Changed 1.11.0\n* Add 26.3 Fabric/NeoForge\n* Add 26.2 NeoForge\n* Fully unhooked the Cull Thread from the Entity gamelogic (see below)\n* Fix NeoForge not using the getRenderBoundingBox method for BlockEntities\n* Add getRenderBoundingBox method for fabric. Fix #313\n* Fix debug flag confusion\n* Formatting, optimize icon #309\n* Create en_ud.json by @Fhilips613 in https://github.com/tr7zw/EntityCulling/pull/310\n* Update id_id.json by @nunoguevara in https://github.com/tr7zw/EntityCulling/pull/308\n* Respect name display distances for culled entities by @artegoser in https://github.com/tr7zw/EntityCulling/pull/316\n* All builds <= 1.12.2 got moved into a repo located at https://github.com/tr7zw/Legacy_EntityCulling\n\n## New Contributors\n* @nunoguevara made their first contribution in https://github.com/tr7zw/EntityCulling/pull/308\n* @artegoser made their first contribution in https://github.com/tr7zw/EntityCulling/pull/316\n\n## Note\nThis release contains a bunch of reworks around extracting the required (block)entity data on the main thread to prevent crashes with some other mods that can't handle the async looking",
+          "source": "modrinth"
+        }
+      ]
     },
     "fabulously-optimized": {
       "repo": "Fabulously-Optimized/fabulously-optimized",
@@ -110,13 +623,70 @@
       "changelog": "- Updated Entity Model Features, Entity Texture Features, Better Block Entities, Cubes Without Borders, Ixeris, Sodium Extra\n  - Skyboxify update skipped as that version was removed from Modrinth\n- Backported Crash Assistant config updates\n- Updated Fabric Loader to 0.20.1"
     },
     "ferritecore": {
-      "repo": "malte0811/FerriteCore",
-      "tag": "build-9.0.0",
-      "name": "build-9.0.0",
+      "repo": "modrinth:ferrite-core",
+      "source": "modrinth",
+      "tag": "9.0.0-fabric",
+      "name": "ferritecore-9.0.0-fabric",
       "publishedAt": "2026-03-24",
-      "url": "https://github.com/malte0811/FerriteCore/releases/tag/build-9.0.0",
+      "url": "https://modrinth.com/mod/ferrite-core/version/d5ddUdiB",
       "prerelease": false,
-      "changelog": "Build 9.0.0"
+      "changelog": "- Update to Minecraft 26.1",
+      "history": [
+        {
+          "tag": "9.0.0-fabric",
+          "name": "ferritecore-9.0.0-fabric",
+          "publishedAt": "2026-03-24",
+          "url": "https://modrinth.com/mod/ferrite-core/version/d5ddUdiB",
+          "prerelease": false,
+          "changelog": "- Update to Minecraft 26.1",
+          "source": "modrinth"
+        },
+        {
+          "tag": "9.0.0-neoforge",
+          "name": "ferritecore-9.0.0-neoforge",
+          "publishedAt": "2026-03-24",
+          "url": "https://modrinth.com/mod/ferrite-core/version/LtVvw4uS",
+          "prerelease": false,
+          "changelog": "- Update to Minecraft 26.1",
+          "source": "modrinth"
+        },
+        {
+          "tag": "8.2.0-fabric",
+          "name": "ferritecore-8.2.0-fabric",
+          "publishedAt": "2026-01-25",
+          "url": "https://modrinth.com/mod/ferrite-core/version/Ii0gP3D8",
+          "prerelease": false,
+          "changelog": "- Port changes from build 7.0.3 to 1.21.11\n  - Reduce memory usage of data component patches\n  - Fix loading slowdown with ModernFix dynamic resources",
+          "source": "modrinth"
+        },
+        {
+          "tag": "8.2.0-neoforge",
+          "name": "ferritecore-8.2.0-neoforge",
+          "publishedAt": "2026-01-25",
+          "url": "https://modrinth.com/mod/ferrite-core/version/mLI5k2Gi",
+          "prerelease": false,
+          "changelog": "- Port changes from build 7.0.3 to 1.21.11\n  - Reduce memory usage of data component patches\n  - Fix loading slowdown with ModernFix dynamic resources",
+          "source": "modrinth"
+        },
+        {
+          "tag": "8.1.0-fabric",
+          "name": "ferritecore-8.1.0-fabric",
+          "publishedAt": "2026-01-25",
+          "url": "https://modrinth.com/mod/ferrite-core/version/bPLllEgi",
+          "prerelease": false,
+          "changelog": "- Port changes from build 7.0.3 to 1.21.9\n  - Reduce memory usage of data component patches\n  - Fix loading slowdown with ModernFix dynamic resources",
+          "source": "modrinth"
+        },
+        {
+          "tag": "8.1.0-neoforge",
+          "name": "ferritecore-8.1.0-neoforge",
+          "publishedAt": "2026-01-25",
+          "url": "https://modrinth.com/mod/ferrite-core/version/G34Jddxu",
+          "prerelease": false,
+          "changelog": "- Port changes from build 7.0.3 to 1.21.9\n  - Reduce memory usage of data component patches\n  - Fix loading slowdown with ModernFix dynamic resources",
+          "source": "modrinth"
+        }
+      ]
     },
     "iris": {
       "repo": "IrisShaders/Iris",
@@ -137,13 +707,70 @@
       "changelog": "## **Landscapes Reimagined: Genesis – Server Pack v3.3.0**\n\nThis archive contains the complete dedicated server pack for *Landscapes Reimagined: Genesis* version **3.2.0**, including all required files to initialize and run a server.\n\n---\n\n## **Server Startup Instructions**\n\n### **Requirements**\n- **Java 17 (64-bit)**\n- **6 GB RAM minimum** (8 GB or more recommended)\n- Dedicated machine or VPS strongly recommended\n\n---\n\n### **Setup Steps**\n1. Download and extract the server pack ZIP into a dedicated folder.\n2. Run `start.bat` (Windows) or `start.sh` (Linux/macOS) to generate initial server files.\n3. Open the generated `eula.txt` file and change: eula = false > true\n4. Save the file and run the start script again to launch the server.\n5. Allow the server to complete initial setup and world generation before connecting.\n\n---\n\n### **Notes**\n- First startup may take several minutes while files and configurations are generated.\n- Do **not** interrupt the server during the initial launch.\n- Ensure your firewall or hosting provider allows traffic on the configured server port."
     },
     "modmenu": {
-      "repo": "TerraformersMC/ModMenu",
-      "tag": "v20.0.4",
-      "name": "v20.0.4 for 26.2",
-      "publishedAt": "2026-11-30",
-      "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v20.0.4",
-      "prerelease": false,
-      "changelog": "- Include Placeholder API once again\n- Backported the following changes to 26.2:\n- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link\n- Update Uzbek translations (uz_uz.json) to the new alphabet (thanks, itsbilolbek)\n- Reset ModMenu config when malformed (resolves #1079)\n- Allow opening contributor homepages, thanks LostLuma\n- Display more of long versions in compact mod list (thanks, Jab125)\n- Use root locale for NumberFormat (thanks, Jab125; resolves #893)\n- Update deps for 26.3 release (resolves #1092)\n- Update Estonian translation, thanks Madis0\n- Use a better word for \"Credits\" in the Russian translation (resolves #1098)\n- Update Chinese translations, thanks Rain-Clear\n- Update Polish translations, thanks lumiscosity\n- Update Belarusian translation, thanks The518thGuy\n- Updated Spanish (Argentina) translations, thanks Texaliuz\n- Uzbek localization, thanks itsbilolbek\n- Update to 26.3-rc-1\n- Publish to Terraformers maven\n- Update to 26.3-snapshot-5\n- Publish to gnomecraft maven\n- Update to 26.3-snapshot; thanks Jab125 and  EnderPhantomWing"
+      "repo": "modrinth:modmenu",
+      "source": "modrinth",
+      "tag": "22.0.0-beta.2",
+      "name": "v22.0.0-beta.2 for 26.4-rc-1",
+      "publishedAt": "2026-12-06",
+      "url": "https://modrinth.com/mod/modmenu/version/zgoBtnjP",
+      "prerelease": true,
+      "changelog": "- Fix duplicate icon paths causing icons being overridden (closes #1151)",
+      "history": [
+        {
+          "tag": "22.0.0-beta.2",
+          "name": "v22.0.0-beta.2 for 26.4-rc-1",
+          "publishedAt": "2026-12-06",
+          "url": "https://modrinth.com/mod/modmenu/version/zgoBtnjP",
+          "prerelease": true,
+          "changelog": "- Fix duplicate icon paths causing icons being overridden (closes #1151)",
+          "source": "modrinth"
+        },
+        {
+          "tag": "22.0.0-beta.1",
+          "name": "v22.0.0-beta.1 for 26.4-rc-1",
+          "publishedAt": "2026-12-05",
+          "url": "https://modrinth.com/mod/modmenu/version/5xASz6Ap",
+          "prerelease": true,
+          "changelog": "- Port to 26.4 Release Candidate 1 \n- Removed the long unused Patchwork Forge badge\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
+          "source": "modrinth"
+        },
+        {
+          "tag": "17.1.0-beta.1",
+          "name": "v17.1.0-beta.1 for 1.21.11",
+          "publishedAt": "2026-11-30",
+          "url": "https://modrinth.com/mod/modmenu/version/apQqV0t1",
+          "prerelease": true,
+          "changelog": "- Backported v18.1.0-beta.1 (26.1) to 1.21.11.\n- Change small buttons to SpriteIconButton (mod compat) (thanks, samswi)\n- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link\n- Allow opening contributor homepages, thanks LostLuma\n- Reset ModMenu config when malformed (resolves #1079)\n- Use root locale for NumberFormat (thanks, Jab125; resolves #893)\n- Display more of long versions in compact mod list (thanks, Jab125)\n- Minor updates to Polish translation thanks to lumiscosity\n- Improve handling of \"modded version\" in TitleScreen; thanks litetex\n- Apply SHOW_LIBRARIES config to child mods; thanks to NotRyken\n- Add new default option to show only configurable libraries, thanks Patbox",
+          "source": "modrinth"
+        },
+        {
+          "tag": "18.1.0-beta.1",
+          "name": "v18.1.0-beta.1 for 26.1",
+          "publishedAt": "2026-11-30",
+          "url": "https://modrinth.com/mod/modmenu/version/we5pcIec",
+          "prerelease": true,
+          "changelog": "- Fixed update indicator appearing before title screen fade-in finishes (resolves #907)\n- Change small buttons to SpriteIconButton (backport of #1045)\n- Backported the following changes to 26.1:\n- Include Placeholder API once again\n- Backported the following changes to 26.2:\n- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link\n- Update Uzbek translations (uz_uz.json) to the new alphabet (thanks, itsbilolbek)\n- Reset ModMenu config when malformed (resolves #1079)\n- Allow opening contributor homepages, thanks LostLuma\n- Display more of long versions in compact mod list (thanks, Jab125)\n- Use root locale for NumberFormat (thanks, Jab125; resolves #893)\n- Translation backports and fixes\n- Update Polish translations, thanks lumiscosity\n- Update Belarusian translation, thanks The518thGuy\n- Updated Spanish (Argentina) translations, thanks Texaliuz\n- Update Estonian translation, thanks Madis0\n- Use a better word for \"Credits\" in the Russian translation (resolves #1098)\n- Update deps for 26.3 release (resolves #1092)\n- Update Estonian translation, thanks Madis0\n- Use a better word for \"Credits\" in the Russian translation (resolves #1098)\n- Add uzbek localization, thanks itsbilolbek\n- Update Chinese translations, thanks Rain-Clear\n- Update Chinese translations, thanks Rain-Clear\n- Update Polish translations",
+          "source": "modrinth"
+        },
+        {
+          "tag": "20.0.4",
+          "name": "v20.0.4 for 26.2",
+          "publishedAt": "2026-11-30",
+          "url": "https://modrinth.com/mod/modmenu/version/6Y7arWuG",
+          "prerelease": false,
+          "changelog": "- Include Placeholder API once again\n- Backported the following changes to 26.2:\n- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link\n- Update Uzbek translations (uz_uz.json) to the new alphabet (thanks, itsbilolbek)\n- Reset ModMenu config when malformed (resolves #1079)\n- Allow opening contributor homepages, thanks LostLuma\n- Display more of long versions in compact mod list (thanks, Jab125)\n- Use root locale for NumberFormat (thanks, Jab125; resolves #893)\n- Update deps for 26.3 release (resolves #1092)\n- Update Estonian translation, thanks Madis0\n- Use a better word for \"Credits\" in the Russian translation (resolves #1098)\n- Update Chinese translations, thanks Rain-Clear\n- Update Polish translations, thanks lumiscosity\n- Update Belarusian translation, thanks The518thGuy\n- Updated Spanish (Argentina) translations, thanks Texaliuz\n- Uzbek localization, thanks itsbilolbek\n- Update to 26.3-rc-1\n- Publish to Terraformers maven\n- Update to 26.3-snapshot-5\n- Publish to gnomecraft maven\n- Update to 26.3-snapshot; thanks Jab125 and  EnderPhantomWing",
+          "source": "modrinth"
+        },
+        {
+          "tag": "21.0.2",
+          "name": "v21.0.2 for 26.3",
+          "publishedAt": "2026-11-30",
+          "url": "https://modrinth.com/mod/modmenu/version/Gu63yAGP",
+          "prerelease": false,
+          "changelog": "- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link",
+          "source": "modrinth"
+        }
+      ]
     },
     "modrinth": {
       "repo": "modrinth/code",
@@ -164,16 +791,74 @@
       "changelog": "**Updated**\n- FerriteCore\n- ImmediatelyFast\n- YetAnotherConfigLib"
     },
     "sodium": {
-      "repo": "CaffeineMC/sodium",
-      "tag": "mc26.3-0.9.3",
-      "name": "Sodium 0.9.3 for Minecraft 26.3",
-      "publishedAt": "2026-11-21",
-      "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.3",
-      "prerelease": false,
-      "changelog": "Sodium 0.9.3 adds the option to use spherical render distance and appropriate fog. Additionally, we've implemented a number of bug fixes and minor improvements. The release now includes constraints for NeoForge to prevent launching in broken configurations. Vanilla graphics options are now automatically imported from Vanilla to ensure that default values are up to date by construction. Some refactoring to improve compatibility has also caused breakage with some other mods, which we hope can be resolved soon or has already been resolved during beta testing.\n\n- Show macOS fullscreen menu visibility option on the Sodium options screen\n- Fix Fluid Culling For Non-Full Blocks With Unusual Shapes (#3916)\n- Use SDL message box instead of TFD (#3923)\n- Optimization for shelf mushroom models (#3927)\n- Fix compatibility with Neoforge 26.3.0.65-beta and remove platform-specific LevelExtractorMixin (#3948)\n- Source vanilla option defaults and ranges directly from vanilla options (#3947)\n- Allow rendering buffer debug outside F3 Debug Screen (#3943)\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix mixin members not being prefixed with sodium$ (#3952)\n- Fix incorrect null value for unspecified vertex normals on NeoForge BakedQuads (#3962)\n- Fix disappeared block breaking animation (#3958)\n- Added compatibility metadata for Fabri"
+      "repo": "modrinth:sodium",
+      "source": "modrinth",
+      "tag": "mc26.3-0.9.4-beta.3-neoforge",
+      "name": "Sodium 0.9.4-beta.3 for NeoForge 26.3",
+      "publishedAt": "2026-12-05",
+      "url": "https://modrinth.com/mod/sodium/version/CLNiXMIa",
+      "prerelease": true,
+      "changelog": "Sodium 0.9.4-beta.3 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
+      "history": [
+        {
+          "tag": "mc26.3-0.9.4-beta.3-neoforge",
+          "name": "Sodium 0.9.4-beta.3 for NeoForge 26.3",
+          "publishedAt": "2026-12-05",
+          "url": "https://modrinth.com/mod/sodium/version/CLNiXMIa",
+          "prerelease": true,
+          "changelog": "Sodium 0.9.4-beta.3 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
+          "source": "modrinth"
+        },
+        {
+          "tag": "mc26.3-0.9.4-beta.3-fabric",
+          "name": "Sodium 0.9.4-beta.3 for Fabric 26.3",
+          "publishedAt": "2026-12-05",
+          "url": "https://modrinth.com/mod/sodium/version/iIO4qf2H",
+          "prerelease": true,
+          "changelog": "Sodium 0.9.4-beta.3 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
+          "source": "modrinth"
+        },
+        {
+          "tag": "mc1.21.1-0.8.14-beta.3-neoforge",
+          "name": "Sodium 0.8.14-beta.3 for NeoForge 1.21.1",
+          "publishedAt": "2026-11-28",
+          "url": "https://modrinth.com/mod/sodium/version/sDssEy9Z",
+          "prerelease": true,
+          "changelog": "Sodium 0.8.14-beta.3 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
+          "source": "modrinth"
+        },
+        {
+          "tag": "mc1.21.1-0.8.14-beta.3-fabric",
+          "name": "Sodium 0.8.14-beta.3 for Fabric 1.21.1",
+          "publishedAt": "2026-11-28",
+          "url": "https://modrinth.com/mod/sodium/version/obF6foHi",
+          "prerelease": true,
+          "changelog": "Sodium 0.8.14-beta.3 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
+          "source": "modrinth"
+        },
+        {
+          "tag": "mc1.21.1-0.8.14-beta.2-fabric",
+          "name": "Sodium 0.8.14-beta.2 for Fabric 1.21.1",
+          "publishedAt": "2026-11-25",
+          "url": "https://modrinth.com/mod/sodium/version/S7r4WOXY",
+          "prerelease": true,
+          "changelog": "Sodium 0.8.14-beta.2 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
+          "source": "modrinth"
+        },
+        {
+          "tag": "mc1.21.1-0.8.14-beta.2-neoforge",
+          "name": "Sodium 0.8.14-beta.2 for NeoForge 1.21.1",
+          "publishedAt": "2026-11-25",
+          "url": "https://modrinth.com/mod/sodium/version/bTgVRS6I",
+          "prerelease": true,
+          "changelog": "Sodium 0.8.14-beta.2 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
+          "source": "modrinth"
+        }
+      ]
     },
     "amulet-map-editor": {
       "repo": "Amulet-Team/Amulet-Map-Editor",
+      "source": "github",
       "tag": "0.10.68",
       "name": "0.10.68",
       "publishedAt": "2026-12-04",
@@ -183,6 +868,7 @@
     },
     "papermc": {
       "repo": "PaperMC/Paper",
+      "source": "github",
       "tag": "26.2",
       "name": "26.2",
       "publishedAt": "2026-09-11",
@@ -207,6 +893,72 @@
       "url": "https://github.com/ViaVersion/ViaVersion/releases/tag/5.12.3",
       "prerelease": false,
       "changelog": "- Added config option `ignore-1_20_5-1_21_4-click-items`, enabled by default, to better protect against protocol exploits in that version range\n  - It is still recommended to fully block clients in that range regardless\n  - If your server version is on 1.20.5-1.21.4, you should update your server (!)\n- Fixed handling of particles in timeline registry data across versions\n- Fixed incorrect client prediction of legacy brewing reagents in 26.2->26.3 (by EnZaXD)\n- Fixed exporer map translation keys and item models in 26.2->26.3 (by mfishma)\n- Fixed unknown enchantment predicate tags in 26.2->26.3 (by EnZaXD)\n- Fixed missing registry data copying in 1.20.2 causing invalid data in later protocols (by RaphiMC)\n- Negative jump boost effects are now emulated for their old behavior in 1.20.3->1.20.5 (by EnZaXD)\n- Fixed missing item in brushing animation in 1.20.3->1.20.5 (by EnZaXD)\n- Fixed a few older named sounds not being handled (by EnZaXD)\n- Fixed missing client brand on proxied server switches in 1.20->1.20.2 (by EnZaXD)\n- Fixed entity removal handling between 1.16.2-1.16.4 (by AhmadNasser04)\n- Fixed missing entity death event packet for players in 1.14.4->1.15 (by LeonTG)\n- Various performance improvements and data handling fixes\n\nIf you want to get larger version updates early, consider supporting me via https://viaversion.com/donate. See the previous update notes for more info."
+    },
+    "cloth-config": {
+      "repo": "modrinth:cloth-config",
+      "source": "modrinth",
+      "tag": "26.3.161+neoforge",
+      "name": "[NeoForge 26.3] v26.3.161",
+      "publishedAt": "2026-11-25",
+      "url": "https://modrinth.com/mod/cloth-config/version/KWfYVFYi",
+      "prerelease": false,
+      "changelog": "",
+      "history": [
+        {
+          "tag": "26.3.161+neoforge",
+          "name": "[NeoForge 26.3] v26.3.161",
+          "publishedAt": "2026-11-25",
+          "url": "https://modrinth.com/mod/cloth-config/version/KWfYVFYi",
+          "prerelease": false,
+          "changelog": "",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.3.159+neoforge",
+          "name": "[NeoForge 26.3] v26.3.159",
+          "publishedAt": "2026-09-23",
+          "url": "https://modrinth.com/mod/cloth-config/version/GchRXPnb",
+          "prerelease": false,
+          "changelog": "",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.3.158+fabric",
+          "name": "[Fabric 26.3] v26.3.158",
+          "publishedAt": "2026-09-15",
+          "url": "https://modrinth.com/mod/cloth-config/version/eZ3xIIuk",
+          "prerelease": false,
+          "changelog": "",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.2.155+neoforge",
+          "name": "[NeoForge 26.2] v26.2.155",
+          "publishedAt": "2026-06-18",
+          "url": "https://modrinth.com/mod/cloth-config/version/zErG1kOw",
+          "prerelease": false,
+          "changelog": "",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.1.154+neoforge",
+          "name": "[NeoForge 26.1] v26.1.154",
+          "publishedAt": "2026-03-26",
+          "url": "https://modrinth.com/mod/cloth-config/version/TimoYzse",
+          "prerelease": false,
+          "changelog": "",
+          "source": "modrinth"
+        },
+        {
+          "tag": "21.11.153+neoforge",
+          "name": "[NeoForge 1.21.11] v21.11.153",
+          "publishedAt": "2025-12-21",
+          "url": "https://modrinth.com/mod/cloth-config/version/Wsus0EWg",
+          "prerelease": false,
+          "changelog": "",
+          "source": "modrinth"
+        }
+      ]
     }
   },
   "stars": {

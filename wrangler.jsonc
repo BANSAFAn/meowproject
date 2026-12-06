@@ -5,6 +5,22 @@
   // Worker only handles /api/* (Discord reviews). Everything else is served
   // straight from the static Astro build without invoking the Worker.
   "main": "./worker/index.js",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PROJECT_STATS",
+        "class_name": "ProjectStatsDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "ProjectStatsDO"
+      ]
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

@@ -880,7 +880,24 @@ const clientConfig = {
                 >
                                     <div class="dossier-top-bar">
                     <span>// {project.category.toUpperCase()}</span>
-                    <span data-rating-top-badge={project.slug}></span>
+                    <div class="dossier-top-right">
+                      <span class="project-views-bar mono" data-views-bar={project.slug} hidden>
+                        <span class="pv-pill pv-total" title={lang === 'uk' ? 'Усього переглядів' : 'Total views'}>
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                          <strong data-views-total={project.slug}>0</strong>
+                          <span class="pv-label">{lang === 'uk' ? 'переглядів' : 'views'}</span>
+                        </span>
+                        <span class="pv-pill pv-live" data-views-live-wrap={project.slug} hidden title={lang === 'uk' ? 'Зараз дивляться' : 'Watching now'}>
+                          <span class="pv-live-dot" aria-hidden="true"></span>
+                          <strong data-views-live={project.slug}>0</strong>
+                          <span class="pv-label">{lang === 'uk' ? 'зараз' : 'watching'}</span>
+                        </span>
+                      </span>
+                      <span data-rating-top-badge={project.slug}></span>
+                    </div>
                   </div>
 
                   {project.banner && (
@@ -1435,38 +1452,84 @@ const clientConfig = {
                       </details>
                     )}
 
-                    {ghRelease && (project.category === 'launcher' || project.category === 'client' || project.category === 'project' || initialProjectSlug === project.slug) && (
-                      <div class="gh-release-card" data-gh-release-box={project.slug}>
-                        <div class="gh-release-top">
-                          <div class="gh-release-title-group">
-                            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" style="color: #22c55e; flex-shrink: 0;" aria-hidden="true">
-                              <path d="M2.5 1A1.5 1.5 0 0 0 1 2.5v3.586a1.5 1.5 0 0 0 .44 1.06l6.914 6.914a1.5 1.5 0 0 0 2.122 0l3.585-3.586a1.5 1.5 0 0 0 0-2.121L7.146 1.44A1.5 1.5 0 0 0 6.086 1H2.5zm2 3.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
-                            </svg>
-                            <span class="gh-release-label">{(t as any).releaseBlockTitle || 'Останнє оновлення (GitHub Release)'}:</span>
-                            <span class="gh-release-tag mono">{ghRelease.tag}</span>
-                            {ghRelease.publishedAt && (
-                              <span class="gh-release-date mono">
-                                {(t as any).releaseDateLabel || 'Вийшло'}: {ghRelease.publishedAt}
-                              </span>
-                            )}
+                    {ghRelease && (project.category === 'launcher' || project.category === 'mod') && (() => {
+                      const relHistory = Array.isArray(ghRelease.history) && ghRelease.history.length > 0
+                        ? ghRelease.history
+                        : [ghRelease];
+                      const prevReleases = relHistory.slice(1);
+                      const srcLabel = ghRelease.source === 'modrinth' ? 'Modrinth' : 'GitHub';
+                      return (
+                        <div class="gh-release-card ml-update-logger" data-gh-release-box={project.slug}>
+                          <div class="gh-release-top">
+                            <div class="gh-release-title-group">
+                              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" style="color: #22c55e; flex-shrink: 0;" aria-hidden="true">
+                                <path d="M2.5 1A1.5 1.5 0 0 0 1 2.5v3.586a1.5 1.5 0 0 0 .44 1.06l6.914 6.914a1.5 1.5 0 0 0 2.122 0l3.585-3.586a1.5 1.5 0 0 0 0-2.121L7.146 1.44A1.5 1.5 0 0 0 6.086 1H2.5zm2 3.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+                              </svg>
+                              <span class="gh-release-label">{lang === 'uk' ? 'Лог оновлень' : 'Update Logger'}:</span>
+                              <span class="gh-release-tag mono">{ghRelease.tag}</span>
+                              {ghRelease.publishedAt && (
+                                <span class="gh-release-date mono">
+                                  {lang === 'uk' ? 'Оновлено' : 'Updated'}: {ghRelease.publishedAt}
+                                </span>
+                              )}
+                              {relHistory.length > 1 && (
+                                <span class="ml-log-count mono">
+                                  {relHistory.length} {lang === 'uk' ? 'версій' : 'releases'}
+                                </span>
+                              )}
+                            </div>
+                            <a
+                              href={ghRelease.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="gh-release-link mono"
+                            >
+                              {srcLabel} ↗
+                            </a>
                           </div>
-                          <a
-                            href={ghRelease.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="gh-release-link mono"
-                          >
-                            GitHub Release ↗
-                          </a>
+
+                          {ghRelease.changelog && (
+                            <details class="gh-release-details" open={initialProjectSlug === project.slug}>
+                              <summary>{(t as any).releaseWhatsNew || 'Що змінилось'} ({ghRelease.tag})</summary>
+                              <div class="gh-release-notes" set:html={renderReleaseNotesHtml(ghRelease.changelog, ghRelease.tag)}></div>
+                            </details>
+                          )}
+
+                          {prevReleases.length > 0 && (
+                            <details class="ml-log-history">
+                              <summary class="ml-log-history-summary mono">
+                                <span>{lang === 'uk' ? 'Інші оновлення та зміни' : 'Previous updates & changelogs'} (+{prevReleases.length})</span>
+                              </summary>
+                              <div class="ml-log-timeline">
+                                {prevReleases.map((item) => (
+                                  <div class="ml-log-entry">
+                                    <div class="ml-log-entry-head">
+                                      <div class="ml-log-entry-meta">
+                                        <span class="ml-log-dot" aria-hidden="true"></span>
+                                        <span class="ml-log-ver mono">{item.tag}</span>
+                                        {item.prerelease && <span class="ml-log-pre mono">PRE</span>}
+                                        {item.publishedAt && <span class="ml-log-date mono">{item.publishedAt}</span>}
+                                      </div>
+                                      <a href={item.url} target="_blank" rel="noopener noreferrer" class="ml-log-ext mono">
+                                        {item.source === 'modrinth' ? 'Modrinth' : 'Release'} ↗
+                                      </a>
+                                    </div>
+                                    {item.changelog ? (
+                                      <details class="ml-log-entry-notes">
+                                        <summary>{lang === 'uk' ? 'Показати зміни' : 'View changes'}</summary>
+                                        <div class="gh-release-notes" set:html={renderReleaseNotesHtml(item.changelog, item.tag)}></div>
+                                      </details>
+                                    ) : (
+                                      <div class="ml-log-empty mono">{lang === 'uk' ? 'Опис змін відсутній' : 'No release notes provided'}</div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            </details>
+                          )}
                         </div>
-                        {ghRelease.changelog && (
-                          <details class="gh-release-details">
-                            <summary>{(t as any).releaseWhatsNew || 'Що змінилось'}</summary>
-                            <div class="gh-release-notes" set:html={renderReleaseNotesHtml(ghRelease.changelog, ghRelease.tag)}></div>
-                          </details>
-                        )}
-                      </div>
-                    )}
+                      );
+                    })()}
 
                     {project.category === 'server' && project.serverIp && (
                       <div class="server-hero-banner">

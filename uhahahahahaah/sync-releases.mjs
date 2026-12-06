@@ -104,6 +104,132 @@ async function fetchRepoStars(target) {
   return null;
 }
 
+function extractModrinthSlug(meta) {
+  const candidates = [meta.website, ...(meta.sourceLinks || []).map((s) => s?.url)].filter(Boolean);
+  for (const url of candidates) {
+    const m = String(url).match(/modrinth\.com\/(?:mod|plugin|datapack|shader|resourcepack|modpack)\/([^/\s#?]+)/i);
+    if (m && m[1]) return m[1];
+  }
+  return null;
+}
+
+async function fetchModrinthHistory(mrSlug, limit = 6) {
+  try {
+    const res = await fetch(`https://api.modrinth.com/v2/project/${encodeURIComponent(mrSlug)}/version`, {
+      headers: { 'User-Agent': 'MeowLab-Release-Sync/1.0 (https://meowlab.fun)' },
+    });
+    if (!res.ok) return null;
+    const versions = await res.json();
+    if (!Array.isArray(versions) || versions.length === 0) return null;
+
+    // Deduplicate by version_number + date so we show distinct releases (not 4 identical loader builds)
+    const seen = new Set();
+    const history = [];
+    for (const v of versions) {
+      const verNum = v.version_number || v.name || 'release';
+      const dateStr = (v.date_published || '').slice(0, 10);
+      const dedupeKey = `${verNum.replace(/\+.*$/, '')}|${dateStr}`;
+      if (seen.has(dedupeKey)) continue;
+      seen.add(dedupeKey);
+      history.push({
+        tag: verNum,
+        name: v.name || verNum,
+        publishedAt: dateStr,
+        url: `https://modrinth.com/mod/${mrSlug}/version/${v.id}`,
+        prerelease: v.version_type !== 'release',
+        changelog: cleanReleaseNotes(v.changelog || ''),
+        source: 'modrinth',
+      });
+      if (history.length >= limit) break;
+    }
+    if (history.length === 0) return null;
+    return {
+      repo: `modrinth:${mrSlug}`,
+      source: 'modrinth',
+      ...history[0],
+      history,
+    };
+  } catch (e) {
+    console.warn(`Failed fetching Modrinth versions for ${mrSlug}:`, e.message);
+    return null;
+  }
+}
+
+async function fetchGithubReleasesHistory(ownerRepo, limit = 6) {
+  try {
+    const listRes = await fetch(`https://api.github.com/repos/${ownerRepo}/releases?per_page=${limit}`, { headers: ghHeaders });
+    if (listRes.ok) {
+      const arr = await listRes.json();
+      if (Array.isArray(arr) && arr.length > 0) {
+        const visible = arr.filter((r) => !r.draft);
+        if (visible.length > 0) {
+          const history = visible.slice(0, limit).map((r) => ({
+            tag: r.tag_name || r.name || 'latest',
+            name: r.name || r.tag_name || '',
+            publishedAt: (r.published_at || r.created_at || '').slice(0, 10),
+            url: r.html_url || `https://github.com/${ownerRepo}/releases`,
+            prerelease: Boolean(r.prerelease),
+            changelog: cleanReleaseNotes(r.body || ''),
+            source: 'github',
+          }));
+          // Prefer latest non-prerelease as primary headline if available
+          const primary = history.find((r) => !r.prerelease) || history[0];
+          return {
+            repo: ownerRepo,
+            source: 'github',
+            ...primary,
+            history,
+          };
+        }
+      }
+    }
+    // Fallback to tags if no GitHub Releases exist
+    const tagRes = await fetch(`https://api.github.com/repos/${ownerRepo}/tags?per_page=${Math.min(limit, 4)}`, { headers: ghHeaders });
+    if (tagRes.ok) {
+      const tags = await tagRes.json();
+      if (Array.isArray(tags) && tags.length > 0) {
+        const history = [];
+        for (const t of tags.slice(0, 4)) {
+          if (!t.name) continue;
+          let commitDate = '';
+          let commitMsg = '';
+          if (t.commit?.url) {
+            try {
+              const cRes = await fetch(t.commit.url, { headers: ghHeaders });
+              if (cRes.ok) {
+                const cData = await cRes.json();
+                commitDate = (cData?.commit?.committer?.date || cData?.commit?.author?.date || '').slice(0, 10);
+                commitMsg = cleanReleaseNotes(cData?.commit?.message || '');
+              }
+            } catch (_) {}
+          }
+          history.push({
+            tag: t.name,
+            name: t.name,
+            publishedAt: commitDate,
+            url: `https://github.com/${ownerRepo}/releases/tag/${encodeURIComponent(t.name)}`,
+            prerelease: false,
+            changelog: commitMsg,
+            source: 'github',
+          });
+        }
+        if (history.length > 0) {
+          return {
+            repo: ownerRepo,
+            source: 'github',
+            ...history[0],
+            history,
+          };
+        }
+      }
+    }
+    return null;
+  } catch (e) {
+    console.warn(`Failed fetching release history for ${ownerRepo}:`, e.message);
+    return null;
+  }
+}
+
 async function fetchLatestRelease(ownerRepo) {
   try {
     let res = await fetch(`https://api.github.com/repos/${ownerRepo}/releases/latest`, { headers: ghHeaders });
@@ -207,20 +333,31 @@ async function main() {
     }
   }
 
-  // 2. Fetch latest GitHub releases for GitHub-hosted projects
+  // 2. Fetch releases & changelog history (multi-release for launchers & mods via GitHub + Modrinth)
   for (const { slug, meta } of entries) {
+    const isLoggerCategory = meta.category === 'launcher' || meta.category === 'mod';
     const ghLink = (meta.sourceLinks || []).find((s) => /github\.com\//i.test(s.url || ''));
     const ownerRepo = extractGhOwnerRepo(ghLink?.url);
-    if (!ownerRepo) continue;
+    const mrSlug = isLoggerCategory ? extractModrinthSlug(meta) : null;
 
-    const info = await fetchLatestRelease(ownerRepo);
+    let info = null;
+    if (isLoggerCategory) {
+      if (ownerRepo) {
+        info = await fetchGithubReleasesHistory(ownerRepo, 6);
+      }
+      if ((!info || !info.history?.length) && mrSlug) {
+        info = await fetchModrinthHistory(mrSlug, 6);
+      }
+    } else if (ownerRepo) {
+      const latest = await fetchLatestRelease(ownerRepo);
+      if (latest) info = { repo: ownerRepo, source: 'github', ...latest };
+    }
+
     if (info) {
-      current.releases[slug] = {
-        repo: ownerRepo,
-        ...info,
-      };
+      current.releases[slug] = info;
       updatedReleases++;
-      console.log(`✓ ${slug} (${meta.category}): ${info.tag} (${info.publishedAt || 'no-date'})`);
+      const countLabel = info.history ? ` [${info.history.length} updates]` : '';
+      console.log(`✓ ${slug} (${meta.category}): ${info.tag} (${info.publishedAt || 'no-date'})${countLabel}`);
     }
   }
 

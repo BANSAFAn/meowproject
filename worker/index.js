@@ -21,6 +21,8 @@
  * Secrets are NEVER stored in this repository.
  */
 
+import { DurableObject } from 'cloudflare:workers';
+
 const DRAFT_COOKIE = 'ml_review_draft';
 const DRAFT_TTL_SEC = 600;
 const MAX_TEXT = 1000;
@@ -402,6 +404,122 @@ async function handleBadgeSvg(env, url, slug) {
 }
 
 // ---------------------------------------------------------------------------
+// Project Views & Live Viewers (SQLite Durable Object — Free Plan compatible)
+// ---------------------------------------------------------------------------
+const LIVE_VIEWER_TTL_MS = 45_000;
+const VALID_SLUG_RE = /^[a-z0-9_-]{1,80}$/i;
+const VALID_SID_RE = /^[a-zA-Z0-9_-]{4,64}$/;
+
+export class ProjectStatsDO extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.active = new Map();
+    ctx.blockConcurrencyWhile(async () => {
+      this.ctx.storage.sql.exec(`
+        CREATE TABLE IF NOT EXISTS project_views (
+          slug TEXT PRIMARY KEY,
+          views INTEGER NOT NULL DEFAULT 0
+        )
+      `);
+    });
+  }
+
+  _prune(slug, now) {
+    const map = this.active.get(slug);
+    if (!map) return 0;
+    for (const [sid, ts] of map.entries()) {
+      if (now - ts > LIVE_VIEWER_TTL_MS) map.delete(sid);
+    }
+    if (map.size === 0) {
+      this.active.delete(slug);
+      return 0;
+    }
+    return map.size;
+  }
+
+  _getViews(slug) {
+    const rows = this.ctx.storage.sql.exec('SELECT views FROM project_views WHERE slug = ?', slug).toArray();
+    return rows.length > 0 ? Number(rows[0].views || 0) : 0;
+  }
+
+  _incrementViews(slug) {
+    this.ctx.storage.sql.exec(
+      'INSERT INTO project_views (slug, views) VALUES (?, 1) ON CONFLICT(slug) DO UPDATE SET views = views + 1',
+      slug
+    );
+    return this._getViews(slug);
+  }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    const now = Date.now();
+
+    if (url.pathname === '/ping' && request.method === 'POST') {
+      let body = {};
+      try { body = await request.json(); } catch {}
+      const slug = String(body.slug || '').trim().toLowerCase();
+      const sid = String(body.sid || '').trim();
+      const hit = Boolean(body.hit);
+      if (!VALID_SLUG_RE.test(slug) || !VALID_SID_RE.test(sid)) {
+        return json({ ok: false, error: 'invalid_params' }, 400);
+      }
+
+      let map = this.active.get(slug);
+      if (!map) {
+        map = new Map();
+        this.active.set(slug, map);
+      }
+      map.set(sid, now);
+      const watching = this._prune(slug, now);
+      const views = hit ? this._incrementViews(slug) : this._getViews(slug);
+      return json({ ok: true, slug, views, watching });
+    }
+
+    if (url.pathname === '/leave' && request.method === 'POST') {
+      let body = {};
+      try {
+        const txt = await request.text();
+        if (txt) body = JSON.parse(txt);
+      } catch {}
+      const slug = String(body.slug || '').trim().toLowerCase();
+      const sid = String(body.sid || '').trim();
+      if (VALID_SLUG_RE.test(slug) && VALID_SID_RE.test(sid)) {
+        const map = this.active.get(slug);
+        if (map) {
+          map.delete(sid);
+          if (map.size === 0) this.active.delete(slug);
+        }
+      }
+      return json({ ok: true });
+    }
+
+    if (url.pathname === '/summary' && request.method === 'GET') {
+      const views = {};
+      const watching = {};
+      const rows = this.ctx.storage.sql.exec('SELECT slug, views FROM project_views').toArray();
+      for (const row of rows) {
+        if (row.slug) views[String(row.slug)] = Number(row.views || 0);
+      }
+      for (const slug of Array.from(this.active.keys())) {
+        const count = this._prune(slug, now);
+        if (count > 0) watching[slug] = count;
+      }
+      return json({ ok: true, views, watching }, 200, {
+        'Cache-Control': 'public, max-age=5, s-maxage=10',
+      });
+    }
+
+    return json({ ok: false, error: 'not_found' }, 404);
+  }
+}
+
+function getStatsStub(env) {
+  if (!env.PROJECT_STATS) return null;
+  const id = env.PROJECT_STATS.idFromName('global');
+  return env.PROJECT_STATS.get(id);
+}
+
+// ---------------------------------------------------------------------------
 // Router
 // ---------------------------------------------------------------------------
 const CANONICAL_HOST = 'meowlab.fun';
@@ -437,6 +555,25 @@ export default {
     if (url.pathname.startsWith('/badge/') && url.pathname.endsWith('.svg')) {
       const slug = url.pathname.slice('/badge/'.length, -'.svg'.length);
       return handleBadgeSvg(env, url, slug);
+    }
+
+    if (url.pathname === '/api/views/ping' && request.method === 'POST') {
+      const stub = getStatsStub(env);
+      if (!stub) return json({ ok: true, views: 0, watching: 1 });
+      try { return await stub.fetch('https://stats.internal/ping', { method: 'POST', body: request.body, headers: request.headers }); }
+      catch { return json({ ok: false, error: 'stats_error' }, 500); }
+    }
+    if (url.pathname === '/api/views/leave' && request.method === 'POST') {
+      const stub = getStatsStub(env);
+      if (!stub) return json({ ok: true });
+      try { return await stub.fetch('https://stats.internal/leave', { method: 'POST', body: request.body, headers: request.headers }); }
+      catch { return json({ ok: true }); }
+    }
+    if (url.pathname === '/api/views/summary' && request.method === 'GET') {
+      const stub = getStatsStub(env);
+      if (!stub) return json({ ok: true, views: {}, watching: {} });
+      try { return await stub.fetch('https://stats.internal/summary', { method: 'GET' }); }
+      catch { return json({ ok: true, views: {}, watching: {} }); }
     }
 
     if (url.pathname === '/api/review/start') {

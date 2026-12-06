@@ -3123,6 +3123,140 @@
             if (submitLabel) submitLabel.textContent = prevLabel;
           };
         })();
+
+        // =========================================================================
+        // Project Views & Live Viewers Tracker (Cloudflare SQLite Durable Object)
+        // =========================================================================
+        (function initProjectViews() {
+          if (window.__meowViewsTimer) {
+            clearInterval(window.__meowViewsTimer);
+            window.__meowViewsTimer = null;
+          }
+
+          let sid = '';
+          try {
+            sid = sessionStorage.getItem('ml_view_sid') || '';
+            if (!sid) {
+              sid = (typeof crypto !== 'undefined' && crypto.randomUUID)
+                ? crypto.randomUUID().replace(/-/g, '').slice(0, 20)
+                : (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 20);
+              sessionStorage.setItem('ml_view_sid', sid);
+            }
+          } catch (_) {
+            sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+          }
+
+          function hasViewedInSession(slug) {
+            try {
+              const raw = sessionStorage.getItem('ml_viewed_slugs') || '[]';
+              const arr = JSON.parse(raw);
+              return Array.isArray(arr) && arr.includes(slug);
+            } catch (_) { return false; }
+          }
+
+          function markViewedInSession(slug) {
+            try {
+              const raw = sessionStorage.getItem('ml_viewed_slugs') || '[]';
+              const arr = JSON.parse(raw);
+              if (Array.isArray(arr) && !arr.includes(slug)) {
+                arr.push(slug);
+                sessionStorage.setItem('ml_viewed_slugs', JSON.stringify(arr.slice(-120)));
+              }
+            } catch (_) {}
+          }
+
+          function renderProjectViews(slug, views, watching) {
+            const bar = document.querySelector(`[data-views-bar="${slug}"]`);
+            if (!bar) return;
+            const totalEl = bar.querySelector(`[data-views-total="${slug}"]`);
+            const liveWrap = bar.querySelector(`[data-views-live-wrap="${slug}"]`);
+            const liveEl = bar.querySelector(`[data-views-live="${slug}"]`);
+            const vNum = Math.max(0, Number(views) || 0);
+            const wNum = Math.max(0, Number(watching) || 0);
+            if (totalEl) totalEl.textContent = vNum.toLocaleString();
+            if (liveEl) liveEl.textContent = String(wNum);
+            if (liveWrap) liveWrap.hidden = wNum <= 0;
+            bar.hidden = (vNum <= 0 && wNum <= 0);
+          }
+
+          async function pingProject(slug, allowHit) {
+            if (!slug) return;
+            const shouldHit = Boolean(allowHit && !hasViewedInSession(slug));
+            try {
+              const res = await fetch('/api/views/ping', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ slug, sid, hit: shouldHit }),
+              });
+              if (!res.ok) return;
+              const data = await res.json();
+              if (data && data.ok) {
+                if (shouldHit) markViewedInSession(slug);
+                renderProjectViews(slug, data.views, data.watching);
+              }
+            } catch (_) {}
+          }
+
+          function leaveProject(slug) {
+            if (!slug || !sid) return;
+            const payload = JSON.stringify({ slug, sid });
+            try {
+              if (navigator.sendBeacon) {
+                navigator.sendBeacon('/api/views/leave', new Blob([payload], { type: 'text/plain' }));
+                return;
+              }
+            } catch (_) {}
+            try {
+              fetch('/api/views/leave', { method: 'POST', body: payload, keepalive: true });
+            } catch (_) {}
+          }
+
+          // Detect dedicated project page slug from config or URL path (/project/<slug>/)
+          const pathMatch = window.location.pathname.match(/\/project\/([a-z0-9_-]+)\/?$/i);
+          const activeSlug = (CFG && CFG.initialProjectSlug) || (pathMatch && pathMatch[1]) || '';
+
+          if (activeSlug) {
+            if (window.__meowActiveViewSlug && window.__meowActiveViewSlug !== activeSlug) {
+              leaveProject(window.__meowActiveViewSlug);
+            }
+            window.__meowActiveViewSlug = activeSlug;
+            pingProject(activeSlug, true);
+
+            window.__meowViewsTimer = setInterval(() => {
+              if (!document.hidden && window.__meowActiveViewSlug) {
+                pingProject(window.__meowActiveViewSlug, false);
+              }
+            }, 25000);
+
+            if (!window.__meowViewsLeaveBound) {
+              window.__meowViewsLeaveBound = true;
+              window.addEventListener('pagehide', () => {
+                if (window.__meowActiveViewSlug) leaveProject(window.__meowActiveViewSlug);
+              });
+            }
+          } else {
+            // Catalog / category page: load summary counts for all visible projects
+            if (window.__meowActiveViewSlug) {
+              leaveProject(window.__meowActiveViewSlug);
+              window.__meowActiveViewSlug = '';
+            }
+            fetch('/api/views/summary')
+              .then((r) => (r.ok ? r.json() : null))
+              .then((data) => {
+                if (!data || !data.ok) return;
+                const viewsMap = data.views || {};
+                const watchMap = data.watching || {};
+                document.querySelectorAll('[data-views-bar]').forEach((bar) => {
+                  const slug = bar.getAttribute('data-views-bar');
+                  if (!slug) return;
+                  const v = viewsMap[slug] || 0;
+                  const w = watchMap[slug] || 0;
+                  if (v > 0 || w > 0) renderProjectViews(slug, v, w);
+                });
+              })
+              .catch(() => {});
+          }
+        })();
       }
 
       if (!window.__meowPageLoadBound) {
