@@ -3281,7 +3281,7 @@
           const link = e.target && e.target.closest ? e.target.closest('[data-eco-jump="tech"]') : null;
           if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
           e.preventDefault();
-          const href = link.getAttribute('href') || 'https://tech.meowlab.fun/';
+          const href = link.getAttribute('href') || 'https://tech.meowlab.fun/?from=mc';
           let ov = document.getElementById('eco-portal-overlay');
           if (!ov) {
             ov = document.createElement('div');
@@ -3292,8 +3292,26 @@
             document.body.appendChild(ov);
           }
           requestAnimationFrame(() => ov.classList.add('is-active'));
-          setTimeout(() => { window.location.href = href; }, 220);
+          setTimeout(() => { window.location.href = href; }, 320);
         });
+        // Smooth arrival reveal when coming from MeowLab Tech (?from=tech)
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          if (sp.get('from') === 'tech') {
+            const ov = document.createElement('div');
+            ov.className = 'eco-portal-overlay is-active';
+            ov.style.background = 'rgba(17,17,15,0.97)';
+            document.body.appendChild(ov);
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                ov.classList.remove('is-active');
+                setTimeout(() => ov.remove(), 380);
+              });
+            });
+            sp.delete('from');
+            history.replaceState(null, '', window.location.pathname + (sp.toString() ? '?' + sp.toString() : ''));
+          }
+        } catch (_) {}
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', setupPage, { once: true });

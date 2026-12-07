@@ -27,13 +27,15 @@ function getLangHref(targetLang: LangCode) {
               <span class="brand-title">{brandDisplay}</span>
             </a>
             <div class="eco-switcher" role="navigation" aria-label="MeowLab Ecosystem">
-              <span class="eco-pill is-active mono">
-                <span class="eco-dot-mc" aria-hidden="true"></span>
-                <span>MC</span>
+              <span class="eco-pill is-active">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="color:var(--accent)">
+                  <path d="M8 1 14.5 4.5v7L8 15 1.5 11.5v-7L8 1zm0 1.7L3.2 5.2 8 7.8l4.8-2.6L8 2.7z" />
+                </svg>
+                <span>Minecraft</span>
               </span>
               <a
-                href="https://tech.meowlab.fun/"
-                class="eco-pill eco-pill-tech mono"
+                href="https://tech.meowlab.fun/?from=mc"
+                class="eco-pill eco-pill-tech"
                 data-eco-jump="tech"
                 title="MeowLab Tech — Браузери, софт, утиліти"
               >
@@ -44,7 +46,6 @@ function getLangHref(targetLang: LangCode) {
                   <i style="background:#34A853"></i>
                 </span>
                 <span>Tech</span>
-                <span class="eco-arrow">↗</span>
               </a>
             </div>
           </div>
