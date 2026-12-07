@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T19:10:43.092Z",
+  "updatedAt": "2026-12-07T01:02:48.573Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -531,6 +531,7 @@
     },
     "aged": {
       "repo": "xR4YM0ND/Aged",
+      "source": "github",
       "tag": "3.1.2",
       "name": "Aged 3.1.2",
       "publishedAt": "2024-12-01",
@@ -540,6 +541,7 @@
     },
     "backroomsff": {
       "repo": "SpacePotatoee/MinecraftFoundFootage",
+      "source": "github",
       "tag": "v1.1.1",
       "name": "Release 1.1.1",
       "publishedAt": "2025-05-06",
@@ -548,73 +550,74 @@
       "changelog": "### Bug Fixes\n- Fixed bugged generation\n- Fixed some skinwalker bugs\n- Fixed some other bugs that I'm probably forgetting\n\n### New Features\n- Added an option for integrated servers to change the exit spawn radius (the default is now 300 blocks instead of 1,000)\n- Added a dedicated server option for changing the exit spawn radius (backrooms-exit-spawn-radius)\n- Added an option to disable hints on world join\n\n### Optimizations\n- Scaled down textures (242mb -> 112mb)\n- Reworked level transitions\n- Reworked PBR materials\n\n### Translations\n- French\n- Spanish (Spain, Mexico, and Catalan)\n- Turkish\n- Updated Russian"
     },
     "entityculling": {
-      "repo": "modrinth:entityculling",
-      "source": "modrinth",
+      "repo": "tr7zw/EntityCulling",
+      "source": "github",
       "tag": "1.12.2",
-      "name": "1.12.2-26.3 - Fabric",
+      "name": "1.12.2(26.3.x-1.19.4)",
       "publishedAt": "2026-11-22",
-      "url": "https://modrinth.com/mod/entityculling/version/42iHT1ru",
+      "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.12.2",
       "prerelease": false,
       "changelog": "## What's Changed\n* Clamp velocity size. Fix #363 Prevents the culling from crashing due to abnormal velocities\n* Improve logging on issues. #363\n* Make sure (block) entities dynamicly whitelisted are visibles by @maDU59 in https://github.com/tr7zw/EntityCulling/pull/362\n\n## New Contributors\n* @maDU59 made their first contribution in https://github.com/tr7zw/EntityCulling/pull/362\n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.12.1...1.12.2",
       "history": [
         {
           "tag": "1.12.2",
-          "name": "1.12.2-26.3 - Fabric",
+          "name": "1.12.2(26.3.x-1.19.4)",
           "publishedAt": "2026-11-22",
-          "url": "https://modrinth.com/mod/entityculling/version/42iHT1ru",
+          "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.12.2",
           "prerelease": false,
           "changelog": "## What's Changed\n* Clamp velocity size. Fix #363 Prevents the culling from crashing due to abnormal velocities\n* Improve logging on issues. #363\n* Make sure (block) entities dynamicly whitelisted are visibles by @maDU59 in https://github.com/tr7zw/EntityCulling/pull/362\n\n## New Contributors\n* @maDU59 made their first contribution in https://github.com/tr7zw/EntityCulling/pull/362\n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.12.1...1.12.2",
-          "source": "modrinth"
+          "source": "github"
         },
         {
           "tag": "1.12.1",
-          "name": "1.12.1-26.3 - NeoForge",
+          "name": "1.12.1(26.3.x-1.19.4) ",
           "publishedAt": "2026-11-13",
-          "url": "https://modrinth.com/mod/entityculling/version/NufSZnZp",
+          "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.12.1",
           "prerelease": false,
           "changelog": "## What's Changed\n- Add api for other mods to do custom culling without mixins #358\n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.12.0...1.12.1",
-          "source": "modrinth"
+          "source": "github"
         },
         {
           "tag": "1.12.0",
-          "name": "1.12.0-26.3 - NeoForge",
+          "name": "1.12.0(26.3.x-1.19.4)",
           "publishedAt": "2026-11-12",
-          "url": "https://modrinth.com/mod/entityculling/version/n1qBlB3R",
+          "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.12.0",
           "prerelease": false,
           "changelog": "This is a pretty big release, including many performance improvements and bugfixes by multiple people. The internals of the mod also got cleaned up and modulized a bit, to allow alternative culling implementations and optimizations in the future. \n\n## What's Changed\n* Expand the entity culling box based on velocity. Fix #281\n* Switch to an improved cache by @BonsUnleashed\n* Correctly hide nametags from discrete non-living entities. Fix #355\n* Update entity attributes of tick culled entities #350\n* Add box around player that disables tick-culling. Fix #347\n* improve pos allocations by @Wyvest in https://github.com/tr7zw/EntityCulling/pull/343\n* Rework BlockEntityRenderFabricExtension to support alternative implementations by @BluSpring in https://github.com/tr7zw/EntityCulling/pull/342 (fix issues Kilt)\n* cache `currentTimeMillis` by @Wyvest in https://github.com/tr7zw/EntityCulling/pull/344\n* lang: Czech Translation by @MayaqqDev in https://github.com/tr7zw/EntityCulling/pull/345\n* Mob interpolation occurs before aiStep on 26.3 by @MWHunter in https://github.com/tr7zw/EntityCulling/pull/349\n* tick shulker peek amount even when culled by @MWHunter in https://github.com/tr7zw/EntityCulling/pull/351\n* Fix Spanish translations in es_ar.json by @miqueaslell-code in https://github.com/tr7zw/EntityCulling/pull/354\n* Modulize by @tr7zw in https://github.com/tr7zw/EntityCulling/pull/356",
-          "source": "modrinth"
+          "source": "github"
         },
         {
           "tag": "1.11.3",
-          "name": "1.11.3-26.3 - NeoForge",
+          "name": "1.11.3(26.3.x-1.19.4)",
           "publishedAt": "2026-10-08",
-          "url": "https://modrinth.com/mod/entityculling/version/YWSFNKio",
+          "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.11.3",
           "prerelease": false,
           "changelog": "## What's Changed\n- Fix frustumculling not using whitelist, Fix frustum-culling using the uninflated hitbox. Fix #341. This should fix any weird pop-in/outs happening when just turning the camera\n- Make the entity reference weak to prevent leaks caused by Fabric API. Fix #6 . Over multiple corners, TRansition(one of my libs) with FabricAPI caused a leak of the entire level when leaving a world, wasting memory. \n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.11.2...1.11.3",
-          "source": "modrinth"
+          "source": "github"
         },
         {
           "tag": "1.11.2",
-          "name": "1.11.2-26.3 - NeoForge",
+          "name": "1.11.2(26.3.x-1.19.4)",
           "publishedAt": "2026-09-21",
-          "url": "https://modrinth.com/mod/entityculling/version/V9D2X186",
+          "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.11.2",
           "prerelease": false,
           "changelog": "## Hotfix 1.11.2\n* Use own var to store BlockPos.\n   * Fixes older mc versions < 1.21.1? not culling BlockEntities at all due to silent failure in prod envs\n   * Fixes game crashing with \"Kaleidoscope Cookery Refabricated\"\n   \nCompatibility note: Create: Nowheel 2.0.0 needs to be updated to be compatible with 1.11.0+ of EntityCulling\n\n## Hotfix 1.11.1\n* Missing interpolation of tick culled entities in 26.3 causes invisibility and fast movements. Fix #330 Fix #328 Fix #326\n* Fix older Neoforge versions. Fix #329\n* Never cull the local player, preventing crashing, for example, during freecam in 26.3\n\n## What's Changed 1.11.0\n* Add 26.3 Fabric/NeoForge\n* Add 26.2 NeoForge\n* Fully unhooked the Cull Thread from the Entity gamelogic (see below)\n* Fix NeoForge not using the getRenderBoundingBox method for BlockEntities\n* Add getRenderBoundingBox method for fabric. Fix #313\n* Fix debug flag confusion\n* Formatting, optimize icon #309\n* Create en_ud.json by @Fhilips613 in https://github.com/tr7zw/EntityCulling/pull/310\n* Update id_id.json by @nunoguevara in https://github.com/tr7zw/EntityCulling/pull/308\n* Respect name display distances for culled entities by @artegoser in https://github.com/tr7zw/EntityCulling/pull/316\n* All builds <= 1.12.2 got moved into a repo located at https://github.com/tr7zw/Legacy_EntityCulling\n\n## New Contributors\n* @nunoguevara made their first contribution in",
-          "source": "modrinth"
+          "source": "github"
         },
         {
           "tag": "1.11.1",
-          "name": "1.11.1-26.3 - NeoForge",
+          "name": "1.11.1(26.3.x-1.19.4)",
           "publishedAt": "2026-09-20",
-          "url": "https://modrinth.com/mod/entityculling/version/QA5fog9j",
+          "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.11.1",
           "prerelease": false,
           "changelog": "## Hotfix 1.11.1\n* Missing interpolation of tick culled entities in 26.3 causes invisibility and fast movements. Fix #330 Fix #328 Fix #326\n* Fix older Neoforge versions. Fix #329\n* Never cull the local player, preventing crashing, for example, during freecam in 26.3\n\n## What's Changed 1.11.0\n* Add 26.3 Fabric/NeoForge\n* Add 26.2 NeoForge\n* Fully unhooked the Cull Thread from the Entity gamelogic (see below)\n* Fix NeoForge not using the getRenderBoundingBox method for BlockEntities\n* Add getRenderBoundingBox method for fabric. Fix #313\n* Fix debug flag confusion\n* Formatting, optimize icon #309\n* Create en_ud.json by @Fhilips613 in https://github.com/tr7zw/EntityCulling/pull/310\n* Update id_id.json by @nunoguevara in https://github.com/tr7zw/EntityCulling/pull/308\n* Respect name display distances for culled entities by @artegoser in https://github.com/tr7zw/EntityCulling/pull/316\n* All builds <= 1.12.2 got moved into a repo located at https://github.com/tr7zw/Legacy_EntityCulling\n\n## New Contributors\n* @nunoguevara made their first contribution in https://github.com/tr7zw/EntityCulling/pull/308\n* @artegoser made their first contribution in https://github.com/tr7zw/EntityCulling/pull/316\n\n## Note\nThis release contains a bunch of reworks around extracting the required (block)entity data on the main thread to prevent crashes with some other mods that can't handle the async looking",
-          "source": "modrinth"
+          "source": "github"
         }
       ]
     },
     "fabulously-optimized": {
       "repo": "Fabulously-Optimized/fabulously-optimized",
+      "source": "github",
       "tag": "v14.1.2",
       "name": "14.1.2 for 26.2",
       "publishedAt": "2026-11-01",
@@ -623,82 +626,122 @@
       "changelog": "- Updated Entity Model Features, Entity Texture Features, Better Block Entities, Cubes Without Borders, Ixeris, Sodium Extra\n  - Skyboxify update skipped as that version was removed from Modrinth\n- Backported Crash Assistant config updates\n- Updated Fabric Loader to 0.20.1"
     },
     "ferritecore": {
-      "repo": "modrinth:ferrite-core",
-      "source": "modrinth",
-      "tag": "9.0.0-fabric",
-      "name": "ferritecore-9.0.0-fabric",
+      "repo": "malte0811/FerriteCore",
+      "source": "github",
+      "tag": "build-9.0.0",
+      "name": "build-9.0.0",
       "publishedAt": "2026-03-24",
-      "url": "https://modrinth.com/mod/ferrite-core/version/d5ddUdiB",
+      "url": "https://github.com/malte0811/FerriteCore/releases/tag/build-9.0.0",
       "prerelease": false,
-      "changelog": "- Update to Minecraft 26.1",
+      "changelog": "Build 9.0.0",
       "history": [
         {
-          "tag": "9.0.0-fabric",
-          "name": "ferritecore-9.0.0-fabric",
+          "tag": "build-9.0.0",
+          "name": "build-9.0.0",
           "publishedAt": "2026-03-24",
-          "url": "https://modrinth.com/mod/ferrite-core/version/d5ddUdiB",
+          "url": "https://github.com/malte0811/FerriteCore/releases/tag/build-9.0.0",
           "prerelease": false,
-          "changelog": "- Update to Minecraft 26.1",
-          "source": "modrinth"
+          "changelog": "Build 9.0.0",
+          "source": "github"
         },
         {
-          "tag": "9.0.0-neoforge",
-          "name": "ferritecore-9.0.0-neoforge",
-          "publishedAt": "2026-03-24",
-          "url": "https://modrinth.com/mod/ferrite-core/version/LtVvw4uS",
-          "prerelease": false,
-          "changelog": "- Update to Minecraft 26.1",
-          "source": "modrinth"
-        },
-        {
-          "tag": "8.2.0-fabric",
-          "name": "ferritecore-8.2.0-fabric",
+          "tag": "build-8.2.0",
+          "name": "build-8.2.0",
           "publishedAt": "2026-01-25",
-          "url": "https://modrinth.com/mod/ferrite-core/version/Ii0gP3D8",
+          "url": "https://github.com/malte0811/FerriteCore/releases/tag/build-8.2.0",
           "prerelease": false,
-          "changelog": "- Port changes from build 7.0.3 to 1.21.11\n  - Reduce memory usage of data component patches\n  - Fix loading slowdown with ModernFix dynamic resources",
-          "source": "modrinth"
+          "changelog": "Build 8.2.0",
+          "source": "github"
         },
         {
-          "tag": "8.2.0-neoforge",
-          "name": "ferritecore-8.2.0-neoforge",
+          "tag": "build-8.1.0",
+          "name": "build-8.1.0",
           "publishedAt": "2026-01-25",
-          "url": "https://modrinth.com/mod/ferrite-core/version/mLI5k2Gi",
+          "url": "https://github.com/malte0811/FerriteCore/releases/tag/build-8.1.0",
           "prerelease": false,
-          "changelog": "- Port changes from build 7.0.3 to 1.21.11\n  - Reduce memory usage of data component patches\n  - Fix loading slowdown with ModernFix dynamic resources",
-          "source": "modrinth"
+          "changelog": "Build 8.1.0",
+          "source": "github"
         },
         {
-          "tag": "8.1.0-fabric",
-          "name": "ferritecore-8.1.0-fabric",
+          "tag": "build-8.0.4",
+          "name": "build-8.0.4",
           "publishedAt": "2026-01-25",
-          "url": "https://modrinth.com/mod/ferrite-core/version/bPLllEgi",
+          "url": "https://github.com/malte0811/FerriteCore/releases/tag/build-8.0.4",
           "prerelease": false,
-          "changelog": "- Port changes from build 7.0.3 to 1.21.9\n  - Reduce memory usage of data component patches\n  - Fix loading slowdown with ModernFix dynamic resources",
-          "source": "modrinth"
-        },
-        {
-          "tag": "8.1.0-neoforge",
-          "name": "ferritecore-8.1.0-neoforge",
-          "publishedAt": "2026-01-25",
-          "url": "https://modrinth.com/mod/ferrite-core/version/G34Jddxu",
-          "prerelease": false,
-          "changelog": "- Port changes from build 7.0.3 to 1.21.9\n  - Reduce memory usage of data component patches\n  - Fix loading slowdown with ModernFix dynamic resources",
-          "source": "modrinth"
+          "changelog": "Build 8.0.4",
+          "source": "github"
         }
       ]
     },
     "iris": {
       "repo": "IrisShaders/Iris",
+      "source": "github",
       "tag": "1.7.3+1.21",
       "name": "Iris 1.7.3 for Minecraft 1.21",
       "publishedAt": "2024-07-01",
       "url": "https://github.com/IrisShaders/Iris/releases/tag/1.7.3%2B1.21",
       "prerelease": false,
-      "changelog": "This release fixes a critical bug relating to name tag crashes, as well as a less critical bug related to the dragon death animation."
+      "changelog": "This release fixes a critical bug relating to name tag crashes, as well as a less critical bug related to the dragon death animation.",
+      "history": [
+        {
+          "tag": "1.7.3+1.21",
+          "name": "Iris 1.7.3 for Minecraft 1.21",
+          "publishedAt": "2024-07-01",
+          "url": "https://github.com/IrisShaders/Iris/releases/tag/1.7.3%2B1.21",
+          "prerelease": false,
+          "changelog": "This release fixes a critical bug relating to name tag crashes, as well as a less critical bug related to the dragon death animation.",
+          "source": "github"
+        },
+        {
+          "tag": "1.7.2+1.21",
+          "name": "Iris 1.7.2 for Minecraft 1.21",
+          "publishedAt": "2024-06-29",
+          "url": "https://github.com/IrisShaders/Iris/releases/tag/1.7.2%2B1.21",
+          "prerelease": false,
+          "changelog": "This release adds support for Sodium 0.5.11, fixes an incompatibility with Carpet Mod, adds the gbuffers_lightning program, and fixes some bugs related to vertex corruption.",
+          "source": "github"
+        },
+        {
+          "tag": "1.7.2+1.20.6",
+          "name": "Iris 1.7.2 for Minecraft 1.20.6",
+          "publishedAt": "2024-06-29",
+          "url": "https://github.com/IrisShaders/Iris/releases/tag/1.7.2%2B1.20.6",
+          "prerelease": false,
+          "changelog": "This release adds support for Sodium 0.5.11, fixes an incompatibility with Carpet Mod, adds the gbuffers_lightning program, and fixes some bugs related to vertex corruption.",
+          "source": "github"
+        },
+        {
+          "tag": "1.7.2+1.20.1",
+          "name": "Iris 1.7.2 for Minecraft 1.20.1",
+          "publishedAt": "2024-06-29",
+          "url": "https://github.com/IrisShaders/Iris/releases/tag/1.7.2%2B1.20.1",
+          "prerelease": false,
+          "changelog": "This release adds support for Sodium 0.5.11, fixes an incompatibility with Carpet Mod, adds the `gbuffers_lightning` program, and fixes some bugs related to vertex corruption.",
+          "source": "github"
+        },
+        {
+          "tag": "1.7.2+1.20.4",
+          "name": "Iris 1.7.2 for Minecraft 1.20.4",
+          "publishedAt": "2024-06-29",
+          "url": "https://github.com/IrisShaders/Iris/releases/tag/1.7.2%2B1.20.4",
+          "prerelease": false,
+          "changelog": "This release adds support for Sodium 0.5.11, fixes an incompatibility with Carpet Mod, adds the gbuffers_lightning program, and fixes some bugs related to vertex corruption.",
+          "source": "github"
+        },
+        {
+          "tag": "1.7.1+1.21",
+          "name": "Iris 1.7.1 for Minecraft 1.21",
+          "publishedAt": "2024-06-13",
+          "url": "https://github.com/IrisShaders/Iris/releases/tag/1.7.1%2B1.21",
+          "prerelease": false,
+          "changelog": "1.21 support\nFixed a bug that could cause the UI to show incorrectly\nAdd \"constant mood\" uniforms, expression parsers (fayer3), tag support in properties, and support SSBO's above 2GB\nAdded better transform patcher messages (fayer3)",
+          "source": "github"
+        }
+      ]
     },
     "landscapes-reimagined-genesis": {
       "repo": "M0nkeyPr0grammer/Landscapes-Reimagined",
+      "source": "github",
       "tag": "Server-Pack",
       "name": "Version 3.3.0 Server Pack",
       "publishedAt": "2026-11-30",
@@ -707,73 +750,74 @@
       "changelog": "## **Landscapes Reimagined: Genesis – Server Pack v3.3.0**\n\nThis archive contains the complete dedicated server pack for *Landscapes Reimagined: Genesis* version **3.2.0**, including all required files to initialize and run a server.\n\n---\n\n## **Server Startup Instructions**\n\n### **Requirements**\n- **Java 17 (64-bit)**\n- **6 GB RAM minimum** (8 GB or more recommended)\n- Dedicated machine or VPS strongly recommended\n\n---\n\n### **Setup Steps**\n1. Download and extract the server pack ZIP into a dedicated folder.\n2. Run `start.bat` (Windows) or `start.sh` (Linux/macOS) to generate initial server files.\n3. Open the generated `eula.txt` file and change: eula = false > true\n4. Save the file and run the start script again to launch the server.\n5. Allow the server to complete initial setup and world generation before connecting.\n\n---\n\n### **Notes**\n- First startup may take several minutes while files and configurations are generated.\n- Do **not** interrupt the server during the initial launch.\n- Ensure your firewall or hosting provider allows traffic on the configured server port."
     },
     "modmenu": {
-      "repo": "modrinth:modmenu",
-      "source": "modrinth",
-      "tag": "22.0.0-beta.2",
-      "name": "v22.0.0-beta.2 for 26.4-rc-1",
-      "publishedAt": "2026-12-06",
-      "url": "https://modrinth.com/mod/modmenu/version/zgoBtnjP",
-      "prerelease": true,
-      "changelog": "- Fix duplicate icon paths causing icons being overridden (closes #1151)",
+      "repo": "TerraformersMC/ModMenu",
+      "source": "github",
+      "tag": "v21.0.2",
+      "name": "v21.0.2 for 26.3",
+      "publishedAt": "2026-11-30",
+      "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v21.0.2",
+      "prerelease": false,
+      "changelog": "- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link",
       "history": [
         {
-          "tag": "22.0.0-beta.2",
+          "tag": "v22.0.0-beta.2",
           "name": "v22.0.0-beta.2 for 26.4-rc-1",
           "publishedAt": "2026-12-06",
-          "url": "https://modrinth.com/mod/modmenu/version/zgoBtnjP",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-beta.2",
           "prerelease": true,
           "changelog": "- Fix duplicate icon paths causing icons being overridden (closes #1151)",
-          "source": "modrinth"
+          "source": "github"
         },
         {
-          "tag": "22.0.0-beta.1",
+          "tag": "v22.0.0-beta.1",
           "name": "v22.0.0-beta.1 for 26.4-rc-1",
           "publishedAt": "2026-12-05",
-          "url": "https://modrinth.com/mod/modmenu/version/5xASz6Ap",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-beta.1",
           "prerelease": true,
           "changelog": "- Port to 26.4 Release Candidate 1 \n- Removed the long unused Patchwork Forge badge\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
-          "source": "modrinth"
+          "source": "github"
         },
         {
-          "tag": "17.1.0-beta.1",
+          "tag": "v17.1.0-beta.1",
           "name": "v17.1.0-beta.1 for 1.21.11",
           "publishedAt": "2026-11-30",
-          "url": "https://modrinth.com/mod/modmenu/version/apQqV0t1",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v17.1.0-beta.1",
           "prerelease": true,
           "changelog": "- Backported v18.1.0-beta.1 (26.1) to 1.21.11.\n- Change small buttons to SpriteIconButton (mod compat) (thanks, samswi)\n- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link\n- Allow opening contributor homepages, thanks LostLuma\n- Reset ModMenu config when malformed (resolves #1079)\n- Use root locale for NumberFormat (thanks, Jab125; resolves #893)\n- Display more of long versions in compact mod list (thanks, Jab125)\n- Minor updates to Polish translation thanks to lumiscosity\n- Improve handling of \"modded version\" in TitleScreen; thanks litetex\n- Apply SHOW_LIBRARIES config to child mods; thanks to NotRyken\n- Add new default option to show only configurable libraries, thanks Patbox",
-          "source": "modrinth"
+          "source": "github"
         },
         {
-          "tag": "18.1.0-beta.1",
-          "name": "v18.1.0-beta.1 for 26.1",
+          "tag": "v22.0.0-alpha.8",
+          "name": "v22.0.0-alpha.8 for 26.4-pre-2",
           "publishedAt": "2026-11-30",
-          "url": "https://modrinth.com/mod/modmenu/version/we5pcIec",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-alpha.8",
           "prerelease": true,
-          "changelog": "- Fixed update indicator appearing before title screen fade-in finishes (resolves #907)\n- Change small buttons to SpriteIconButton (backport of #1045)\n- Backported the following changes to 26.1:\n- Include Placeholder API once again\n- Backported the following changes to 26.2:\n- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link\n- Update Uzbek translations (uz_uz.json) to the new alphabet (thanks, itsbilolbek)\n- Reset ModMenu config when malformed (resolves #1079)\n- Allow opening contributor homepages, thanks LostLuma\n- Display more of long versions in compact mod list (thanks, Jab125)\n- Use root locale for NumberFormat (thanks, Jab125; resolves #893)\n- Translation backports and fixes\n- Update Polish translations, thanks lumiscosity\n- Update Belarusian translation, thanks The518thGuy\n- Updated Spanish (Argentina) translations, thanks Texaliuz\n- Update Estonian translation, thanks Madis0\n- Use a better word for \"Credits\" in the Russian translation (resolves #1098)\n- Update deps for 26.3 release (resolves #1092)\n- Update Estonian translation, thanks Madis0\n- Use a better word for \"Credits\" in the Russian translation (resolves #1098)\n- Add uzbek localization, thanks itsbilolbek\n- Update Chinese translations, thanks Rain-Clear\n- Update Chinese translations, thanks Rain-Clear\n- Update Polish translations",
-          "source": "modrinth"
+          "changelog": "- Set dummy parent name to id if not specified (resolves #1131)\n- Port to 26.4 pre-release 2",
+          "source": "github"
         },
         {
-          "tag": "20.0.4",
-          "name": "v20.0.4 for 26.2",
-          "publishedAt": "2026-11-30",
-          "url": "https://modrinth.com/mod/modmenu/version/6Y7arWuG",
-          "prerelease": false,
-          "changelog": "- Include Placeholder API once again\n- Backported the following changes to 26.2:\n- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link\n- Update Uzbek translations (uz_uz.json) to the new alphabet (thanks, itsbilolbek)\n- Reset ModMenu config when malformed (resolves #1079)\n- Allow opening contributor homepages, thanks LostLuma\n- Display more of long versions in compact mod list (thanks, Jab125)\n- Use root locale for NumberFormat (thanks, Jab125; resolves #893)\n- Update deps for 26.3 release (resolves #1092)\n- Update Estonian translation, thanks Madis0\n- Use a better word for \"Credits\" in the Russian translation (resolves #1098)\n- Update Chinese translations, thanks Rain-Clear\n- Update Polish translations, thanks lumiscosity\n- Update Belarusian translation, thanks The518thGuy\n- Updated Spanish (Argentina) translations, thanks Texaliuz\n- Uzbek localization, thanks itsbilolbek\n- Update to 26.3-rc-1\n- Publish to Terraformers maven\n- Update to 26.3-snapshot-5\n- Publish to gnomecraft maven\n- Update to 26.3-snapshot; thanks Jab125 and  EnderPhantomWing",
-          "source": "modrinth"
-        },
-        {
-          "tag": "21.0.2",
+          "tag": "v21.0.2",
           "name": "v21.0.2 for 26.3",
           "publishedAt": "2026-11-30",
-          "url": "https://modrinth.com/mod/modmenu/version/Gu63yAGP",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v21.0.2",
           "prerelease": false,
           "changelog": "- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link",
-          "source": "modrinth"
+          "source": "github"
+        },
+        {
+          "tag": "v20.0.4",
+          "name": "v20.0.4 for 26.2",
+          "publishedAt": "2026-11-30",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v20.0.4",
+          "prerelease": false,
+          "changelog": "- Include Placeholder API once again\n- Backported the following changes to 26.2:\n- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link\n- Update Uzbek translations (uz_uz.json) to the new alphabet (thanks, itsbilolbek)\n- Reset ModMenu config when malformed (resolves #1079)\n- Allow opening contributor homepages, thanks LostLuma\n- Display more of long versions in compact mod list (thanks, Jab125)\n- Use root locale for NumberFormat (thanks, Jab125; resolves #893)\n- Update deps for 26.3 release (resolves #1092)\n- Update Estonian translation, thanks Madis0\n- Use a better word for \"Credits\" in the Russian translation (resolves #1098)\n- Update Chinese translations, thanks Rain-Clear\n- Update Polish translations, thanks lumiscosity\n- Update Belarusian translation, thanks The518thGuy\n- Updated Spanish (Argentina) translations, thanks Texaliuz\n- Uzbek localization, thanks itsbilolbek\n- Update to 26.3-rc-1\n- Publish to Terraformers maven\n- Update to 26.3-snapshot-5\n- Publish to gnomecraft maven\n- Update to 26.3-snapshot; thanks Jab125 and  EnderPhantomWing",
+          "source": "github"
         }
       ]
     },
     "modrinth": {
       "repo": "modrinth/code",
+      "source": "github",
       "tag": "v0.24.0",
       "name": "Modrinth App 0.24.0",
       "publishedAt": "2026-12-02",
@@ -783,6 +827,7 @@
     },
     "skyblocker-modpack": {
       "repo": "SkyblockerMod/Skyblocker-modpack",
+      "source": "github",
       "tag": "3.4.22",
       "name": "3.4.22 for 1.21.1",
       "publishedAt": "2024-10-25",
@@ -791,68 +836,68 @@
       "changelog": "**Updated**\n- FerriteCore\n- ImmediatelyFast\n- YetAnotherConfigLib"
     },
     "sodium": {
-      "repo": "modrinth:sodium",
-      "source": "modrinth",
-      "tag": "mc26.3-0.9.4-beta.3-neoforge",
-      "name": "Sodium 0.9.4-beta.3 for NeoForge 26.3",
+      "repo": "CaffeineMC/sodium",
+      "source": "github",
+      "tag": "mc26.3-0.9.4-beta.3",
+      "name": "Sodium 0.9.4-beta.3 for Minecraft 26.3",
       "publishedAt": "2026-12-05",
-      "url": "https://modrinth.com/mod/sodium/version/CLNiXMIa",
+      "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.4-beta.3",
       "prerelease": true,
       "changelog": "Sodium 0.9.4-beta.3 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
       "history": [
         {
-          "tag": "mc26.3-0.9.4-beta.3-neoforge",
-          "name": "Sodium 0.9.4-beta.3 for NeoForge 26.3",
+          "tag": "mc26.3-0.9.4-beta.3",
+          "name": "Sodium 0.9.4-beta.3 for Minecraft 26.3",
           "publishedAt": "2026-12-05",
-          "url": "https://modrinth.com/mod/sodium/version/CLNiXMIa",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.4-beta.3",
           "prerelease": true,
           "changelog": "Sodium 0.9.4-beta.3 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
-          "source": "modrinth"
+          "source": "github"
         },
         {
-          "tag": "mc26.3-0.9.4-beta.3-fabric",
-          "name": "Sodium 0.9.4-beta.3 for Fabric 26.3",
-          "publishedAt": "2026-12-05",
-          "url": "https://modrinth.com/mod/sodium/version/iIO4qf2H",
-          "prerelease": true,
-          "changelog": "Sodium 0.9.4-beta.3 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
-          "source": "modrinth"
-        },
-        {
-          "tag": "mc1.21.1-0.8.14-beta.3-neoforge",
-          "name": "Sodium 0.8.14-beta.3 for NeoForge 1.21.1",
+          "tag": "mc1.21.1-0.8.14-beta.3",
+          "name": "Sodium 0.8.14-beta.3 for Minecraft 1.21.1",
           "publishedAt": "2026-11-28",
-          "url": "https://modrinth.com/mod/sodium/version/sDssEy9Z",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.1-0.8.14-beta.3",
           "prerelease": true,
           "changelog": "Sodium 0.8.14-beta.3 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
-          "source": "modrinth"
+          "source": "github"
         },
         {
-          "tag": "mc1.21.1-0.8.14-beta.3-fabric",
-          "name": "Sodium 0.8.14-beta.3 for Fabric 1.21.1",
-          "publishedAt": "2026-11-28",
-          "url": "https://modrinth.com/mod/sodium/version/obF6foHi",
-          "prerelease": true,
-          "changelog": "Sodium 0.8.14-beta.3 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
-          "source": "modrinth"
-        },
-        {
-          "tag": "mc1.21.1-0.8.14-beta.2-fabric",
-          "name": "Sodium 0.8.14-beta.2 for Fabric 1.21.1",
+          "tag": "mc1.21.11-0.8.15-beta.2",
+          "name": "Sodium 0.8.15-beta.2 for Minecraft 1.21.11",
           "publishedAt": "2026-11-25",
-          "url": "https://modrinth.com/mod/sodium/version/S7r4WOXY",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.11-0.8.15-beta.2",
+          "prerelease": true,
+          "changelog": "Sodium 0.8.15-beta.2 re-enables the fullscreen resolution option on Linux, fixes several bugs, and includes additional optimized models.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix Fluid Culling For Non-Full Blocks With Unusual Shapes (#3916)\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Optimize the dried ghast model (#3815)\n- Fix incorrect null value for unspecified vertex normals on NeoForge BakedQuads (#3962)\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
+          "source": "github"
+        },
+        {
+          "tag": "mc1.21.1-0.8.14-beta.2",
+          "name": "Sodium 0.8.14-beta.2 for Minecraft 1.21.1",
+          "publishedAt": "2026-11-25",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.1-0.8.14-beta.2",
           "prerelease": true,
           "changelog": "Sodium 0.8.14-beta.2 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
-          "source": "modrinth"
+          "source": "github"
         },
         {
-          "tag": "mc1.21.1-0.8.14-beta.2-neoforge",
-          "name": "Sodium 0.8.14-beta.2 for NeoForge 1.21.1",
+          "tag": "mc1.21.1-0.8.14-beta.1",
+          "name": "Sodium 0.8.14-beta.1 for Minecraft 1.21.1",
           "publishedAt": "2026-11-25",
-          "url": "https://modrinth.com/mod/sodium/version/bTgVRS6I",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.1-0.8.14-beta.1",
           "prerelease": true,
-          "changelog": "Sodium 0.8.14-beta.2 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
-          "source": "modrinth"
+          "changelog": "Sodium 0.8.14-beta.1 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
+          "source": "github"
+        },
+        {
+          "tag": "mc26.3-0.9.4-beta.2",
+          "name": "Sodium 0.9.4-beta.2 for Minecraft 26.3",
+          "publishedAt": "2026-11-24",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.4-beta.2",
+          "prerelease": true,
+          "changelog": "Sodium 0.9.4-beta.2 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly",
+          "source": "github"
         }
       ]
     },
@@ -878,6 +923,7 @@
     },
     "purpur": {
       "repo": "PurpurMC/Purpur",
+      "source": "github",
       "tag": "1.20.6",
       "name": "1.20.6",
       "publishedAt": "2024-06-18",
@@ -887,6 +933,7 @@
     },
     "viaversion": {
       "repo": "ViaVersion/ViaVersion",
+      "source": "github",
       "tag": "5.12.3",
       "name": "5.12.3",
       "publishedAt": "2026-11-24",
@@ -1003,7 +1050,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11312,
+      "count": 11316,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -1103,7 +1150,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12853,
+      "count": 12854,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
