@@ -3277,6 +3277,23 @@
       if (!window.__meowPageLoadBound) {
         window.__meowPageLoadBound = true;
         document.addEventListener('astro:page-load', setupPage);
+        document.addEventListener('click', (e) => {
+          const link = e.target && e.target.closest ? e.target.closest('[data-eco-jump="tech"]') : null;
+          if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          const href = link.getAttribute('href') || 'https://tech.meowlab.fun/';
+          let ov = document.getElementById('eco-portal-overlay');
+          if (!ov) {
+            ov = document.createElement('div');
+            ov.id = 'eco-portal-overlay';
+            ov.className = 'eco-portal-overlay';
+            ov.innerHTML =
+              '<div class="eco-portal-badge"><span class="eco-tech-dots"><i style="background:#4285F4;width:7px;height:7px;"></i><i style="background:#EA4335;width:7px;height:7px;"></i><i style="background:#FBBC04;width:7px;height:7px;"></i><i style="background:#34A853;width:7px;height:7px;"></i></span><span>MeowLab Tech</span></div>';
+            document.body.appendChild(ov);
+          }
+          requestAnimationFrame(() => ov.classList.add('is-active'));
+          setTimeout(() => { window.location.href = href; }, 220);
+        });
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', setupPage, { once: true });

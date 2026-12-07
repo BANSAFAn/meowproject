@@ -7007,3 +7007,110 @@ html[data-theme="light"] .ml-log-count {
     display: none;
   }
 }
+
+/* ==========================================================================
+   MeowLab ↔ MeowLab Tech Ecosystem Switcher & Smooth Portal Transition
+   ========================================================================== */
+.brand-eco-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.eco-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--paper-inset);
+}
+
+.eco-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.eco-pill.is-active {
+  background: var(--paper-sheet);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.eco-dot-mc {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.eco-tech-dots {
+  display: inline-flex;
+  gap: 2.5px;
+}
+
+.eco-tech-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: block;
+}
+
+.eco-pill-tech:hover {
+  background: rgba(66, 133, 244, 0.16);
+  color: #60a5fa;
+  transform: translateY(-1px);
+}
+
+html[data-theme="light"] .eco-pill-tech:hover {
+  color: #1a73e8;
+}
+
+.eco-arrow {
+  font-size: 0.68rem;
+  opacity: 0.75;
+}
+
+.eco-portal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #f8f9fa;
+  color: #202124;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.eco-portal-overlay.is-active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.eco-portal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dadce0;
+  box-shadow: 0 4px 16px rgba(60, 64, 67, 0.12);
+  font-weight: 800;
+  font-size: 1rem;
+}

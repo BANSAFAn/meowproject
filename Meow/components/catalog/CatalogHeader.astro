@@ -21,10 +21,33 @@ function getLangHref(targetLang: LangCode) {
         <header class="site-header">
       <div class="container header-inner">
         <div class="header-top-row">
-          <a href={getLangHref(lang)} class="brand" data-switch-view="catalog">
-            <img src="/favicon.svg" alt={brandDisplay} class="brand-icon" width="38" height="38" />
-            <span class="brand-title">{brandDisplay}</span>
-          </a>
+          <div class="brand-eco-group">
+            <a href={getLangHref(lang)} class="brand" data-switch-view="catalog">
+              <img src="/favicon.svg" alt={brandDisplay} class="brand-icon" width="38" height="38" />
+              <span class="brand-title">{brandDisplay}</span>
+            </a>
+            <div class="eco-switcher" role="navigation" aria-label="MeowLab Ecosystem">
+              <span class="eco-pill is-active mono">
+                <span class="eco-dot-mc" aria-hidden="true"></span>
+                <span>MC</span>
+              </span>
+              <a
+                href="https://tech.meowlab.fun/"
+                class="eco-pill eco-pill-tech mono"
+                data-eco-jump="tech"
+                title="MeowLab Tech — Браузери, софт, утиліти"
+              >
+                <span class="eco-tech-dots" aria-hidden="true">
+                  <i style="background:#4285F4"></i>
+                  <i style="background:#EA4335"></i>
+                  <i style="background:#FBBC04"></i>
+                  <i style="background:#34A853"></i>
+                </span>
+                <span>Tech</span>
+                <span class="eco-arrow">↗</span>
+              </a>
+            </div>
+          </div>
 
           <div class="header-utilities">
             <div class="custom-lang-dropdown" id="lang-dropdown" role="navigation" aria-label="Language Selector">
