@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T12:56:32.270Z",
+  "updatedAt": "2026-12-07T18:03:49.851Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -153,6 +153,11 @@
       "banner": "/projects/yt-bakiua/banner.jpg",
       "latestVideos": [
         {
+          "id": "EoM6XrT4ODU",
+          "title": "🇺🇦 МИ ЗНАЙШЛИ ПОКИНУТИЙ ГВИНТОКРИЛ В МАЙНКРАФТІ! БАКІ І МІКА",
+          "published": "2026-12-07"
+        },
+        {
           "id": "Gtre_pWEOaQ",
           "title": "🇺🇦 ЗНАЙДИ УСІ ПОДАРУНКИ В МАЙНКРАФТІ! БАКІ І МІКА",
           "published": "2026-12-05"
@@ -161,11 +166,6 @@
           "id": "nCCcOFLYdww",
           "title": "🇺🇦 Я ЗРОБИВ УСІХ МОБІВ СХОЖИМИ НА МІКУ І ЗАТРОЛИВ ЇЇ В МАЙНКРАФТІ! БАКІ І МІКА",
           "published": "2026-12-03"
-        },
-        {
-          "id": "deOSduQVAeQ",
-          "title": "🇺🇦 МИ ЗБУДУВАЛИ БУНКЕР УСЕРЕДИНІ ЧЕРЕПАХИ ПРОТИ ПОТОПУ В МАЙНКРАФТІ! БАКІ І МІКА",
-          "published": "2026-12-01"
         }
       ]
     },
