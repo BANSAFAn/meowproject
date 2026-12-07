@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T09:47:09.863Z",
+  "updatedAt": "2026-12-07T23:29:17.274Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -1035,12 +1035,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11149,
+      "count": 11147,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4709,
+      "count": 4708,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -1050,12 +1050,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11320,
+      "count": 11326,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1734,
+      "count": 1735,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -1070,7 +1070,7 @@
       "url": "https://github.com/AllTheMods/ATM-9"
     },
     "backroomsff": {
-      "count": 126,
+      "count": 127,
       "platform": "github",
       "url": "https://github.com/SpacePotatoee/MinecraftFoundFootage"
     },
@@ -1095,12 +1095,12 @@
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "ferritecore": {
-      "count": 417,
+      "count": 418,
       "platform": "github",
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3912,
+      "count": 3913,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1120,7 +1120,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2586,
+      "count": 2589,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1155,7 +1155,7 @@
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2445,
+      "count": 2444,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
