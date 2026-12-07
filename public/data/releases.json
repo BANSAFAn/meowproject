@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T01:02:48.573Z",
+  "updatedAt": "2026-12-07T09:47:09.863Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -838,13 +838,22 @@
     "sodium": {
       "repo": "CaffeineMC/sodium",
       "source": "github",
-      "tag": "mc26.3-0.9.4-beta.3",
-      "name": "Sodium 0.9.4-beta.3 for Minecraft 26.3",
-      "publishedAt": "2026-12-05",
-      "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.4-beta.3",
-      "prerelease": true,
-      "changelog": "Sodium 0.9.4-beta.3 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
+      "tag": "mc26.3-0.9.4",
+      "name": "Sodium 0.9.4 for Minecraft 26.3",
+      "publishedAt": "2026-12-07",
+      "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.4",
+      "prerelease": false,
+      "changelog": "Sodium 0.9.4 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
       "history": [
+        {
+          "tag": "mc26.3-0.9.4",
+          "name": "Sodium 0.9.4 for Minecraft 26.3",
+          "publishedAt": "2026-12-07",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.4",
+          "prerelease": false,
+          "changelog": "Sodium 0.9.4 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
+          "source": "github"
+        },
         {
           "tag": "mc26.3-0.9.4-beta.3",
           "name": "Sodium 0.9.4-beta.3 for Minecraft 26.3",
@@ -889,15 +898,6 @@
           "prerelease": true,
           "changelog": "Sodium 0.8.14-beta.1 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
           "source": "github"
-        },
-        {
-          "tag": "mc26.3-0.9.4-beta.2",
-          "name": "Sodium 0.9.4-beta.2 for Minecraft 26.3",
-          "publishedAt": "2026-11-24",
-          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.4-beta.2",
-          "prerelease": true,
-          "changelog": "Sodium 0.9.4-beta.2 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly",
-          "source": "github"
         }
       ]
     },
@@ -914,12 +914,12 @@
     "papermc": {
       "repo": "PaperMC/Paper",
       "source": "github",
-      "tag": "26.2",
-      "name": "26.2",
-      "publishedAt": "2026-09-11",
-      "url": "https://github.com/PaperMC/Paper/releases/tag/26.2",
+      "tag": "26.3",
+      "name": "26.3",
+      "publishedAt": "2026-12-01",
+      "url": "https://github.com/PaperMC/Paper/releases/tag/26.3",
       "prerelease": false,
-      "changelog": "[ci skip] Undeprecate Bukkit.setSpawnRadius (#14235)"
+      "changelog": "[ci skip] Update reference for exploit Discord channel (#14488)"
     },
     "purpur": {
       "repo": "PurpurMC/Purpur",
@@ -1035,7 +1035,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11148,
+      "count": 11149,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -1050,7 +1050,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11316,
+      "count": 11320,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -1120,7 +1120,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2585,
+      "count": 2586,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1145,12 +1145,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 5987,
+      "count": 5988,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12854,
+      "count": 12855,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
