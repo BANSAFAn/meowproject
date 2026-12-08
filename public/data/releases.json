@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T08:28:53.290Z",
+  "updatedAt": "2026-12-08T20:44:50.483Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -552,13 +552,22 @@
     "entityculling": {
       "repo": "tr7zw/EntityCulling",
       "source": "github",
-      "tag": "1.12.2",
-      "name": "1.12.2(26.3.x-1.19.4)",
-      "publishedAt": "2026-11-22",
-      "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.12.2",
+      "tag": "1.12.3",
+      "name": "1.12.3(26.4.x-1.19.4)",
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.12.3",
       "prerelease": false,
-      "changelog": "## What's Changed\n* Clamp velocity size. Fix #363 Prevents the culling from crashing due to abnormal velocities\n* Improve logging on issues. #363\n* Make sure (block) entities dynamicly whitelisted are visibles by @maDU59 in https://github.com/tr7zw/EntityCulling/pull/362\n\n## New Contributors\n* @maDU59 made their first contribution in https://github.com/tr7zw/EntityCulling/pull/362\n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.12.1...1.12.2",
+      "changelog": "## What's Changed\n* Add 26.4 Fabric/NeoForge\n* Fix unbound keybinds toggling culling by @mudkjp in https://github.com/tr7zw/EntityCulling/pull/365\n* Add API for mods that need to temporarily toggle off culling #279 \n\n## New Contributors\n* @mudkjp made their first contribution in https://github.com/tr7zw/EntityCulling/pull/365\n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.12.2...1.12.3",
       "history": [
+        {
+          "tag": "1.12.3",
+          "name": "1.12.3(26.4.x-1.19.4)",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.12.3",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Add 26.4 Fabric/NeoForge\n* Fix unbound keybinds toggling culling by @mudkjp in https://github.com/tr7zw/EntityCulling/pull/365\n* Add API for mods that need to temporarily toggle off culling #279 \n\n## New Contributors\n* @mudkjp made their first contribution in https://github.com/tr7zw/EntityCulling/pull/365\n\n**Full Changelog**: https://github.com/tr7zw/EntityCulling/compare/1.12.2...1.12.3",
+          "source": "github"
+        },
         {
           "tag": "1.12.2",
           "name": "1.12.2(26.3.x-1.19.4)",
@@ -602,15 +611,6 @@
           "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.11.2",
           "prerelease": false,
           "changelog": "## Hotfix 1.11.2\n* Use own var to store BlockPos.\n   * Fixes older mc versions < 1.21.1? not culling BlockEntities at all due to silent failure in prod envs\n   * Fixes game crashing with \"Kaleidoscope Cookery Refabricated\"\n   \nCompatibility note: Create: Nowheel 2.0.0 needs to be updated to be compatible with 1.11.0+ of EntityCulling\n\n## Hotfix 1.11.1\n* Missing interpolation of tick culled entities in 26.3 causes invisibility and fast movements. Fix #330 Fix #328 Fix #326\n* Fix older Neoforge versions. Fix #329\n* Never cull the local player, preventing crashing, for example, during freecam in 26.3\n\n## What's Changed 1.11.0\n* Add 26.3 Fabric/NeoForge\n* Add 26.2 NeoForge\n* Fully unhooked the Cull Thread from the Entity gamelogic (see below)\n* Fix NeoForge not using the getRenderBoundingBox method for BlockEntities\n* Add getRenderBoundingBox method for fabric. Fix #313\n* Fix debug flag confusion\n* Formatting, optimize icon #309\n* Create en_ud.json by @Fhilips613 in https://github.com/tr7zw/EntityCulling/pull/310\n* Update id_id.json by @nunoguevara in https://github.com/tr7zw/EntityCulling/pull/308\n* Respect name display distances for culled entities by @artegoser in https://github.com/tr7zw/EntityCulling/pull/316\n* All builds <= 1.12.2 got moved into a repo located at https://github.com/tr7zw/Legacy_EntityCulling\n\n## New Contributors\n* @nunoguevara made their first contribution in",
-          "source": "github"
-        },
-        {
-          "tag": "1.11.1",
-          "name": "1.11.1(26.3.x-1.19.4)",
-          "publishedAt": "2026-09-20",
-          "url": "https://github.com/tr7zw/EntityCulling/releases/tag/1.11.1",
-          "prerelease": false,
-          "changelog": "## Hotfix 1.11.1\n* Missing interpolation of tick culled entities in 26.3 causes invisibility and fast movements. Fix #330 Fix #328 Fix #326\n* Fix older Neoforge versions. Fix #329\n* Never cull the local player, preventing crashing, for example, during freecam in 26.3\n\n## What's Changed 1.11.0\n* Add 26.3 Fabric/NeoForge\n* Add 26.2 NeoForge\n* Fully unhooked the Cull Thread from the Entity gamelogic (see below)\n* Fix NeoForge not using the getRenderBoundingBox method for BlockEntities\n* Add getRenderBoundingBox method for fabric. Fix #313\n* Fix debug flag confusion\n* Formatting, optimize icon #309\n* Create en_ud.json by @Fhilips613 in https://github.com/tr7zw/EntityCulling/pull/310\n* Update id_id.json by @nunoguevara in https://github.com/tr7zw/EntityCulling/pull/308\n* Respect name display distances for culled entities by @artegoser in https://github.com/tr7zw/EntityCulling/pull/316\n* All builds <= 1.12.2 got moved into a repo located at https://github.com/tr7zw/Legacy_EntityCulling\n\n## New Contributors\n* @nunoguevara made their first contribution in https://github.com/tr7zw/EntityCulling/pull/308\n* @artegoser made their first contribution in https://github.com/tr7zw/EntityCulling/pull/316\n\n## Note\nThis release contains a bunch of reworks around extracting the required (block)entity data on the main thread to prevent crashes with some other mods that can't handle the async looking",
           "source": "github"
         }
       ]
@@ -838,13 +838,22 @@
     "sodium": {
       "repo": "CaffeineMC/sodium",
       "source": "github",
-      "tag": "mc26.2-0.9.4",
-      "name": "Sodium 0.9.4 for Minecraft 26.2",
+      "tag": "mc26.4-0.9.4",
+      "name": "Sodium 0.9.4 for Minecraft 26.4",
       "publishedAt": "2026-12-08",
-      "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.2-0.9.4",
+      "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.4-0.9.4",
       "prerelease": false,
-      "changelog": "Sodium 0.9.4 adds the option to use spherical render distance and appropriate fog. Additionally, we've implemented a number of bug fixes and minor improvements, such as fixes for glitches on certain Intel GPUs. The release includes constraints for NeoForge to prevent launching in broken configurations. Vanilla graphics options are now automatically imported from Vanilla to ensure that default values are up to date by construction. Some refactoring to improve compatibility has also caused breakage with some other mods, which we hope can be resolved soon or has already been resolved during beta testing.\n\n- Fix Fluid Culling For Non-Full Blocks With Unusual Shapes (#3916)\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)\n- Source vanilla option defaults and ranges directly from vanilla options (#3947)\n- Allow rendering buffer debug outside F3 Debug Screen (#3943)\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix mixin members not being prefixed with sodium$ (#3952)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Fix incorrect null value for unspecified vertex normals on NeoForge BakedQuads (#3962)\n- Fix disappeared block breaking animation (#3958)\n- Newly added compatibility metadata in NeoForge builds to prevent usage in broken configurations\n- Implement option for",
+      "changelog": "Sodium 0.9.4 ports Sodium to 26.4. See our changelogs for Minecraft 26.3 for more details on recent changes and improvements.\n\n- Updated to Minecraft 26.4\n- Improved the presentation of our debug information\n- Implemented changes to ChunkVertexConsumer as required by NeoForge\n  This may break mods that interact with Sodium through these interfaces.",
       "history": [
+        {
+          "tag": "mc26.4-0.9.4",
+          "name": "Sodium 0.9.4 for Minecraft 26.4",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.4-0.9.4",
+          "prerelease": false,
+          "changelog": "Sodium 0.9.4 ports Sodium to 26.4. See our changelogs for Minecraft 26.3 for more details on recent changes and improvements.\n\n- Updated to Minecraft 26.4\n- Improved the presentation of our debug information\n- Implemented changes to ChunkVertexConsumer as required by NeoForge\n  This may break mods that interact with Sodium through these interfaces.",
+          "source": "github"
+        },
         {
           "tag": "mc26.2-0.9.4",
           "name": "Sodium 0.9.4 for Minecraft 26.2",
@@ -873,30 +882,21 @@
           "source": "github"
         },
         {
+          "tag": "mc1.21.1-0.8.15",
+          "name": "Sodium 0.8.15 for Minecraft 1.21.1",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.1-0.8.15",
+          "prerelease": false,
+          "changelog": "Sodium 0.8.15 is a hotfix for fixing version constraints.",
+          "source": "github"
+        },
+        {
           "tag": "mc1.21.1-0.8.14",
           "name": "Sodium 0.8.14 for Minecraft 1.21.1",
           "publishedAt": "2026-12-08",
           "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.1-0.8.14",
           "prerelease": false,
           "changelog": "Sodium 0.8.14 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
-          "source": "github"
-        },
-        {
-          "tag": "mc26.4r2-0.9.4-beta.2",
-          "name": "Sodium 0.9.4-beta.2 for Minecraft 26.4-rc-2",
-          "publishedAt": "2026-12-08",
-          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.4r2-0.9.4-beta.2",
-          "prerelease": true,
-          "changelog": "Sodium 0.9.4-beta.2 ports Sodium to 26.4-rc-2. See our changelogs for Minecraft 26.3 for more details on recent changes and improvements.\n\n- Updated to Minecraft 26.4-rc-2\n- Improved the presentation of our debug information\n\nBeta series changelog:\n- Fixed crash when running Sodium without Fabric API installed",
-          "source": "github"
-        },
-        {
-          "tag": "mc26.3-0.9.4",
-          "name": "Sodium 0.9.4 for Minecraft 26.3",
-          "publishedAt": "2026-12-07",
-          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.4",
-          "prerelease": false,
-          "changelog": "Sodium 0.9.4 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
           "source": "github"
         }
       ]
@@ -1035,7 +1035,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11149,
+      "count": 11157,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -1050,12 +1050,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11327,
+      "count": 11332,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1736,
+      "count": 1737,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -1090,7 +1090,7 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1190,
+      "count": 1191,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -1100,7 +1100,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3915,
+      "count": 3916,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1115,12 +1115,12 @@
       "url": "https://github.com/ens-gijs/minecraft-stronghold-locator"
     },
     "modmenu": {
-      "count": 688,
+      "count": 689,
       "platform": "github",
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2588,
+      "count": 2590,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1135,7 +1135,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5878,
+      "count": 5882,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -1150,7 +1150,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12856,
+      "count": 12857,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },

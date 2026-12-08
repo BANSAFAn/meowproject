@@ -1,9 +1,13 @@
 {
-  "updatedAt": "2026-12-08T17:56:42.797Z",
+  "updatedAt": "2026-12-08T20:44:19.335Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
       "banner": "/projects/yt-baneronetwo/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "0OjwmAw3hYM",
@@ -25,6 +29,10 @@
     "yt-yazefa": {
       "youtubeChannelId": "UCY8fABRHgVZJTqg0WkFhPPQ",
       "banner": "/projects/yt-yazefa/banner.jpg",
+      "subscribers": "5.66K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "d62GOGsRKHc",
@@ -46,6 +54,10 @@
     "yt-weezzykk": {
       "youtubeChannelId": "UC2SAJd-6s1KtTPRDQFcd2mw",
       "banner": null,
+      "subscribers": "289K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "r8zGe4wHve4",
@@ -67,6 +79,10 @@
     "yt-dauross": {
       "youtubeChannelId": "UC8JSQsPmd_qYVK6YoA8E22g",
       "banner": "/projects/yt-dauross/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "mr3u7sQXT0g",
@@ -88,6 +104,10 @@
     "yt-likad": {
       "youtubeChannelId": "UCPGG7eCl5MhKjN7Lh2C42tg",
       "banner": "/projects/yt-likad/banner.jpg",
+      "subscribers": "2.3K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "3n8xEq-VbRU",
@@ -109,6 +129,10 @@
     "yt-retkon18": {
       "youtubeChannelId": "UC8j8i5D78msRBXL076BuKYw",
       "banner": "/projects/yt-retkon18/banner.jpg",
+      "subscribers": "6.45K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "N5-mmRbtzTU",
@@ -130,6 +154,10 @@
     "yt-sanyaua": {
       "youtubeChannelId": "UC_KxaH-8z9G9yI6w99Q0ouQ",
       "banner": "/projects/yt-sanyaua/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "1ZHMMZi6sww",
@@ -151,6 +179,10 @@
     "yt-bakiua": {
       "youtubeChannelId": "UCulflMIQOErPM4hhxLwKXhA",
       "banner": "/projects/yt-bakiua/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "EoM6XrT4ODU",
@@ -172,6 +204,10 @@
     "yt-winord-ua": {
       "youtubeChannelId": "UC1i8TYOGOErEu7ODy4lB4tA",
       "banner": "/projects/yt-winord-ua/banner.jpg",
+      "subscribers": "81K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "rtqUNwiAr_4",
@@ -193,6 +229,10 @@
     "yt-potomkich": {
       "youtubeChannelId": "UCLDdsDgpi1wu4LTSgFwKrAg",
       "banner": "/projects/yt-potomkich/banner.jpg",
+      "subscribers": "3.27K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "PCpgSiWkhVs",
@@ -214,6 +254,10 @@
     "farmer_fox": {
       "youtubeChannelId": "UC3KhtTM7rLrKznvWwJlgjHA",
       "banner": "/projects/farmer_fox/banner.jpg",
+      "subscribers": "146",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "sekwFD74Ydc",
@@ -225,6 +269,10 @@
     "yt-mrbeastgaming": {
       "youtubeChannelId": "UCIPPMRA040LQr5QPyJEbmXA",
       "banner": "/projects/yt-mrbeastgaming/banner.jpg",
+      "subscribers": "63.4M",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "YJ6MBae2ODE",
@@ -246,6 +294,10 @@
     "yt-icewas": {
       "youtubeChannelId": "UC1HXf9JM6kmn7mmQv-p6HhQ",
       "banner": "/projects/yt-icewas/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "gSZBAHR1wpE",
@@ -267,6 +319,10 @@
     "yt-purplebytecreations": {
       "youtubeChannelId": "UCowNUQt3aDoIEQTFLuyQMGg",
       "banner": "/projects/yt-purplebytecreations/banner.jpg",
+      "subscribers": "1.55K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "uz-M8leyha0",
@@ -278,6 +334,10 @@
     "yt-proboiz95": {
       "youtubeChannelId": "UCSncGB_s0tuWN-4l-58mmvQ",
       "banner": "/projects/yt-proboiz95/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "y8ccGvuywug",
@@ -299,6 +359,10 @@
     "yt-lockdownlife": {
       "youtubeChannelId": "UCIYI7DDUMDgJLODyyjM2SWQ",
       "banner": "/projects/yt-lockdownlife/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "nTvnkOSC1P0",
@@ -320,6 +384,10 @@
     "yt-cryptozoology": {
       "youtubeChannelId": "UCBbRBOG2sZHqEtIAf4iVFDg",
       "banner": "/projects/yt-cryptozoology/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "9kddk8fo28Q",
@@ -341,6 +409,10 @@
     "yt-acookiegod": {
       "youtubeChannelId": "UCIVSqoHCUN1XdEpiVItxfoQ",
       "banner": "/projects/yt-acookiegod/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "qgj-CgDu1Pk",
@@ -362,6 +434,10 @@
     "yt-imikin": {
       "youtubeChannelId": "UCAxNc9n3GTKUhksZSl1F_kQ",
       "banner": "/projects/yt-imikin/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "9GgYigM-hbQ",
@@ -383,6 +459,10 @@
     "yt-playzknoxy": {
       "youtubeChannelId": "UCIFf3obhbXcDu1_U3aHjz-A",
       "banner": "/projects/yt-playzknoxy/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "B73-YU5eDtI",
