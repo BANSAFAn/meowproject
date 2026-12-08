@@ -1138,10 +1138,7 @@
               if (addedB !== addedA) return addedB - addedA;
               return Number(a.dataset.projectIndex || 0) - Number(b.dataset.projectIndex || 0);
             }
-            // featured / default: sponsors first
-            const spA = a.getAttribute('data-sponsor') === 'true' ? 1 : 0;
-            const spB = b.getAttribute('data-sponsor') === 'true' ? 1 : 0;
-            if (spB !== spA) return spB - spA;
+            // default order
             return Number(a.dataset.projectIndex || 0) - Number(b.dataset.projectIndex || 0);
           });
           projectCards.forEach((c) => container.appendChild(c));
@@ -3271,6 +3268,18 @@
               })
               .catch(() => {});
           }
+        })();
+
+        // Safe Google AdSense initialization (compatible with Astro ClientRouter transitions)
+        (function initAdSenseSlots() {
+          try {
+            const slots = document.querySelectorAll('ins.adsbygoogle');
+            slots.forEach((ins) => {
+              if (ins.dataset.adPushed === '1' || ins.getAttribute('data-adsbygoogle-status')) return;
+              ins.dataset.adPushed = '1';
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+            });
+          } catch (_) {}
         })();
       }
 

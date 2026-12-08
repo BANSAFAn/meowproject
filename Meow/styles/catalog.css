@@ -7112,3 +7112,42 @@ html[data-theme="light"] .eco-pill-tech:hover {
 .eco-portal-overlay.is-active .eco-portal-badge {
   transform: scale(1);
 }
+
+/* ==========================================================================
+   Google AdSense Clean Responsive Containers
+   ========================================================================== */
+.ml-ad-slot {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px dashed var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: color-mix(in srgb, var(--paper-inset) 65%, transparent);
+  padding: 0.45rem 0.6rem 0.55rem;
+}
+
+.ml-ad-display {
+  margin: 0 0 1.05rem;
+  min-height: 90px;
+}
+
+.ml-ad-multiplex {
+  margin: 1.5rem 0 2rem;
+  min-height: 120px;
+}
+
+.ml-ad-label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-bottom: 0.3rem;
+  opacity: 0.7;
+  user-select: none;
+}
+
+.ml-ad-slot ins.adsbygoogle {
+  display: block;
+  width: 100%;
+}

@@ -48,7 +48,6 @@ const allRecSorted = [...PROJECTS]
     const scoreB = (reviewsData as any)?.projects?.[b.slug]?.averageRating || 0;
     if (scoreB !== scoreA) return scoreB - scoreA;
     if (Boolean(b.verified) !== Boolean(a.verified)) return b.verified ? 1 : -1;
-    if (Boolean(b.sponsor) !== Boolean(a.sponsor)) return b.sponsor ? 1 : -1;
     return a.name.localeCompare(b.name);
   });
 
@@ -822,11 +821,24 @@ const clientConfig = {
           <p>{t.emptyFilterResult}</p>
         </div>
 
+        <aside class="ml-ad-slot ml-ad-display" aria-label="Advertisement">
+          <span class="ml-ad-label mono">AD</span>
+          <!-- meowlab медійні -->
+          <ins
+            class="adsbygoogle"
+            style="display:block"
+            data-ad-client="ca-pub-1971537508108235"
+            data-ad-slot="6570763182"
+            data-ad-format="auto"
+            data-full-width-responsive="true"
+          ></ins>
+        </aside>
+
                 <section class="projects-stack" aria-label="Projects Directory">
           {
             (selectedProject
               ? [selectedProject]
-              : [...PROJECTS].sort((a, b) => (b.sponsor ? 1 : 0) - (a.sponsor ? 1 : 0))
+              : [...PROJECTS]
             ).map((project, index) => {
               const loc = project.locales[lang];
               const hasTranslation = project.availableLangs.includes(lang);
@@ -2663,6 +2675,17 @@ const clientConfig = {
           </div>
         </section>
       </div>
+
+      <aside class="ml-ad-slot ml-ad-multiplex" aria-label="Recommended">
+        <span class="ml-ad-label mono">AD</span>
+        <ins
+          class="adsbygoogle"
+          style="display:block"
+          data-ad-format="autorelaxed"
+          data-ad-client="ca-pub-1971537508108235"
+          data-ad-slot="1701579889"
+        ></ins>
+      </aside>
     </main>
 
     <CatalogFooter
