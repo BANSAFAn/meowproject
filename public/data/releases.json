@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:29:17.274Z",
+  "updatedAt": "2026-12-08T08:28:53.290Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -838,13 +838,58 @@
     "sodium": {
       "repo": "CaffeineMC/sodium",
       "source": "github",
-      "tag": "mc26.3-0.9.4",
-      "name": "Sodium 0.9.4 for Minecraft 26.3",
-      "publishedAt": "2026-12-07",
-      "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.4",
+      "tag": "mc26.2-0.9.4",
+      "name": "Sodium 0.9.4 for Minecraft 26.2",
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.2-0.9.4",
       "prerelease": false,
-      "changelog": "Sodium 0.9.4 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
+      "changelog": "Sodium 0.9.4 adds the option to use spherical render distance and appropriate fog. Additionally, we've implemented a number of bug fixes and minor improvements, such as fixes for glitches on certain Intel GPUs. The release includes constraints for NeoForge to prevent launching in broken configurations. Vanilla graphics options are now automatically imported from Vanilla to ensure that default values are up to date by construction. Some refactoring to improve compatibility has also caused breakage with some other mods, which we hope can be resolved soon or has already been resolved during beta testing.\n\n- Fix Fluid Culling For Non-Full Blocks With Unusual Shapes (#3916)\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)\n- Source vanilla option defaults and ranges directly from vanilla options (#3947)\n- Allow rendering buffer debug outside F3 Debug Screen (#3943)\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix mixin members not being prefixed with sodium$ (#3952)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Fix incorrect null value for unspecified vertex normals on NeoForge BakedQuads (#3962)\n- Fix disappeared block breaking animation (#3958)\n- Newly added compatibility metadata in NeoForge builds to prevent usage in broken configurations\n- Implement option for",
       "history": [
+        {
+          "tag": "mc26.2-0.9.4",
+          "name": "Sodium 0.9.4 for Minecraft 26.2",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.2-0.9.4",
+          "prerelease": false,
+          "changelog": "Sodium 0.9.4 adds the option to use spherical render distance and appropriate fog. Additionally, we've implemented a number of bug fixes and minor improvements, such as fixes for glitches on certain Intel GPUs. The release includes constraints for NeoForge to prevent launching in broken configurations. Vanilla graphics options are now automatically imported from Vanilla to ensure that default values are up to date by construction. Some refactoring to improve compatibility has also caused breakage with some other mods, which we hope can be resolved soon or has already been resolved during beta testing.\n\n- Fix Fluid Culling For Non-Full Blocks With Unusual Shapes (#3916)\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)\n- Source vanilla option defaults and ranges directly from vanilla options (#3947)\n- Allow rendering buffer debug outside F3 Debug Screen (#3943)\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix mixin members not being prefixed with sodium$ (#3952)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Fix incorrect null value for unspecified vertex normals on NeoForge BakedQuads (#3962)\n- Fix disappeared block breaking animation (#3958)\n- Newly added compatibility metadata in NeoForge builds to prevent usage in broken configurations\n- Implement option for",
+          "source": "github"
+        },
+        {
+          "tag": "mc26.1.2-0.9.4",
+          "name": "Sodium 0.9.4 for Minecraft 26.1.2",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.1.2-0.9.4",
+          "prerelease": false,
+          "changelog": "Sodium 0.9.4 adds the option to use spherical render distance and appropriate fog. Additionally, we've implemented a number of bug fixes and minor improvements. The release includes constraints for NeoForge to prevent launching in broken configurations. Vanilla graphics options are now automatically imported from Vanilla to ensure that default values are up to date by construction. Some refactoring to improve compatibility has also caused breakage with some other mods, which we hope can be resolved soon or has already been resolved during beta testing.\n\n- Fix Fluid Culling For Non-Full Blocks With Unusual Shapes (#3916)\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)\n- Source vanilla option defaults and ranges directly from vanilla options (#3947)\n- Allow rendering buffer debug outside F3 Debug Screen (#3943)\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix mixin members not being prefixed with sodium$ (#3952)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Fix incorrect null value for unspecified vertex normals on NeoForge BakedQuads (#3962)\n- Newly added compatibility metadata in NeoForge builds to prevent usage in broken configurations\n- Implement option for spherical render distance fog\n- Fix leaking buffer arena debug image by properly closing it on arena",
+          "source": "github"
+        },
+        {
+          "tag": "mc1.21.11-0.8.15",
+          "name": "Sodium 0.8.15 for Minecraft 1.21.11",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.11-0.8.15",
+          "prerelease": false,
+          "changelog": "Sodium 0.8.15 re-enables the fullscreen resolution option on Linux, fixes several bugs, and includes additional optimized models.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix Fluid Culling For Non-Full Blocks With Unusual Shapes (#3916)\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Optimize the dried ghast model (#3815)\n- Fix incorrect null value for unspecified vertex normals on NeoForge BakedQuads (#3962)\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
+          "source": "github"
+        },
+        {
+          "tag": "mc1.21.1-0.8.14",
+          "name": "Sodium 0.8.14 for Minecraft 1.21.1",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.1-0.8.14",
+          "prerelease": false,
+          "changelog": "Sodium 0.8.14 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
+          "source": "github"
+        },
+        {
+          "tag": "mc26.4r2-0.9.4-beta.2",
+          "name": "Sodium 0.9.4-beta.2 for Minecraft 26.4-rc-2",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.4r2-0.9.4-beta.2",
+          "prerelease": true,
+          "changelog": "Sodium 0.9.4-beta.2 ports Sodium to 26.4-rc-2. See our changelogs for Minecraft 26.3 for more details on recent changes and improvements.\n\n- Updated to Minecraft 26.4-rc-2\n- Improved the presentation of our debug information\n\nBeta series changelog:\n- Fixed crash when running Sodium without Fabric API installed",
+          "source": "github"
+        },
         {
           "tag": "mc26.3-0.9.4",
           "name": "Sodium 0.9.4 for Minecraft 26.3",
@@ -852,51 +897,6 @@
           "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.4",
           "prerelease": false,
           "changelog": "Sodium 0.9.4 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
-          "source": "github"
-        },
-        {
-          "tag": "mc26.3-0.9.4-beta.3",
-          "name": "Sodium 0.9.4-beta.3 for Minecraft 26.3",
-          "publishedAt": "2026-12-05",
-          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc26.3-0.9.4-beta.3",
-          "prerelease": true,
-          "changelog": "Sodium 0.9.4-beta.3 is a followup release to Sodium 0.9.3 and includes bug fixes.\n\n- Fixed rare cases of missing terrain when using spherical render distance and moving very rapidly\n- Fix MC-227038 to prevent visual issues with big waterlogged drip leaves\n- Updated mod constraints that were missed in 0.9.3",
-          "source": "github"
-        },
-        {
-          "tag": "mc1.21.1-0.8.14-beta.3",
-          "name": "Sodium 0.8.14-beta.3 for Minecraft 1.21.1",
-          "publishedAt": "2026-11-28",
-          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.1-0.8.14-beta.3",
-          "prerelease": true,
-          "changelog": "Sodium 0.8.14-beta.3 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
-          "source": "github"
-        },
-        {
-          "tag": "mc1.21.11-0.8.15-beta.2",
-          "name": "Sodium 0.8.15-beta.2 for Minecraft 1.21.11",
-          "publishedAt": "2026-11-25",
-          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.11-0.8.15-beta.2",
-          "prerelease": true,
-          "changelog": "Sodium 0.8.15-beta.2 re-enables the fullscreen resolution option on Linux, fixes several bugs, and includes additional optimized models.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix Fluid Culling For Non-Full Blocks With Unusual Shapes (#3916)\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Optimize the dried ghast model (#3815)\n- Fix incorrect null value for unspecified vertex normals on NeoForge BakedQuads (#3962)\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
-          "source": "github"
-        },
-        {
-          "tag": "mc1.21.1-0.8.14-beta.2",
-          "name": "Sodium 0.8.14-beta.2 for Minecraft 1.21.1",
-          "publishedAt": "2026-11-25",
-          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.1-0.8.14-beta.2",
-          "prerelease": true,
-          "changelog": "Sodium 0.8.14-beta.2 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
-          "source": "github"
-        },
-        {
-          "tag": "mc1.21.1-0.8.14-beta.1",
-          "name": "Sodium 0.8.14-beta.1 for Minecraft 1.21.1",
-          "publishedAt": "2026-11-25",
-          "url": "https://github.com/CaffeineMC/sodium/releases/tag/mc1.21.1-0.8.14-beta.1",
-          "prerelease": true,
-          "changelog": "Sodium 0.8.14-beta.1 improves mod compatibility, re-enables the fullscreen resolution option on Linux, and fixes several bugs.\n\n- Optimize pitcher plant models (#3881)\n- Improve mod compatibility by correctly handling vertexIndex state\n- Fix command line not being restored after NeoForge early window init (#3803)\n- Fix mixin members not being prefixed with sodium$ (#3955)\n  Note that this change may break some third-party mods. Please wait for them to update.\n- Make VideoSettingsScreen trigger onClose in keyPressed to fix interaction with Iris, for example (#3938)\n- Fix render distance logic when the camera is outside the loaded chunks\n- Re-enable \"Fullscreen Resolution\" control on Linux (#3843)",
           "source": "github"
         }
       ]
@@ -1020,7 +1020,7 @@
       "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher"
     },
     "gdlauncher": {
-      "count": 247,
+      "count": 248,
       "platform": "github",
       "url": "https://github.com/gorilla-devs/GDLauncher-Carbon"
     },
@@ -1035,12 +1035,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11147,
+      "count": 11149,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4708,
+      "count": 4709,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -1050,12 +1050,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11326,
+      "count": 11327,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1735,
+      "count": 1736,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -1080,12 +1080,12 @@
       "url": "https://github.com/bbsmc/app"
     },
     "cloth-config": {
-      "count": 261,
+      "count": 262,
       "platform": "github",
       "url": "https://github.com/shedaniel/ClothConfig"
     },
     "entityculling": {
-      "count": 345,
+      "count": 347,
       "platform": "github",
       "url": "https://github.com/tr7zw/EntityCulling"
     },
@@ -1095,12 +1095,12 @@
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "ferritecore": {
-      "count": 418,
+      "count": 420,
       "platform": "github",
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3913,
+      "count": 3915,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1115,12 +1115,12 @@
       "url": "https://github.com/ens-gijs/minecraft-stronghold-locator"
     },
     "modmenu": {
-      "count": 687,
+      "count": 688,
       "platform": "github",
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2589,
+      "count": 2588,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1135,7 +1135,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5877,
+      "count": 5878,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -1145,12 +1145,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 5988,
+      "count": 5989,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12855,
+      "count": 12856,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
