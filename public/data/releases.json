@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T20:44:50.483Z",
+  "updatedAt": "2026-12-09T05:07:01.660Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -760,6 +760,15 @@
       "changelog": "- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link",
       "history": [
         {
+          "tag": "v22.0.0-rc.1",
+          "name": "v22.0.0-rc.1 for 26.4",
+          "publishedAt": "2026-12-09",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-rc.1",
+          "prerelease": true,
+          "changelog": "- Port to 26.4\n- Add Simplified Chinese translation for Show Libraries: With Config (thanks KSS_JW)",
+          "source": "github"
+        },
+        {
           "tag": "v22.0.0-beta.2",
           "name": "v22.0.0-beta.2 for 26.4-rc-1",
           "publishedAt": "2026-12-06",
@@ -802,15 +811,6 @@
           "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v21.0.2",
           "prerelease": false,
           "changelog": "- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link",
-          "source": "github"
-        },
-        {
-          "tag": "v20.0.4",
-          "name": "v20.0.4 for 26.2",
-          "publishedAt": "2026-11-30",
-          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v20.0.4",
-          "prerelease": false,
-          "changelog": "- Include Placeholder API once again\n- Backported the following changes to 26.2:\n- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link\n- Update Uzbek translations (uz_uz.json) to the new alphabet (thanks, itsbilolbek)\n- Reset ModMenu config when malformed (resolves #1079)\n- Allow opening contributor homepages, thanks LostLuma\n- Display more of long versions in compact mod list (thanks, Jab125)\n- Use root locale for NumberFormat (thanks, Jab125; resolves #893)\n- Update deps for 26.3 release (resolves #1092)\n- Update Estonian translation, thanks Madis0\n- Use a better word for \"Credits\" in the Russian translation (resolves #1098)\n- Update Chinese translations, thanks Rain-Clear\n- Update Polish translations, thanks lumiscosity\n- Update Belarusian translation, thanks The518thGuy\n- Updated Spanish (Argentina) translations, thanks Texaliuz\n- Uzbek localization, thanks itsbilolbek\n- Update to 26.3-rc-1\n- Publish to Terraformers maven\n- Update to 26.3-snapshot-5\n- Publish to gnomecraft maven\n- Update to 26.3-snapshot; thanks Jab125 and  EnderPhantomWing",
           "source": "github"
         }
       ]
@@ -1035,7 +1035,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11157,
+      "count": 11158,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -1050,12 +1050,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11332,
+      "count": 11336,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1737,
+      "count": 1736,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -1120,7 +1120,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2590,
+      "count": 2591,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1135,22 +1135,22 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5882,
+      "count": 5883,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2264,
+      "count": 2266,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 5989,
+      "count": 5990,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12857,
+      "count": 12860,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
