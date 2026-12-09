@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T09:55:57.697Z",
+  "updatedAt": "2026-12-09T18:53:24.467Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -840,6 +840,14 @@
     "viaversion": {
       "issueNumber": 111,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/111",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "vmcraft": {
+      "issueNumber": 160,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/160",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,

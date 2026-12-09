@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T09:56:04.268Z",
+  "updatedAt": "2026-12-09T18:53:31.980Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -8,7 +8,7 @@
         {
           "id": "0OjwmAw3hYM",
           "title": "Найкращий лаунчер Minecraft? Лаунчер XMCL",
-          "published": "2026-12-08"
+          "published": "2026-12-09"
         },
         {
           "id": "wdUvzeElcHw",
@@ -69,6 +69,11 @@
       "banner": "/projects/yt-dauross/banner.jpg",
       "latestVideos": [
         {
+          "id": "mrT0DlRT6Cw",
+          "title": "МАЙНКРАФТ, але БЛОКИ ЗНИКАЮТЬ коли Я БІЖУ",
+          "published": "2026-12-09"
+        },
+        {
           "id": "mr3u7sQXT0g",
           "title": "ЗІГРАВ В НАЙСТРАШНІШИЙ МОД на ПАВУКІВ в МАЙНКРАФТ",
           "published": "2026-12-03"
@@ -77,11 +82,6 @@
           "id": "QWPzZ0YNUpg",
           "title": "Вижив у СВІТІ ЯКИЙ ГЕНЕРУЄТЬСЯ ВІД МОЇХ КРОКІВ",
           "published": "2026-11-26"
-        },
-        {
-          "id": "zeqFr8ANvE8",
-          "title": "майнкрафт АЛЕ, я ВЧУ ПОЛЬСКУ",
-          "published": "2026-11-24"
         }
       ]
     },
@@ -153,6 +153,11 @@
       "banner": "/projects/yt-bakiua/banner.jpg",
       "latestVideos": [
         {
+          "id": "d4h3RYKa2gA",
+          "title": "🇺🇦 МИ ВИПИЛИ УСЮ ЛАВУ В НЕЗЕРІ В МАЙНКРАФТІ! БАКІ І МІКА",
+          "published": "2026-12-09"
+        },
+        {
           "id": "EoM6XrT4ODU",
           "title": "🇺🇦 МИ ЗНАЙШЛИ ПОКИНУТИЙ ГВИНТОКРИЛ В МАЙНКРАФТІ! БАКІ І МІКА",
           "published": "2026-12-07"
@@ -161,11 +166,6 @@
           "id": "Gtre_pWEOaQ",
           "title": "🇺🇦 ЗНАЙДИ УСІ ПОДАРУНКИ В МАЙНКРАФТІ! БАКІ І МІКА",
           "published": "2026-12-05"
-        },
-        {
-          "id": "nCCcOFLYdww",
-          "title": "🇺🇦 Я ЗРОБИВ УСІХ МОБІВ СХОЖИМИ НА МІКУ І ЗАТРОЛИВ ЇЇ В МАЙНКРАФТІ! БАКІ І МІКА",
-          "published": "2026-12-03"
         }
       ]
     },
@@ -385,6 +385,11 @@
       "banner": "/projects/yt-playzknoxy/banner.jpg",
       "latestVideos": [
         {
+          "id": "ikQiB6YJ0Uk",
+          "title": "JJ & Mikey Were SEPARATED AT BIRTH... Until NOW!",
+          "published": "2026-12-09"
+        },
+        {
           "id": "B73-YU5eDtI",
           "title": "YOU Can SHAPESHIFT every 60 seconds in ONLY GIRLS Server",
           "published": "2026-12-08"
@@ -393,11 +398,6 @@
           "id": "EWdFVZeGw7I",
           "title": "JJ Surviving The GLITCH in Minecraft!",
           "published": "2026-12-07"
-        },
-        {
-          "id": "VisKy_Cu5TM",
-          "title": "EVERY GIRLS School Has a CRUSH on YOU!",
-          "published": "2026-12-06"
         }
       ]
     }
