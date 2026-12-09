@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T05:07:01.660Z",
+  "updatedAt": "2026-12-09T18:55:01.143Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -210,6 +210,15 @@
       "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.17.3.exe | `1e5141a1bf2385a5300d0229747cbd615c6cc76b10baedb4240caac752adb5a0` |\n| HMCL-3.17.3.jar | `81bbcb6004f751c139cffbef0eb3d641f5e82b4c402b07da3eb3e806fbe58a4a` |\n| HMCL-3.17.3.sh   | `71e5043b098d2bde41a9e00e610887f7903e4ace1a90ce4c2a2565578eff4e61` |\n| HMCL-3.17.3.deb | `f8135f8cbc01c2c0689ff9532a5e865ccde8e50c659b2f5627e505bf5a11ba12` |",
       "history": [
         {
+          "tag": "v3.18.0.370",
+          "name": "v3.18.0.370",
+          "publishedAt": "2026-12-09",
+          "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.18.0.370",
+          "prerelease": true,
+          "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.18.0.370.exe | `d58f031b12d287ed85f400745b75c15620c6cf14b25e47dfe15e9de93afc3aa1` |\n| HMCL-3.18.0.370.jar | `4a5a6fbef47f04e155f02e0b39526331a0e3b32fb0103e3d06906d455912cd89` |\n| HMCL-3.18.0.370.sh   | `4c0cb912a49ec1c52dfd159772e86a5e3658f2f786c4cde7f95f8af40439197f` |\n| HMCL-3.18.0.370.deb | `239f7205adce72ec6f1519e5021b851666a1c751ab6d27eef486a76c02d749f6` |",
+          "source": "github"
+        },
+        {
           "tag": "v3.18.0.369",
           "name": "v3.18.0.369",
           "publishedAt": "2026-11-27",
@@ -252,15 +261,6 @@
           "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.18.0.367",
           "prerelease": true,
           "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.18.0.367.exe | `6fd2902f135fe502827e8fdf66be22e9849a4b0eae33103d807b27caad42d496` |\n| HMCL-3.18.0.367.jar | `10f6cf30ea5dda7c50cfeef458e8348a618710c638e2d5ffa5c1f368222dd6bb` |\n| HMCL-3.18.0.367.sh   | `176a86a876af23b5dc574c208d4ac163ab17a1c9712d80f108f33480c341c46d` |\n| HMCL-3.18.0.367.deb | `b8a914574183f13505796e08cb259028b06e967a0aaf2e215046c1bed590519b` |",
-          "source": "github"
-        },
-        {
-          "tag": "v3.18.0.366",
-          "name": "v3.18.0.366",
-          "publishedAt": "2026-11-15",
-          "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.18.0.366",
-          "prerelease": true,
-          "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.18.0.366.exe | `5c263b6141285029a0d1b1ad6bdffc87f036d7863992ef88758d1a679944a274` |\n| HMCL-3.18.0.366.jar | `b8897c77415d4ca3655960635da69b93d368b478e86fcb58775e7909979456aa` |\n| HMCL-3.18.0.366.sh   | `623fff51eb8891dc0ac3a19f005e83bad76cf23676d5ec96f10367048709a126` |\n| HMCL-3.18.0.366.deb | `1a0af1aef3bdccff520f9e1d32d48db7c8e8d7ff8fb6d114577fa4763737f6b4` |",
           "source": "github"
         }
       ]
@@ -944,13 +944,22 @@
     "cloth-config": {
       "repo": "modrinth:cloth-config",
       "source": "modrinth",
-      "tag": "26.3.161+neoforge",
-      "name": "[NeoForge 26.3] v26.3.161",
-      "publishedAt": "2026-11-25",
-      "url": "https://modrinth.com/mod/cloth-config/version/KWfYVFYi",
+      "tag": "26.4.162+neoforge",
+      "name": "[NeoForge 26.4] v26.4.162",
+      "publishedAt": "2026-12-09",
+      "url": "https://modrinth.com/mod/cloth-config/version/zCgXUyOo",
       "prerelease": false,
       "changelog": "",
       "history": [
+        {
+          "tag": "26.4.162+neoforge",
+          "name": "[NeoForge 26.4] v26.4.162",
+          "publishedAt": "2026-12-09",
+          "url": "https://modrinth.com/mod/cloth-config/version/zCgXUyOo",
+          "prerelease": false,
+          "changelog": "",
+          "source": "modrinth"
+        },
         {
           "tag": "26.3.161+neoforge",
           "name": "[NeoForge 26.3] v26.3.161",
@@ -995,15 +1004,6 @@
           "prerelease": false,
           "changelog": "",
           "source": "modrinth"
-        },
-        {
-          "tag": "21.11.153+neoforge",
-          "name": "[NeoForge 1.21.11] v21.11.153",
-          "publishedAt": "2025-12-21",
-          "url": "https://modrinth.com/mod/cloth-config/version/Wsus0EWg",
-          "prerelease": false,
-          "changelog": "",
-          "source": "modrinth"
         }
       ]
     }
@@ -1035,12 +1035,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11158,
+      "count": 11166,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4709,
+      "count": 4710,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -1050,7 +1050,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11336,
+      "count": 11340,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -1090,7 +1090,7 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1191,
+      "count": 1192,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -1100,7 +1100,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3916,
+      "count": 3917,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1120,7 +1120,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2591,
+      "count": 2594,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1135,12 +1135,12 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5883,
+      "count": 5880,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2266,
+      "count": 2267,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
@@ -1150,7 +1150,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12860,
+      "count": 12862,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -1160,9 +1160,14 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1656,
+      "count": 1657,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
+    },
+    "vmcraft": {
+      "count": 0,
+      "platform": "github",
+      "url": "https://github.com/VMRcompany/vmcraft"
     }
   }
 }
