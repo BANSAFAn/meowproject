@@ -1,0 +1,29 @@
+{
+  "slug": "vmcraft",
+  "name": "VMcraft",
+  "shortName": "VMcraft",
+  "category": "launcher",
+  "icon": "/projects/vmcraft/icon.png",
+  "country": "Russia",
+  "developer": "VMRcompany",
+  "license": "Open Source",
+  "platforms": [
+    "Android"
+  ],
+  "website": "https://vmcraft.mineholde.pro",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "Github",
+      "url": "https://github.com/VMRcompany/vmcraft"
+    }
+  ],
+  "issueThreadNumber": 158,
+  "issueSearchTerm": "VMcraft",
+  "tags": [
+    "launcher",
+    "Android",
+    "Russia"
+  ],
+  "screenshots": []
+}
