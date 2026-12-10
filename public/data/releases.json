@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T18:55:01.143Z",
+  "updatedAt": "2026-12-10T08:00:09.466Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -466,13 +466,22 @@
     "xmcl": {
       "repo": "Voxelum/x-minecraft-launcher",
       "source": "github",
-      "tag": "v0.75.0",
-      "name": "v0.75.0",
-      "publishedAt": "2026-12-05",
-      "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.75.0",
+      "tag": "v0.76.0",
+      "name": "v0.76.0",
+      "publishedAt": "2026-12-10",
+      "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.76.0",
       "prerelease": false,
-      "changelog": "## 0.75.0\n### 🚀 Features\n\n- **ui**: show global JVM and prepend command in Java settings with per-version override dialog (3ee9ac0edc5067e9d997a57967559039615c0000)\n- restore global prependCommand and vmOptions with cascading overrides (76839699b05c9bc79eb7eda8f1e71b81852ecdc7)\n- **agent-control**: expose mods_diagnose MCP tool using shared @xmcl/instance logic (aa2e3fb6b167eb9bd8f3141b6d65aaf320797206)\n- add an embedded MCP server for XMCL (#1883) (088743c9433c42197f8f1a70436fff5f54e4fb74)\n### 🐛 Bug Fixes & Patches\n\n- **agent-control**: wait for watched mod state to settle before mods_diagnose (f95b991d1f95748b247481ac901a23181a745363)\n- **backup**: canonicalize symlinked system ancestors for restore and screenshot safety (a4f4005b418919896dd1ad32333afe3b21bfe474)\n- preserve installed mod removals in pending updates (16ea8d16531c99ac3c11792bd7e6e50dbcd1ab80)\n- **backup**: open staged restore files writable for Windows fsync (#1880) (3dfd9841ef8f45088a93aac65a25cc18774e8483)\n- migrate legacy JVM options to the selected Java profile (603f346e6fe03996b68b3e1df2b76d53fa2dcdac)\n- refresh HTTP proxy routes and discover Mojang runtimes (255ec7389cb8504ff0fa23aa2faf86a64f20742f)\n### 🏗️ Refactors\n\n- share remote mod dependency collection and deduplication via @xmcl/instance (4cb07f5f7b135a52e629ee6e912143f569d38243)\n- move shared loader version and mod compatibility utilities to @xm",
+      "changelog": "## 0.76.0\n### 🚀 Features\n\n- add multi-directory support for linked game folders and duplicate resolution (#1899) (e26c5ceefe36c0b80970c980b20827b1d69d8bbd)\n- import Modrinth profiles from app.db and add Modrinth-style instance layout (#1898) (d87a2044b160c2bd3ff01f3ce0f8ebeac098fbc1)\n- 版本卡片收窄为单行并可悬浮查看完整游戏版本 / compact version cards with a hover popover (#1897) (ddea24926c984dcde21122965b47b08b7da3154f)\n- **ui**: add comprehensive sidebar customization, free placement, and notch folder support (#1894) (c0a4cb423d989d30db7daa67ba8ebd621e8c9b8e)\n- launcher-wide theme customization and improved ui (#1895) (fd99213a09dbd727005a1c46af312335186a5d90)\n- 译制光影支持目录共享与「译」标签 / share translated shader packs and mark them (#1896) (5c4a6c1db2068ab5afefbc26d0bcc70162b0d97d)\n- **sandbox**: integrate OS-level Minecraft process sandboxing via xmcl-sandbox-napi (d5edf5dbb025b9830b12b69dfad21577ff271b40)\n- **settings**: add developerMode-gated staging API environment switch (#1890) (d5add65f6d340068c3c7472c0c6922ae477ac7ff)\n- **profile**: add unified focus clipboard handler to open AddInstanceDialog with bound upstream (0704c6573fbcb436c203299c43d30b879b856c86)\n- **together**: move shared profiles management to Together tab with dialog redirect (d1376a9c9d2edfa3910370081955643dcf5fa7b6)\n- **profile**: support listing, reusing, and deleting account shared profiles (559b9f95d2eb2b08661df845504711b3cfb",
       "history": [
+        {
+          "tag": "v0.76.0",
+          "name": "v0.76.0",
+          "publishedAt": "2026-12-10",
+          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.76.0",
+          "prerelease": false,
+          "changelog": "## 0.76.0\n### 🚀 Features\n\n- add multi-directory support for linked game folders and duplicate resolution (#1899) (e26c5ceefe36c0b80970c980b20827b1d69d8bbd)\n- import Modrinth profiles from app.db and add Modrinth-style instance layout (#1898) (d87a2044b160c2bd3ff01f3ce0f8ebeac098fbc1)\n- 版本卡片收窄为单行并可悬浮查看完整游戏版本 / compact version cards with a hover popover (#1897) (ddea24926c984dcde21122965b47b08b7da3154f)\n- **ui**: add comprehensive sidebar customization, free placement, and notch folder support (#1894) (c0a4cb423d989d30db7daa67ba8ebd621e8c9b8e)\n- launcher-wide theme customization and improved ui (#1895) (fd99213a09dbd727005a1c46af312335186a5d90)\n- 译制光影支持目录共享与「译」标签 / share translated shader packs and mark them (#1896) (5c4a6c1db2068ab5afefbc26d0bcc70162b0d97d)\n- **sandbox**: integrate OS-level Minecraft process sandboxing via xmcl-sandbox-napi (d5edf5dbb025b9830b12b69dfad21577ff271b40)\n- **settings**: add developerMode-gated staging API environment switch (#1890) (d5add65f6d340068c3c7472c0c6922ae477ac7ff)\n- **profile**: add unified focus clipboard handler to open AddInstanceDialog with bound upstream (0704c6573fbcb436c203299c43d30b879b856c86)\n- **together**: move shared profiles management to Together tab with dialog redirect (d1376a9c9d2edfa3910370081955643dcf5fa7b6)\n- **profile**: support listing, reusing, and deleting account shared profiles (559b9f95d2eb2b08661df845504711b3cfb",
+          "source": "github"
+        },
         {
           "tag": "v0.75.0",
           "name": "v0.75.0",
@@ -516,15 +525,6 @@
           "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.72.0",
           "prerelease": false,
           "changelog": "## 0.72.0\n### 🚀 Features\n\n- **big-picture**: add Big Picture mode, gamepad navigation, folder management, and controller support (#1790) (b7d6ddb2225aabb34debfa4eaf5321413f479ed5)\n### 🐛 Bug Fixes & Patches\n\n- **mods**: preserve selection icons and localize group collapse (478504b70fcdeeb0ba2c7fe2a89afc67a7e9a87e)\n- **installer**: restore vanilla and Forge server profiles (651ad006a8221784c9f212872f79449377fd9255)\n- **big-picture**: prevent unwanted auto-launch on PC and restrict startup to gamepads and consoles (#1793) (efd022e9759bc4c740e617353ede17dab780e45e)\n- **java**: discover host JDKs when running inside Flatpak (#1795) (32270cce5853e233870742963b057e9b8a46c647)\n- **installer**: avoid treating processor output directories as files (0379941d1997e92b079fdc21e8692c8e45cd8cd7)\n- use thumbnails for CurseForge modpack icons (c723e1e3c9c25f363ec9188f47182d7b457df3d9)\n- lower Unicode property regex for DeskGap runtime (064ee9d64c1893bf5e117fc5c5fdf8408d1700cd)\n- configure Linux sandbox during package installation (5450e271c08159ada3e4f0699a4a592e258038e6)\n\n## Downloads\n\n- Windows (x64): zip\n- Linux (x64): AppImage deb tar.xz rpm\n- Linux (arm64): AppImage deb tar.xz rpm\n- Mac (x64): dmg\n- Mac (arm64): dmg\n\n### DeskGap Windows x64 — UNSIGNED PREVIEW\n\nDownload the DeskGap EXE for **manual installation only**.\nThis preview is not Authenticode-signed. Production DeskGap signing and",
-          "source": "github"
-        },
-        {
-          "tag": "v0.71.0",
-          "name": "v0.71.0",
-          "publishedAt": "2026-10-03",
-          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.71.0",
-          "prerelease": false,
-          "changelog": "## 0.71.0\n### 🚀 Features\n\n- **saves**: add progress, advancements, and quest viewers (5c9bfcbb689bf2d151e59e82a43bf097008a4670)\n- **instances**: improve deletion confirmation and feedback (3b5a04618a06e24837112e47e8cb5236102aeb06)\n- **tasks**: add item icons and detailed progress reporting (938d90df04edfe7ca7c9ab7e3cf3d3c6d2061957)\n- add import modpack via URL. (Source: ALL ) (#1686) (10cae66869efeaefddf306d621ad6a67c7568aff)\n- **ui**: redesign P2P multiplayer login dialog with modern glassmorphism and brand provider styles (#1768) (74e2dc900806052ec413b101797f34b230d97c62)\n- sync launcher language to minecraft game settings (#1757) (32580ef7b50c83baaf238bd412b687b545921165)\n### 🐛 Bug Fixes & Patches\n\n- keep save progress regex ASCII for DeskGap packaging (bd872b19125803b4399933095fe2a51417b56699)\n- bound auth retries and telemetry overhead (#1780) (a5a8fa82fb3aa42ae4542ad612e920ab6dc117fe)\n- declare macOS local network usage (4e712f90cb485a79e7c12ec73f88673e9be330ef)\n- honor disabled range splitting for database downloads (49c43133cc1e3d481dd2655425b9af7e0274c139)\n- detect Adoptium Java and expose manual imports (cfba8b4dbb790bc825735d693b3da1f8affb454e)\n- resolve Windows server service paths and await elevation (894a6e64fb4f537deca6c38f3d6bf13d0e78b5cc)\n- **saves**: persist data pack origins and refresh save state (b2f0461833138b2f5cd9bd7aec67250054682728)\n- **market**: kee",
           "source": "github"
         }
       ]
@@ -752,13 +752,40 @@
     "modmenu": {
       "repo": "TerraformersMC/ModMenu",
       "source": "github",
-      "tag": "v21.0.2",
-      "name": "v21.0.2 for 26.3",
-      "publishedAt": "2026-11-30",
-      "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v21.0.2",
+      "tag": "v21.0.3",
+      "name": "v21.0.3 for 26.3",
+      "publishedAt": "2026-12-10",
+      "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v21.0.3",
       "prerelease": false,
-      "changelog": "- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link",
+      "changelog": "- Add Simplified Chinese translation for Show Libraries: With Config (thanks KSS_JW)\n- Removed the long unused Patchwork Forge badge\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
       "history": [
+        {
+          "tag": "v21.0.3",
+          "name": "v21.0.3 for 26.3",
+          "publishedAt": "2026-12-10",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v21.0.3",
+          "prerelease": false,
+          "changelog": "- Add Simplified Chinese translation for Show Libraries: With Config (thanks KSS_JW)\n- Removed the long unused Patchwork Forge badge\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
+          "source": "github"
+        },
+        {
+          "tag": "v20.0.5",
+          "name": "v20.0.5 for 26.2",
+          "publishedAt": "2026-12-10",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v20.0.5",
+          "prerelease": false,
+          "changelog": "- Add Simplified Chinese translation for Show Libraries: With Config (thanks KSS_JW)\n- Removed the long unused Patchwork Forge badge\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
+          "source": "github"
+        },
+        {
+          "tag": "v18.1.0-beta.2",
+          "name": "v18.1.0-beta.2 for 26.1",
+          "publishedAt": "2026-12-10",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v18.1.0-beta.2",
+          "prerelease": true,
+          "changelog": "- Add Simplified Chinese translation for Show Libraries: With Config (thanks KSS_JW)\n- Removed the long unused Patchwork Forge badge\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
+          "source": "github"
+        },
         {
           "tag": "v22.0.0-rc.1",
           "name": "v22.0.0-rc.1 for 26.4",
@@ -785,45 +812,18 @@
           "prerelease": true,
           "changelog": "- Port to 26.4 Release Candidate 1 \n- Removed the long unused Patchwork Forge badge\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
           "source": "github"
-        },
-        {
-          "tag": "v17.1.0-beta.1",
-          "name": "v17.1.0-beta.1 for 1.21.11",
-          "publishedAt": "2026-11-30",
-          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v17.1.0-beta.1",
-          "prerelease": true,
-          "changelog": "- Backported v18.1.0-beta.1 (26.1) to 1.21.11.\n- Change small buttons to SpriteIconButton (mod compat) (thanks, samswi)\n- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link\n- Allow opening contributor homepages, thanks LostLuma\n- Reset ModMenu config when malformed (resolves #1079)\n- Use root locale for NumberFormat (thanks, Jab125; resolves #893)\n- Display more of long versions in compact mod list (thanks, Jab125)\n- Minor updates to Polish translation thanks to lumiscosity\n- Improve handling of \"modded version\" in TitleScreen; thanks litetex\n- Apply SHOW_LIBRARIES config to child mods; thanks to NotRyken\n- Add new default option to show only configurable libraries, thanks Patbox",
-          "source": "github"
-        },
-        {
-          "tag": "v22.0.0-alpha.8",
-          "name": "v22.0.0-alpha.8 for 26.4-pre-2",
-          "publishedAt": "2026-11-30",
-          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-alpha.8",
-          "prerelease": true,
-          "changelog": "- Set dummy parent name to id if not specified (resolves #1131)\n- Port to 26.4 pre-release 2",
-          "source": "github"
-        },
-        {
-          "tag": "v21.0.2",
-          "name": "v21.0.2 for 26.3",
-          "publishedAt": "2026-11-30",
-          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v21.0.2",
-          "prerelease": false,
-          "changelog": "- Set dummy parent name to id if not specified (resolves #1131)\n- Made the cursor change into a pointer hand when hovering over a link",
-          "source": "github"
         }
       ]
     },
     "modrinth": {
       "repo": "modrinth/code",
       "source": "github",
-      "tag": "v0.24.0",
-      "name": "Modrinth App 0.24.0",
-      "publishedAt": "2026-12-02",
-      "url": "https://github.com/modrinth/code/releases/tag/v0.24.0",
+      "tag": "v0.24.1",
+      "name": "Modrinth App 0.24.1",
+      "publishedAt": "2026-12-09",
+      "url": "https://github.com/modrinth/code/releases/tag/v0.24.1",
       "prerelease": false,
-      "changelog": "## Added\n- Sandboxing, which launches instances in an isolated environment that limits what mods can access on Windows, macOS, and Linux.\n\t- The Sandboxing tab under Instance defaults in the app settings modal turns the sandbox on for all instances.\n\t- Sandboxed instances can use the network and read the Downloads folder by default unless you turn these options off.\n\t- Read-only access to the Documents folder and access to other folders you choose are available as toggle options.\n\t- Turning off the sandbox opens a confirmation modal that lists what a malicious mod could do.\n\t- Mods in a sandboxed instance can't read browser data, Discord data, SSH keys, or other launchers' account files.\n\t- File pickers, links, opening folders, and dragging files into the game work in sandboxed instances.\n\t- Multiplayer sign-in and Realms work in sandboxed instances, including on Minecraft 1.15 and older.\n\t- For more information, read the news article.\n\n## Changed\n- The Java and memory, Window, Launch hooks, and Sandboxing tabs of instance settings show whether the instance uses your app defaults.\n\t- Select \\`Customize\\` to change these settings for that instance only.\n\t- Select \\`Reset to app defaults\\` to go back to the defaults from the Settings modal.\n\t- \\`App settings\\` replaces \\`Manage default settings\\` and opens the matching tab of the Settings modal.\n- Changes in the Settings modal, i"
+      "changelog": "## Fixed\n- Fixed Fabric game launches with Java 8.\n- Fixed issue where if you had played on 26.4 snapshots, installing or updating an instance 26.4 would have broken in-game assets.\n- Fixed \"missing field \\`access_token\\` at line 3 column 1\" issue that sometimes happens when the app opens.\n- Fixed issue with shared instances where sometimes a project version being unavailable blocked installs."
     },
     "skyblocker-modpack": {
       "repo": "SkyblockerMod/Skyblocker-modpack",
@@ -1035,7 +1035,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11166,
+      "count": 11167,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -1050,12 +1050,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11340,
+      "count": 11342,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1736,
+      "count": 1735,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -1120,7 +1120,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2594,
+      "count": 2595,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1135,7 +1135,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5880,
+      "count": 5883,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -1145,12 +1145,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 5990,
+      "count": 5992,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12862,
+      "count": 12870,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
