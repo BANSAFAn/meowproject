@@ -679,6 +679,99 @@ export class ProjectStatsDO extends DurableObject {
   }
 }
 
+async function handleServersApi(request, env, url) {
+  const corsHeaders = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+  };
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: corsHeaders });
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return json({ ok: false, error: 'method_not_allowed' }, 405, corsHeaders);
+  }
+
+  const assetUrl = new URL('/api/servers.json', url.origin);
+  const res = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: 'GET' }));
+  if (!res.ok) {
+    return json({ ok: false, error: 'servers_data_missing' }, 500, corsHeaders);
+  }
+
+  const lang = (url.searchParams.get('lang') || '').trim().toLowerCase();
+  const country = (url.searchParams.get('country') || '').trim().toUpperCase();
+  const tag = (url.searchParams.get('tag') || '').trim().toLowerCase();
+  const verifiedOnly = url.searchParams.get('verified') === '1' || url.searchParams.get('verified') === 'true';
+  const compact = url.searchParams.get('compact') === '1' || url.searchParams.get('compact') === 'true';
+  const q = (url.searchParams.get('q') || '').trim().toLowerCase();
+
+  // Fast path: no query filters -> return static JSON directly with CORS
+  if (!lang && !country && !tag && !verifiedOnly && !compact && !q) {
+    return new Response(request.method === 'HEAD' ? null : res.body, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400',
+        ...corsHeaders,
+      },
+    });
+  }
+
+  const data = await res.json();
+  let list = Array.isArray(data.servers) ? data.servers : [];
+
+  if (country) {
+    list = list.filter((s) => String(s.country || '').toUpperCase() === country);
+  }
+  if (verifiedOnly) {
+    list = list.filter((s) => Boolean(s.verified));
+  }
+  if (tag) {
+    list = list.filter((s) => Array.isArray(s.tags) && s.tags.some((t) => String(t).toLowerCase().includes(tag)));
+  }
+  if (q) {
+    list = list.filter((s) => {
+      const hay = `${s.name} ${s.shortName} ${s.slug} ${s.ip} ${(s.tags || []).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  if (lang || compact) {
+    list = list.map((s) => {
+      const loc = (lang && s.locales && s.locales[lang]) || (s.locales && s.locales.en) || (s.locales && s.locales.uk) || null;
+      const next = {
+        ...s,
+        ...(loc ? { tagline: loc.tagline || s.tagline, description: loc.description || s.description } : {}),
+      };
+      if (compact) delete next.locales;
+      return next;
+    });
+  }
+
+  const out = {
+    ...data,
+    total: list.length,
+    filters: {
+      ...(lang ? { lang } : {}),
+      ...(country ? { country } : {}),
+      ...(tag ? { tag } : {}),
+      ...(verifiedOnly ? { verified: true } : {}),
+      ...(compact ? { compact: true } : {}),
+      ...(q ? { q } : {}),
+    },
+    servers: list,
+  };
+
+  return new Response(request.method === 'HEAD' ? null : JSON.stringify(out, null, 2) + '\n', {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400',
+      ...corsHeaders,
+    },
+  });
+}
+
 function getStatsStub(env) {
   if (!env.PROJECT_STATS) return null;
   const id = env.PROJECT_STATS.idFromName('global');
@@ -721,6 +814,11 @@ export default {
     if (url.pathname.startsWith('/badge/') && url.pathname.endsWith('.svg')) {
       const slug = url.pathname.slice('/badge/'.length, -'.svg'.length);
       return handleBadgeSvg(env, url, slug);
+    }
+
+    if (url.pathname === '/api/servers' || url.pathname === '/api/servers/' || url.pathname === '/api/servers.json') {
+      try { return await handleServersApi(request, env, url); }
+      catch { return json({ ok: false, error: 'servers_api_error' }, 500, { 'Access-Control-Allow-Origin': '*' }); }
     }
 
     if (url.pathname === '/api/views/ping' && request.method === 'POST') {
