@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T01:18:08.994Z",
+  "updatedAt": "2026-12-11T16:45:55.943Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -909,7 +909,7 @@
       "publishedAt": "2026-12-04",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor/releases/tag/0.10.68",
       "prerelease": false,
-      "changelog": "## What's Changed\n* Improve about page by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Map-Editor/pull/1410\n* Fix and improve inspect widget by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Map-Editor/pull/1413\n* Fix OpenGL 2 initialisation by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Map-Editor/pull/1414\n* Improve level detection by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Core/pull/481\n* Fix chunk coordinates by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Core/pull/483\n* Update leveldb library\n\n**Full Changelog**: https://github.com/Amulet-Team/Amulet-Map-Editor/compare/0.10.67...0.10.68"
+      "changelog": "## Downloads\nSee https://www.amuletmc.com/ for downloads.\n\n## What's Changed\n* Improve about page by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Map-Editor/pull/1410\n* Fix and improve inspect widget by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Map-Editor/pull/1413\n* Fix OpenGL 2 initialisation by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Map-Editor/pull/1414\n* Improve level detection by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Core/pull/481\n* Fix chunk coordinates by @gentlegiantJGC in https://github.com/Amulet-Team/Amulet-Core/pull/483\n* Update leveldb library\n\n**Full Changelog**: https://github.com/Amulet-Team/Amulet-Map-Editor/compare/0.10.67...0.10.68"
     },
     "papermc": {
       "repo": "PaperMC/Paper",
@@ -1035,7 +1035,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11171,
+      "count": 11177,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -1050,7 +1050,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11348,
+      "count": 11354,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -1065,7 +1065,7 @@
       "url": "https://github.com/xR4YM0ND/Aged"
     },
     "atm9": {
-      "count": 253,
+      "count": 254,
       "platform": "github",
       "url": "https://github.com/AllTheMods/ATM-9"
     },
@@ -1100,7 +1100,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3919,
+      "count": 3920,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1120,7 +1120,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2595,
+      "count": 2600,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1135,22 +1135,22 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5884,
+      "count": 5883,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2268,
+      "count": 2269,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 5993,
+      "count": 5995,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12875,
+      "count": 12874,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -1160,7 +1160,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1658,
+      "count": 1660,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
