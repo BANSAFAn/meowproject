@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T08:00:09.466Z",
+  "updatedAt": "2026-12-11T01:18:08.994Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -787,6 +787,15 @@
           "source": "github"
         },
         {
+          "tag": "v17.1.0-beta.2",
+          "name": "v17.1.0-beta.2 for 1.21.11",
+          "publishedAt": "2026-12-10",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v17.1.0-beta.2",
+          "prerelease": true,
+          "changelog": "- Add Simplified Chinese translation for Show Libraries: With Config (thanks KSS_JW)\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
+          "source": "github"
+        },
+        {
           "tag": "v22.0.0-rc.1",
           "name": "v22.0.0-rc.1 for 26.4",
           "publishedAt": "2026-12-09",
@@ -802,15 +811,6 @@
           "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-beta.2",
           "prerelease": true,
           "changelog": "- Fix duplicate icon paths causing icons being overridden (closes #1151)",
-          "source": "github"
-        },
-        {
-          "tag": "v22.0.0-beta.1",
-          "name": "v22.0.0-beta.1 for 26.4-rc-1",
-          "publishedAt": "2026-12-05",
-          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-beta.1",
-          "prerelease": true,
-          "changelog": "- Port to 26.4 Release Candidate 1 \n- Removed the long unused Patchwork Forge badge\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
           "source": "github"
         }
       ]
@@ -1035,7 +1035,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11167,
+      "count": 11171,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -1050,12 +1050,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11342,
+      "count": 11348,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1735,
+      "count": 1737,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -1100,7 +1100,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3917,
+      "count": 3919,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1135,22 +1135,22 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5883,
+      "count": 5884,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2267,
+      "count": 2268,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 5992,
+      "count": 5993,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12870,
+      "count": 12875,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -1160,7 +1160,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1657,
+      "count": 1658,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
