@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T16:45:55.943Z",
+  "updatedAt": "2026-12-12T08:32:39.892Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -818,12 +818,12 @@
     "modrinth": {
       "repo": "modrinth/code",
       "source": "github",
-      "tag": "v0.24.1",
-      "name": "Modrinth App 0.24.1",
-      "publishedAt": "2026-12-09",
-      "url": "https://github.com/modrinth/code/releases/tag/v0.24.1",
+      "tag": "v0.24.2",
+      "name": "Modrinth App 0.24.2",
+      "publishedAt": "2026-12-11",
+      "url": "https://github.com/modrinth/code/releases/tag/v0.24.2",
       "prerelease": false,
-      "changelog": "## Fixed\n- Fixed Fabric game launches with Java 8.\n- Fixed issue where if you had played on 26.4 snapshots, installing or updating an instance 26.4 would have broken in-game assets.\n- Fixed \"missing field \\`access_token\\` at line 3 column 1\" issue that sometimes happens when the app opens.\n- Fixed issue with shared instances where sometimes a project version being unavailable blocked installs."
+      "changelog": "## Changed\n- Improved consistency of instance context menus, add more options before opening an instance's page.\n- Improved the experience of duplicating instances. You can now set a new name + icon for the duplicate to help tell them apart.\n\n## Fixed\n- Improved accessing context menus with keyboard navigation. Shift+Enter will now open the context menu of the focused element. Leaving focus (ESC or Tab) will return focus to the original element.\n- Fixed many consistency issues with light mode, adding consistent shadows to cards and buttons to make them stand out more.\n- Fixed deleted shared instance notifications never going away. The notifications will now be deleted when attempting to review the content."
     },
     "skyblocker-modpack": {
       "repo": "SkyblockerMod/Skyblocker-modpack",
@@ -934,12 +934,12 @@
     "viaversion": {
       "repo": "ViaVersion/ViaVersion",
       "source": "github",
-      "tag": "5.12.3",
-      "name": "5.12.3",
-      "publishedAt": "2026-11-24",
-      "url": "https://github.com/ViaVersion/ViaVersion/releases/tag/5.12.3",
+      "tag": "5.13.0",
+      "name": "5.13.0",
+      "publishedAt": "2026-12-11",
+      "url": "https://github.com/ViaVersion/ViaVersion/releases/tag/5.13.0",
       "prerelease": false,
-      "changelog": "- Added config option `ignore-1_20_5-1_21_4-click-items`, enabled by default, to better protect against protocol exploits in that version range\n  - It is still recommended to fully block clients in that range regardless\n  - If your server version is on 1.20.5-1.21.4, you should update your server (!)\n- Fixed handling of particles in timeline registry data across versions\n- Fixed incorrect client prediction of legacy brewing reagents in 26.2->26.3 (by EnZaXD)\n- Fixed exporer map translation keys and item models in 26.2->26.3 (by mfishma)\n- Fixed unknown enchantment predicate tags in 26.2->26.3 (by EnZaXD)\n- Fixed missing registry data copying in 1.20.2 causing invalid data in later protocols (by RaphiMC)\n- Negative jump boost effects are now emulated for their old behavior in 1.20.3->1.20.5 (by EnZaXD)\n- Fixed missing item in brushing animation in 1.20.3->1.20.5 (by EnZaXD)\n- Fixed a few older named sounds not being handled (by EnZaXD)\n- Fixed missing client brand on proxied server switches in 1.20->1.20.2 (by EnZaXD)\n- Fixed entity removal handling between 1.16.2-1.16.4 (by AhmadNasser04)\n- Fixed missing entity death event packet for players in 1.14.4->1.15 (by LeonTG)\n- Various performance improvements and data handling fixes\n\nIf you want to get larger version updates early, consider supporting me via https://viaversion.com/donate. See the previous update notes for more info."
+      "changelog": "**Added 26.4 client support!**\n- Fixed \"out-of-order chat\" kicks when sending commands on 1.19-1.20.2 servers with a client clock behind the server's clock\n- Fixed item ids in lock components not being rewritten\n- Various small performance improvements and data handling fixes to older versions\n\nMinor/legacy changes:\n- Added `validate-1_8-entity-status-bits` config option, enabled by default, to remove glowing/elytra flying entity status bits sent by 1.8 servers (by EnZaXD)\n- Added `auto-team-name` config option to change the team name used by `auto-team` (by LeonTG)\n- Fixed multiple boss bars being displayed in 1.8->1.9, now only showing one (by EnZaXD)\n- Fixed living entity rotation from teleports in 1.8->1.9 (by Neiy0)\n- Fixed some splash potions falling back to water in 1.8->1.9 (by Beaness)\n- Improved idle movement packet emulation on 1.8 servers for 1.21.2+ clients (by Beaness)\n\nIf you want to get larger version updates early, consider supporting me via https://viaversion.com/donate. See the previous update notes for more info."
     },
     "cloth-config": {
       "repo": "modrinth:cloth-config",
@@ -1035,12 +1035,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11177,
+      "count": 11183,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4710,
+      "count": 4711,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -1050,12 +1050,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11354,
+      "count": 11358,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1737,
+      "count": 1738,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -1095,7 +1095,7 @@
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "ferritecore": {
-      "count": 420,
+      "count": 421,
       "platform": "github",
       "url": "https://github.com/malte0811/FerriteCore"
     },
@@ -1120,7 +1120,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2600,
+      "count": 2601,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1135,7 +1135,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5883,
+      "count": 5884,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -1145,12 +1145,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 5995,
+      "count": 5998,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12874,
+      "count": 12880,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -1160,7 +1160,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1660,
+      "count": 1661,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
