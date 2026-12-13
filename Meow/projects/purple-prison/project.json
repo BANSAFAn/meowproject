@@ -1,0 +1,30 @@
+{
+  "slug": "purple-prison",
+  "category": "server",
+  "name": "Purple Prison",
+  "shortName": "Purple Prison",
+  "icon": "/projects/purple-prison/icon.webp",
+  "website": "https://purpleprison.net",
+  "serverIp": "purpleprison.net",
+  "country": "US",
+  "isOpenSource": false,
+  "license": "Official",
+  "developer": "Purple Prison",
+  "verified": false,
+  "issueSearchTerm": "Purple Prison",
+  "platforms": [
+    "Java Edition 1.8 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Prison",
+    "OP Prison",
+    "PvP",
+    "Economy",
+    "Ліцензія"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

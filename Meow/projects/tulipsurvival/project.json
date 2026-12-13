@@ -1,0 +1,30 @@
+{
+  "slug": "tulipsurvival",
+  "category": "server",
+  "name": "Tulip Survival",
+  "shortName": "Tulip Survival",
+  "icon": "/projects/tulipsurvival/icon.webp",
+  "website": "https://tulipsurvival.com",
+  "serverIp": "play.tulipsurvival.com",
+  "country": "US",
+  "isOpenSource": false,
+  "license": "Official",
+  "developer": "Tulip Survival",
+  "verified": false,
+  "issueSearchTerm": "Tulip Survival",
+  "platforms": [
+    "Java Edition 1.20 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Survival",
+    "SMP",
+    "Cozy",
+    "Economy",
+    "Ліцензія"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

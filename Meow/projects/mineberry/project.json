@@ -1,0 +1,30 @@
+{
+  "slug": "mineberry",
+  "category": "server",
+  "name": "MineBerry",
+  "shortName": "MineBerry",
+  "icon": "/projects/mineberry/icon.webp",
+  "website": "https://mineberry.org",
+  "serverIp": "mc.mineberry.org",
+  "country": "DE",
+  "isOpenSource": false,
+  "license": "No-License",
+  "developer": "MineBerry",
+  "verified": false,
+  "issueSearchTerm": "MineBerry",
+  "platforms": [
+    "Java Edition 1.8 - 1.20+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "BedWars",
+    "SkyBlock",
+    "Survival",
+    "Anarchy",
+    "Без ліцензії"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

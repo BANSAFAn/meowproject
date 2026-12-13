@@ -699,6 +699,7 @@ async function handleServersApi(request, env, url) {
   }
 
   const lang = (url.searchParams.get('lang') || '').trim().toLowerCase();
+  const mode = (url.searchParams.get('mode') || '').trim().toLowerCase();
   const country = (url.searchParams.get('country') || '').trim().toUpperCase();
   const tag = (url.searchParams.get('tag') || '').trim().toLowerCase();
   const verifiedOnly = url.searchParams.get('verified') === '1' || url.searchParams.get('verified') === 'true';
@@ -706,7 +707,7 @@ async function handleServersApi(request, env, url) {
   const q = (url.searchParams.get('q') || '').trim().toLowerCase();
 
   // Fast path: no query filters -> return static JSON directly with CORS
-  if (!lang && !country && !tag && !verifiedOnly && !compact && !q) {
+  if (!lang && !mode && !country && !tag && !verifiedOnly && !compact && !q) {
     return new Response(request.method === 'HEAD' ? null : res.body, {
       status: 200,
       headers: {
@@ -720,6 +721,9 @@ async function handleServersApi(request, env, url) {
   const data = await res.json();
   let list = Array.isArray(data.servers) ? data.servers : [];
 
+  if (mode === 'license' || mode === 'offline') {
+    list = list.filter((s) => (s.accessMode || 'license') === mode);
+  }
   if (country) {
     list = list.filter((s) => String(s.country || '').toUpperCase() === country);
   }

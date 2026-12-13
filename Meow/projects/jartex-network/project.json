@@ -1,0 +1,30 @@
+{
+  "slug": "jartex-network",
+  "category": "server",
+  "name": "JartexNetwork",
+  "shortName": "JartexNetwork",
+  "icon": "/projects/jartex-network/icon.webp",
+  "website": "https://jartexnetwork.com",
+  "serverIp": "play.jartexnetwork.com",
+  "country": "NL",
+  "isOpenSource": false,
+  "license": "No-License",
+  "developer": "JartexNetwork",
+  "verified": false,
+  "issueSearchTerm": "JartexNetwork",
+  "platforms": [
+    "Java Edition 1.8 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "BedWars",
+    "SkyWars",
+    "Prison",
+    "SkyBlock",
+    "Без ліцензії"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

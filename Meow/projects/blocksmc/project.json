@@ -1,0 +1,30 @@
+{
+  "slug": "blocksmc",
+  "category": "server",
+  "name": "BlocksMC",
+  "shortName": "BlocksMC",
+  "icon": "/projects/blocksmc/icon.webp",
+  "website": "https://blocksmc.com",
+  "serverIp": "blocksmc.com",
+  "country": "DE",
+  "isOpenSource": false,
+  "license": "No-License",
+  "developer": "BlocksMC",
+  "verified": false,
+  "issueSearchTerm": "BlocksMC",
+  "platforms": [
+    "Java Edition 1.8 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "BedWars",
+    "SkyWars",
+    "PvP",
+    "Minigames",
+    "Без ліцензії"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

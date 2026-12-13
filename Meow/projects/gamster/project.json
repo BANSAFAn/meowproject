@@ -1,0 +1,30 @@
+{
+  "slug": "gamster",
+  "category": "server",
+  "name": "Gamster",
+  "shortName": "Gamster",
+  "icon": "/projects/gamster/icon.webp",
+  "website": "https://gamster.org",
+  "serverIp": "mc.gamster.org",
+  "country": "RO",
+  "isOpenSource": false,
+  "license": "No-License",
+  "developer": "Gamster",
+  "verified": false,
+  "issueSearchTerm": "Gamster",
+  "platforms": [
+    "Java Edition 1.8 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "BedWars",
+    "SkyPvP",
+    "Survival",
+    "Minigames",
+    "Без ліцензії"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

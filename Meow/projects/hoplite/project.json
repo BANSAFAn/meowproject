@@ -1,0 +1,30 @@
+{
+  "slug": "hoplite",
+  "category": "server",
+  "name": "Hoplite",
+  "shortName": "Hoplite",
+  "icon": "/projects/hoplite/icon.webp",
+  "website": "https://hoplite.gg",
+  "serverIp": "hoplite.gg",
+  "country": "US",
+  "isOpenSource": false,
+  "license": "Official",
+  "developer": "Hoplite",
+  "verified": false,
+  "issueSearchTerm": "Hoplite",
+  "platforms": [
+    "Java Edition 1.20 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Battle Royale",
+    "PvP",
+    "Events",
+    "UHC",
+    "Ліцензія"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

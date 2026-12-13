@@ -1,0 +1,30 @@
+{
+  "slug": "manacube",
+  "category": "server",
+  "name": "ManaCube",
+  "shortName": "ManaCube",
+  "icon": "/projects/manacube/icon.webp",
+  "website": "https://manacube.com",
+  "serverIp": "play.manacube.com",
+  "country": "US",
+  "isOpenSource": false,
+  "license": "Official",
+  "developer": "ManaCube",
+  "verified": false,
+  "issueSearchTerm": "ManaCube",
+  "platforms": [
+    "Java Edition 1.8 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Parkour",
+    "SkyBlock",
+    "Earth",
+    "Prison",
+    "Ліцензія"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

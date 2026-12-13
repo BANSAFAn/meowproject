@@ -15,6 +15,13 @@ function parseHostPort(rawIp?: string) {
   return { ip: cleaned, host: cleaned, port: 25565 };
 }
 
+const OFFLINE_TAG_RE = /(без\s*ліцензії|no-?license|cracked|offline|піратк|non-?premium)/i;
+
+function detectAccessMode(tags: string[], license?: string): 'license' | 'offline' {
+  if (OFFLINE_TAG_RE.test(`${(tags || []).join(' ')} ${license || ''}`)) return 'offline';
+  return 'license';
+}
+
 export const GET: APIRoute = ({ site, url }) => {
   const origin = site?.origin || url.origin || 'https://meowlab.fun';
   const revProjects = (reviewsData as any)?.projects || {};
@@ -51,6 +58,7 @@ export const GET: APIRoute = ({ site, url }) => {
         website: p.website || '',
         url: `${origin}/project/${p.slug}/`,
         country: p.country || 'INT',
+        accessMode: detectAccessMode(p.tags || [], p.license),
         verified: Boolean(p.verified),
         danger: Boolean(p.dangerReport),
         platforms: p.platforms || [],

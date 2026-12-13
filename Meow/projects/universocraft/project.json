@@ -1,0 +1,30 @@
+{
+  "slug": "universocraft",
+  "category": "server",
+  "name": "UniversoCraft",
+  "shortName": "UniversoCraft",
+  "icon": "/projects/universocraft/icon.webp",
+  "website": "https://www.universocraft.com",
+  "serverIp": "mc.universocraft.com",
+  "country": "ES",
+  "isOpenSource": false,
+  "license": "No-License",
+  "developer": "UniversoCraft",
+  "verified": false,
+  "issueSearchTerm": "UniversoCraft",
+  "platforms": [
+    "Java Edition 1.8 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "BedWars",
+    "SkyWars",
+    "EggWars",
+    "Survival",
+    "Без ліцензії"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

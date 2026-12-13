@@ -1,0 +1,30 @@
+{
+  "slug": "applemc",
+  "category": "server",
+  "name": "AppleMC",
+  "shortName": "AppleMC",
+  "icon": "/projects/applemc/icon.webp",
+  "website": "https://applemc.fun",
+  "serverIp": "play.applemc.fun",
+  "country": "US",
+  "isOpenSource": false,
+  "license": "Official",
+  "developer": "AppleMC",
+  "verified": false,
+  "issueSearchTerm": "AppleMC",
+  "platforms": [
+    "Java Edition 1.18 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Lifesteal",
+    "SkyBlock",
+    "BoxPvP",
+    "Economy",
+    "Ліцензія"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

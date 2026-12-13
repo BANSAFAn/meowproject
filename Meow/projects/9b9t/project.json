@@ -1,0 +1,30 @@
+{
+  "slug": "9b9t",
+  "category": "server",
+  "name": "9b9t",
+  "shortName": "9b9t",
+  "icon": "/projects/9b9t/icon.webp",
+  "website": "https://9b9t.com",
+  "serverIp": "9b9t.com",
+  "country": "US",
+  "isOpenSource": false,
+  "license": "Official",
+  "developer": "9b9t",
+  "verified": false,
+  "issueSearchTerm": "9b9t",
+  "platforms": [
+    "Java Edition 1.20 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Anarchy",
+    "Vanilla",
+    "No Rules",
+    "Oldest",
+    "Ліцензія"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

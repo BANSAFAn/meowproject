@@ -1,0 +1,30 @@
+{
+  "slug": "opblocks",
+  "category": "server",
+  "name": "OPBlocks",
+  "shortName": "OPBlocks",
+  "icon": "/projects/opblocks/icon.webp",
+  "website": "https://opblocks.com",
+  "serverIp": "play.opblocks.com",
+  "country": "US",
+  "isOpenSource": false,
+  "license": "Official",
+  "developer": "OPBlocks",
+  "verified": false,
+  "issueSearchTerm": "OPBlocks",
+  "platforms": [
+    "Java Edition 1.16 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Prison",
+    "SkyBlock",
+    "Survival",
+    "Pixelmon",
+    "Ліцензія"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

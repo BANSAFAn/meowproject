@@ -1,0 +1,30 @@
+{
+  "slug": "constantiam",
+  "category": "server",
+  "name": "Constantiam",
+  "shortName": "Constantiam",
+  "icon": "/projects/constantiam/icon.webp",
+  "website": "https://constantiam.net",
+  "serverIp": "constantiam.net",
+  "country": "DE",
+  "isOpenSource": false,
+  "license": "Official",
+  "developer": "Constantiam",
+  "verified": false,
+  "issueSearchTerm": "Constantiam",
+  "platforms": [
+    "Java Edition 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Anarchy",
+    "Semi-Vanilla",
+    "Survival",
+    "No Resets",
+    "Ліцензія"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}

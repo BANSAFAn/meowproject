@@ -1,0 +1,30 @@
+{
+  "slug": "mineland",
+  "category": "server",
+  "name": "Mineland Network",
+  "shortName": "Mineland Network",
+  "icon": "/projects/mineland/icon.webp",
+  "website": "https://mineland.net",
+  "serverIp": "play.mineland.net",
+  "country": "DE",
+  "isOpenSource": false,
+  "license": "No-License",
+  "developer": "Mineland Network",
+  "verified": false,
+  "issueSearchTerm": "Mineland Network",
+  "platforms": [
+    "Java Edition 1.8 - 1.21+"
+  ],
+  "sourceLinks": [],
+  "tags": [
+    "server",
+    "Minecraft Server",
+    "Creative+",
+    "Minigames",
+    "BedWars",
+    "Survival",
+    "Без ліцензії"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0
+}
