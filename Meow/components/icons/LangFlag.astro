@@ -102,3 +102,19 @@ const { code, width = 16, height = 11 } = Astro.props;
     <circle cx="14.2" cy="8" r="1.2" fill="#ffffff" />
   </svg>
 )}
+{code === 'zh' && (
+  <svg width={width} height={height} viewBox="0 0 24 16" aria-hidden="true">
+    <rect width="24" height="16" fill="#DE2910" />
+    <polygon points="5,2.4 5.7,4.5 7.9,4.5 6.1,5.8 6.8,7.9 5,6.6 3.2,7.9 3.9,5.8 2.1,4.5 4.3,4.5" fill="#FFDE00" />
+    <circle cx="9.6" cy="2.6" r="0.7" fill="#FFDE00" />
+    <circle cx="10.8" cy="4.2" r="0.7" fill="#FFDE00" />
+    <circle cx="10.8" cy="6.2" r="0.7" fill="#FFDE00" />
+    <circle cx="9.6" cy="7.8" r="0.7" fill="#FFDE00" />
+  </svg>
+)}
+{code === 'ja' && (
+  <svg width={width} height={height} viewBox="0 0 24 16" aria-hidden="true">
+    <rect width="24" height="16" fill="#ffffff" />
+    <circle cx="12" cy="8" r="4.8" fill="#BC002D" />
+  </svg>
+)}

@@ -154,32 +154,42 @@ const langList = Object.values(LANGUAGES);
         </div>
 
         <div class="news-editorial-body">
-          <!-- Featured Latest Update -->
+          <!-- Featured Latest Update: Public API for Launchers -->
           <article class="news-hero-card">
             <div class="news-hero-media">
-              <img src="/banner-domain-discord.jpg" alt="MeowLab — New Domain meowlab.fun & Discord Login" class="news-hero-img" loading="lazy" />
-              <span class="news-floating-badge mono">NEW // DOMAIN &amp; DISCORD</span>
+              <img src="/banner-api-launchers.jpg" alt="MeowLab — Public Open API for Minecraft Launchers" class="news-hero-img" loading="lazy" />
+              <span class="news-floating-badge mono">{t.newsApiBadge}</span>
             </div>
             <div class="news-hero-content">
               <div class="news-meta-line mono">
                 <span>LATEST RELEASE</span>
                 <span>·</span>
-                <span>meowlab.fun</span>
+                <span>/api/servers</span>
               </div>
-              <h4 class="news-hero-title">New Domain meowlab.fun Funded &amp; 1-Click Discord Login!</h4>
-              <p class="news-card-text">
-                Thanks to your community contributions, we gathered the funds for our new domain and officially launched <strong>meowlab.fun</strong>! We also added <strong>1-click Discord authentication</strong> so anyone can leave ratings and reviews without needing a GitHub, GitLab, or Codeberg account — alongside our new side-by-side project comparison tool and live GitHub release changelogs.
-              </p>
+              <h4 class="news-hero-title">{t.newsApiTitle}</h4>
+              <p class="news-card-text" set:html={t.newsApiDesc} />
               <div class="news-highlights-row">
-                <span class="news-highlight-chip">🌐 meowlab.fun Live</span>
-                <span class="news-highlight-chip">💬 1-Click Discord Reviews</span>
-                <span class="news-highlight-chip">⚖️ Project Compare &amp; ★ Stars</span>
+                <a href="/api/servers" target="_blank" rel="noopener noreferrer" class="news-highlight-chip" style="text-decoration:none;color:inherit;">{t.newsApiChip1}</a>
+                <span class="news-highlight-chip">{t.newsApiChip2}</span>
+                <span class="news-highlight-chip">{t.newsApiChip3}</span>
               </div>
             </div>
           </article>
 
           <!-- Previous Updates Grid -->
           <div class="news-archive-grid">
+            <article class="news-card news-card-wide">
+              <div class="news-card-media">
+                <img src="/banner-domain-discord.jpg" alt="MeowLab — New Domain meowlab.fun & Discord Login" class="news-card-img" loading="lazy" />
+                <span class="news-card-badge mono">DOMAIN &amp; DISCORD</span>
+              </div>
+              <div class="news-card-body">
+                <h4 class="news-card-title">New Domain meowlab.fun Funded &amp; 1-Click Discord Login!</h4>
+                <p class="news-card-text">
+                  Thanks to your community contributions, we gathered the funds for our new domain and officially launched <strong>meowlab.fun</strong>! We also added <strong>1-click Discord authentication</strong> so anyone can leave ratings and reviews without needing a GitHub, GitLab, or Codeberg account.
+                </p>
+              </div>
+            </article>
             <article class="news-card">
               <div class="news-card-media">
                 <img src="/banner-domain-gitlab.jpg" alt="MeowLab — New 5-Year Domain & GitLab" class="news-card-img" loading="lazy" />

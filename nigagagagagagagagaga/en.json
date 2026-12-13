@@ -21,7 +21,7 @@
   "heroGuideBtn": "Submission Guide & Rules",
   "statProjects": "Active Projects",
   "statNoAuth": "Zero Authentication",
-  "statLanguages": "13 UI Languages",
+  "statLanguages": "15 UI Languages",
   "searchPlaceholder": "Search by prefix (launcher:, server:, mod:), name, or tags...",
   "catAll": "All",
   "catLauncher": "Launchers",
@@ -494,5 +494,11 @@
   "badgeHint": "Add this badge to your GitHub README to link your project page and rating on MeowLab:",
   "badgeCopyMd": "Copy Markdown",
   "badgeCopyHtml": "Copy HTML",
-  "compareHubLink": "Project Comparisons (X vs Y)"
+  "compareHubLink": "Project Comparisons (X vs Y)",
+  "newsApiBadge": "NEW // PUBLIC LAUNCHER API",
+  "newsApiTitle": "Public MeowLab API for Minecraft Launchers Is Now Open!",
+  "newsApiDesc": "We officially opened our free public REST API at <strong>meowlab.fun/api/servers</strong> for Minecraft launcher developers! Any launcher can now integrate a verified server catalog (28+ live servers) with instant filtering by account type (<code>?mode=license</code> / <code>?mode=offline</code>), languages, tags, versions, and icons — with zero API keys or authentication required.",
+  "newsApiChip1": "🔌 GET /api/servers (CORS)",
+  "newsApiChip2": "🛡️ Licensed & Offline (?mode=)",
+  "newsApiChip3": "🚀 Ready for XMCL & Launchers"
 }

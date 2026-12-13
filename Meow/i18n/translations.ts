@@ -11,6 +11,8 @@ import hu from '../../nigagagagagagagagaga/hu.json';
 import fr from '../../nigagagagagagagagaga/fr.json';
 import es from '../../nigagagagagagagagaga/es.json';
 import tr from '../../nigagagagagagagagaga/tr.json';
+import zh from '../../nigagagagagagagagaga/zh.json';
+import ja from '../../nigagagagagagagagaga/ja.json';
 
 export const LANGUAGES = {
   uk: { code: 'uk', label: 'Українська', short: 'UA', ogLocale: 'uk_UA' },
@@ -26,6 +28,8 @@ export const LANGUAGES = {
   fr: { code: 'fr', label: 'Français', short: 'FR', ogLocale: 'fr_FR' },
   es: { code: 'es', label: 'Español', short: 'ES', ogLocale: 'es_ES' },
   tr: { code: 'tr', label: 'Türkçe', short: 'TR', ogLocale: 'tr_TR' },
+  zh: { code: 'zh', label: '简体中文', short: 'ZH', ogLocale: 'zh_CN' },
+  ja: { code: 'ja', label: '日本語', short: 'JA', ogLocale: 'ja_JP' },
 } as const;
 
 export type LangCode = keyof typeof LANGUAGES;
@@ -55,6 +59,8 @@ const RAW: Record<LangCode, Partial<UITranslations>> = {
   fr,
   es,
   tr,
+  zh,
+  ja,
 };
 
 export const UI_TRANSLATIONS = Object.fromEntries(

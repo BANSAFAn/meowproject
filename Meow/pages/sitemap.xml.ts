@@ -13,7 +13,7 @@ export const GET: APIRoute = ({ site, url }) => {
       `<xhtml:link rel="alternate" hreflang="x-default" href="${origin}${pathSuffix}" />`,
       ...allowedLangs.map((l) => {
         const href = l === 'uk' ? `${origin}${pathSuffix}` : `${origin}/${l}${pathSuffix}`;
-        const hreflang = l === 'mo' ? 'ro-MD' : l;
+        const hreflang = l === 'mo' ? 'ro-MD' : l === 'zh' ? 'zh-Hans' : l;
         return `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`;
       }),
     ].join('\n    ');

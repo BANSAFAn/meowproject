@@ -23,7 +23,7 @@ const REGION_ALIASES = [
 ];
 
 function displayNames(lang: string) {
-  const intlLang = lang === 'mo' ? 'ro-MD' : lang;
+  const intlLang = lang === 'mo' ? 'ro-MD' : lang === 'zh' ? 'zh-CN' : lang;
   try {
     return new Intl.DisplayNames([intlLang], { type: 'region' });
   } catch {
@@ -66,7 +66,7 @@ export function countryName(code: string, lang: LangCode, globalLabel: string): 
     const parts = code.split(',').map((s) => s.trim()).filter(Boolean).map((p) => countryName(p, lang, globalLabel));
     if (parts.length === 2 && lang === 'uk') return `${parts[0]} та ${parts[1]}`;
     try {
-      const intlLang = lang === 'mo' ? 'ro-MD' : lang;
+      const intlLang = lang === 'mo' ? 'ro-MD' : lang === 'zh' ? 'zh-CN' : lang;
       return new Intl.ListFormat(intlLang, { style: 'long', type: 'conjunction' }).format(parts);
     } catch {
       return parts.join(', ');

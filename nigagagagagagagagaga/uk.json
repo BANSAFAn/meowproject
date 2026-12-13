@@ -21,7 +21,7 @@
   "heroGuideBtn": "Інструкція та правила подачі",
   "statProjects": "Активні проєкти",
   "statNoAuth": "Без авторизації",
-  "statLanguages": "13 мов інтерфейсу",
+  "statLanguages": "15 мов інтерфейсу",
   "searchPlaceholder": "Пошук за префіксом (launcher:, server:, mod:), назвою або тегами...",
   "catAll": "Усі",
   "catLauncher": "Лаунчери",
@@ -494,5 +494,11 @@
   "badgeHint": "Додайте цей бейдж у README на GitHub, щоб показати сторінку проєкту та рейтинг на MeowLab:",
   "badgeCopyMd": "Копіювати Markdown",
   "badgeCopyHtml": "Копіювати HTML",
-  "compareHubLink": "Порівняння проєктів (X vs Y)"
+  "compareHubLink": "Порівняння проєктів (X vs Y)",
+  "newsApiBadge": "НОВИНКА // ПУБЛІЧНИЙ API ДЛЯ ЛАУНЧЕРІВ",
+  "newsApiTitle": "Відкрито публічний MeowLab API для Minecraft-лаунчерів!",
+  "newsApiDesc": "Ми запустили відкритий безкоштовний REST API <strong>meowlab.fun/api/servers</strong> для розробників Minecraft-лаунчерів та спільноти! Будь-який лаунчер тепер може інтегрувати каталог перевірених серверів (28+ живих серверів) із фільтрацією за типом акаунту (<code>?mode=license</code> / <code>?mode=offline</code>), мовами, тегами, версіями та іконками — без ключів і авторизації.",
+  "newsApiChip1": "🔌 GET /api/servers (CORS)",
+  "newsApiChip2": "🛡️ Ліцензія & Піратка (?mode=)",
+  "newsApiChip3": "🚀 Готово для XMCL та лаунчерів"
 }

@@ -41,7 +41,7 @@ const {
 
 const currentLangMeta = LANGUAGES[lang];
 const allLangList = Object.values(LANGUAGES);
-const toHreflang = (code: string) => (code === 'mo' ? 'ro-MD' : code);
+const toHreflang = (code: string) => (code === 'mo' ? 'ro-MD' : code === 'zh' ? 'zh-Hans' : code);
 const isUntranslatedFallback = Boolean(selectedProject && !selectedProject.availableLangs.includes(lang));
 const hreflangLangs = selectedProject
   ? allLangList.filter((l) => selectedProject.availableLangs.includes(l.code))
