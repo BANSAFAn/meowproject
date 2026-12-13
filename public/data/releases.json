@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T08:32:39.892Z",
+  "updatedAt": "2026-12-13T00:33:18.035Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -1035,7 +1035,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11183,
+      "count": 11189,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -1050,7 +1050,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11358,
+      "count": 11362,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -1095,12 +1095,12 @@
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "ferritecore": {
-      "count": 421,
+      "count": 422,
       "platform": "github",
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3920,
+      "count": 3924,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1120,7 +1120,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2601,
+      "count": 2600,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1140,22 +1140,22 @@
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2269,
+      "count": 2270,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 5998,
+      "count": 6003,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12880,
+      "count": 12883,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2444,
+      "count": 2445,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
