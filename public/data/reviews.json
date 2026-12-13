@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T05:52:47.923Z",
+  "updatedAt": "2026-12-13T18:07:05.148Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -149,6 +149,14 @@
       "commentsCount": 0,
       "reviews": []
     },
+    "9b9t": {
+      "issueNumber": 161,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/161",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "aged": {
       "issueNumber": 81,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/81",
@@ -160,6 +168,14 @@
     "amulet-map-editor": {
       "issueNumber": 103,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/103",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "applemc": {
+      "issueNumber": 162,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/162",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -202,6 +218,14 @@
         }
       ]
     },
+    "blocksmc": {
+      "issueNumber": 163,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/163",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "brasil-cobblemon-mobile": {
       "issueNumber": 84,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/84",
@@ -229,6 +253,14 @@
     "complex-gaming": {
       "issueNumber": 17,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/17",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "constantiam": {
+      "issueNumber": 164,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/164",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -430,6 +462,14 @@
       "commentsCount": 0,
       "reviews": []
     },
+    "gamster": {
+      "issueNumber": 165,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/165",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "gdlauncher": {
       "issueNumber": 49,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/49",
@@ -491,6 +531,14 @@
       "commentsCount": 0,
       "reviews": []
     },
+    "hoplite": {
+      "issueNumber": 166,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/166",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "hoplite-for-lunar-client": {
       "issueNumber": 89,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/89",
@@ -510,6 +558,14 @@
     "iris": {
       "issueNumber": 64,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/64",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "jartex-network": {
+      "issueNumber": 167,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/167",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -564,6 +620,14 @@
       "commentsCount": 0,
       "reviews": []
     },
+    "manacube": {
+      "issueNumber": 168,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/168",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "mc-seed-kit": {
       "issueNumber": 102,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/102",
@@ -613,6 +677,14 @@
       "commentsCount": 0,
       "reviews": []
     },
+    "mineberry": {
+      "issueNumber": 169,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/169",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "minecraft-enchantment-calculator": {
       "issueNumber": 55,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/55",
@@ -632,6 +704,14 @@
     "minehut": {
       "issueNumber": 23,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/23",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "mineland": {
+      "issueNumber": 170,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/170",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -672,6 +752,14 @@
     "multimc": {
       "issueNumber": 34,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/34",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "opblocks": {
+      "issueNumber": 171,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/171",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -744,6 +832,14 @@
     "prismlinux": {
       "issueNumber": 73,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/73",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "purple-prison": {
+      "issueNumber": 172,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/172",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -832,6 +928,22 @@
     "topmclist": {
       "issueNumber": 155,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/155",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "tulipsurvival": {
+      "issueNumber": 173,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/173",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "universocraft": {
+      "issueNumber": 174,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/174",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
