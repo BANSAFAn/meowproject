@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T00:33:18.035Z",
+  "updatedAt": "2026-12-13T13:53:55.693Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -466,13 +466,22 @@
     "xmcl": {
       "repo": "Voxelum/x-minecraft-launcher",
       "source": "github",
-      "tag": "v0.76.0",
-      "name": "v0.76.0",
-      "publishedAt": "2026-12-10",
-      "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.76.0",
+      "tag": "v0.77.0",
+      "name": "v0.77.0",
+      "publishedAt": "2026-12-13",
+      "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.77.0",
       "prerelease": false,
-      "changelog": "## 0.76.0\n### 🚀 Features\n\n- add multi-directory support for linked game folders and duplicate resolution (#1899) (e26c5ceefe36c0b80970c980b20827b1d69d8bbd)\n- import Modrinth profiles from app.db and add Modrinth-style instance layout (#1898) (d87a2044b160c2bd3ff01f3ce0f8ebeac098fbc1)\n- 版本卡片收窄为单行并可悬浮查看完整游戏版本 / compact version cards with a hover popover (#1897) (ddea24926c984dcde21122965b47b08b7da3154f)\n- **ui**: add comprehensive sidebar customization, free placement, and notch folder support (#1894) (c0a4cb423d989d30db7daa67ba8ebd621e8c9b8e)\n- launcher-wide theme customization and improved ui (#1895) (fd99213a09dbd727005a1c46af312335186a5d90)\n- 译制光影支持目录共享与「译」标签 / share translated shader packs and mark them (#1896) (5c4a6c1db2068ab5afefbc26d0bcc70162b0d97d)\n- **sandbox**: integrate OS-level Minecraft process sandboxing via xmcl-sandbox-napi (d5edf5dbb025b9830b12b69dfad21577ff271b40)\n- **settings**: add developerMode-gated staging API environment switch (#1890) (d5add65f6d340068c3c7472c0c6922ae477ac7ff)\n- **profile**: add unified focus clipboard handler to open AddInstanceDialog with bound upstream (0704c6573fbcb436c203299c43d30b879b856c86)\n- **together**: move shared profiles management to Together tab with dialog redirect (d1376a9c9d2edfa3910370081955643dcf5fa7b6)\n- **profile**: support listing, reusing, and deleting account shared profiles (559b9f95d2eb2b08661df845504711b3cfb",
+      "changelog": "## 0.77.0\n### 🚀 Features\n\n- **save**: launch straight into a pinned single-player world (#1924) (eb0b75f6067339cc6261786278e7a7c84f122f98)\n- **together**: Dedicated Rental v1 service, AI/MCP parity & redesigned server UI (#1902) (ff688c81514437fe6c180eb728a5aee3cee72356)\n### 🐛 Bug Fixes & Patches\n\n- **server**: fix server mod persistence/export bugs and improve standalone server pack export UX (#1920) (2b3387bc5caf308e731c372676e975a4f124ed2d)\n- **ui**: eliminate mod and market virtual list scroll jumpiness (#1919) (7c2c6cc0c60965bb39568c7336427f7a1cea9c86)\n- **big-picture**: fix gamepad driver, views, layout and localize all 29 locales (#1914) (406168c9384b8174806fdd28bb3166b69e67f92f)\n- **java**: allow clearing a Java profile's prepend command and JVM options (#1913) (f7c280c9d10951298925e60a29d25c57794188a7)\n- **server**: harden local server install, launch, console commands and tests (#1908) (27f8402a306588eba08acb13d1de179f099824f7)\n### 🏗️ Refactors\n\n- **mod**: add mod version locking, safe upgrades, and Minecraft version upgrade dialog (#1923) (24b8f780704cbcc0c82e5cf80f2165ac262a46d7)\n- **mod**: add vendor source filtering and modification-date sorting for installed mods (#1922) (a03831ca4f2f61fbd8f5fbf4d32e5c3e7425ee29)\n- **modpack**: support in-place local modpack updates with instance-lock diffing and client data protection (#1921) (fa1042d59d1e246b61a9ef4bd6d93684",
       "history": [
+        {
+          "tag": "v0.77.0",
+          "name": "v0.77.0",
+          "publishedAt": "2026-12-13",
+          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.77.0",
+          "prerelease": false,
+          "changelog": "## 0.77.0\n### 🚀 Features\n\n- **save**: launch straight into a pinned single-player world (#1924) (eb0b75f6067339cc6261786278e7a7c84f122f98)\n- **together**: Dedicated Rental v1 service, AI/MCP parity & redesigned server UI (#1902) (ff688c81514437fe6c180eb728a5aee3cee72356)\n### 🐛 Bug Fixes & Patches\n\n- **server**: fix server mod persistence/export bugs and improve standalone server pack export UX (#1920) (2b3387bc5caf308e731c372676e975a4f124ed2d)\n- **ui**: eliminate mod and market virtual list scroll jumpiness (#1919) (7c2c6cc0c60965bb39568c7336427f7a1cea9c86)\n- **big-picture**: fix gamepad driver, views, layout and localize all 29 locales (#1914) (406168c9384b8174806fdd28bb3166b69e67f92f)\n- **java**: allow clearing a Java profile's prepend command and JVM options (#1913) (f7c280c9d10951298925e60a29d25c57794188a7)\n- **server**: harden local server install, launch, console commands and tests (#1908) (27f8402a306588eba08acb13d1de179f099824f7)\n### 🏗️ Refactors\n\n- **mod**: add mod version locking, safe upgrades, and Minecraft version upgrade dialog (#1923) (24b8f780704cbcc0c82e5cf80f2165ac262a46d7)\n- **mod**: add vendor source filtering and modification-date sorting for installed mods (#1922) (a03831ca4f2f61fbd8f5fbf4d32e5c3e7425ee29)\n- **modpack**: support in-place local modpack updates with instance-lock diffing and client data protection (#1921) (fa1042d59d1e246b61a9ef4bd6d93684",
+          "source": "github"
+        },
         {
           "tag": "v0.76.0",
           "name": "v0.76.0",
@@ -516,15 +525,6 @@
           "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.73.0",
           "prerelease": false,
           "changelog": "## 0.73.0\n### 🚀 Features\n\n- add backup & restore system with background auto-backup (#1815) (8d931e235bf7786abc5286683645a26cc02c777f)\n- add screenshot manager with safe editing and file operations (625ec3c18cce9152294a6c196013f5c51bb0d2fd)\n- redesign mod market and preserve search state correctness (967f147a9189c0600d1dc0b49a94b5e0a1c0fbfd)\n- add validated packwiz export and modpack builder improvements (c7ac605dfe2e28a1e050a5200096b880a035f66b)\n- add quick account switcher menu on sidebar avatar right click (#1808) (6d6998c0080899c68d7828b1e14bfef47f84bdc9)\n### 🐛 Bug Fixes & Patches\n\n- **ui**: polish screenshot dialogs and complete Chinese translations (#1824) (e54a4fdeb5a3613f9849a2bf777f25e07c56fb3d)\n- integrate launcher feedback fixes and telemetry safeguards (1044d1b36eb3decbcec9aac76868166f272c8300)\n- **core**: use published public imports for installer consumers (3bb21033024e132254df2d24ac290a83fdb44d9d)\n- **java**: install the Java required by the requested runtime (ecc1369131e216c9f7b5fc834d9ed2390c1310e9)\n- avoid deep-watching agent chat transcript (#1812) (b4fa79b70ac03a083bf434b32153e2fbec225bdf)\n- **deskgap**: shim idle callbacks and expose platform update capability (b64e90f69bda9c4c049af27c63c488489784c72c)\n- clear stale login errors when switching authority (029f9ba466c181aebe5884439e4c65b481b175e3)\n- hide Java detect consoles and accept Microsoft OAuth loopb",
-          "source": "github"
-        },
-        {
-          "tag": "v0.72.0",
-          "name": "v0.72.0",
-          "publishedAt": "2026-10-17",
-          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.72.0",
-          "prerelease": false,
-          "changelog": "## 0.72.0\n### 🚀 Features\n\n- **big-picture**: add Big Picture mode, gamepad navigation, folder management, and controller support (#1790) (b7d6ddb2225aabb34debfa4eaf5321413f479ed5)\n### 🐛 Bug Fixes & Patches\n\n- **mods**: preserve selection icons and localize group collapse (478504b70fcdeeb0ba2c7fe2a89afc67a7e9a87e)\n- **installer**: restore vanilla and Forge server profiles (651ad006a8221784c9f212872f79449377fd9255)\n- **big-picture**: prevent unwanted auto-launch on PC and restrict startup to gamepads and consoles (#1793) (efd022e9759bc4c740e617353ede17dab780e45e)\n- **java**: discover host JDKs when running inside Flatpak (#1795) (32270cce5853e233870742963b057e9b8a46c647)\n- **installer**: avoid treating processor output directories as files (0379941d1997e92b079fdc21e8692c8e45cd8cd7)\n- use thumbnails for CurseForge modpack icons (c723e1e3c9c25f363ec9188f47182d7b457df3d9)\n- lower Unicode property regex for DeskGap runtime (064ee9d64c1893bf5e117fc5c5fdf8408d1700cd)\n- configure Linux sandbox during package installation (5450e271c08159ada3e4f0699a4a592e258038e6)\n\n## Downloads\n\n- Windows (x64): zip\n- Linux (x64): AppImage deb tar.xz rpm\n- Linux (arm64): AppImage deb tar.xz rpm\n- Mac (x64): dmg\n- Mac (arm64): dmg\n\n### DeskGap Windows x64 — UNSIGNED PREVIEW\n\nDownload the DeskGap EXE for **manual installation only**.\nThis preview is not Authenticode-signed. Production DeskGap signing and",
           "source": "github"
         }
       ]
@@ -944,63 +944,63 @@
     "cloth-config": {
       "repo": "modrinth:cloth-config",
       "source": "modrinth",
-      "tag": "26.4.162+neoforge",
-      "name": "[NeoForge 26.4] v26.4.162",
-      "publishedAt": "2026-12-09",
-      "url": "https://modrinth.com/mod/cloth-config/version/zCgXUyOo",
+      "tag": "26.1.170+neoforge",
+      "name": "[NeoForge 26.1] v26.1.170",
+      "publishedAt": "2026-12-13",
+      "url": "https://modrinth.com/mod/cloth-config/version/EacS3VTc",
       "prerelease": false,
       "changelog": "",
       "history": [
         {
-          "tag": "26.4.162+neoforge",
-          "name": "[NeoForge 26.4] v26.4.162",
-          "publishedAt": "2026-12-09",
-          "url": "https://modrinth.com/mod/cloth-config/version/zCgXUyOo",
+          "tag": "26.1.170+neoforge",
+          "name": "[NeoForge 26.1] v26.1.170",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/cloth-config/version/EacS3VTc",
           "prerelease": false,
           "changelog": "",
           "source": "modrinth"
         },
         {
-          "tag": "26.3.161+neoforge",
-          "name": "[NeoForge 26.3] v26.3.161",
-          "publishedAt": "2026-11-25",
-          "url": "https://modrinth.com/mod/cloth-config/version/KWfYVFYi",
+          "tag": "26.3.172+neoforge",
+          "name": "[NeoForge 26.3] v26.3.172",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/cloth-config/version/me0X3Hfe",
           "prerelease": false,
           "changelog": "",
           "source": "modrinth"
         },
         {
-          "tag": "26.3.159+neoforge",
-          "name": "[NeoForge 26.3] v26.3.159",
-          "publishedAt": "2026-09-23",
-          "url": "https://modrinth.com/mod/cloth-config/version/GchRXPnb",
+          "tag": "26.4.173+neoforge",
+          "name": "[NeoForge 26.4] v26.4.173",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/cloth-config/version/6W1CjOUZ",
           "prerelease": false,
           "changelog": "",
           "source": "modrinth"
         },
         {
-          "tag": "26.3.158+fabric",
-          "name": "[Fabric 26.3] v26.3.158",
-          "publishedAt": "2026-09-15",
-          "url": "https://modrinth.com/mod/cloth-config/version/eZ3xIIuk",
+          "tag": "26.2.171+neoforge",
+          "name": "[NeoForge 26.2] v26.2.171",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/cloth-config/version/KhUVeFdc",
           "prerelease": false,
           "changelog": "",
           "source": "modrinth"
         },
         {
-          "tag": "26.2.155+neoforge",
-          "name": "[NeoForge 26.2] v26.2.155",
-          "publishedAt": "2026-06-18",
-          "url": "https://modrinth.com/mod/cloth-config/version/zErG1kOw",
+          "tag": "21.11.169+neoforge",
+          "name": "[NeoForge 1.21.11] v21.11.169",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/cloth-config/version/hw4iXujV",
           "prerelease": false,
           "changelog": "",
           "source": "modrinth"
         },
         {
-          "tag": "26.1.154+neoforge",
-          "name": "[NeoForge 26.1] v26.1.154",
-          "publishedAt": "2026-03-26",
-          "url": "https://modrinth.com/mod/cloth-config/version/TimoYzse",
+          "tag": "20.0.168+neoforge",
+          "name": "[NeoForge 1.21.9] v20.0.168",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/cloth-config/version/mIq7XkpI",
           "prerelease": false,
           "changelog": "",
           "source": "modrinth"
@@ -1035,12 +1035,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11189,
+      "count": 11194,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4711,
+      "count": 4710,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -1050,12 +1050,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11362,
+      "count": 11363,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1738,
+      "count": 1740,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -1090,7 +1090,7 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1192,
+      "count": 1193,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -1100,7 +1100,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3924,
+      "count": 3927,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1135,7 +1135,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5884,
+      "count": 5885,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -1145,12 +1145,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6003,
+      "count": 6007,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12883,
+      "count": 12884,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
