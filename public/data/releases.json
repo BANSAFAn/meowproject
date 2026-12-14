@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T04:45:33.714Z",
+  "updatedAt": "2026-12-14T21:43:18.268Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -1035,7 +1035,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11196,
+      "count": 11203,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -1050,7 +1050,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11368,
+      "count": 11379,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -1080,7 +1080,7 @@
       "url": "https://github.com/bbsmc/app"
     },
     "cloth-config": {
-      "count": 262,
+      "count": 263,
       "platform": "github",
       "url": "https://github.com/shedaniel/ClothConfig"
     },
@@ -1090,7 +1090,7 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1194,
+      "count": 1195,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -1100,7 +1100,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3928,
+      "count": 3930,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1120,7 +1120,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2603,
+      "count": 2605,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1135,7 +1135,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5887,
+      "count": 5890,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -1150,7 +1150,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12888,
+      "count": 12889,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
