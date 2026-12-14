@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T13:53:55.693Z",
+  "updatedAt": "2026-12-14T04:45:33.714Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -466,13 +466,31 @@
     "xmcl": {
       "repo": "Voxelum/x-minecraft-launcher",
       "source": "github",
-      "tag": "v0.77.0",
-      "name": "v0.77.0",
-      "publishedAt": "2026-12-13",
-      "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.77.0",
+      "tag": "v0.77.2",
+      "name": "v0.77.2",
+      "publishedAt": "2026-12-14",
+      "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.77.2",
       "prerelease": false,
-      "changelog": "## 0.77.0\n### 🚀 Features\n\n- **save**: launch straight into a pinned single-player world (#1924) (eb0b75f6067339cc6261786278e7a7c84f122f98)\n- **together**: Dedicated Rental v1 service, AI/MCP parity & redesigned server UI (#1902) (ff688c81514437fe6c180eb728a5aee3cee72356)\n### 🐛 Bug Fixes & Patches\n\n- **server**: fix server mod persistence/export bugs and improve standalone server pack export UX (#1920) (2b3387bc5caf308e731c372676e975a4f124ed2d)\n- **ui**: eliminate mod and market virtual list scroll jumpiness (#1919) (7c2c6cc0c60965bb39568c7336427f7a1cea9c86)\n- **big-picture**: fix gamepad driver, views, layout and localize all 29 locales (#1914) (406168c9384b8174806fdd28bb3166b69e67f92f)\n- **java**: allow clearing a Java profile's prepend command and JVM options (#1913) (f7c280c9d10951298925e60a29d25c57794188a7)\n- **server**: harden local server install, launch, console commands and tests (#1908) (27f8402a306588eba08acb13d1de179f099824f7)\n### 🏗️ Refactors\n\n- **mod**: add mod version locking, safe upgrades, and Minecraft version upgrade dialog (#1923) (24b8f780704cbcc0c82e5cf80f2165ac262a46d7)\n- **mod**: add vendor source filtering and modification-date sorting for installed mods (#1922) (a03831ca4f2f61fbd8f5fbf4d32e5c3e7425ee29)\n- **modpack**: support in-place local modpack updates with instance-lock diffing and client data protection (#1921) (fa1042d59d1e246b61a9ef4bd6d93684",
+      "changelog": "## 0.77.2\n### 🐛 Bug Fixes & Patches\n\n- **modpack**: avoid crypto.randomUUID in non-secure renderer context (#1932) (b1b62848b53e0403eac38474d73a837e9aa9c576)\n\n## Downloads\n\n- Windows (x64): zip\n- Linux (x64): AppImage deb tar.xz rpm\n- Linux (arm64): AppImage deb tar.xz rpm\n- Mac (x64): dmg\n- Mac (arm64): dmg\n\n### DeskGap Windows x64 — UNSIGNED PREVIEW\n\nDownload the DeskGap EXE for **manual installation only**.\nThis preview is not Authenticode-signed. Production DeskGap signing and automatic updates are not enabled; the launcher intentionally rejects unsigned EXEs as automatic updates.\nElectron/APPX signing and publishing are unchanged. This preview is not evidence of a completed signed DeskGap update workflow.",
       "history": [
+        {
+          "tag": "v0.77.2",
+          "name": "v0.77.2",
+          "publishedAt": "2026-12-14",
+          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.77.2",
+          "prerelease": false,
+          "changelog": "## 0.77.2\n### 🐛 Bug Fixes & Patches\n\n- **modpack**: avoid crypto.randomUUID in non-secure renderer context (#1932) (b1b62848b53e0403eac38474d73a837e9aa9c576)\n\n## Downloads\n\n- Windows (x64): zip\n- Linux (x64): AppImage deb tar.xz rpm\n- Linux (arm64): AppImage deb tar.xz rpm\n- Mac (x64): dmg\n- Mac (arm64): dmg\n\n### DeskGap Windows x64 — UNSIGNED PREVIEW\n\nDownload the DeskGap EXE for **manual installation only**.\nThis preview is not Authenticode-signed. Production DeskGap signing and automatic updates are not enabled; the launcher intentionally rejects unsigned EXEs as automatic updates.\nElectron/APPX signing and publishing are unchanged. This preview is not evidence of a completed signed DeskGap update workflow.",
+          "source": "github"
+        },
+        {
+          "tag": "v0.77.1",
+          "name": "v0.77.1",
+          "publishedAt": "2026-12-13",
+          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.77.1",
+          "prerelease": false,
+          "changelog": "## 0.77.1\n### 🐛 Bug Fixes & Patches\n\n- **ui**: restore BaseSetting contextual primary actions in Modrinth layout and prevent Notch instance shadow/badge clipping (#1929) (244dca635bda3bfbab5d38a38ede325316e457c9)\n- **multiplayer**: ignore orphan and out-of-state remote answers (#1926) (1a0309346dce390bc55726cf786c9de3c0718feb)\n### 🏗️ Refactors\n\n- **agent**: integrate SparkX avatar and state animations into launcher UI (#1927) (9adc7aa92ec11e1e9c8453c0ee3a4c065cccafef)\n\n## Downloads\n\n- Windows (x64): zip\n- Linux (x64): AppImage deb tar.xz rpm\n- Linux (arm64): AppImage deb tar.xz rpm\n- Mac (x64): dmg\n- Mac (arm64): dmg\n\n### DeskGap Windows x64 — UNSIGNED PREVIEW\n\nDownload the DeskGap EXE for **manual installation only**.\nThis preview is not Authenticode-signed. Production DeskGap signing and automatic updates are not enabled; the launcher intentionally rejects unsigned EXEs as automatic updates.\nElectron/APPX signing and publishing are unchanged. This preview is not evidence of a completed signed DeskGap update workflow.",
+          "source": "github"
+        },
         {
           "tag": "v0.77.0",
           "name": "v0.77.0",
@@ -507,24 +525,6 @@
           "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.74.0",
           "prerelease": false,
           "changelog": "## 0.74.0\n### 🚀 Features\n\n- add per-mod update and version shortcuts (#1874) (2df0edd58f5aa018a0be90593dbf1cbb8405e582)\n- add AI translation for shader pack language files (#1871) (808d8141c70e18226e7eb503e2179c864f79c718)\n- add automatic build repair (#1873) (259cb566cec5c84ac401954ec7967281de28ee7b)\n- folder customization auto group (#1850) (829c3f26c8ef635908921088812e1ef95ca76f86)\n- add java profiles and java installer (archive) (#1859) (52ac42bf6b89350e46c1a93956f695e0c2e40fc1)\n### 🐛 Bug Fixes & Patches\n\n- **backup**: handle Windows drive roots and archive flushing (d29c6998bef5233efb60b5343ef33745b75bdb30)\n- **ui**: remember split pane sizes (#1863) (ebe22a0a77fe4337da7e0d0fad4d8dc7f0ba2d0e)\n- fix dedicated gpu detection on linux (#1864) (2ae3fa503fff15ad8d5f36f83c3a5eb9361dc1dd)\n- **unzip**: prepare a corrected npm package (#1867) (a9a175a35d04e7a41fd19c594040805230066be2)\n- fall back to original CurseForge search card images (#1868) (d019d1bf1a5997f6937b206336fd01a57077c7ff)\n- fix video player configuration error 153 on youtube embedds (#1865) (2dfe67b289772bb9214b49d019cc43a5f9a035f0)\n- respect system settings for date display (#1858) (14b1ac11e52377ee0ab34f5485d1e2758495b34f)\n- **i18n**: improve Polish translations and fix font character issues (#1855) (07af86bb0760016d087142e35fcce7ea5e679ea4)\n- **instance**: display playtime in hours and minutes (#1854) (5f7b3d0b6",
-          "source": "github"
-        },
-        {
-          "tag": "v0.73.1",
-          "name": "v0.73.1",
-          "publishedAt": "2026-11-03",
-          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.73.1",
-          "prerelease": false,
-          "changelog": "## 0.73.1\n### 🐛 Bug Fixes & Patches\n\n- preserve instance synchronization after visiting settings (#1835) (34867d137b7dec03be34a773327af25b110d6c2c)\n- preserve normal window bounds across restart (#1830) (#1833) (e542d93ef0b2f05a13563c211ca9d2778ebe9672)\n- **ftb**: harden manifest conversion and install error handling (#1832) (1c343bb14f7d4cf87cbf013a2a13446dc03bc930)\n- make AppImage update ownership explicit (#1831) (e6bba84eb58fd7d56f9f7d9750aeb24288cb2c77)\n- make agent URL and API key settings reliable (c51bea03ec114015c0b7f86983e5dc7b5aef7e24)\n\n## Downloads\n\n- Windows (x64): zip\n- Linux (x64): AppImage deb tar.xz rpm\n- Linux (arm64): AppImage deb tar.xz rpm\n- Mac (x64): dmg\n- Mac (arm64): dmg\n\n### DeskGap Windows x64 — UNSIGNED PREVIEW\n\nDownload the DeskGap EXE for **manual installation only**.\nThis preview is not Authenticode-signed. Production DeskGap signing and automatic updates are not enabled; the launcher intentionally rejects unsigned EXEs as automatic updates.\nElectron/APPX signing and publishing are unchanged. This preview is not evidence of a completed signed DeskGap update workflow.",
-          "source": "github"
-        },
-        {
-          "tag": "v0.73.0",
-          "name": "v0.73.0",
-          "publishedAt": "2026-10-31",
-          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.73.0",
-          "prerelease": false,
-          "changelog": "## 0.73.0\n### 🚀 Features\n\n- add backup & restore system with background auto-backup (#1815) (8d931e235bf7786abc5286683645a26cc02c777f)\n- add screenshot manager with safe editing and file operations (625ec3c18cce9152294a6c196013f5c51bb0d2fd)\n- redesign mod market and preserve search state correctness (967f147a9189c0600d1dc0b49a94b5e0a1c0fbfd)\n- add validated packwiz export and modpack builder improvements (c7ac605dfe2e28a1e050a5200096b880a035f66b)\n- add quick account switcher menu on sidebar avatar right click (#1808) (6d6998c0080899c68d7828b1e14bfef47f84bdc9)\n### 🐛 Bug Fixes & Patches\n\n- **ui**: polish screenshot dialogs and complete Chinese translations (#1824) (e54a4fdeb5a3613f9849a2bf777f25e07c56fb3d)\n- integrate launcher feedback fixes and telemetry safeguards (1044d1b36eb3decbcec9aac76868166f272c8300)\n- **core**: use published public imports for installer consumers (3bb21033024e132254df2d24ac290a83fdb44d9d)\n- **java**: install the Java required by the requested runtime (ecc1369131e216c9f7b5fc834d9ed2390c1310e9)\n- avoid deep-watching agent chat transcript (#1812) (b4fa79b70ac03a083bf434b32153e2fbec225bdf)\n- **deskgap**: shim idle callbacks and expose platform update capability (b64e90f69bda9c4c049af27c63c488489784c72c)\n- clear stale login errors when switching authority (029f9ba466c181aebe5884439e4c65b481b175e3)\n- hide Java detect consoles and accept Microsoft OAuth loopb",
           "source": "github"
         }
       ]
@@ -1035,12 +1035,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11194,
+      "count": 11196,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4710,
+      "count": 4711,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -1050,7 +1050,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11363,
+      "count": 11368,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -1090,17 +1090,17 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1193,
+      "count": 1194,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "ferritecore": {
-      "count": 422,
+      "count": 423,
       "platform": "github",
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3927,
+      "count": 3928,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1120,7 +1120,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2600,
+      "count": 2603,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1135,7 +1135,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5885,
+      "count": 5887,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -1150,12 +1150,12 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12884,
+      "count": 12888,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2445,
+      "count": 2446,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
