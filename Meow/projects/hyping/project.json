@@ -1,0 +1,26 @@
+{
+  "slug": "hyping",
+  "name": "Hyping",
+  "shortName": "Hyping",
+  "category": "server",
+  "icon": "/projects/hyping/icon.webp",
+  "country": "FR",
+  "developer": "Hyping Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://hyping.fr",
+  "serverIp": "play.hyping.fr",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Hyping",
+  "tags": [
+    "Skyblock",
+    "Survival",
+    "French",
+    "Custom"
+  ],
+  "screenshots": []
+}

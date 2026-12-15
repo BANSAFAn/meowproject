@@ -1,0 +1,27 @@
+{
+  "slug": "craftplay",
+  "name": "CraftPlay.pl",
+  "shortName": "CraftPlay.pl",
+  "category": "server",
+  "icon": "/projects/craftplay/icon.webp",
+  "country": "PL",
+  "developer": "CraftPlay.pl Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://craftplay.pl",
+  "serverIp": "craftplay.pl",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: CraftPlay.pl",
+  "tags": [
+    "BedWars",
+    "Survival",
+    "Skyblock",
+    "Polish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

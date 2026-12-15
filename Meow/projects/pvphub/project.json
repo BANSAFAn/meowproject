@@ -1,0 +1,26 @@
+{
+  "slug": "pvphub",
+  "name": "PvPHub",
+  "shortName": "PvPHub",
+  "category": "server",
+  "icon": "/projects/pvphub/icon.webp",
+  "country": "US",
+  "developer": "PvPHub Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://pvphub.me",
+  "serverIp": "pvphub.me",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: PvPHub",
+  "tags": [
+    "PvP",
+    "Duels",
+    "Crystal PvP",
+    "Practice"
+  ],
+  "screenshots": []
+}

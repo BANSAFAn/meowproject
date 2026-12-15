@@ -1,0 +1,25 @@
+{
+  "slug": "wildprison",
+  "name": "WildPrison",
+  "shortName": "WildPrison",
+  "category": "server",
+  "icon": "/projects/wildprison/icon.webp",
+  "country": "US",
+  "developer": "WildPrison Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://wildprison.net",
+  "serverIp": "play.wildprison.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: WildPrison",
+  "tags": [
+    "Prison",
+    "OP Prison",
+    "Economy"
+  ],
+  "screenshots": []
+}

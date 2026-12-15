@@ -1,0 +1,26 @@
+{
+  "slug": "bedwarspractice",
+  "name": "BedWars Practice",
+  "shortName": "BedWars Practice",
+  "category": "server",
+  "icon": "/projects/bedwarspractice/icon.webp",
+  "country": "US",
+  "developer": "BedWars Practice Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8+"
+  ],
+  "website": "https://bedwarspractice.club",
+  "serverIp": "bedwarspractice.club",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: BedWars Practice",
+  "tags": [
+    "BedWars",
+    "Practice",
+    "Bridging",
+    "PvP"
+  ],
+  "screenshots": []
+}

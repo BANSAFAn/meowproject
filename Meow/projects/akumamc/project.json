@@ -1,0 +1,26 @@
+{
+  "slug": "akumamc",
+  "name": "AkumaMC",
+  "shortName": "AkumaMC",
+  "category": "server",
+  "icon": "/projects/akumamc/icon.webp",
+  "country": "US",
+  "developer": "AkumaMC Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://akumamc.net",
+  "serverIp": "play.akumamc.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: AkumaMC",
+  "tags": [
+    "Prison",
+    "Skyblock",
+    "OneBlock",
+    "OP"
+  ],
+  "screenshots": []
+}

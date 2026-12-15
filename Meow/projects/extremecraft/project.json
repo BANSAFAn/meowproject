@@ -1,0 +1,27 @@
+{
+  "slug": "extremecraft",
+  "name": "ExtremeCraft",
+  "shortName": "ExtremeCraft",
+  "category": "server",
+  "icon": "/projects/extremecraft/icon.webp",
+  "country": "GLOBAL",
+  "developer": "ExtremeCraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://extremecraft.net",
+  "serverIp": "play.extremecraft.net",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: ExtremeCraft",
+  "tags": [
+    "Skyblock",
+    "Survival",
+    "Prison",
+    "BedWars",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

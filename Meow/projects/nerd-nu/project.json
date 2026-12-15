@@ -1,0 +1,26 @@
+{
+  "slug": "nerd-nu",
+  "name": "Nerd.nu",
+  "shortName": "Nerd.nu",
+  "category": "server",
+  "icon": "/projects/nerd-nu/icon.webp",
+  "country": "US",
+  "developer": "Nerd.nu Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://nerd.nu",
+  "serverIp": "p.nerd.nu",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Nerd.nu",
+  "tags": [
+    "PvE",
+    "Survival",
+    "Community",
+    "Classic"
+  ],
+  "screenshots": []
+}

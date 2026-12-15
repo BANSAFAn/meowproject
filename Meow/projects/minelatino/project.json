@@ -1,0 +1,27 @@
+{
+  "slug": "minelatino",
+  "name": "MineLatino",
+  "shortName": "MineLatino",
+  "category": "server",
+  "icon": "/projects/minelatino/icon.webp",
+  "country": "GLOBAL",
+  "developer": "MineLatino Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://minelatino.com",
+  "serverIp": "play.minelatino.com",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MineLatino",
+  "tags": [
+    "Survival",
+    "Skyblock",
+    "Prison",
+    "BedWars",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

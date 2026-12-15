@@ -1,0 +1,26 @@
+{
+  "slug": "cosmosmc",
+  "name": "CosmosMC",
+  "shortName": "CosmosMC",
+  "category": "server",
+  "icon": "/projects/cosmosmc/icon.webp",
+  "country": "US",
+  "developer": "CosmosMC Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://cosmosmc.org",
+  "serverIp": "play.cosmosmc.org",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: CosmosMC",
+  "tags": [
+    "Skyblock",
+    "Prison",
+    "Lifesteal",
+    "OneBlock"
+  ],
+  "screenshots": []
+}

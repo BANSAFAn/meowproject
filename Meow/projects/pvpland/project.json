@@ -1,0 +1,26 @@
+{
+  "slug": "pvpland",
+  "name": "PvP Land",
+  "shortName": "PvP Land",
+  "category": "server",
+  "icon": "/projects/pvpland/icon.webp",
+  "country": "US",
+  "developer": "PvP Land Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://pvp.land",
+  "serverIp": "pvp.land",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: PvP Land",
+  "tags": [
+    "PvP",
+    "Practice",
+    "Bot Duels",
+    "1.8 PvP"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,10 @@
+{
+  "tagline": "Brazilian non-licensed server for BedWars, SkyWars, and PvP.",
+  "description": "Brazilian non-licensed server for BedWars, SkyWars, and PvP. Connect at flamemc.com.br (Java Edition 1.7+). Supports non-licensed / offline-mode Minecraft accounts.",
+  "features": [
+    "Server connection IP: flamemc.com.br",
+    "Supports non-licensed / offline-mode Minecraft clients",
+    "Main modes & highlights: BedWars, PvP, SkyWars"
+  ],
+  "screenshotCaptions": []
+}

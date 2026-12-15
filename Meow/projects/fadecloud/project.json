@@ -1,0 +1,26 @@
+{
+  "slug": "fadecloud",
+  "name": "FadeCloud",
+  "shortName": "FadeCloud",
+  "category": "server",
+  "icon": "/projects/fadecloud/icon.webp",
+  "country": "US",
+  "developer": "FadeCloud Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://fadecloud.com",
+  "serverIp": "play.fadecloud.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: FadeCloud",
+  "tags": [
+    "Prison",
+    "Skyblock",
+    "OneBlock",
+    "Gens"
+  ],
+  "screenshots": []
+}

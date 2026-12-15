@@ -1,0 +1,27 @@
+{
+  "slug": "survival-games-cz",
+  "name": "Survival-Games.cz",
+  "shortName": "Survival-Games.cz",
+  "category": "server",
+  "icon": "/projects/survival-games-cz/icon.webp",
+  "country": "CZ",
+  "developer": "Survival-Games.cz Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://survival-games.cz",
+  "serverIp": "play.survival-games.cz",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Survival-Games.cz",
+  "tags": [
+    "Minigames",
+    "Survival",
+    "BedWars",
+    "Czech",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

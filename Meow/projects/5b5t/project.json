@@ -1,0 +1,25 @@
+{
+  "slug": "5b5t",
+  "name": "5b5t",
+  "shortName": "5b5t",
+  "category": "server",
+  "icon": "/projects/5b5t/icon.webp",
+  "country": "US",
+  "developer": "5b5t Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://5b5t.org",
+  "serverIp": "5b5t.org",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: 5b5t",
+  "tags": [
+    "Anarchy",
+    "Vanilla",
+    "No Rules"
+  ],
+  "screenshots": []
+}

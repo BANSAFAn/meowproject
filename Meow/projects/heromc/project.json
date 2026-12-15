@@ -1,0 +1,27 @@
+{
+  "slug": "heromc",
+  "name": "HeroMC",
+  "shortName": "HeroMC",
+  "category": "server",
+  "icon": "/projects/heromc/icon.webp",
+  "country": "VN",
+  "developer": "HeroMC Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8+"
+  ],
+  "website": "https://heromc.net",
+  "serverIp": "heromc.net",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: HeroMC",
+  "tags": [
+    "BedWars",
+    "Skyblock",
+    "Survival",
+    "Asia",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

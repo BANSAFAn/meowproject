@@ -1,0 +1,27 @@
+{
+  "slug": "theseed",
+  "name": "The Seed",
+  "shortName": "The Seed",
+  "category": "server",
+  "icon": "/projects/theseed/icon.webp",
+  "country": "US",
+  "developer": "The Seed Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+",
+    "Bedrock Crossplay"
+  ],
+  "website": "https://theseedmc.com",
+  "serverIp": "play.theseedmc.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: The Seed",
+  "tags": [
+    "Survival",
+    "SMP",
+    "Towny",
+    "Crossplay"
+  ],
+  "screenshots": []
+}

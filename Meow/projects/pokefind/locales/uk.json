@@ -1,0 +1,10 @@
+{
+  "tagline": "Ванільний сервер у стилі Pokémon без обов’язкових модів (через ресурспак).",
+  "description": "Ванільний сервер у стилі Pokémon без обов’язкових модів (через ресурспак). Підключення доступне за адресою play.pokefind.co (Java Edition 1.21.5–1.21+). Для гри потрібен офіційний ліцензійний акаунт Minecraft.",
+  "features": [
+    "Ігрова адреса підключення: play.pokefind.co",
+    "Доступ лише для ліцензійних акаунтів Minecraft (Microsoft)",
+    "Основні режими та теги: Pokemon, Vanilla, RPG, Minigames"
+  ],
+  "screenshotCaptions": []
+}

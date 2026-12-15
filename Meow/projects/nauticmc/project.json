@@ -1,0 +1,27 @@
+{
+  "slug": "nauticmc",
+  "name": "NauticMC",
+  "shortName": "NauticMC",
+  "category": "server",
+  "icon": "/projects/nauticmc/icon.webp",
+  "country": "ES",
+  "developer": "NauticMC Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://nauticmc.net",
+  "serverIp": "play.nauticmc.net",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: NauticMC",
+  "tags": [
+    "Survival",
+    "Skyblock",
+    "Prison",
+    "Spanish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "minetexas",
+  "name": "MineTexas",
+  "shortName": "MineTexas",
+  "category": "server",
+  "icon": "/projects/minetexas/icon.webp",
+  "country": "US",
+  "developer": "MineTexas Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://minetexas.com",
+  "serverIp": "play.minetexas.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MineTexas",
+  "tags": [
+    "Anarchy",
+    "Survival",
+    "Economy",
+    "Classic"
+  ],
+  "screenshots": []
+}

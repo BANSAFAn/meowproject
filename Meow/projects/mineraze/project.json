@@ -1,0 +1,26 @@
+{
+  "slug": "mineraze",
+  "name": "MineRaze",
+  "shortName": "MineRaze",
+  "category": "server",
+  "icon": "/projects/mineraze/icon.webp",
+  "country": "GB",
+  "developer": "MineRaze Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8+"
+  ],
+  "website": "https://mineraze.net",
+  "serverIp": "play.mineraze.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MineRaze",
+  "tags": [
+    "Survival",
+    "SMP",
+    "RPG",
+    "Dungeons"
+  ],
+  "screenshots": []
+}

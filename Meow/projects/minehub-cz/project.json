@@ -1,0 +1,27 @@
+{
+  "slug": "minehub-cz",
+  "name": "MineHub.cz",
+  "shortName": "MineHub.cz",
+  "category": "server",
+  "icon": "/projects/minehub-cz/icon.webp",
+  "country": "CZ",
+  "developer": "MineHub.cz Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://minehub.cz",
+  "serverIp": "mc.minehub.cz",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MineHub.cz",
+  "tags": [
+    "Survival",
+    "Skyblock",
+    "Prison",
+    "Czech",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

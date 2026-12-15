@@ -1,0 +1,26 @@
+{
+  "slug": "griefergames",
+  "name": "GrieferGames",
+  "shortName": "GrieferGames",
+  "category": "server",
+  "icon": "/projects/griefergames/icon.webp",
+  "country": "DE",
+  "developer": "GrieferGames Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://griefergames.net",
+  "serverIp": "griefergames.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: GrieferGames",
+  "tags": [
+    "CityBuild",
+    "Economy",
+    "German",
+    "Trading"
+  ],
+  "screenshots": []
+}

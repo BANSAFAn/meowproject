@@ -1,0 +1,25 @@
+{
+  "slug": "purityvanilla",
+  "name": "Purity Vanilla",
+  "shortName": "Purity Vanilla",
+  "category": "server",
+  "icon": "/projects/purityvanilla/icon.webp",
+  "country": "US",
+  "developer": "Purity Vanilla Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://purityvanilla.com",
+  "serverIp": "purityvanilla.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Purity Vanilla",
+  "tags": [
+    "Anarchy",
+    "Vanilla",
+    "No Hacks"
+  ],
+  "screenshots": []
+}

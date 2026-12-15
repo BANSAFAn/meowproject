@@ -1,0 +1,26 @@
+{
+  "slug": "autcraft",
+  "name": "Autcraft",
+  "shortName": "Autcraft",
+  "category": "server",
+  "icon": "/projects/autcraft/icon.webp",
+  "country": "CA",
+  "developer": "Autcraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8+"
+  ],
+  "website": "https://www.autcraft.com",
+  "serverIp": "mc.autcraft.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Autcraft",
+  "tags": [
+    "Family Friendly",
+    "Survival",
+    "Creative",
+    "Community"
+  ],
+  "screenshots": []
+}

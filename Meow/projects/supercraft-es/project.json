@@ -1,0 +1,26 @@
+{
+  "slug": "supercraft-es",
+  "name": "SuperCraft",
+  "shortName": "SuperCraft",
+  "category": "server",
+  "icon": "/projects/supercraft-es/icon.webp",
+  "country": "ES",
+  "developer": "SuperCraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://supercraft.es",
+  "serverIp": "mc.supercraft.es",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: SuperCraft",
+  "tags": [
+    "Survival",
+    "Skyblock",
+    "Prison",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

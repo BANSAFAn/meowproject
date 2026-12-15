@@ -1,0 +1,26 @@
+{
+  "slug": "cosmicprisons",
+  "name": "CosmicPrisons",
+  "shortName": "CosmicPrisons",
+  "category": "server",
+  "icon": "/projects/cosmicprisons/icon.webp",
+  "country": "US",
+  "developer": "CosmicPrisons Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://cosmicprisons.com",
+  "serverIp": "cosmicprisons.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: CosmicPrisons",
+  "tags": [
+    "Prison",
+    "PvP",
+    "Gangs",
+    "Economy"
+  ],
+  "screenshots": []
+}

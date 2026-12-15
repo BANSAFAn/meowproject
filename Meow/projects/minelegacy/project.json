@@ -1,0 +1,26 @@
+{
+  "slug": "minelegacy",
+  "name": "MineLegacy",
+  "shortName": "MineLegacy",
+  "category": "server",
+  "icon": "/projects/minelegacy/icon.webp",
+  "country": "GLOBAL",
+  "developer": "MineLegacy Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8+"
+  ],
+  "website": "https://minelegacy.net",
+  "serverIp": "play.minelegacy.net",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MineLegacy",
+  "tags": [
+    "BedWars",
+    "SkyWars",
+    "Survival",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

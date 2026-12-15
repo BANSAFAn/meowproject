@@ -1,0 +1,27 @@
+{
+  "slug": "kokscraft",
+  "name": "KoksCraft",
+  "shortName": "KoksCraft",
+  "category": "server",
+  "icon": "/projects/kokscraft/icon.webp",
+  "country": "PL",
+  "developer": "KoksCraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://kokscraft.pl",
+  "serverIp": "kokscraft.pl",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: KoksCraft",
+  "tags": [
+    "Survival",
+    "BoxPvP",
+    "Anarchy",
+    "Polish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

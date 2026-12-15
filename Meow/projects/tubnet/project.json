@@ -1,0 +1,26 @@
+{
+  "slug": "tubnet",
+  "name": "TubNet",
+  "shortName": "TubNet",
+  "category": "server",
+  "icon": "/projects/tubnet/icon.webp",
+  "country": "GB",
+  "developer": "TubNet Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://tubnet.gg",
+  "serverIp": "tubnet.gg",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: TubNet",
+  "tags": [
+    "Minigames",
+    "Crystal Rush",
+    "PvP",
+    "Events"
+  ],
+  "screenshots": []
+}

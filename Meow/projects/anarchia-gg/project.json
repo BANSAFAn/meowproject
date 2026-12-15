@@ -1,0 +1,27 @@
+{
+  "slug": "anarchia-gg",
+  "name": "Anarchia.gg",
+  "shortName": "Anarchia.gg",
+  "category": "server",
+  "icon": "/projects/anarchia-gg/icon.webp",
+  "country": "PL",
+  "developer": "Anarchia.gg Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://anarchia.gg",
+  "serverIp": "anarchia.gg",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Anarchia.gg",
+  "tags": [
+    "Anarchy",
+    "BoxPvP",
+    "Survival",
+    "Polish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "twerion",
+  "name": "Twerion",
+  "shortName": "Twerion",
+  "category": "server",
+  "icon": "/projects/twerion/icon.webp",
+  "country": "DE",
+  "developer": "Twerion Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://twerion.net",
+  "serverIp": "twerion.net",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Twerion",
+  "tags": [
+    "BedWars",
+    "Minigames",
+    "PvP",
+    "German",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

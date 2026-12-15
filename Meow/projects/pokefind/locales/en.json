@@ -1,0 +1,10 @@
+{
+  "tagline": "Vanilla Pokémon-style server playable without mods via custom resource pack.",
+  "description": "Vanilla Pokémon-style server playable without mods via custom resource pack. Connect at play.pokefind.co (Java Edition 1.21.5–1.21+). Requires an official licensed Minecraft account.",
+  "features": [
+    "Server connection IP: play.pokefind.co",
+    "Official Minecraft (Microsoft) licensed account required",
+    "Main modes & highlights: Pokemon, Vanilla, RPG, Minigames"
+  ],
+  "screenshotCaptions": []
+}

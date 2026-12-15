@@ -1,0 +1,26 @@
+{
+  "slug": "cobblemon-gg",
+  "name": "Cobblemon.gg",
+  "shortName": "Cobblemon.gg",
+  "category": "server",
+  "icon": "/projects/cobblemon-gg/icon.webp",
+  "country": "US",
+  "developer": "Cobblemon.gg Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://cobblemon.gg",
+  "serverIp": "play.cobblemon.gg",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Cobblemon.gg",
+  "tags": [
+    "Cobblemon",
+    "Modded",
+    "Survival",
+    "Events"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "hycraft",
+  "name": "HyCraft",
+  "shortName": "HyCraft",
+  "category": "server",
+  "icon": "/projects/hycraft/icon.webp",
+  "country": "ES",
+  "developer": "HyCraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://hycraft.us",
+  "serverIp": "play.hycraft.us",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: HyCraft",
+  "tags": [
+    "BedWars",
+    "Skyblock",
+    "Survival",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

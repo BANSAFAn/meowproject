@@ -1,0 +1,26 @@
+{
+  "slug": "coldpvp",
+  "name": "ColdNetwork",
+  "shortName": "ColdNetwork",
+  "category": "server",
+  "icon": "/projects/coldpvp/icon.webp",
+  "country": "US",
+  "developer": "ColdNetwork Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://coldpvp.com",
+  "serverIp": "coldpvp.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: ColdNetwork",
+  "tags": [
+    "PvP",
+    "Practice",
+    "Duels",
+    "1.8 PvP"
+  ],
+  "screenshots": []
+}

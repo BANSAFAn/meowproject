@@ -1,0 +1,26 @@
+{
+  "slug": "insanitycraft",
+  "name": "InsanityCraft",
+  "shortName": "InsanityCraft",
+  "category": "server",
+  "icon": "/projects/insanitycraft/icon.webp",
+  "country": "US",
+  "developer": "InsanityCraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7+"
+  ],
+  "website": "https://insanitycraft.net",
+  "serverIp": "play.insanitycraft.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: InsanityCraft",
+  "tags": [
+    "Factions",
+    "Skyblock",
+    "Survival",
+    "Prison"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "flamemc",
+  "name": "FlameMC",
+  "shortName": "FlameMC",
+  "category": "server",
+  "icon": "/projects/flamemc/icon.webp",
+  "country": "BR",
+  "developer": "FlameMC Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7+"
+  ],
+  "website": "https://flamemc.com.br",
+  "serverIp": "flamemc.com.br",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: FlameMC",
+  "tags": [
+    "BedWars",
+    "PvP",
+    "SkyWars",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

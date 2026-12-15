@@ -1,0 +1,27 @@
+{
+  "slug": "basicland-cz",
+  "name": "BasicLand.cz",
+  "shortName": "BasicLand.cz",
+  "category": "server",
+  "icon": "/projects/basicland-cz/icon.webp",
+  "country": "CZ",
+  "developer": "BasicLand.cz Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://basicland.cz",
+  "serverIp": "play.basicland.cz",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: BasicLand.cz",
+  "tags": [
+    "Survival",
+    "Skyblock",
+    "OneBlock",
+    "Czech",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "mcprison",
+  "name": "MCPrison",
+  "shortName": "MCPrison",
+  "category": "server",
+  "icon": "/projects/mcprison/icon.webp",
+  "country": "US",
+  "developer": "MCPrison Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8+"
+  ],
+  "website": "https://mcprison.com",
+  "serverIp": "mcprison.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MCPrison",
+  "tags": [
+    "Prison",
+    "OP Prison",
+    "PvP",
+    "Economy"
+  ],
+  "screenshots": []
+}

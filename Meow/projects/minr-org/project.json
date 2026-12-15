@@ -1,0 +1,26 @@
+{
+  "slug": "minr-org",
+  "name": "Zero.minr.org",
+  "shortName": "Zero.minr.org",
+  "category": "server",
+  "icon": "/projects/minr-org/icon.webp",
+  "country": "US",
+  "developer": "Zero.minr.org Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://minr.org",
+  "serverIp": "zero.minr.org",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Zero.minr.org",
+  "tags": [
+    "Parkour",
+    "Puzzle",
+    "Maze",
+    "Classic"
+  ],
+  "screenshots": []
+}

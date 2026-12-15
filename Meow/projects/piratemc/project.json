@@ -1,0 +1,26 @@
+{
+  "slug": "piratemc",
+  "name": "PirateCraft",
+  "shortName": "PirateCraft",
+  "category": "server",
+  "icon": "/projects/piratemc/icon.webp",
+  "country": "GB",
+  "developer": "PirateCraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.18.2+"
+  ],
+  "website": "https://piratemc.com",
+  "serverIp": "mc.piratemc.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: PirateCraft",
+  "tags": [
+    "Pirates",
+    "Survival",
+    "Ships",
+    "PvP"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "ecocitycraft",
+  "name": "EcoCityCraft",
+  "shortName": "EcoCityCraft",
+  "category": "server",
+  "icon": "/projects/ecocitycraft/icon.webp",
+  "country": "US",
+  "developer": "EcoCityCraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://ecocitycraft.com",
+  "serverIp": "play.ecocitycraft.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: EcoCityCraft",
+  "tags": [
+    "Economy",
+    "Survival",
+    "Skyblock",
+    "Classic"
+  ],
+  "screenshots": []
+}

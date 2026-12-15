@@ -1,0 +1,26 @@
+{
+  "slug": "buildersrefuge",
+  "name": "Builders Refuge",
+  "shortName": "Builders Refuge",
+  "category": "server",
+  "icon": "/projects/buildersrefuge/icon.webp",
+  "country": "US",
+  "developer": "Builders Refuge Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://buildersrefuge.com",
+  "serverIp": "mc.buildersrefuge.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Builders Refuge",
+  "tags": [
+    "Creative",
+    "Building",
+    "WorldEdit",
+    "Plots"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "hylexmc",
+  "name": "HylexMC",
+  "shortName": "HylexMC",
+  "category": "server",
+  "icon": "/projects/hylexmc/icon.webp",
+  "country": "GLOBAL",
+  "developer": "HylexMC Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://hylexmc.net",
+  "serverIp": "play.hylexmc.net",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: HylexMC",
+  "tags": [
+    "BedWars",
+    "Practice",
+    "SkyWars",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

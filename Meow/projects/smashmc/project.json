@@ -1,0 +1,26 @@
+{
+  "slug": "smashmc",
+  "name": "SmashMC",
+  "shortName": "SmashMC",
+  "category": "server",
+  "icon": "/projects/smashmc/icon.webp",
+  "country": "US",
+  "developer": "SmashMC Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://smashmc.co",
+  "serverIp": "play.smashmc.co",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: SmashMC",
+  "tags": [
+    "Cobblemon",
+    "Pixelmon",
+    "Survival",
+    "Events"
+  ],
+  "screenshots": []
+}

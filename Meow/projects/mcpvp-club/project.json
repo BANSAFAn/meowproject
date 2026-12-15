@@ -1,0 +1,26 @@
+{
+  "slug": "mcpvp-club",
+  "name": "MCPVP Club",
+  "shortName": "MCPVP Club",
+  "category": "server",
+  "icon": "/projects/mcpvp-club/icon.webp",
+  "country": "US",
+  "developer": "MCPVP Club Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.21–1.21+"
+  ],
+  "website": "https://mcpvp.club",
+  "serverIp": "mcpvp.club",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MCPVP Club",
+  "tags": [
+    "PvP",
+    "Crystal PvP",
+    "SMP",
+    "Practice"
+  ],
+  "screenshots": []
+}

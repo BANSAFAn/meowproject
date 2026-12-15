@@ -1,0 +1,26 @@
+{
+  "slug": "vulengate",
+  "name": "Vulengate",
+  "shortName": "Vulengate",
+  "category": "server",
+  "icon": "/projects/vulengate/icon.webp",
+  "country": "US",
+  "developer": "Vulengate Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://vulengate.com",
+  "serverIp": "play.vulengate.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Vulengate",
+  "tags": [
+    "Survival",
+    "SMP",
+    "Custom Items",
+    "PvE"
+  ],
+  "screenshots": []
+}

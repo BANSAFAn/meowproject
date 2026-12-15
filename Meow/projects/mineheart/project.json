@@ -1,0 +1,26 @@
+{
+  "slug": "mineheart",
+  "name": "MineHeart",
+  "shortName": "MineHeart",
+  "category": "server",
+  "icon": "/projects/mineheart/icon.webp",
+  "country": "US",
+  "developer": "MineHeart Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.20–1.21+"
+  ],
+  "website": "https://mineheart.net",
+  "serverIp": "play.mineheart.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MineHeart",
+  "tags": [
+    "Lifesteal",
+    "SMP",
+    "PvP",
+    "Economy"
+  ],
+  "screenshots": []
+}

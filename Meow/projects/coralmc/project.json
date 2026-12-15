@@ -1,0 +1,27 @@
+{
+  "slug": "coralmc",
+  "name": "CoralMC",
+  "shortName": "CoralMC",
+  "category": "server",
+  "icon": "/projects/coralmc/icon.webp",
+  "country": "IT",
+  "developer": "CoralMC Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7–1.21+"
+  ],
+  "website": "https://coralmc.it",
+  "serverIp": "play.coralmc.it",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: CoralMC",
+  "tags": [
+    "BedWars",
+    "Practice",
+    "Survival",
+    "Italian",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

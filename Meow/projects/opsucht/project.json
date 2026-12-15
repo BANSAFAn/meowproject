@@ -1,0 +1,26 @@
+{
+  "slug": "opsucht",
+  "name": "OPSucht",
+  "shortName": "OPSucht",
+  "category": "server",
+  "icon": "/projects/opsucht/icon.webp",
+  "country": "DE",
+  "developer": "OPSucht Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8+"
+  ],
+  "website": "https://opsucht.net",
+  "serverIp": "opsucht.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: OPSucht",
+  "tags": [
+    "CityBuild",
+    "Skyblock",
+    "German",
+    "Economy"
+  ],
+  "screenshots": []
+}

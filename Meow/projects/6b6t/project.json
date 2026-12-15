@@ -1,0 +1,27 @@
+{
+  "slug": "6b6t",
+  "name": "6b6t",
+  "shortName": "6b6t",
+  "category": "server",
+  "icon": "/projects/6b6t/icon.webp",
+  "country": "GLOBAL",
+  "developer": "6b6t Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+",
+    "Bedrock Crossplay"
+  ],
+  "website": "https://www.6b6t.org",
+  "serverIp": "6b6t.org",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: 6b6t",
+  "tags": [
+    "Anarchy",
+    "Crossplay",
+    "No Rules",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "feargames",
+  "name": "FearGames",
+  "shortName": "FearGames",
+  "category": "server",
+  "icon": "/projects/feargames/icon.webp",
+  "country": "IT",
+  "developer": "FearGames Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://feargames.it",
+  "serverIp": "mc.feargames.it",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: FearGames",
+  "tags": [
+    "Minigames",
+    "BedWars",
+    "SkyWars",
+    "Italian",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

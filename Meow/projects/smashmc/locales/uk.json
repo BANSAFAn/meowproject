@@ -1,0 +1,10 @@
+{
+  "tagline": "Сервер із Pixelmon/Cobblemon, івентами та активною спільнотою.",
+  "description": "Сервер із Pixelmon/Cobblemon, івентами та активною спільнотою. Підключення доступне за адресою play.smashmc.co (Java Edition 1.7.2–1.21+). Для гри потрібен офіційний ліцензійний акаунт Minecraft.",
+  "features": [
+    "Ігрова адреса підключення: play.smashmc.co",
+    "Доступ лише для ліцензійних акаунтів Minecraft (Microsoft)",
+    "Основні режими та теги: Cobblemon, Pixelmon, Survival, Events"
+  ],
+  "screenshotCaptions": []
+}

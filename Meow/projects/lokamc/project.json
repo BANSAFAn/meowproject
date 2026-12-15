@@ -1,0 +1,26 @@
+{
+  "slug": "lokamc",
+  "name": "LokaMC",
+  "shortName": "LokaMC",
+  "category": "server",
+  "icon": "/projects/lokamc/icon.webp",
+  "country": "US",
+  "developer": "LokaMC Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://lokamc.com",
+  "serverIp": "play.lokamc.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: LokaMC",
+  "tags": [
+    "PvP",
+    "Towns",
+    "Conquest",
+    "RPG"
+  ],
+  "screenshots": []
+}

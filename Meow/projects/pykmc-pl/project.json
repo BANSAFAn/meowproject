@@ -1,0 +1,27 @@
+{
+  "slug": "pykmc-pl",
+  "name": "PykMC.pl",
+  "shortName": "PykMC.pl",
+  "category": "server",
+  "icon": "/projects/pykmc-pl/icon.webp",
+  "country": "PL",
+  "developer": "PykMC.pl Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://pykmc.pl",
+  "serverIp": "pykmc.pl",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: PykMC.pl",
+  "tags": [
+    "Survival",
+    "BoxPvP",
+    "Earth",
+    "Polish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "luckyvn",
+  "name": "LuckyVN",
+  "shortName": "LuckyVN",
+  "category": "server",
+  "icon": "/projects/luckyvn/icon.webp",
+  "country": "VN",
+  "developer": "LuckyVN Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://luckyvn.com",
+  "serverIp": "luckyvn.com",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: LuckyVN",
+  "tags": [
+    "Skyblock",
+    "Survival",
+    "BedWars",
+    "Asia",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "ccnet",
+  "name": "CCNet",
+  "shortName": "CCNet",
+  "category": "server",
+  "icon": "/projects/ccnet/icon.webp",
+  "country": "GB",
+  "developer": "CCNet Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://ccnetmc.com",
+  "serverIp": "play.ccnetmc.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: CCNet",
+  "tags": [
+    "Earth",
+    "Towny",
+    "Movecraft",
+    "Nations"
+  ],
+  "screenshots": []
+}

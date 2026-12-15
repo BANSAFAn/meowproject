@@ -1,0 +1,26 @@
+{
+  "slug": "gladmc",
+  "name": "GladMC",
+  "shortName": "GladMC",
+  "category": "server",
+  "icon": "/projects/gladmc/icon.webp",
+  "country": "BR",
+  "developer": "GladMC Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8+"
+  ],
+  "website": "https://gladmc.com",
+  "serverIp": "jogar.gladmc.com",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: GladMC",
+  "tags": [
+    "Factions",
+    "RankUP",
+    "Survival",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

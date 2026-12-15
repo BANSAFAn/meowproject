@@ -1,0 +1,26 @@
+{
+  "slug": "playmonumenta",
+  "name": "Monumenta",
+  "shortName": "Monumenta",
+  "category": "server",
+  "icon": "/projects/playmonumenta/icon.webp",
+  "country": "US",
+  "developer": "Monumenta Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.20.4+"
+  ],
+  "website": "https://playmonumenta.com",
+  "serverIp": "server.playmonumenta.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Monumenta",
+  "tags": [
+    "MMORPG",
+    "RPG",
+    "CTM",
+    "Dungeons"
+  ],
+  "screenshots": []
+}

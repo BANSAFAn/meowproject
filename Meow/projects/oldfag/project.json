@@ -1,0 +1,25 @@
+{
+  "slug": "oldfag",
+  "name": "Oldfag.org",
+  "shortName": "Oldfag.org",
+  "category": "server",
+  "icon": "/projects/oldfag/icon.webp",
+  "country": "US",
+  "developer": "Oldfag.org Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.21.4+"
+  ],
+  "website": "https://oldfag.org",
+  "serverIp": "oldfag.org",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Oldfag.org",
+  "tags": [
+    "Anarchy",
+    "Vanilla",
+    "Hardcore"
+  ],
+  "screenshots": []
+}

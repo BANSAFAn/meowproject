@@ -1,0 +1,26 @@
+{
+  "slug": "cobblemon-islands",
+  "name": "Cobblemon Islands",
+  "shortName": "Cobblemon Islands",
+  "category": "server",
+  "icon": "/projects/cobblemon-islands/icon.webp",
+  "country": "US",
+  "developer": "Cobblemon Islands Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://cobblemonislands.com",
+  "serverIp": "play.cobblemonislands.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Cobblemon Islands",
+  "tags": [
+    "Cobblemon",
+    "Modded",
+    "Survival",
+    "RPG"
+  ],
+  "screenshots": []
+}

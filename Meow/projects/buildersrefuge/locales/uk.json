@@ -1,0 +1,10 @@
+{
+  "tagline": "Професійний Creative-сервер для білдерів із WorldEdit, VoxelSniper та goBrush.",
+  "description": "Професійний Creative-сервер для білдерів із WorldEdit, VoxelSniper та goBrush. Підключення доступне за адресою mc.buildersrefuge.com (Java Edition 1.7.2–1.21+). Для гри потрібен офіційний ліцензійний акаунт Minecraft.",
+  "features": [
+    "Ігрова адреса підключення: mc.buildersrefuge.com",
+    "Доступ лише для ліцензійних акаунтів Minecraft (Microsoft)",
+    "Основні режими та теги: Creative, Building, WorldEdit, Plots"
+  ],
+  "screenshotCaptions": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "blossomcraft",
+  "name": "BlossomCraft",
+  "shortName": "BlossomCraft",
+  "category": "server",
+  "icon": "/projects/blossomcraft/icon.webp",
+  "country": "US",
+  "developer": "BlossomCraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://blossomcraft.org",
+  "serverIp": "play.blossomcraft.org",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: BlossomCraft",
+  "tags": [
+    "Survival",
+    "SMP",
+    "Economy",
+    "Cozy"
+  ],
+  "screenshots": []
+}

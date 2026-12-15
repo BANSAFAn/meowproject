@@ -1,0 +1,10 @@
+{
+  "tagline": "Магічний RPG-сервер із закляттями, квестами, замком і рольовою грою.",
+  "description": "Магічний RPG-сервер із закляттями, квестами, замком і рольовою грою. Підключення доступне за адресою play.potterworldmc.com (Java Edition 1.8–1.21+). Для гри потрібен офіційний ліцензійний акаунт Minecraft.",
+  "features": [
+    "Ігрова адреса підключення: play.potterworldmc.com",
+    "Доступ лише для ліцензійних акаунтів Minecraft (Microsoft)",
+    "Основні режими та теги: RPG, Magic, Roleplay, Quests"
+  ],
+  "screenshotCaptions": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "craftmc-pl",
+  "name": "CraftMC.pl",
+  "shortName": "CraftMC.pl",
+  "category": "server",
+  "icon": "/projects/craftmc-pl/icon.webp",
+  "country": "PL",
+  "developer": "CraftMC.pl Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://craftmc.pl",
+  "serverIp": "craftmc.pl",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: CraftMC.pl",
+  "tags": [
+    "Survival",
+    "Skyblock",
+    "BedWars",
+    "Polish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

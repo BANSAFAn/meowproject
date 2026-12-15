@@ -1,0 +1,27 @@
+{
+  "slug": "minemalia",
+  "name": "MineMalia",
+  "shortName": "MineMalia",
+  "category": "server",
+  "icon": "/projects/minemalia/icon.webp",
+  "country": "GLOBAL",
+  "developer": "MineMalia Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://minemalia.com",
+  "serverIp": "play.minemalia.com",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MineMalia",
+  "tags": [
+    "Skyblock",
+    "Prison",
+    "Survival",
+    "BedWars",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

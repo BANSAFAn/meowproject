@@ -1,0 +1,26 @@
+{
+  "slug": "cosmicsky",
+  "name": "CosmicSky",
+  "shortName": "CosmicSky",
+  "category": "server",
+  "icon": "/projects/cosmicsky/icon.webp",
+  "country": "US",
+  "developer": "CosmicSky Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://cosmicsky.com",
+  "serverIp": "cosmicsky.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: CosmicSky",
+  "tags": [
+    "Skyblock",
+    "PvP",
+    "Islands",
+    "Custom"
+  ],
+  "screenshots": []
+}

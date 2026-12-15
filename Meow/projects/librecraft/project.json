@@ -1,0 +1,27 @@
+{
+  "slug": "librecraft",
+  "name": "LibreCraft",
+  "shortName": "LibreCraft",
+  "category": "server",
+  "icon": "/projects/librecraft/icon.webp",
+  "country": "ES",
+  "developer": "LibreCraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://librecraft.com",
+  "serverIp": "librecraft.com",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: LibreCraft",
+  "tags": [
+    "BedWars",
+    "SkyWars",
+    "Survival",
+    "Spanish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

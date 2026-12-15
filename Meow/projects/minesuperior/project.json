@@ -1,0 +1,26 @@
+{
+  "slug": "minesuperior",
+  "name": "MineSuperior",
+  "shortName": "MineSuperior",
+  "category": "server",
+  "icon": "/projects/minesuperior/icon.webp",
+  "country": "US",
+  "developer": "MineSuperior Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://minesuperior.com",
+  "serverIp": "hub.minesuperior.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MineSuperior",
+  "tags": [
+    "Skyblock",
+    "Survival",
+    "Prison",
+    "Creative"
+  ],
+  "screenshots": []
+}

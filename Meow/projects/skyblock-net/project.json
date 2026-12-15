@@ -1,0 +1,25 @@
+{
+  "slug": "skyblock-net",
+  "name": "Skyblock.net",
+  "shortName": "Skyblock.net",
+  "category": "server",
+  "icon": "/projects/skyblock-net/icon.webp",
+  "country": "US",
+  "developer": "Skyblock.net Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8+"
+  ],
+  "website": "https://skyblock.net",
+  "serverIp": "skyblock.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Skyblock.net",
+  "tags": [
+    "Skyblock",
+    "Economy",
+    "Classic"
+  ],
+  "screenshots": []
+}

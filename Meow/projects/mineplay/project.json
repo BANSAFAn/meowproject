@@ -1,0 +1,26 @@
+{
+  "slug": "mineplay",
+  "name": "MinePlay",
+  "shortName": "MinePlay",
+  "category": "server",
+  "icon": "/projects/mineplay/icon.webp",
+  "country": "NL",
+  "developer": "MinePlay Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://mineplay.nl",
+  "serverIp": "play.mineplay.nl",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MinePlay",
+  "tags": [
+    "Minigames",
+    "Survival",
+    "Dutch",
+    "Events"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "cytooxien",
+  "name": "Cytooxien",
+  "shortName": "Cytooxien",
+  "category": "server",
+  "icon": "/projects/cytooxien/icon.webp",
+  "country": "DE",
+  "developer": "Cytooxien Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://www.cytooxien.de",
+  "serverIp": "cytooxien.de",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Cytooxien",
+  "tags": [
+    "Minigames",
+    "Mario Party",
+    "Skyblock",
+    "German"
+  ],
+  "screenshots": []
+}

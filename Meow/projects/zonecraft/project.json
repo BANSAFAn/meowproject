@@ -1,0 +1,27 @@
+{
+  "slug": "zonecraft",
+  "name": "ZoneCraft",
+  "shortName": "ZoneCraft",
+  "category": "server",
+  "icon": "/projects/zonecraft/icon.webp",
+  "country": "ES",
+  "developer": "ZoneCraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://zonecraft.es",
+  "serverIp": "play.zonecraft.es",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: ZoneCraft",
+  "tags": [
+    "Survival",
+    "Skyblock",
+    "BedWars",
+    "Spanish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

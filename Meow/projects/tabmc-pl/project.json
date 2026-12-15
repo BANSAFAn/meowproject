@@ -1,0 +1,27 @@
+{
+  "slug": "tabmc-pl",
+  "name": "TabMC.pl",
+  "shortName": "TabMC.pl",
+  "category": "server",
+  "icon": "/projects/tabmc-pl/icon.webp",
+  "country": "PL",
+  "developer": "TabMC.pl Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://tabmc.pl",
+  "serverIp": "tabmc.pl",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: TabMC.pl",
+  "tags": [
+    "Survival",
+    "BoxPvP",
+    "Skyblock",
+    "Polish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

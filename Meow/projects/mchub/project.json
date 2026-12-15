@@ -1,0 +1,27 @@
+{
+  "slug": "mchub",
+  "name": "MCHub",
+  "shortName": "MCHub",
+  "category": "server",
+  "icon": "/projects/mchub/icon.webp",
+  "country": "US",
+  "developer": "MCHub Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8+",
+    "Bedrock Crossplay"
+  ],
+  "website": "https://mchub.com",
+  "serverIp": "play.mchub.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MCHub",
+  "tags": [
+    "Skyblock",
+    "Prison",
+    "Survival",
+    "Crossplay"
+  ],
+  "screenshots": []
+}

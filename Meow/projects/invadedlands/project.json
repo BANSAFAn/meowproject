@@ -1,0 +1,26 @@
+{
+  "slug": "invadedlands",
+  "name": "InvadedLands",
+  "shortName": "InvadedLands",
+  "category": "server",
+  "icon": "/projects/invadedlands/icon.webp",
+  "country": "US",
+  "developer": "InvadedLands Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://invadedlands.net",
+  "serverIp": "invadedlands.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: InvadedLands",
+  "tags": [
+    "KitPvP",
+    "Survival",
+    "Skyblock",
+    "Events"
+  ],
+  "screenshots": []
+}

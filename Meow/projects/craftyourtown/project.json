@@ -1,0 +1,26 @@
+{
+  "slug": "craftyourtown",
+  "name": "CraftYourTown",
+  "shortName": "CraftYourTown",
+  "category": "server",
+  "icon": "/projects/craftyourtown/icon.webp",
+  "country": "ES",
+  "developer": "CraftYourTown Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://craftyourtown.com",
+  "serverIp": "play.craftyourtown.com",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: CraftYourTown",
+  "tags": [
+    "Survival",
+    "Towny",
+    "Skyblock",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

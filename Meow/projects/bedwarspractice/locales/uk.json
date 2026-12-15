@@ -1,0 +1,10 @@
+{
+  "tagline": "Спеціалізований сервер для тренування BedWars, бреджингу, клатчів та MLG.",
+  "description": "Спеціалізований сервер для тренування BedWars, бреджингу, клатчів та MLG. Підключення доступне за адресою bedwarspractice.club (Java Edition 1.8+). Для гри потрібен офіційний ліцензійний акаунт Minecraft.",
+  "features": [
+    "Ігрова адреса підключення: bedwarspractice.club",
+    "Доступ лише для ліцензійних акаунтів Minecraft (Microsoft)",
+    "Основні режими та теги: BedWars, Practice, Bridging, PvP"
+  ],
+  "screenshotCaptions": []
+}

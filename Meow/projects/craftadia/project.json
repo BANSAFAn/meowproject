@@ -1,0 +1,26 @@
+{
+  "slug": "craftadia",
+  "name": "Craftadia",
+  "shortName": "Craftadia",
+  "category": "server",
+  "icon": "/projects/craftadia/icon.webp",
+  "country": "US",
+  "developer": "Craftadia Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://craftadia.com",
+  "serverIp": "play.craftadia.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Craftadia",
+  "tags": [
+    "Survival",
+    "SMP",
+    "Custom Items",
+    "Economy"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "catcraft",
+  "name": "CatCraft",
+  "shortName": "CatCraft",
+  "category": "server",
+  "icon": "/projects/catcraft/icon.webp",
+  "country": "US",
+  "developer": "CatCraft Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+",
+    "Bedrock Crossplay"
+  ],
+  "website": "https://catcraft.net",
+  "serverIp": "play.catcraft.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: CatCraft",
+  "tags": [
+    "Survival",
+    "SMP",
+    "Jobs",
+    "Crossplay"
+  ],
+  "screenshots": []
+}

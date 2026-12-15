@@ -1,0 +1,10 @@
+{
+  "tagline": "Чесько-словацький сервер мініігор, BedWars та Survival без ліцензії.",
+  "description": "Чесько-словацький сервер мініігор, BedWars та Survival без ліцензії. Підключення доступне за адресою play.survival-games.cz (Java Edition 1.7.2–1.21+). Сервер підтримує вхід без ліцензії (офлайн-акаунти).",
+  "features": [
+    "Ігрова адреса підключення: play.survival-games.cz",
+    "Підтримка входу без ліцензії (офлайн / піратські клієнти)",
+    "Основні режими та теги: Minigames, Survival, BedWars, Czech"
+  ],
+  "screenshotCaptions": []
+}

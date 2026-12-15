@@ -1,0 +1,27 @@
+{
+  "slug": "crafted-pl",
+  "name": "Crafted.pl",
+  "shortName": "Crafted.pl",
+  "category": "server",
+  "icon": "/projects/crafted-pl/icon.webp",
+  "country": "PL",
+  "developer": "Crafted.pl Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://crafted.pl",
+  "serverIp": "crafted.pl",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Crafted.pl",
+  "tags": [
+    "Survival",
+    "Skyblock",
+    "FreeBuild",
+    "Polish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

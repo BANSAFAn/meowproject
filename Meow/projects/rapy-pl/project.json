@@ -1,0 +1,27 @@
+{
+  "slug": "rapy-pl",
+  "name": "Rapy.pl",
+  "shortName": "Rapy.pl",
+  "category": "server",
+  "icon": "/projects/rapy-pl/icon.webp",
+  "country": "PL",
+  "developer": "Rapy.pl Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8–1.21+"
+  ],
+  "website": "https://rapy.pl",
+  "serverIp": "rapy.pl",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Rapy.pl",
+  "tags": [
+    "Survival",
+    "BoxPvP",
+    "OneBlock",
+    "Polish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}

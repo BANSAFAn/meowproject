@@ -1,0 +1,26 @@
+{
+  "slug": "pokefind",
+  "name": "PokeFind",
+  "shortName": "PokeFind",
+  "category": "server",
+  "icon": "/projects/pokefind/icon.webp",
+  "country": "US",
+  "developer": "PokeFind Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.21.5–1.21+"
+  ],
+  "website": "https://pokefind.co",
+  "serverIp": "play.pokefind.co",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: PokeFind",
+  "tags": [
+    "Pokemon",
+    "Vanilla",
+    "RPG",
+    "Minigames"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "minewind",
+  "name": "Minewind",
+  "shortName": "Minewind",
+  "category": "server",
+  "icon": "/projects/minewind/icon.webp",
+  "country": "US",
+  "developer": "Minewind Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://minewind.com",
+  "serverIp": "server.minewind.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Minewind",
+  "tags": [
+    "Anarchy",
+    "Semi-Anarchy",
+    "RPG",
+    "Custom Items"
+  ],
+  "screenshots": []
+}

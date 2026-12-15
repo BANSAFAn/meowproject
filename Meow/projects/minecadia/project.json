@@ -1,0 +1,26 @@
+{
+  "slug": "minecadia",
+  "name": "Minecadia",
+  "shortName": "Minecadia",
+  "category": "server",
+  "icon": "/projects/minecadia/icon.webp",
+  "country": "US",
+  "developer": "Minecadia Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://minecadia.com",
+  "serverIp": "play.minecadia.com",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Minecadia",
+  "tags": [
+    "Factions",
+    "Skyblock",
+    "Lifesteal",
+    "Prison"
+  ],
+  "screenshots": []
+}

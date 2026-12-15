@@ -1,0 +1,26 @@
+{
+  "slug": "performium",
+  "name": "Performium",
+  "shortName": "Performium",
+  "category": "server",
+  "icon": "/projects/performium/icon.webp",
+  "country": "US",
+  "developer": "Performium Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://performium.net",
+  "serverIp": "mc.performium.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Performium",
+  "tags": [
+    "Survival",
+    "Skyblock",
+    "SMP",
+    "Minigames"
+  ],
+  "screenshots": []
+}

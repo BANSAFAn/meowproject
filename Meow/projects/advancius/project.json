@@ -1,0 +1,26 @@
+{
+  "slug": "advancius",
+  "name": "Advancius Network",
+  "shortName": "Advancius Network",
+  "category": "server",
+  "icon": "/projects/advancius/icon.webp",
+  "country": "US",
+  "developer": "Advancius Network Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.8+"
+  ],
+  "website": "https://advancius.net",
+  "serverIp": "mc.advancius.net",
+  "licenseRequired": true,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: Advancius Network",
+  "tags": [
+    "Survival",
+    "Skyblock",
+    "Creative",
+    "Minigames"
+  ],
+  "screenshots": []
+}

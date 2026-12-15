@@ -1,0 +1,27 @@
+{
+  "slug": "mineserwer-pl",
+  "name": "MineSerwer.pl",
+  "shortName": "MineSerwer.pl",
+  "category": "server",
+  "icon": "/projects/mineserwer-pl/icon.webp",
+  "country": "PL",
+  "developer": "MineSerwer.pl Team",
+  "license": "Proprietary",
+  "platforms": [
+    "Java Edition 1.7.2–1.21+"
+  ],
+  "website": "https://mineserwer.pl",
+  "serverIp": "mineserwer.pl",
+  "licenseRequired": false,
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "server: MineSerwer.pl",
+  "tags": [
+    "Survival",
+    "Skyblock",
+    "Creative",
+    "Polish",
+    "Без ліцензії"
+  ],
+  "screenshots": []
+}
