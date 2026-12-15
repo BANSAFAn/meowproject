@@ -1,0 +1,12 @@
+{
+  "tagline": "Six adjustable structures with a 3D cutaway",
+  "description": "Plan a Minecraft build one layer at a time. Start with a tower, bridge or dome, adjust its dimensions, then switch from the 3D view to a horizontal slice to place or erase individual blocks. Check material counts before building by hand or export a Sponge v3 schematic for Java Edition. This free browser tool is part of our BlockForge Games collection.",
+  "features": [
+    "Six adjustable structures with a 3D cutaway",
+    "Editable block layers and material counts",
+    "Sponge v3 schematics, CSV and editable project files"
+  ],
+  "screenshotCaptions": [
+    "—"
+  ]
+}
