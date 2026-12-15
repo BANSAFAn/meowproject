@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T21:43:18.268Z",
+  "updatedAt": "2026-12-15T15:45:21.000Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -1035,7 +1035,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11203,
+      "count": 11207,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -1050,12 +1050,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11379,
+      "count": 11386,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1740,
+      "count": 1741,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -1070,7 +1070,7 @@
       "url": "https://github.com/AllTheMods/ATM-9"
     },
     "backroomsff": {
-      "count": 127,
+      "count": 126,
       "platform": "github",
       "url": "https://github.com/SpacePotatoee/MinecraftFoundFootage"
     },
@@ -1120,7 +1120,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2605,
+      "count": 2606,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1135,7 +1135,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5890,
+      "count": 5892,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -1145,17 +1145,17 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6007,
+      "count": 6010,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12889,
+      "count": 12895,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2446,
+      "count": 2445,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
