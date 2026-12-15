@@ -1,0 +1,12 @@
+{
+  "tagline": "Overworld and Nether coordinate conversion",
+  "description": "Plan a Nether route between Minecraft bases. Convert Overworld and Nether coordinates in either direction, set each portal’s height separately and compare direct and right-angle routes. A Java Edition link estimate uses the portals you have recorded to flag possible conflicts before you build. This free browser tool is part of our BlockForge Games collection.",
+  "features": [
+    "Overworld and Nether coordinate conversion",
+    "Named portal pairs and a route map",
+    "PNG map, CSV coordinates and editable JSON atlas"
+  ],
+  "screenshotCaptions": [
+    "—"
+  ]
+}
