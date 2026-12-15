@@ -1,0 +1,23 @@
+{
+  "slug": "pixel-loom",
+  "name": "Pixel Loom",
+  "shortName": "Pixel Loom",
+  "category": "website",
+  "icon": "/favicon.svg",
+  "country": "Global",
+  "developer": "Community",
+  "license": "Open Source",
+  "platforms": [
+    "Web / Browser"
+  ],
+  "website": "https://play-minecraft.games/tools/pixel-loom/",
+  "sourceLinks": [],
+  "issueThreadNumber": 278,
+  "issueSearchTerm": "Pixel Loom",
+  "tags": [
+    "website",
+    "Web / Browser",
+    "Global"
+  ],
+  "screenshots": []
+}
