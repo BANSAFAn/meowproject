@@ -1,0 +1,23 @@
+{
+  "slug": "skin-studio",
+  "name": "Skin Studio",
+  "shortName": "Skin Studio",
+  "category": "website",
+  "icon": "/favicon.svg",
+  "country": "Global",
+  "developer": "Community",
+  "license": "Open Source",
+  "platforms": [
+    "Web / Browser"
+  ],
+  "website": "https://play-minecraft.games/play/skin-studio/",
+  "sourceLinks": [],
+  "issueThreadNumber": 255,
+  "issueSearchTerm": "Skin Studio",
+  "tags": [
+    "website",
+    "Web / Browser",
+    "Global"
+  ],
+  "screenshots": []
+}
