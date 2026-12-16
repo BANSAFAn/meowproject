@@ -1,0 +1,23 @@
+{
+  "slug": "voxel-blueprint",
+  "name": "Voxel Blueprint",
+  "shortName": "Voxel Blueprint",
+  "category": "website",
+  "icon": "/favicon.svg",
+  "country": "Global",
+  "developer": "Community",
+  "license": "Open Source",
+  "platforms": [
+    "Web / Browser"
+  ],
+  "website": "https://play-minecraft.games/tools/voxel-blueprint/",
+  "sourceLinks": [],
+  "issueThreadNumber": 277,
+  "issueSearchTerm": "Voxel Blueprint",
+  "tags": [
+    "website",
+    "Web / Browser",
+    "Global"
+  ],
+  "screenshots": []
+}
