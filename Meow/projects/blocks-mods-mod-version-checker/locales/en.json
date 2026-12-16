@@ -1,0 +1,12 @@
+{
+  "tagline": "Mark the mods you want to keep.",
+  "description": "Which Minecraft Java version can you move to without dropping your favorite mods? Paste your Modrinth project list, choose a loader, and mark the mods you want to keep. Compare up to six game versions to see which mods are missing a release for each one. For example, you can check Iris and Sodium together before upgrading a Fabric instance. The tool checks published releases and declared direct dependencies. It can’t guarantee that a modpack will launch.",
+  "features": [
+    "Mark the mods you want to keep.",
+    "Compare Modrinth releases across up to six game versions on the same loader.",
+    "Review declared direct dependencies."
+  ],
+  "screenshotCaptions": [
+    "—"
+  ]
+}
