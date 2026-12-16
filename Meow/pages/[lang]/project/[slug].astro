@@ -5,8 +5,10 @@ import { PROJECTS } from '../../../data/projects';
 
 export function getStaticPaths() {
   const paths: { params: { lang: LangCode; slug: string }; props: { lang: LangCode; slug: string } }[] = [];
-  (Object.keys(LANGUAGES) as LangCode[]).forEach((lang) => {
-    PROJECTS.forEach((p) => {
+  const validLangs = new Set(Object.keys(LANGUAGES) as LangCode[]);
+  PROJECTS.forEach((p) => {
+    const langs = (p.availableLangs || ['uk', 'en']).filter((l): l is LangCode => l !== 'uk' && validLangs.has(l as LangCode));
+    langs.forEach((lang) => {
       paths.push({
         params: { lang, slug: p.slug },
         props: { lang, slug: p.slug },
