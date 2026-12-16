@@ -1,9 +1,13 @@
 {
-  "updatedAt": "2026-12-16T05:46:04.611Z",
+  "updatedAt": "2026-12-16T07:29:30.896Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
       "banner": "/projects/yt-baneronetwo/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "7Il-kK3Msd8",
@@ -25,27 +29,35 @@
     "yt-yazefa": {
       "youtubeChannelId": "UCY8fABRHgVZJTqg0WkFhPPQ",
       "banner": "/projects/yt-yazefa/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
-          "id": "d62GOGsRKHc",
-          "title": "Українські Майнкрафтери ЗРАДНИКИ | Бірка, Кавун, Стеффанка, Лупрей",
-          "published": "2026-11-15"
+          "id": "Yoib-lWc1M4",
+          "title": "язєфа і я знову прикалуюсь",
+          "published": "2026-12-05"
         },
         {
-          "id": "Ci1ja1O8JLQ",
-          "title": "Бонні - Персонаж Якого Боявся Його ж Творець",
-          "published": "2026-10-10"
+          "id": "tRlmStUYN0g",
+          "title": "язєфа і я ПОВЕРТАЮСЬ В РОБЛОКС",
+          "published": "2026-11-27"
         },
         {
-          "id": "ooGj173RVgI",
-          "title": "Що Люди Думали про Фнаф 1 в 2014",
-          "published": "2026-10-01"
+          "id": "DKYLA9BHSc4",
+          "title": "язєфа і я вдруге страждаю в FNaF Security Breach",
+          "published": "2026-11-23"
         }
       ]
     },
     "yt-weezzykk": {
       "youtubeChannelId": "UC2SAJd-6s1KtTPRDQFcd2mw",
       "banner": null,
+      "subscribers": "289K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "r8zGe4wHve4",
@@ -67,6 +79,10 @@
     "yt-dauross": {
       "youtubeChannelId": "UC8JSQsPmd_qYVK6YoA8E22g",
       "banner": "/projects/yt-dauross/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "XkL7pwnKA0Y",
@@ -88,6 +104,10 @@
     "yt-likad": {
       "youtubeChannelId": "UCPGG7eCl5MhKjN7Lh2C42tg",
       "banner": "/projects/yt-likad/banner.jpg",
+      "subscribers": "2.3K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "3n8xEq-VbRU",
@@ -109,6 +129,10 @@
     "yt-retkon18": {
       "youtubeChannelId": "UC8j8i5D78msRBXL076BuKYw",
       "banner": "/projects/yt-retkon18/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "6MvCxqHn-F0",
@@ -130,6 +154,10 @@
     "yt-sanyaua": {
       "youtubeChannelId": "UC_KxaH-8z9G9yI6w99Q0ouQ",
       "banner": "/projects/yt-sanyaua/banner.jpg",
+      "subscribers": "197K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "PTycvRLkpvk",
@@ -151,6 +179,10 @@
     "yt-bakiua": {
       "youtubeChannelId": "UCulflMIQOErPM4hhxLwKXhA",
       "banner": "/projects/yt-bakiua/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "fCBVGPnwLIY",
@@ -172,6 +204,10 @@
     "yt-winord-ua": {
       "youtubeChannelId": "UC1i8TYOGOErEu7ODy4lB4tA",
       "banner": "/projects/yt-winord-ua/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "rtqUNwiAr_4",
@@ -193,6 +229,10 @@
     "yt-potomkich": {
       "youtubeChannelId": "UCLDdsDgpi1wu4LTSgFwKrAg",
       "banner": "/projects/yt-potomkich/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "PCpgSiWkhVs",
@@ -214,6 +254,10 @@
     "farmer_fox": {
       "youtubeChannelId": "UC3KhtTM7rLrKznvWwJlgjHA",
       "banner": "/projects/farmer_fox/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "sekwFD74Ydc",
@@ -230,6 +274,10 @@
     "yt-mrbeastgaming": {
       "youtubeChannelId": "UCIPPMRA040LQr5QPyJEbmXA",
       "banner": "/projects/yt-mrbeastgaming/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "YJ6MBae2ODE",
@@ -251,6 +299,10 @@
     "yt-icewas": {
       "youtubeChannelId": "UC1HXf9JM6kmn7mmQv-p6HhQ",
       "banner": "/projects/yt-icewas/banner.jpg",
+      "subscribers": "200",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "gSZBAHR1wpE",
@@ -272,6 +324,10 @@
     "yt-purplebytecreations": {
       "youtubeChannelId": "UCowNUQt3aDoIEQTFLuyQMGg",
       "banner": "/projects/yt-purplebytecreations/banner.jpg",
+      "subscribers": "1.67K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "uz-M8leyha0",
@@ -283,6 +339,10 @@
     "yt-proboiz95": {
       "youtubeChannelId": "UCSncGB_s0tuWN-4l-58mmvQ",
       "banner": "/projects/yt-proboiz95/banner.jpg",
+      "subscribers": "9.61M",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "y8ccGvuywug",
@@ -304,6 +364,10 @@
     "yt-lockdownlife": {
       "youtubeChannelId": "UCIYI7DDUMDgJLODyyjM2SWQ",
       "banner": "/projects/yt-lockdownlife/banner.jpg",
+      "subscribers": "2.47M",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "pdvJPGHWcIs",
@@ -325,6 +389,10 @@
     "yt-cryptozoology": {
       "youtubeChannelId": "UCBbRBOG2sZHqEtIAf4iVFDg",
       "banner": "/projects/yt-cryptozoology/banner.jpg",
+      "subscribers": "579K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "x5PJHbInSZo",
@@ -346,6 +414,10 @@
     "yt-acookiegod": {
       "youtubeChannelId": "UCIVSqoHCUN1XdEpiVItxfoQ",
       "banner": "/projects/yt-acookiegod/banner.jpg",
+      "subscribers": null,
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "tBSH97ADbLc",
@@ -367,6 +439,10 @@
     "yt-imikin": {
       "youtubeChannelId": "UCAxNc9n3GTKUhksZSl1F_kQ",
       "banner": "/projects/yt-imikin/banner.jpg",
+      "subscribers": "46.4K",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "9GgYigM-hbQ",
@@ -388,6 +464,10 @@
     "yt-playzknoxy": {
       "youtubeChannelId": "UCIFf3obhbXcDu1_U3aHjz-A",
       "banner": "/projects/yt-playzknoxy/banner.jpg",
+      "subscribers": "4.85M",
+      "isLive": false,
+      "liveVideoId": null,
+      "liveTitle": null,
       "latestVideos": [
         {
           "id": "nb-6WDi3mSU",

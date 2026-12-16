@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T15:45:21.000Z",
+  "updatedAt": "2026-12-16T07:29:56.765Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -1015,7 +1015,7 @@
       "url": "https://github.com/WER-CORE/CL-OpenSource"
     },
     "fluenlauncher": {
-      "count": 419,
+      "count": 420,
       "platform": "github",
       "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher"
     },
@@ -1050,7 +1050,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11386,
+      "count": 11393,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -1095,12 +1095,12 @@
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "ferritecore": {
-      "count": 423,
+      "count": 424,
       "platform": "github",
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3930,
+      "count": 3928,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1115,7 +1115,7 @@
       "url": "https://github.com/ens-gijs/minecraft-stronghold-locator"
     },
     "modmenu": {
-      "count": 689,
+      "count": 690,
       "platform": "github",
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
@@ -1135,7 +1135,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5892,
+      "count": 5891,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -1145,17 +1145,17 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6010,
+      "count": 6012,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12895,
+      "count": 12899,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2445,
+      "count": 2446,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
