@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:09:08.553Z",
+  "updatedAt": "2026-12-16T15:09:28.783Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -8,7 +8,7 @@
         {
           "id": "7Il-kK3Msd8",
           "title": "Чому Майнкрафт українською деградує?",
-          "published": "2026-12-15"
+          "published": "2026-12-16"
         },
         {
           "id": "0OjwmAw3hYM",
@@ -280,6 +280,11 @@
       "banner": "/projects/yt-proboiz95/banner.jpg",
       "latestVideos": [
         {
+          "id": "UYgml7DjE1g",
+          "title": "Testing Secret Minecraft Abandoned Myths That Are Actually Real...",
+          "published": "2026-12-16"
+        },
+        {
           "id": "y8ccGvuywug",
           "title": "DARKHEROES: SHENG HAS ARRIVED!! [Season 4 Episode 1]",
           "published": "2026-11-14"
@@ -288,11 +293,6 @@
           "id": "L08ty_UG1Xo",
           "title": "I Can Turn Any BLOCK into GUN in Minecraft!",
           "published": "2026-11-08"
-        },
-        {
-          "id": "ls0FQdzVxko",
-          "title": "Testing Trending Minecraft Scary Myths To See If They Are Real!",
-          "published": "2026-10-28"
         }
       ]
     },
@@ -385,6 +385,11 @@
       "banner": "/projects/yt-playzknoxy/banner.jpg",
       "latestVideos": [
         {
+          "id": "8sUvP_ss0I8",
+          "title": "JJ is LOCKED On ONE CHUNK With CRAZY FAN GIRL",
+          "published": "2026-12-16"
+        },
+        {
           "id": "nb-6WDi3mSU",
           "title": "YOU Are a ZOMBIE!",
           "published": "2026-12-15"
@@ -393,11 +398,6 @@
           "id": "RffgbvP1Psw",
           "title": "Why Can't ANYONE SAVE JJ?!",
           "published": "2026-12-14"
-        },
-        {
-          "id": "m9fnSzmPviA",
-          "title": "YOU were TRAPPED by DEMON GIRLS!",
-          "published": "2026-12-13"
         }
       ]
     }
