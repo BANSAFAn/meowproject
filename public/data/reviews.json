@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:07:22.243Z",
+  "updatedAt": "2026-12-16T08:08:55.858Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -1781,6 +1781,14 @@
       "commentsCount": 0,
       "reviews": []
     },
+    "pixel-loom": {
+      "issueNumber": 348,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/348",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
     "pixelblock": {
       "issueNumber": 249,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/249",
@@ -1824,6 +1832,14 @@
     "pokemon-elysium": {
       "issueNumber": 93,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/93",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "portal-atlas": {
+      "issueNumber": 347,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/347",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -2000,6 +2016,14 @@
     "simple-voice-chat": {
       "issueNumber": 336,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/336",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "skin-studio": {
+      "issueNumber": 350,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/350",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -2184,6 +2208,14 @@
     "vortexnetwork": {
       "issueNumber": 272,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/272",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "voxel-blueprint": {
+      "issueNumber": 349,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/349",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
