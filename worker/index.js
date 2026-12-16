@@ -1,25 +1,3 @@
-/**
- * MeowLab Cloudflare Worker
- * ---------------------------------------------------------------------------
- * Serves the static Astro build (./dist) and adds a tiny API that lets people
- * leave a review with a 1-click Discord login (no GitHub/GitLab/Codeberg needed).
- *
- * Flow (no long-lived sessions are stored anywhere):
- *   1. POST /api/review/start   — the site sends {slug, score, text, back}.
- *      The draft is stored in a short-lived (10 min) HttpOnly cookie signed with
- *      HMAC-SHA256 (SESSION_SECRET), and the browser is sent to Discord OAuth.
- *   2. GET /api/auth/discord/callback — Discord returns ?code&state.
- *      The Worker verifies the signed cookie + one-time nonce (CSRF protection),
- *      asks Discord who the user is, checks the account age and posts/updates
- *      a single comment in the project's GitHub issue via GITHUB_BOT_TOKEN.
- *      The draft cookie is deleted immediately.
- *
- * Required secrets (Cloudflare → Workers → meowproject → Settings → Variables):
- *   DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, GITHUB_BOT_TOKEN, SESSION_SECRET
- * Optional vars: GITHUB_REPOSITORY (default BANSAFAn/meowproject)
- *
- * Secrets are NEVER stored in this repository.
- */
 
 import { DurableObject } from 'cloudflare:workers';
 import { handleDiscordInteraction } from '../KFQrncrqoiwqumrcqwoinrqwrcqwoiqwrqwoicuqwcmqwoemqwmcqw/bot.js';
@@ -35,9 +13,6 @@ const MARKER_PREFIX = 'meowlab-discord:';
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
 function b64urlEncode(input) {
   const bytes = typeof input === 'string' ? enc.encode(input) : new Uint8Array(input);
   let bin = '';
@@ -66,7 +41,6 @@ async function sign(secret, data) {
 async function verify(secret, data, signature) {
   const expected = await sign(secret, data);
   if (expected.length !== signature.length) return false;
-  // constant-time compare
   let diff = 0;
   for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ signature.charCodeAt(i);
   return diff === 0;
@@ -122,13 +96,11 @@ function redirect(location, clearCookie = false) {
 function sanitizeText(str, max) {
   return String(str || '')
     .replace(/\r\n?/g, '\n')
-    // strip control chars except newline/tab
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
-    // never allow fake markers / bot tags / HTML comments inside the review text
     .replace(/<!--|-->/g, '')
     .replace(/\[MeowProject Bot\]/gi, '')
     .replace(/meowlab-discord:/gi, '')
-    .replace(/@(?=[A-Za-z0-9-])/g, '@\u200B') // don't ping GitHub users
+    .replace(/@(?=[A-Za-z0-9-])/g, '@\u200B') 
     .trim()
     .slice(0, max);
 }
@@ -142,7 +114,6 @@ function sanitizeName(str) {
 }
 
 function reviewAuthor(env) {
-  // GitHub login that owns GITHUB_BOT_TOKEN (defaults to the repository owner)
   return String(env.DISCORD_REVIEW_AUTHOR || (env.GITHUB_REPOSITORY || 'BANSAFAn/meowproject').split('/')[0]).toLowerCase();
 }
 
@@ -183,18 +154,14 @@ async function githubApi(env, path, init = {}) {
     },
   });
   let data = null;
-  try { data = await res.json(); } catch { /* empty */ }
+  try { data = await res.json(); } catch {  }
   return { ok: res.ok, status: res.status, data };
 }
 
-// ---------------------------------------------------------------------------
-// 1. Start: store a signed draft and redirect to Discord
-// ---------------------------------------------------------------------------
 async function handleStart(request, env, url) {
   if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
   if (!hasConfig(env)) return json({ ok: false, error: 'not_configured' }, 503);
 
-  // Same-origin only (prevents other sites from abusing the endpoint)
   const origin = request.headers.get('Origin');
   if (origin && origin !== url.origin) return json({ ok: false, error: 'origin' }, 403);
 
@@ -242,9 +209,6 @@ async function handleStart(request, env, url) {
   });
 }
 
-// ---------------------------------------------------------------------------
-// 2. Callback: verify, identify the Discord user, publish the review
-// ---------------------------------------------------------------------------
 async function handleCallback(request, env, url) {
   if (!hasConfig(env)) return redirect(withResult('/', 'error', 'not_configured'), true);
 
@@ -273,7 +237,6 @@ async function handleCallback(request, env, url) {
   const code = url.searchParams.get('code');
   if (!code) return redirect(withResult(back, 'error', 'cancelled'), true);
 
-  // Exchange the code for an access token
   const tokenRes = await fetch('https://discord.com/api/oauth2/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -294,7 +257,6 @@ async function handleCallback(request, env, url) {
   if (!userRes.ok) return redirect(withResult(back, 'error', `discord_user_${userRes.status}`), true);
   const user = await userRes.json();
 
-  // Revoke the token right away — we only needed it once.
   try {
     await fetch('https://discord.com/api/oauth2/token/revoke', {
       method: 'POST',
@@ -305,12 +267,11 @@ async function handleCallback(request, env, url) {
         token: token.access_token,
       }),
     });
-  } catch { /* not critical */ }
+  } catch {  }
 
   if (!user?.id || !/^\d{15,22}$/.test(String(user.id))) return redirect(withResult(back, 'error', 'discord_user'), true);
   if (user.bot) return redirect(withResult(back, 'error', 'bot'), true);
 
-  // Anti-spam: the account must be older than N days (creation date is encoded in the Discord ID)
   const createdAt = Number((BigInt(user.id) >> 22n) + DISCORD_EPOCH);
   if (Date.now() - createdAt < MIN_ACCOUNT_AGE_DAYS * 86400000) {
     return redirect(withResult(back, 'error', 'account_young'), true);
@@ -331,20 +292,18 @@ async function handleCallback(request, env, url) {
   const score = Math.max(0, Math.min(100, Math.round(Number(draft.r) || 0)));
   const commentBody = `${marker}\n[rating](${score})\n\n${text}\n\n— via MeowLab · Discord: ${name}`;
 
-  // One Discord account = one review per project: update the existing comment if present
   let existingId = null;
   for (let page = 1; page <= 5 && !existingId; page++) {
     const list = await githubApi(env, `/issues/${issueNumber}/comments?per_page=100&page=${page}`);
     if (!list.ok || !Array.isArray(list.data)) break;
     for (const c of list.data) {
-      // Only trust markers inside comments written by the review bot account itself
       if (String(c.user?.login || '').toLowerCase() !== reviewAuthor(env)) continue;
       const m = String(c.body || '').match(/<!--\s*meowlab-discord:([A-Za-z0-9_-]+)\s*-->/);
       if (!m) continue;
       try {
         const parsed = JSON.parse(b64urlDecodeToString(m[1]));
         if (parsed?.id === meta.id) { existingId = c.id; break; }
-      } catch { /* ignore */ }
+      } catch {  }
     }
     if (list.data.length < 100) break;
   }
@@ -404,9 +363,6 @@ async function handleBadgeSvg(env, url, slug) {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Project Views & Live Viewers (SQLite Durable Object — Free Plan compatible)
-// ---------------------------------------------------------------------------
 const LIVE_VIEWER_TTL_MS = 45_000;
 const VALID_SLUG_RE = /^[a-z0-9_-]{1,80}$/i;
 const VALID_SID_RE = /^[a-zA-Z0-9_-]{4,64}$/;
@@ -448,7 +404,6 @@ export class ProjectStatsDO extends DurableObject {
   }
 
   _todayKey(now) {
-    // Kyiv-friendly UTC+2 date string (YYYY-MM-DD)
     return new Date(now + 2 * 3600 * 1000).toISOString().slice(0, 10);
   }
 
@@ -707,7 +662,6 @@ async function handleServersApi(request, env, url) {
   const compact = url.searchParams.get('compact') === '1' || url.searchParams.get('compact') === 'true';
   const q = (url.searchParams.get('q') || '').trim().toLowerCase();
 
-  // Fast path: no query filters -> return static JSON directly with CORS
   if (!lang && !mode && !country && !tag && !verifiedOnly && !compact && !q) {
     return new Response(request.method === 'HEAD' ? null : res.body, {
       status: 200,
@@ -843,9 +797,6 @@ function getStatsStub(env) {
   return env.PROJECT_STATS.get(id);
 }
 
-// ---------------------------------------------------------------------------
-// Router
-// ---------------------------------------------------------------------------
 const CANONICAL_HOST = 'meowlab.fun';
 const REDIRECT_HOSTS = new Set(['meowlab.pp.ua', 'www.meowlab.pp.ua', 'www.meowlab.fun']);
 const BLOCKED_BOT_RE = /(AhrefsBot|KeenableBot|SemrushBot|MJ12bot|Bytespider|PetalBot|GPTBot|CCBot|ClaudeBot|DataForSeoBot|sitewatch\/)/i;
@@ -855,7 +806,6 @@ export default {
     const url = new URL(request.url);
     const ua = request.headers.get('User-Agent') || '';
 
-    // Block aggressive SEO/AI scrapers at the edge before touching assets
     if (ua && BLOCKED_BOT_RE.test(ua) && !url.pathname.startsWith('/robots.txt')) {
       return new Response('Forbidden', {
         status: 403,
@@ -863,8 +813,6 @@ export default {
       });
     }
 
-    // 301 Permanent Redirect from legacy/www domains to canonical meowlab.fun
-    // (Skip OAuth callback so in-flight Discord logins never break)
     if (REDIRECT_HOSTS.has(url.hostname.toLowerCase()) && !url.pathname.startsWith('/api/')) {
       const target = `https://${CANONICAL_HOST}${url.pathname}${url.search}`;
       return new Response(null, {
@@ -948,7 +896,6 @@ export default {
       return json({ ok: false, error: 'not_found' }, 404);
     }
 
-    // 301 Permanent Redirect for extensionless paths missing trailing slash (avoids uncached 307s)
     if (
       (request.method === 'GET' || request.method === 'HEAD') &&
       url.pathname.length > 1 &&
@@ -964,7 +911,6 @@ export default {
       });
     }
 
-    // Cache static GET/HEAD pages at Cloudflare Edge (boosts Cache Hit Rate on Worker-routed paths)
     const isCacheable = (request.method === 'GET' || request.method === 'HEAD') && !url.searchParams.has('mlreview');
     if (isCacheable && typeof caches !== 'undefined' && caches.default) {
       const cacheKey = new Request(url.toString(), { method: 'GET' });
@@ -987,7 +933,6 @@ export default {
         }
         return toCache;
       }
-      // Graceful fallback for untranslated /<lang>/project/<slug>/ -> /en/project/<slug>/ (or /project/<slug>/ for uk)
       const langProjMatch = url.pathname.match(/^\/([a-z]{2})\/project\/([^/]+)\/$/i);
       if (assetRes.status === 404 && langProjMatch) {
         const [, reqLang, projSlug] = langProjMatch;

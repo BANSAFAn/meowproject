@@ -1,6 +1,5 @@
 import { LANG_CODES, type LangCode } from '../i18n/translations';
 
-/** ISO 3166-1 alpha-2 codes of all countries / territories */
 export const ISO_COUNTRY_CODES = (
   'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ ' +
   'CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR ' +
@@ -11,7 +10,6 @@ export const ISO_COUNTRY_CODES = (
   'UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'
 ).split(' ');
 
-/** Regions that are accepted instead of a single country */
 export const REGION_VALUES = ['Europa', 'USA', 'Asia', 'Africa', 'Global'];
 
 const REGION_ALIASES = [
@@ -31,7 +29,6 @@ function displayNames(lang: string) {
   }
 }
 
-/** Map non-ISO region names / aliases to UN M.49 numerical region codes or ISO codes for Intl.DisplayNames */
 const REGION_TO_ISO_OR_UN: Record<string, string> = {
   europa: '150',
   europe: '150',
@@ -59,7 +56,6 @@ const REGION_TO_ISO_OR_UN: Record<string, string> = {
   world: '001',
 };
 
-/** Localized country name by ISO code / region (supports comma-separated multi-country values like "CN, UA") */
 export function countryName(code: string, lang: LangCode, globalLabel: string): string {
   if (!code || code.toUpperCase() === 'GLOBAL') return globalLabel;
   if (code.includes(',')) {
@@ -80,7 +76,6 @@ export function countryName(code: string, lang: LangCode, globalLabel: string): 
   }
 }
 
-/** Country names for the <datalist> in the current UI language */
 export function countryOptions(lang: LangCode) {
   const dn = displayNames(lang);
   return ISO_COUNTRY_CODES.map((c) => {
@@ -92,7 +87,6 @@ export function countryOptions(lang: LangCode) {
   }).sort((a, b) => a.localeCompare(b, lang === 'mo' ? 'ro-MD' : lang));
 }
 
-/** Every accepted lowercase value: country names in all 6 languages, ISO codes and regions */
 export function acceptedCountryValues() {
   const set = new Set<string>(REGION_ALIASES);
   for (const lang of [...LANG_CODES, 'ru']) {

@@ -1,4 +1,3 @@
-/* Extracted from CatalogPage.astro — shared cached client bundle */
 (function () {
   let repo, repoUrl, emptyReviewsMsg, verifiedLabel, ratingLabel, noRatingLabel, openTabLabel;
   let uiLang, acceptedCountries, initialSlug, initialCat, tabTitles, categoryTitles, uiStrings;
@@ -41,7 +40,6 @@
   }
   loadCatalogConfig();
 
-      // Anti-XSS & Script Sanitizer Function
       function sanitizePlainText(input) {
         if (!input || typeof input !== 'string') return '';
         return input
@@ -62,7 +60,6 @@
         const vcGuard = document.getElementById('view-catalog');
         if (vcGuard && vcGuard.dataset.meowInit === '1') return;
         if (vcGuard) vcGuard.dataset.meowInit = '1';
-        // 1. Theme Toggle
         const themeBtn = document.getElementById('theme-toggle');
         if (themeBtn && !themeBtn.dataset.bound) {
           themeBtn.dataset.bound = '1';
@@ -74,7 +71,6 @@
           });
         }
 
-        // Custom Language Dropdown Controller
         const langDropdown = document.getElementById('lang-dropdown');
         const langTrigger = document.getElementById('lang-dropdown-trigger');
         const langMenu = document.getElementById('lang-dropdown-menu');
@@ -120,7 +116,6 @@
           });
         }
 
-        // 2. Top-Level Views & Dedicated Single-Project View Mode
         const viewButtons = document.querySelectorAll('[data-view-btn]');
         const viewPanels = {
           catalog: document.getElementById('view-catalog'),
@@ -205,7 +200,6 @@
             }
           });
 
-          // Show all comments when in dedicated single-project tab, or preview 2 in catalog
           document.querySelectorAll('[data-review-extra-item]').forEach((item) => {
             const itemSlug = item.getAttribute('data-review-extra-item');
             item.style.display = slug === itemSlug ? 'flex' : 'none';
@@ -249,7 +243,6 @@
         }
         updateBrowserTabIdentity('catalog', initialCat, singleProjectSlug);
 
-        // Restore active view & scroll position on reload
         try {
           const savedView = sessionStorage.getItem(`meow_view_${window.location.pathname}`);
           if (savedView && viewPanels[savedView] && !singleProjectSlug) {
@@ -331,7 +324,6 @@
           });
         }
 
-        // Copy Server IP Handler
         document.querySelectorAll('[data-copy-ip]').forEach((btn) => {
           btn.addEventListener('click', async () => {
             const ip = btn.getAttribute('data-copy-ip');
@@ -349,7 +341,6 @@
           });
         });
 
-        // DevTools Console Cat + `meowlab` BSOD command (print once per session)
         if (!window.__meowConsoleCatPrinted) {
           window.__meowConsoleCatPrinted = true;
           try {
@@ -397,7 +388,6 @@
                 const pathMatch = window.location.pathname.match(/^\/(uk|en|de|pl|be|kk)(\/|$)/);
                 const lang = (pathMatch && pathMatch[1]) || document.documentElement.lang || 'uk';
 
-                // Play classic Undertale 3-beep encounter sound
                 try {
                   const AC = window.AudioContext || window.webkitAudioContext;
                   if (AC) {
@@ -419,7 +409,6 @@
                   }
                 } catch (_) {}
 
-                // Fullscreen Undertale encounter overlay
                 const ov = document.createElement('div');
                 ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#000;opacity:0;pointer-events:all;transition:opacity 0.08s linear;display:flex;align-items:center;justify-content:center;';
                 const heart = document.createElement('div');
@@ -428,7 +417,6 @@
                 ov.appendChild(heart);
                 document.body.appendChild(ov);
 
-                // 3 dramatic black/visible Undertale flashes + blinking red soul
                 const flash = (on, ms) => setTimeout(() => {
                   ov.style.opacity = on ? '1' : '0';
                   heart.style.opacity = on ? '1' : '0';
@@ -440,7 +428,6 @@
                 flash(true, 420);
                 flash(false, 515);
 
-                // Hold solid black, then glide the soul down to the battle menu position
                 setTimeout(() => {
                   ov.style.transition = 'opacity 0.25s ease';
                   ov.style.opacity = '1';
@@ -467,21 +454,24 @@
           } catch (_) {}
         }
 
-        // Live Minecraft Server Pinger (queued + cached to prevent 429)
         (async function pingServersSequentially() {
           const badges = Array.from(document.querySelectorAll('[data-live-server-ip]'));
           const applyStatus = (badge, data) => {
             if (!data) return;
             const onlineText = badge.querySelector('.online-text');
             const dot = badge.querySelector('.online-dot');
+            const parentCard = badge.closest('.project-dossier');
             if (data.online) {
               const count = data.players?.online ?? 0;
               if (onlineText) onlineText.textContent = `${count.toLocaleString()} ${uiStrings.onlineSuffix}`;
               if (dot) dot.style.background = '#2ecc71';
+              if (parentCard) parentCard.dataset.liveOnline = String(count);
             } else {
               if (onlineText) onlineText.textContent = uiStrings.offlineLabel;
               if (dot) dot.style.background = '#e74c3c';
+              if (parentCard) parentCard.dataset.liveOnline = '-1';
             }
+            if (typeof scheduleOnlineResort === 'function') scheduleOnlineResort();
           };
 
           for (const badge of badges) {
@@ -518,7 +508,6 @@
           }
         })();
 
-        // 3. Animated Tutorial Loop in Tab 02
         const animSteps = document.querySelectorAll('[data-anim-step]');
         const animProgress = document.getElementById('anim-progress-bar');
         const animCounter = document.getElementById('anim-step-counter');
@@ -552,7 +541,6 @@
           setAnimStep(currentAnimStep + 1);
         }, 3200);
 
-        // 4. Live Submission Validator & GitHub Link Generator (strict checks + Anti-XSS)
         const subPrefix = document.getElementById('sub-prefix');
         const subName = document.getElementById('sub-name');
         const subCountry = document.getElementById('sub-country');
@@ -638,7 +626,6 @@
           });
         }
 
-        // Prefix stamp picker
         document.querySelectorAll('[data-prefix-value]').forEach((pill) => {
           pill.addEventListener('click', () => {
             document.querySelectorAll('[data-prefix-value]').forEach((p) => {
@@ -658,7 +645,6 @@
           inp.addEventListener('input', validateSubmissionForm);
         });
 
-        // Region quick select
         document.querySelectorAll('[data-region-value]').forEach((pill) => {
           pill.addEventListener('click', () => {
             if (subCountry) subCountry.value = pill.getAttribute('data-region-value') || '';
@@ -666,7 +652,6 @@
           });
         });
 
-        // Description language toggles & tabs
         const langCheckboxes = document.querySelectorAll('[data-lang-checkbox]');
         function updateActiveLanguages() {
           let firstChecked = null;
@@ -680,7 +665,6 @@
             if (isChecked && !firstChecked) firstChecked = code;
           });
 
-          // Ensure activeDescLang is still among checked ones
           const activeCb = document.querySelector(`[data-lang-checkbox="${activeDescLang}"]`);
           if (!activeCb || !activeCb.checked) {
             activeDescLang = firstChecked || uiLang;
@@ -731,10 +715,8 @@
 
           if (subRepoGroup) subRepoGroup.style.visibility = isProprietary ? 'hidden' : 'visible';
 
-          // Title preview
           if (previewTitle) previewTitle.textContent = `${prefix}: ${name || '[...]'}`;
 
-          // Descriptions per language (only from enabled/checked languages)
           const descs = {};
           descAreas.forEach((a) => {
             const code = a.getAttribute('data-desc-area');
@@ -757,18 +739,15 @@
 
           const isYtPrefix = prefix === 'youtuber';
 
-          // 1. Name (for youtuber, can also be auto-derived from YouTube URL handle)
           const siteUrl = parseHttpsUrl(siteRaw);
           const isYtUrl = !!siteUrl && /(?:^|\.)(?:youtube\.com|youtu\.be)$/i.test(siteUrl.hostname);
           const autoYtHandle = isYtUrl ? (siteUrl.pathname.match(/\/(@[a-zA-Z0-9_.-]+)/)?.[1] || siteUrl.pathname.replace(/^\/+|\/+$/g, '')) : '';
           const effectiveName = name.length >= 2 ? name : (isYtPrefix && autoYtHandle ? autoYtHandle : name);
           const okName = effectiveName.length >= 2 && noScripts;
 
-          // 2. Country: real country (any supported language / ISO) or region (optional for youtuber -> defaults to Global)
           const okCountry = (isYtPrefix && !country) ? true : countrySet.has(country.toLowerCase());
           showError('err-country', country.length > 0 && !okCountry);
 
-          // 3. Website + repository domain must match the selected host
           showError('err-site', siteRaw.length > 0 && (!siteUrl || (isYtPrefix && !isYtUrl)));
           let okRepo = true;
           if (!isProprietary && !isYtPrefix) {
@@ -783,7 +762,6 @@
           }
           const okLink = !!siteUrl && (!isYtPrefix || isYtUrl) && okRepo && noScripts;
 
-          // 4. Media: icon (.svg/.png/.jpg) optional, screenshots (.png/.jpg) optional
           let okIcon = true;
           if (iconRaw) {
             const iu = parseHttpsUrl(iconRaw);
@@ -804,7 +782,6 @@
           );
           const okMedia = okIcon && badScreens.length === 0 && screenList.length <= 10;
 
-          // 5. Descriptions: at least one language 20–2000 chars (for youtuber, optional — bot auto-fetches from YouTube)
           const okDesc = isYtPrefix && filledLangs.length === 0
             ? noScripts
             : (
@@ -907,7 +884,6 @@
         });
         validateSubmissionForm();
 
-        // 6. Category, Search & Tag Filtering
         const searchInput = document.getElementById('project-search');
         const tabButtons = document.querySelectorAll('.tab-btn');
         const cards = document.querySelectorAll('.project-dossier');
@@ -921,8 +897,39 @@
         const verifiedSelect = document.getElementById('catalog-verified-select');
         const loginSelect = document.getElementById('catalog-login-select');
         const loginFilterBox = document.getElementById('catalog-login-filter-box');
+        const sortOptionOnline = document.getElementById('sort-option-online');
+        const paginationEl = document.getElementById('catalog-pagination');
+        const PAGE_SIZE = 12;
+        let currentPage = 1;
+        let lastMatchedCards = [];
+        let onlineResortTimer = null;
+
+        function scheduleOnlineResort() {
+          if (!sortSelect || sortSelect.value !== 'online-desc') return;
+          if (onlineResortTimer) clearTimeout(onlineResortTimer);
+          onlineResortTimer = setTimeout(() => {
+            applySort();
+          }, 350);
+        }
 
         function syncLoginFilterVisibility() {
+          if (sortOptionOnline) {
+            const isServerCat = activeCategory === 'server';
+            sortOptionOnline.style.display = isServerCat ? '' : 'none';
+            if (!isServerCat && sortSelect && sortSelect.value === 'online-desc') {
+              sortSelect.value = 'featured';
+              const sdd = document.querySelector('[data-paper-select="catalog-sort-select"]');
+              if (sdd) {
+                const opts = sdd.querySelectorAll('.paper-select-option');
+                const trig = sdd.querySelector('.paper-select-trigger-text');
+                opts.forEach((o) => {
+                  const isFeat = o.getAttribute('data-value') === 'featured';
+                  o.classList.toggle('is-selected', isFeat);
+                  if (isFeat && trig) trig.textContent = o.getAttribute('data-label') || o.textContent.trim();
+                });
+              }
+            }
+          }
           if (!loginFilterBox) return;
           const isLauncher = activeCategory === 'launcher';
           loginFilterBox.style.display = isLauncher ? '' : 'none';
@@ -961,18 +968,82 @@
           if (recBox) recBox.style.display = recShown > 0 ? '' : 'none';
         }
 
-        function filterProjects() {
+        function renderPaginationBar(totalItems) {
+          if (!paginationEl) return;
+          const totalPages = Math.ceil(totalItems / PAGE_SIZE);
+          if (singleProjectSlug || totalPages <= 1) {
+            paginationEl.style.display = 'none';
+            paginationEl.innerHTML = '';
+            return;
+          }
+          if (currentPage > totalPages) currentPage = totalPages;
+          if (currentPage < 1) currentPage = 1;
+
+          const startIdx = (currentPage - 1) * PAGE_SIZE + 1;
+          const endIdx = Math.min(totalItems, currentPage * PAGE_SIZE);
+          const pages = [];
+          const pushPage = (p) => { if (!pages.includes(p) && p >= 1 && p <= totalPages) pages.push(p); };
+          pushPage(1);
+          for (let p = currentPage - 2; p <= currentPage + 2; p++) pushPage(p);
+          pushPage(totalPages);
+          pages.sort((a, b) => a - b);
+
+          let html = `<button type="button" class="pg-btn" data-pg="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}>←</button>`;
+          let prev = 0;
+          for (const p of pages) {
+            if (prev && p - prev > 1) html += '<span class="pg-ellipsis">…</span>';
+            html += `<button type="button" class="pg-btn ${p === currentPage ? 'is-active' : ''}" data-pg="${p}">${p}</button>`;
+            prev = p;
+          }
+          html += `<button type="button" class="pg-btn" data-pg="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>→</button>`;
+          html += `<span class="pg-info">${startIdx}–${endIdx} / ${totalItems}</span>`;
+
+          paginationEl.innerHTML = html;
+          paginationEl.style.display = 'flex';
+          paginationEl.querySelectorAll('[data-pg]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const nextP = Number(btn.getAttribute('data-pg'));
+              if (!Number.isFinite(nextP) || nextP < 1 || nextP > totalPages || nextP === currentPage) return;
+              currentPage = nextP;
+              applyCurrentPageSlice(true);
+            });
+          });
+        }
+
+        function applyCurrentPageSlice(shouldScroll = false) {
+          const orderedCards = Array.from(document.querySelectorAll('.project-dossier'));
+          const matchedSet = new Set(lastMatchedCards);
+          const orderedMatched = orderedCards.filter((c) => matchedSet.has(c));
+          const total = orderedMatched.length;
+          const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+          if (currentPage > totalPages) currentPage = totalPages;
+          const start = (currentPage - 1) * PAGE_SIZE;
+          const end = start + PAGE_SIZE;
+
+          orderedCards.forEach((c) => { c.style.display = 'none'; });
+          orderedMatched.slice(start, end).forEach((c) => { c.style.display = ''; });
+          renderPaginationBar(total);
+
+          if (shouldScroll) {
+            const stack = document.querySelector('.projects-stack');
+            if (stack) stack.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        function filterProjects(resetPage = true) {
           syncLoginFilterVisibility();
           if (singleProjectSlug) {
             if (emptyState) emptyState.style.display = 'none';
+            if (paginationEl) paginationEl.style.display = 'none';
             return;
           }
+          if (resetPage) currentPage = 1;
           const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
           const licMode = licenseSelect ? licenseSelect.value : 'all';
           const verMode = verifiedSelect ? verifiedSelect.value : 'all';
           const loginMode = (activeCategory === 'launcher' && loginSelect) ? loginSelect.value : 'all';
-          let shown = 0;
-          cards.forEach((card) => {
+          const matched = [];
+          Array.from(document.querySelectorAll('.project-dossier')).forEach((card) => {
             const cat = card.getAttribute('data-category');
             const hay = card.getAttribute('data-search') || '';
             const rawTags = card.getAttribute('data-tags') || '';
@@ -1004,14 +1075,13 @@
             const okLogin = loginMode === 'all' || cardLoginModes.includes(loginMode);
 
             if (okCat && okQuery && okTag && okLic && okVer && okLogin) {
-              card.style.display = '';
-              shown++;
-            } else {
-              card.style.display = 'none';
+              matched.push(card);
             }
           });
+          lastMatchedCards = matched;
+          applyCurrentPageSlice(false);
           if (emptyState) {
-            emptyState.style.display = shown === 0 ? 'block' : 'none';
+            emptyState.style.display = matched.length === 0 ? 'block' : 'none';
           }
           updateSidebarRecommendations();
         }
@@ -1114,13 +1184,18 @@
           });
         }
 
-        // Catalog Sorting
         function applySort() {
           const mode = sortSelect ? sortSelect.value : 'featured';
           const container = document.querySelector('.projects-stack');
           if (!container) return;
           const projectCards = Array.from(document.querySelectorAll('[data-project-card]'));
           projectCards.sort((a, b) => {
+            if (mode === 'online-desc') {
+              const oa = Number(a.dataset.liveOnline ?? -2);
+              const ob = Number(b.dataset.liveOnline ?? -2);
+              if (ob !== oa) return ob - oa;
+              return Number(a.dataset.projectIndex || 0) - Number(b.dataset.projectIndex || 0);
+            }
             if (mode === 'rating-desc') {
               const scoreA = Number(a.getAttribute('data-project-score') || a.dataset.projectScore || 0);
               const scoreB = Number(b.getAttribute('data-project-score') || b.dataset.projectScore || 0);
@@ -1138,10 +1213,10 @@
               if (addedB !== addedA) return addedB - addedA;
               return Number(a.dataset.projectIndex || 0) - Number(b.dataset.projectIndex || 0);
             }
-            // default order
             return Number(a.dataset.projectIndex || 0) - Number(b.dataset.projectIndex || 0);
           });
           projectCards.forEach((c) => container.appendChild(c));
+          applyCurrentPageSlice(false);
         }
 
         if (sortSelect) {
@@ -1225,7 +1300,6 @@
           });
         });
 
-        // Initialize category tags
         updateVisibleTagsForCategory(activeCategory);
         try {
           const initialQ = new URLSearchParams(window.location.search).get('q');
@@ -1233,7 +1307,6 @@
         } catch (_) {}
         filterProjects();
 
-        // 7. Lightbox
         const modal = document.getElementById('lightbox-modal');
         const modalImg = document.getElementById('lightbox-img');
         const modalCap = document.getElementById('lightbox-caption');
@@ -1267,7 +1340,6 @@
           });
         }
 
-        // Generic Modal Handler
         function bindGenericModal(modalId, closeBtnId, triggerSelector) {
           const m = document.getElementById(modalId);
           const closeBtn = document.getElementById(closeBtnId);
@@ -1335,7 +1407,6 @@
           }
         }
 
-        // Dynamic License Modal Controller
         const licenseModal = document.getElementById('license-modal');
         const licenseClose = document.getElementById('license-modal-close');
         const licenseBadge = document.getElementById('license-modal-badge');
@@ -1606,14 +1677,12 @@
           }
         });
 
-        // 8. Real Community Reviews & [rating](0-100) Parser
         async function loadRealReviews() {
           const panels = document.querySelectorAll('[data-real-reviews-panel]');
           if (!panels.length) return;
 
           const ratingRegex = /(?:\[rating\]\(\s*(100|[1-9]?\d)\s*\)|\[rating:\s*(100|[1-9]?\d)(?:\s*\/\s*100)?\s*\]|rating:\s*(100|[1-9]?\d))/i;
 
-          // STEP 1: Load static reviews.json first (Zero rate limit, ultra-fast, offline-friendly)
           let staticData = null;
           try {
             const resStatic = await fetch('/data/reviews.json?v=' + Date.now());
@@ -1622,7 +1691,6 @@
             }
           } catch (_) {}
 
-          // STEP 2: Progressive live fetch from GitHub & GitLab Issues if rate limit permits
           let allIssues = null;
           try {
             const res = await fetch(`https://api.github.com/repos/${repo}/issues?state=open&per_page=100`, {
@@ -1672,7 +1740,6 @@
             const collectedItems = [];
             const ratings = [];
 
-            // A. Populate from static reviews.json (always reliable)
             const projStatic = staticData?.projects?.[slug];
             if (projStatic) {
               if (projStatic.issueUrl && reviewBtn) {
@@ -1698,7 +1765,6 @@
               }
             }
 
-            // B. If live GitHub API is available and not rate limited, merge live comments
             if (Array.isArray(allIssues)) {
               const matchingIssues = allIssues.filter(
                 (iss) =>
@@ -1794,7 +1860,6 @@
               }
             }
 
-            // C. Merge live comments from GitLab Issues via GraphQL (publicly readable without auth)
             if (Array.isArray(allGitlabIssues) && searchTerm) {
               const glMatching = allGitlabIssues.filter(
                 (iss) => iss.title && iss.title.toLowerCase().includes(searchTerm)
@@ -1835,7 +1900,6 @@
               }
             }
 
-            // D. Merge live comments from Codeberg Issues
             if (Array.isArray(allCodebergIssues) && searchTerm) {
               const cbMatching = allCodebergIssues.filter(
                 (iss) => iss.title && iss.title.toLowerCase().includes(searchTerm)
@@ -1880,7 +1944,6 @@
               }
             }
 
-            // Update Project Average Rating (0-100)
             if (ratings.length > 0) {
               const avg = Math.round(ratings.reduce((a, b) => a + b, 0) / ratings.length);
               const scoreText = `${ratingLabel}: ${avg} / 100 (${ratings.length})`;
@@ -1896,7 +1959,6 @@
               }
             }
 
-            // Dedicated project tab appears only when there are more than 2 comments
             const openSingleBtn = panel.querySelector(`[data-open-single-project="${slug}"]`);
             if (openSingleBtn) openSingleBtn.style.display = collectedItems.length > 2 ? '' : 'none';
             if (openSingleLabel && collectedItems.length > 2) {
@@ -2011,7 +2073,6 @@
                 card.appendChild(head);
                 card.appendChild(bodyP);
 
-                // Render comment reactions if present
                 const rObj = item.reactions || {};
                 const rKeys = Object.keys(rObj).filter((k) => Number(rObj[k]) > 0);
                 if (rKeys.length > 0) {
@@ -2067,7 +2128,6 @@
 
         loadRealReviews();
 
-        // 9. Suggest Edit / Update Flow (Multilingual 6 Languages)
         const suggestModal = document.getElementById('suggest-edit-modal');
         const suggestClose = document.getElementById('suggest-modal-close');
         const suggestCancel = document.getElementById('btn-cancel-suggest');
@@ -2075,7 +2135,6 @@
         const suggestTitle = document.getElementById('suggest-modal-title');
         const suggestServerIpField = document.getElementById('suggest-server-ip-field');
 
-        // Multilingual Tab Switcher in Suggest Modal
         const suggestLangTabs = document.querySelectorAll('[data-suggest-tab]');
         if (suggestLangTabs.length) {
           suggestLangTabs.forEach((tab) => {
@@ -2265,7 +2324,6 @@
           });
         }
 
-        // 10. Danger Report Modal & Security Report Form (up to 20,000 chars Markdown)
         function escapeHtml(str) {
           return (str || '')
             .replace(/&/g, '&amp;')
@@ -2277,22 +2335,15 @@
 
         function renderSafeMarkdown(md) {
           let html = escapeHtml(md || '');
-          // Code blocks
           html = html.replace(/```([\s\S]*?)```/g, (_, code) => `<pre><code>${code.trim()}</code></pre>`);
-          // Inline code
           html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-          // Images ![alt](https://...)
           html = html.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g, '<img src="$2" alt="$1" loading="lazy" />');
-          // Links [label](https://...)
           html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-          // Headings
           html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
           html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
           html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
-          // Bold & Italic
           html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
           html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-          // Paragraphs / line breaks
           html = html.replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br />');
           return `<p>${html}</p>`;
         }
@@ -2437,7 +2488,6 @@
           });
         }
 
-        // Repo Fluffies (GitHub Stars, called "Пухнастики")
         const fluffiesCountEl = document.getElementById('repo-fluffies-count');
         if (fluffiesCountEl && repo) {
           const FLUFFIES_CACHE_KEY = 'meow_repo_fluffies_v1';
@@ -2492,7 +2542,6 @@
           }
         }
 
-        // Custom Paper Select Dropdowns (with optional quick search)
         function closeAllPaperSelects(except) {
           document.querySelectorAll('.paper-select-dropdown.is-open').forEach((dd) => {
             if (dd === except) return;
@@ -2574,7 +2623,6 @@
           });
         }
 
-        // Report Builder Form & Quick Report Switcher
         const reportForm = document.getElementById('report-danger-form');
         const reportProjectSelect = document.getElementById('report-project-select');
         const reportMdInput = document.getElementById('report-markdown');
@@ -2656,7 +2704,6 @@
           });
         }
 
-        // Live YouTubers subscriber count & LIVE stream status refresher
         async function refreshYoutubersLiveStatus() {
           const subsNodes = document.querySelectorAll('[data-yt-subs]');
           const liveNodes = document.querySelectorAll('[data-yt-live]');
@@ -2695,7 +2742,6 @@
           if (!document.hidden) refreshYoutubersLiveStatus();
         }, 120000);
 
-        // 11. Compare Projects Feature (Bottom-Left FAB, 2 to 5 projects, Analysis & Table)
         (function initCompareTool() {
           const fab = document.getElementById('floating-compare-btn');
           const badge = document.getElementById('floating-compare-badge');
@@ -2961,7 +3007,6 @@
           saveSelection();
         })();
 
-        // 12. Discord 1-Click Review Modal & Return Toast
         (function initDiscordReviewTool() {
           const modal = document.getElementById('discord-review-modal');
           const closeBtn = document.getElementById('dr-modal-close');
@@ -2999,7 +3044,6 @@
             return code ? `${base} [${code}]` : base;
           }
 
-          // Check OAuth callback result in URL (?mlreview=ok|updated|error&mlcode=...)
           try {
             const url = new URL(window.location.href);
             const res = url.searchParams.get('mlreview');
@@ -3121,9 +3165,6 @@
           };
         })();
 
-        // =========================================================================
-        // Project Views & Live Viewers Tracker (Cloudflare SQLite Durable Object)
-        // =========================================================================
         (function initProjectViews() {
           if (window.__meowViewsTimer) {
             clearInterval(window.__meowViewsTimer);
@@ -3223,7 +3264,6 @@
             });
           }
 
-          // Detect dedicated project page slug from config or URL path (/project/<slug>/)
           const pathMatch = window.location.pathname.match(/\/project\/([a-z0-9_-]+)\/?$/i);
           const activeSlug = (CFG && CFG.initialProjectSlug) || (pathMatch && pathMatch[1]) || '';
 
@@ -3240,7 +3280,6 @@
               }
             }, 25000);
           } else {
-            // Catalog / category page: track site presence + load summary counts for all visible projects
             if (window.__meowActiveViewSlug) {
               leaveProject(window.__meowActiveViewSlug, false);
               window.__meowActiveViewSlug = '';
@@ -3270,7 +3309,6 @@
           }
         })();
 
-        // Safe Google AdSense initialization (compatible with Astro ClientRouter transitions)
         (function initAdSenseSlots() {
           try {
             const slots = document.querySelectorAll('ins.adsbygoogle');
@@ -3303,7 +3341,6 @@
           requestAnimationFrame(() => ov.classList.add('is-active'));
           setTimeout(() => { window.location.href = href; }, 320);
         });
-        // Smooth arrival reveal when coming from MeowLab Tech (?from=tech)
         try {
           const sp = new URLSearchParams(window.location.search);
           if (sp.get('from') === 'tech') {

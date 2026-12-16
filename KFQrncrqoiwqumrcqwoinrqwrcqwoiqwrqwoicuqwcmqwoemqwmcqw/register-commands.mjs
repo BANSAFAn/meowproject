@@ -1,12 +1,3 @@
-/**
- * One-time script to register MeowLab global Discord Slash Commands.
- * Never hardcode secrets in this repo — pass them via environment variables:
- *
- *   PowerShell:
- *     $env:DISCORD_APP_ID="YOUR_APP_ID"
- *     $env:DISCORD_BOT_TOKEN="YOUR_BOT_TOKEN"
- *     node KFQrncrqoiwqumrcqwoinrqwrcqwoiqwrqwoicuqwcmqwoemqwmcqw/register-commands.mjs
- */
 
 const APP_ID = (process.env.DISCORD_APP_ID || '').trim();
 const BOT_TOKEN = (process.env.DISCORD_BOT_TOKEN || '').trim();
@@ -19,7 +10,7 @@ if (!APP_ID || !BOT_TOKEN) {
 const PRIVATE_OPT = {
   name: 'private',
   description: 'Показати відповідь лише тобі (без спаму в канал)',
-  type: 5, // BOOLEAN
+  type: 5, 
   required: false,
 };
 

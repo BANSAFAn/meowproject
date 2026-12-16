@@ -3,7 +3,7 @@ import path from 'path';
 import { execSync } from 'child_process';
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
-const GITHUB_REPOSITORY = process.env.GITHUB_REPOSITORY; // e.g. "BANSAFAn/meowproject"
+const GITHUB_REPOSITORY = process.env.GITHUB_REPOSITORY; 
 const GITHUB_EVENT_NAME = process.env.GITHUB_EVENT_NAME || 'push';
 const GITHUB_EVENT_PATH = process.env.GITHUB_EVENT_PATH;
 const STEP_SUMMARY_PATH = process.env.GITHUB_STEP_SUMMARY;
@@ -116,7 +116,6 @@ async function postOrUpdateBotComment(issueNumber, markdownBody) {
     const { data: comments } = await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${issueNumber}/comments?per_page=100`);
     const existingComments = Array.isArray(comments) ? comments : [];
 
-    // Find any existing comment posted by MeowProject Bot
     const botComment = existingComments.find(c => {
       const isBotUser = (c.user?.login || '').includes('github-actions') || (c.user?.type === 'Bot');
       const hasMarker = (c.body || '').includes('[MeowProject Bot]');
@@ -267,9 +266,6 @@ async function downloadImage(url, destPath) {
   return false;
 }
 
-// -----------------------------------------------------------------------------
-// A. REVIEW COMPILER (GitHub + GitLab issues comments -> static reviews.json)
-// -----------------------------------------------------------------------------
 const GITLAB_PROJECT = process.env.GITLAB_PROJECT || 'banernotfake/meowproject';
 const CODEBERG_REPO = process.env.CODEBERG_REPO || 'Baneronetwo/meowlab';
 
@@ -358,7 +354,6 @@ async function compileReviews(issues, slugs, projectsDir) {
     const reviewsList = [];
 
     for (const c of comments) {
-      // Ignore bot comments!
       const isBot = (c.user?.type === 'Bot') ||
         (c.user?.login || '').includes('github-actions') ||
         (c.user?.login || '').includes('[bot]') ||
@@ -379,7 +374,7 @@ async function compileReviews(issues, slugs, projectsDir) {
           if (parsed && /^\d{15,22}$/.test(String(parsed.id || ''))) {
             discordMeta = parsed;
           }
-        } catch { /* ignore malformed marker */ }
+        } catch {  }
       }
 
       const match = rawBody.match(RATING_REGEX);
@@ -425,7 +420,6 @@ async function compileReviews(issues, slugs, projectsDir) {
       });
     }
 
-    // Merge GitLab issue notes if a matching GitLab issue exists
     const glIssue = (meta.gitlabIssueId && gitlabIssues.find(gi => Number(gi.iid) === Number(meta.gitlabIssueId))) ||
       gitlabIssues.find(gi => {
         const t = (gi.title || '').toLowerCase();
@@ -462,7 +456,6 @@ async function compileReviews(issues, slugs, projectsDir) {
       });
     }
 
-    // Merge Codeberg issue comments if a matching Codeberg issue exists
     const cbIssue = codebergIssues.find(ci => {
       const t = (ci.title || '').toLowerCase();
       return t.includes(meta.name.toLowerCase()) || t.includes(slug.toLowerCase());
@@ -518,9 +511,6 @@ async function compileReviews(issues, slugs, projectsDir) {
   return true;
 }
 
-// -----------------------------------------------------------------------------
-// B. HANDLE PUSH / DISPATCH
-// -----------------------------------------------------------------------------
 async function handlePushOrDispatch() {
   appendSummary('## 🐾 MeowProject Bot: Syncing Discussion Issues');
   
@@ -545,10 +535,8 @@ async function handlePushOrDispatch() {
 
   appendSummary(`Found ${issues.length} total existing issues/PRs across all pages in repository.`);
 
-  // Ensure repository labels are colorful and have emojis!
   await ensureRepositoryLabels();
 
-  // Close legacy proposal issue #6 if open
   try {
     const issue6 = issues.find(i => i.number === 6 && i.state === 'open');
     if (issue6) {
@@ -589,7 +577,6 @@ async function handlePushOrDispatch() {
       return isBotAuthor && (titleMatches || (meta.issueThreadNumber && iss.number === meta.issueThreadNumber));
     });
 
-    // Prefer issue with the most comments (preserve reviews), then the oldest (lowest issue number)
     matches.sort((a, b) => ((b.comments || 0) - (a.comments || 0)) || (a.number - b.number));
 
     const existing = matches[0] || null;
@@ -609,7 +596,6 @@ async function handlePushOrDispatch() {
         });
         existing.state = 'open';
       }
-      // Close any duplicate bot-created open issues for this same project
       for (const dup of duplicates) {
         if (dup.state === 'open') {
           appendSummary(`🧹 Closing duplicate bot issue #${dup.number} (keeping canonical #${existing.number}) for **${meta.name}**...`);
@@ -689,7 +675,6 @@ async function handlePushOrDispatch() {
         issues.push(createRes.data);
         appendSummary(`✅ Created Issue #${targetIssueNumber}: [${expectedTitle}](${createRes.data.html_url})`);
 
-        // Close any old user proposal issue and link to this new official thread
         try {
           const userProposal = issues.find(i => !i.pull_request && (i.title || '').toLowerCase().includes(meta.name.toLowerCase()) && i.number !== targetIssueNumber);
           if (userProposal) {
@@ -719,7 +704,6 @@ async function handlePushOrDispatch() {
     }
   }
 
-  // Close orphaned bot-created catalog discussion issues whose project was removed or duplicated
   const catalogPrefixRe = /^(launcher|modpack|mod|client|server|website|youtuber|project):\s/i;
   for (const iss of issues) {
     if (iss.pull_request || iss.state !== 'open') continue;
@@ -739,10 +723,8 @@ async function handlePushOrDispatch() {
     } catch (_) {}
   }
 
-  // Compile reviews.json from real comments!
   await compileReviews(issues, slugs, projectsDir);
 
-  // Refresh YouTubers: auto-enrich missing channelId / avatar / banner / description + 3 latest regular videos (UULF = no Shorts, no Live)
   try {
     const ytFile = path.resolve(process.cwd(), 'public', 'data', 'youtubers.json');
     let ytData = { updatedAt: new Date().toISOString(), channels: {} };
@@ -846,12 +828,10 @@ async function handlePushOrDispatch() {
     appendSummary(`⚠️ YouTubers refresh skipped: ${e.message}`);
   }
 
-  // Auto-close accidental PRs for existing catalog issues (#3 ATM9, #4 Sodium, #5 Lunar Client)
   try {
     const { data: openPrs } = await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls?state=open&per_page=50`);
     if (Array.isArray(openPrs)) {
       for (const pr of openPrs) {
-        // If PR points to issue 3, 4, 5 (existing catalog items)
         if ([3, 4, 5].some(num => (pr.title || '').includes(`(#${num})`) || (pr.head?.ref || '').includes(`issue-${num}`))) {
           appendSummary(`Closing duplicate PR #${pr.number} ("${pr.title}")...`);
           await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls/${pr.number}`, {
@@ -859,7 +839,6 @@ async function handlePushOrDispatch() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ state: 'closed' })
           });
-          // Delete any bot comments on the closed PR
           try {
             const { data: prComments } = await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${pr.number}/comments?per_page=100`);
             if (Array.isArray(prComments)) {
@@ -877,7 +856,6 @@ async function handlePushOrDispatch() {
     appendSummary(`Note: cleanup PRs status: ${e.message}`);
   }
 
-  // Clean up any old bot error comments on official catalog discussion issues (#1-#5)
   for (const issNum of [1, 2, 3, 4, 5]) {
     try {
       const { data: comments } = await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${issNum}/comments?per_page=100`);
@@ -1009,14 +987,10 @@ async function handleComment() {
   await handlePushOrDispatch();
 }
 
-// -----------------------------------------------------------------------------
-// C. PROJECT PROPOSAL -> AUTOMATED PULL REQUEST
-// -----------------------------------------------------------------------------
 async function handleProjectSubmission(issue, matchedPrefix) {
   const title = (issue.title || '').trim();
   const body = (issue.body || '').trim();
 
-  // Never process existing catalog projects as new proposals!
   const projectsDir = path.resolve('Meow/projects');
   const catalogIssues = [1, 2, 3, 4, 5];
   if (catalogIssues.includes(issue.number)) {
@@ -1048,7 +1022,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
 
   const website = extractSection(body, 'Website');
 
-  // Source code links
   const sourceSection = extractSection(body, 'Source code');
   const sourceLinks = [];
   for (const line of sourceSection.split('\n')) {
@@ -1069,7 +1042,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     }
   }
 
-  // Captions & Features
   const featureLines = extractSection(body, 'Key Features')
     .split('\n')
     .map(s => s.replace(/^[-*]\s*/, '').trim())
@@ -1080,7 +1052,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     .map(s => s.replace(/^[-*]\s*/, '').trim())
     .filter(Boolean);
 
-  // Parse multi-language descriptions
   const descSection = extractSection(body, 'Description') || body;
   const langRegex = /(?:^|\n)####\s+([A-Za-z]{2})\s*\n([\s\S]*?)(?=\n####\s+[A-Za-z]{2}|$)/gi;
   
@@ -1093,7 +1064,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     parsedDescriptions[code] = lMatch[2].trim();
   }
 
-  // Fallback if no language tags were used
   if (Object.keys(parsedDescriptions).length === 0 && descSection.length >= 20) {
     parsedDescriptions['en'] = descSection;
   }
@@ -1108,7 +1078,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     const meta = LANG_METADATA[code] || { flag: '🌐', name: code.toUpperCase() };
     const label = `${meta.flag} **${code.toUpperCase()}** (${meta.name})`;
 
-    // Expanded limit: 20 to 5,000 characters
     if (text && text.length >= 20 && text.length <= 5000) {
       validLangs.push(code);
       langTableRows.push(`| ${label} | ${text.length} chars | ✅ **Included in PR** |`);
@@ -1121,7 +1090,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     }
   }
 
-  // Auto-fetch YouTube channel metadata (avatar, banner, channelId, description, videos) if category is youtuber
   let ytInfo = null;
   let ytVideos = [];
   if (category === 'youtuber') {
@@ -1170,7 +1138,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     return;
   }
 
-  // Images handling
   const projectDir = path.resolve('Meow/projects', slug);
   const localesDir = path.join(projectDir, 'locales');
   const publicDir = path.resolve('public/projects', slug);
@@ -1178,7 +1145,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
   if (!fs.existsSync(localesDir)) fs.mkdirSync(localesDir, { recursive: true });
   if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
 
-  // 1. Icon handling with automated repository probing
   let iconFinal = '/favicon.svg';
   const iconCandidates = [];
   const iconRaw = extractSection(body, 'Icon');
@@ -1220,7 +1186,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     }
   }
 
-  // 2. Screenshots handling with automated GitHub link fixing & local bundling
   const screenshotLines = extractSection(body, 'Screenshots')
     .split('\n')
     .map(s => s.replace(/^[-*]\s*/, '').trim())
@@ -1251,7 +1216,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     }
   }
 
-  // Fallback: If no screenshots were downloaded, probe repo docs for hero images
   if (screenshotsFinal.length === 0 && ghRepoLink) {
     const m = ghRepoLink.url.match(/github\.com\/([^\/]+)\/([^\/]+)/i);
     if (m) {
@@ -1268,7 +1232,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     }
   }
 
-  // Write locales
   for (const lang of validLangs) {
     const localeFile = path.join(localesDir, `${lang}.json`);
     const localeContent = {
@@ -1280,7 +1243,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     fs.writeFileSync(localeFile, JSON.stringify(localeContent, null, 2) + '\n', 'utf8');
   }
 
-  // 3. GitHub License & Developer Probing
   let detectedLicense = 'Open Source';
   let detectedDeveloper = sourceLinks[0]?.label || 'Community';
 
@@ -1303,7 +1265,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     }
   }
 
-  // Download YouTube channel banner if available
   let ytBannerFinal = null;
   if (ytInfo && ytInfo.bannerUrl) {
     const localBannerPath = path.join(publicDir, 'banner.jpg');
@@ -1311,7 +1272,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     if (ok) ytBannerFinal = `/projects/${slug}/banner.jpg`;
   }
 
-  // Write project.json
   const projectJsonPath = path.join(projectDir, 'project.json');
   const displayName = (category === 'youtuber' && ytInfo?.channelName && name.startsWith('@')) ? ytInfo.channelName : name;
   const projectMeta = {
@@ -1354,7 +1314,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     } catch (_) {}
   }
 
-  // Git Branch & Commit & Push
   const branchName = `add-project-${slug}-issue-${issue.number}`;
   try {
     configureBotGitAuthor();
@@ -1364,7 +1323,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     execSync(`git push origin ${branchName} --force`);
     appendSummary(`✅ Created & pushed branch: \`${branchName}\``);
 
-    // Create GitHub Pull Request
     const prRes = await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1457,9 +1415,6 @@ async function handleProjectSubmission(issue, matchedPrefix) {
   }
 }
 
-// -----------------------------------------------------------------------------
-// D. MAIN DISPATCHER
-// -----------------------------------------------------------------------------
 async function handleIssues(eventPayload) {
   const issue = eventPayload.issue;
   if (!issue) return;
@@ -1470,7 +1425,6 @@ async function handleIssues(eventPayload) {
 
   appendSummary(`Processing issue #${issue.number} ("${title}") [action: ${action}]`);
 
-  // Catalog projects are discussion threads, NOT new submissions!
   const projectsDir = path.resolve('Meow/projects');
   const catalogThreadNumbers = [1, 2, 3, 4, 5, 11, 12, 13, 14, 15];
   if (fs.existsSync(projectsDir)) {
@@ -1490,7 +1444,6 @@ async function handleIssues(eventPayload) {
     return;
   }
 
-  // 1. Translation Contribution: [i18n: <slug>]
   const i18nMatch = lowerTitle.match(/^(?:\[i18n:\s*([a-z0-9_-]+)\]|translate:\s*([a-z0-9_-]+))/i);
   if (i18nMatch) {
     const slug = (i18nMatch[1] || i18nMatch[2]).toLowerCase().trim();
@@ -1571,7 +1524,6 @@ async function handleIssues(eventPayload) {
     return;
   }
 
-  // 2. Project Update / Enhancement Proposal: [update: <slug>]
   const updateMatch = lowerTitle.match(/^(?:\[update:\s*([a-z0-9_-]+)\]|update:\s*([a-z0-9_-]+))/i);
   if (updateMatch) {
     const slug = (updateMatch[1] || updateMatch[2]).toLowerCase().trim();
@@ -1592,7 +1544,6 @@ async function handleIssues(eventPayload) {
       const projectJsonPath = path.join(projectDir, 'project.json');
       const meta = readJsonFile(projectJsonPath);
 
-      // Extract updated metadata fields
       const newName = extractSection(body, 'Project Name');
       if (newName) meta.name = newName;
 
@@ -1641,7 +1592,6 @@ async function handleIssues(eventPayload) {
       const newIp = extractSection(body, 'Server IP');
       if (newIp) meta.serverIp = newIp;
 
-      // Extract new screenshots if provided
       const newScreenshotsRaw = extractSection(body, 'Screenshots');
       const publicDir = path.resolve('public/projects', slug);
       if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
@@ -1661,7 +1611,6 @@ async function handleIssues(eventPayload) {
         }
       }
 
-      // Extract updated descriptions
       const descSection = extractSection(body, 'Description') || body;
       const langRegex = /(?:^|\n)####\s+([A-Za-z]{2})\s*\n([\s\S]*?)(?=\n####\s+[A-Za-z]{2}|$)/gi;
       let lMatch;
@@ -1681,7 +1630,6 @@ async function handleIssues(eventPayload) {
         }
       }
 
-      // Extract screenshot captions if provided
       const newCaptionsRaw = extractSection(body, 'Screenshot Captions');
       if (newCaptionsRaw) {
         const captionsList = newCaptionsRaw.split('\n').map(s => s.trim()).filter(Boolean);
@@ -1701,7 +1649,6 @@ async function handleIssues(eventPayload) {
 
       fs.writeFileSync(projectJsonPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
 
-      // Create branch and PR
       const branchName = `update-${slug}-issue-${issue.number}`;
       configureBotGitAuthor();
       execSync(`git checkout -B ${branchName}`);
@@ -1727,7 +1674,6 @@ async function handleIssues(eventPayload) {
     return;
   }
 
-  // 2.5. Project Danger / Security Report: [report: <slug>]
   const reportMatch = lowerTitle.match(/^(?:\[report:\s*([a-z0-9_-]+)\]|report:\s*([a-z0-9_-]+))/i);
   if (reportMatch) {
     const slug = (reportMatch[1] || reportMatch[2]).toLowerCase().trim();
@@ -1794,7 +1740,6 @@ async function handleIssues(eventPayload) {
     return;
   }
 
-  // 3. New Project Submission: prefix check
   const validPrefixes = ['launcher:', 'modpack:', 'mod:', 'client:', 'server:', 'website:', 'youtuber:', 'project:'];
   const matchedPrefix = validPrefixes.find(p => lowerTitle.startsWith(p));
 
@@ -1810,7 +1755,6 @@ async function handleIssues(eventPayload) {
     body: JSON.stringify({ labels: [typeLabel, 'verified-submission', 'automated-pr'] })
   });
 
-  // Only run proposal processing when opened or edited
   if (action === 'opened' || action === 'edited') {
     await handleProjectSubmission(issue, matchedPrefix);
   }

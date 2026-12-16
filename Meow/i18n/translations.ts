@@ -38,11 +38,6 @@ export const LANG_CODES = Object.keys(LANGUAGES) as LangCode[];
 
 export const DEFAULT_LANG: LangCode = 'uk';
 
-/**
- * UI strings live in `nigagagagagagagagaga/<lang>.json`.
- * The Ukrainian file is the reference: every key from it must exist in other locales.
- * Missing keys automatically fall back to Ukrainian.
- */
 export type UITranslations = typeof uk;
 
 const RAW: Record<LangCode, Partial<UITranslations>> = {

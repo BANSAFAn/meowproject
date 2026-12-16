@@ -5,7 +5,6 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const root = process.cwd();
 
-// 1. Generate public/data/suggest-descs.json so HTML cards don't embed 6 duplicate descriptions per project
 const projectsDir = path.join(root, 'Meow', 'projects');
 const suggestDescs = {};
 const LANGS = ['uk', 'en', 'de', 'pl', 'be', 'kk'];
@@ -20,7 +19,7 @@ for (const slug of fs.readdirSync(projectsDir)) {
       try {
         const j = JSON.parse(fs.readFileSync(f, 'utf8'));
         if (j.description) entry[l] = j.description;
-      } catch { /* ignore */ }
+      } catch {  }
     }
   }
   suggestDescs[slug] = entry;
@@ -30,7 +29,6 @@ const outDescs = path.join(root, 'public', 'data', 'suggest-descs.json');
 fs.mkdirSync(path.dirname(outDescs), { recursive: true });
 fs.writeFileSync(outDescs, JSON.stringify(suggestDescs), 'utf8');
 
-// 2. Minify Meow/scripts/catalog-client.js -> public/scripts/catalog-client.js via esbuild
 const srcJs = path.join(root, 'Meow', 'scripts', 'catalog-client.js');
 const outJs = path.join(root, 'public', 'scripts', 'catalog-client.js');
 
@@ -41,7 +39,7 @@ if (fs.existsSync(srcJs)) {
   } catch {
     try {
       esbuild = require(path.join(root, 'node_modules', '.pnpm', 'esbuild@0.25.12', 'node_modules', 'esbuild'));
-    } catch { /* fallback */ }
+    } catch {  }
   }
 
   const raw = fs.readFileSync(srcJs, 'utf8');

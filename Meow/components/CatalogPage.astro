@@ -272,7 +272,6 @@ function renderReleaseNotesHtml(raw: string, tag?: string): string {
       closeList();
       continue;
     }
-    // Skip redundant top line repeating the version tag
     if (i < 2 && normTag && line.replace(/^#+\s*/, '').toLowerCase() === normTag) {
       continue;
     }
@@ -788,6 +787,10 @@ const clientConfig = {
                       <button type="button" class="paper-select-option is-selected" data-value="featured" data-label={t.sortFeatured}>
                         <span>{t.sortFeatured}</span>
                       </button>
+                      <button type="button" id="sort-option-online" class="paper-select-option" data-value="online-desc" data-label={lang === 'uk' ? 'За онлайном (сервери)' : 'By Live Online (Servers)'} style="display: none;">
+                        <span>{lang === 'uk' ? 'За онлайном' : 'Live Online'}</span>
+                        <span class="paper-select-opt-meta">LIVE</span>
+                      </button>
                       <button type="button" class="paper-select-option" data-value="rating-desc" data-label={t.sortRating}>
                         <span>{t.sortRating}</span>
                         <span class="paper-select-opt-meta">100→0</span>
@@ -831,7 +834,7 @@ const clientConfig = {
 
         <aside class="ml-ad-slot ml-ad-display" aria-label="Advertisement">
           <span class="ml-ad-label mono">AD</span>
-          <!-- meowlab медійні -->
+          
           <ins
             class="adsbygoogle"
             style="display:block"
@@ -1849,6 +1852,7 @@ const clientConfig = {
             })
           }
         </section>
+        <nav id="catalog-pagination" class="catalog-pagination" aria-label="Pagination" style="display: none;"></nav>
           </div>
 
           <aside class="paper-sheet-box catalog-sidebar-right" aria-label={t.tagsLabel}>
@@ -2345,7 +2349,7 @@ const clientConfig = {
             </div>
           </div>
 
-          <!-- Featured Active Fundraiser: i10n (Translations + Open-Source Zig App + More) -->
+          
           <div class="exp-featured-card">
             <div class="exp-featured-info">
               <div class="exp-featured-badges">
@@ -2409,7 +2413,7 @@ const clientConfig = {
             </div>
           </div>
 
-          <!-- Completed Milestones & Future Roadmap -->
+          
           <div class="exp-history-grid">
             <div class="expense-card done exp-milestone-card">
               <div class="expense-card-top">

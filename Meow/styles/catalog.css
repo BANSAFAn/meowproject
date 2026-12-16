@@ -1,5 +1,5 @@
-/* Extracted from CatalogPage.astro */
-      /* Retro-Technical Archival Scrollbar */
+
+
       html, body {
         scrollbar-width: thin;
         scrollbar-color: #d97706 #141417;
@@ -160,7 +160,7 @@
         padding: 0 1.25rem;
       }
 
-      /* Top Archival Status Strip */
+
       .status-strip {
         background: var(--paper-inset);
         border-bottom: 1.5px solid var(--border-ink);
@@ -306,7 +306,7 @@
         border-color: var(--stamp-red);
       }
 
-      /* Header Sheet */
+
       .site-header {
         background: var(--paper-sheet);
         border-bottom: 2px solid var(--border-ink);
@@ -360,7 +360,7 @@
         flex-wrap: wrap;
       }
 
-      /* 3 Distinct Paper Folder Navigation Tabs */
+
       .nav-folder-tabs {
         display: flex;
         align-items: center;
@@ -406,7 +406,7 @@
         border: 1px solid currentColor;
       }
 
-      /* Custom Retro Archival Language Dropdown */
+
       .custom-lang-dropdown {
         position: relative;
         display: inline-block;
@@ -551,7 +551,7 @@
         color: #2ecc71;
       }
 
-      /* Interactive License Stamp Button */
+
       .stamp-license-btn {
         cursor: pointer;
         border: 1px solid currentColor;
@@ -569,7 +569,7 @@
         box-shadow: 2px 2px 0 var(--shadow-hard);
       }
 
-      /* Legacy Flag Bar fallback */
+
       .lang-bar {
         display: inline-flex;
         align-items: center;
@@ -612,7 +612,7 @@
         box-shadow: inset 0 -2px 0 var(--accent);
       }
 
-      /* Theme Toggle Button */
+
       .theme-btn {
         display: inline-flex;
         align-items: center;
@@ -647,7 +647,7 @@
         display: block;
       }
 
-      /* Main Views Management */
+
       .tab-view-panel {
         display: none;
         animation: paperSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -715,7 +715,7 @@
         color: #ffffff;
       }
 
-      /* Hero Dossier Sheet */
+
       .hero-wrap {
         margin: 2rem 0 1.75rem;
       }
@@ -789,7 +789,7 @@
         font-weight: 700;
       }
 
-      /* Filter, Sort & Index Tabs */
+
       .filter-bar {
         margin-bottom: 2rem;
         padding: 1.1rem 1.35rem;
@@ -885,7 +885,7 @@
         padding-top: 0.9rem;
       }
 
-      /* Tags Bar */
+
       .tags-filter-bar {
         border-top: 1px dashed var(--rule-line);
         padding-top: 0.75rem;
@@ -1047,7 +1047,7 @@
         border-radius: 2px;
       }
 
-      /* Clickable tag pill on cards */
+
       .tag-item-clickable {
         background: transparent;
         border: 1px solid currentColor;
@@ -1065,7 +1065,7 @@
         transform: translateY(-1px);
       }
 
-      /* Clickable Country Stamp & Map Tag */
+
       .stamp-country-clickable {
         cursor: pointer;
         background: transparent;
@@ -1099,7 +1099,7 @@
         margin-left: 0.25rem;
       }
 
-      /* Step-by-Step Text Guide (Clean Retro Box) */
+
       .simple-guide-box {
         background: var(--paper-sheet);
         border: 2px solid var(--border-ink);
@@ -1146,7 +1146,7 @@
         color: var(--ink-muted);
       }
 
-      /* Multilingual Tabs in Suggest Modal */
+
       .suggest-lang-tabs {
         display: flex;
         flex-wrap: wrap;
@@ -1189,7 +1189,7 @@
         display: block;
       }
 
-      /* Suggest Edit Modal */
+
       .suggest-form-field {
         margin-bottom: 0.85rem;
       }
@@ -1224,7 +1224,7 @@
         box-sizing: border-box;
       }
 
-      /* Danger / Security Report Badge & Modal */
+
       .stamp-danger-btn {
         background: #991b1b;
         color: #ffffff;
@@ -1289,7 +1289,7 @@
         display: block;
       }
 
-      /* Comment Reactions */
+
       .review-reactions-row {
         display: flex;
         flex-wrap: wrap;
@@ -1317,7 +1317,7 @@
         background: var(--paper-hover);
       }
 
-      /* Report Form Controls */
+
       .report-md-toolbar {
         display: flex;
         flex-wrap: wrap;
@@ -1354,7 +1354,7 @@
         color: var(--ink-muted);
       }
 
-      /* Fluffies (GitHub Stars) Header Badge */
+
       .fluffies-badge {
         display: inline-flex;
         align-items: center;
@@ -1388,7 +1388,7 @@
         color: var(--accent);
       }
 
-      /* Custom Paper Select Dropdown & Quick Search */
+
       .paper-select-dropdown {
         position: relative;
         width: 100%;
@@ -1525,7 +1525,7 @@
         display: none;
       }
 
-      /* Console Easter Egg: Blue Screen of Death (meowlab) */
+
       #meow-bsod-overlay {
         position: fixed;
         inset: 0;
@@ -1600,7 +1600,7 @@
         cursor: help;
       }
 
-      /* Animated Sleek Hero */
+
       .hero-dossier {
         animation: heroPaperIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
@@ -1612,7 +1612,7 @@
         padding: 1.35rem 1.65rem;
       }
 
-      /* 3-Column Catalog Workspace (Left Categories | Center Cards | Right Tags) */
+
       @media (min-width: 1260px) {
         main.container {
           max-width: 1480px;
@@ -1801,7 +1801,7 @@
         }
       }
 
-      /* Hover motion for cards, tags, and meta */
+
       .project-dossier {
         transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
       }
@@ -1870,7 +1870,7 @@
         margin: 0;
       }
 
-      /* Dedicated Single Project Page Mode */
+
       #view-catalog.is-single-project-page .hero-wrap,
       #view-catalog.is-single-project-page .catalog-sidebar-left,
       #view-catalog.is-single-project-page .catalog-sidebar-right,
@@ -1922,7 +1922,7 @@
         color: var(--ink-muted);
       }
 
-      /* Category-Adaptive Submit Form */
+
       .sub-cat-guide-box {
         margin-top: 0.65rem;
         padding: 0.7rem 0.9rem;
@@ -1988,7 +1988,7 @@
         to { background-position: 0 100%; }
       }
 
-      /* Lightweight Compact 2-Band Footer */
+
       .ml-footer-lite {
         border-top: 1.5px solid var(--border-ink);
         padding: 1.25rem 0 1rem !important;
@@ -2154,6 +2154,55 @@
         .ml-ft-nav { gap: 0.55rem; }
       }
 
+      .catalog-pagination {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        margin: 1.5rem 0 0.75rem;
+        padding-top: 1rem;
+        border-top: 1px dashed var(--border-muted);
+      }
+      .pg-btn {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 0.6rem;
+        border-radius: 8px;
+        border: 1.5px solid var(--border-ink);
+        background: var(--paper-card);
+        color: var(--ink);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+      }
+      .pg-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .pg-btn.is-active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #111;
+      }
+      .pg-btn:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .pg-ellipsis {
+        padding: 0 0.2rem;
+        color: var(--ink-faint);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .pg-info {
+        margin-left: 0.5rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
       .tab-btn {
         display: inline-flex;
         align-items: center;
@@ -2182,7 +2231,7 @@
         box-shadow: 2px 2px 0 var(--accent);
       }
 
-      /* Project Dossier Sheet */
+
       .projects-stack {
         display: flex;
         flex-direction: column;
@@ -2389,7 +2438,7 @@
         font-weight: 600;
       }
 
-      /* Screenshots */
+
       .screenshots-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
@@ -2448,7 +2497,7 @@
         gap: 0.45rem;
       }
 
-      /* Reviews & Rating [rating](0-100) Section */
+
       .reviews-sheet {
         background: var(--paper-card);
         border: 1.5px solid var(--border-ink);
@@ -2596,9 +2645,7 @@
         background: var(--paper-inset);
       }
 
-      /* =========================================================
-         TAB 1: DEDICATED "HOW TO ADD PROJECT" GUIDE VIEW
-         ========================================================= */
+
       .guide-sheet {
         margin: 2rem 0 3.5rem;
         padding: 2rem;
@@ -2641,10 +2688,7 @@
         gap: 0.5rem;
       }
 
-      /* =========================================================
-         TAB 2: ANIMATED TUTORIAL & LIVE VALIDATOR FORM VIEW
-         Fixed grid baseline alignment & non-wrapping checkboxes!
-         ========================================================= */
+
       .submit-sheet {
         margin: 2rem 0 3.5rem;
         padding: 2rem;
@@ -2732,7 +2776,7 @@
         }
       }
 
-      /* Fixed Validator Form Layout */
+
       .validator-grid {
         display: grid;
         grid-template-columns: 1.35fr 1fr;
@@ -2909,7 +2953,7 @@
         pointer-events: none;
       }
 
-      /* Footer */
+
       .site-footer {
         background: var(--paper-sheet);
         border-top: 2px solid var(--border-ink);
@@ -2924,7 +2968,7 @@
         gap: 1.5rem;
       }
 
-      /* Lightbox */
+
       .lightbox {
         position: fixed;
         inset: 0;
@@ -3077,7 +3121,7 @@
         content: '✓';
       }
 
-      /* Country / proprietary stamps */
+
       .stamp-country {
         background: var(--paper-card);
         color: var(--ink);
@@ -3096,7 +3140,7 @@
         color: var(--ink-faint);
       }
 
-      /* Prefix stamp picker */
+
       .prefix-picker {
         display: flex;
         flex-wrap: wrap;
@@ -3235,7 +3279,7 @@
         }
       }
 
-      /* Server Hero Banner */
+
       .server-hero-banner {
         width: 100%;
         background: var(--paper-sheet-subtle);
@@ -3323,7 +3367,7 @@
         50% { opacity: 0.4; transform: scale(0.85); }
       }
 
-      /* Expenses View */
+
       .expenses-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -3444,7 +3488,7 @@
         font-weight: 700;
       }
 
-      /* Device Gate Overlays (Mobile & Small Resolution Blocker) */
+
       .device-gate-backdrop {
         position: fixed;
         inset: 0;
@@ -3543,7 +3587,7 @@
         font-weight: 700;
       }
 
-      /* Responsive Mobile & Tablet Layout */
+
       @media (max-width: 768px) {
         html,
         body {
@@ -3714,9 +3758,7 @@
         }
       }
 
-      /* =========================================================
-         PAPER STYLE + OPTIMIZED MOTION DESIGN (NO GRADIENTS)
-         ========================================================= */
+
       :root,
       html[data-theme='light'] {
         --desk-bg: #ebe6dc;
@@ -3748,7 +3790,7 @@
         --accent: #f59e0b;
       }
 
-      /* Hardware-accelerated Paper Motion Keyframes */
+
       @keyframes paperCardEnter {
         from {
           opacity: 0;
@@ -3946,7 +3988,7 @@
         animation: tabPanelEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
-      /* Hero Paper Sheet */
+
       .hero-dossier {
         padding: 0 !important;
         background: transparent !important;
@@ -3974,7 +4016,7 @@
         border-bottom: 1px dashed var(--rule-line) !important;
       }
 
-      /* Tactile Paper Buttons & Pills */
+
       .paper-btn,
       .theme-btn,
       .lang-trigger,
@@ -4035,7 +4077,7 @@
         box-shadow: none !important;
       }
 
-      /* Project Cards: Tactile Paper Dossier + Smooth Entrance Motion */
+
       .dossier-card {
         border-radius: 6px !important;
         border: 1.5px solid var(--border-ink) !important;
@@ -4646,7 +4688,7 @@
         }
       }
 
-/* YouTuber live subscribers & LIVE stream badge */
+
 .stamp-yt-subs {
   display: inline-flex;
   align-items: center;
@@ -4695,9 +4737,7 @@
   50% { opacity: 0.35; transform: scale(0.75); }
 }
 
-/* ==========================================================================
-   1. Polished Language Dropdown Selector (13 Languages, zero text overflow)
-   ========================================================================== */
+
 .lang-dropdown-menu {
   min-width: 440px !important;
   max-width: calc(100vw - 24px);
@@ -4741,9 +4781,7 @@
   align-items: center;
 }
 
-/* ==========================================================================
-   2. Redesigned Hero Section v2 (Attractive 2-column showcase, zero dead space)
-   ========================================================================== */
+
 .hero-dossier.hero-v2 {
   position: relative;
   overflow: hidden;
@@ -4971,9 +5009,7 @@ html[data-theme="light"] .hero-stat-tile {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* ==========================================================================
-   3. Complete, Native-Feeling Mobile Adaptation (<= 900px / <= 768px / <= 540px)
-   ========================================================================== */
+
 html, body {
   overflow-x: clip;
   max-width: 100vw;
@@ -4993,7 +5029,7 @@ html, body {
     padding-right: 0.75rem !important;
   }
 
-  /* Header: clean compact top row + swipeable horizontal nav tabs */
+
   .site-header .header-inner {
     padding-top: 0.55rem !important;
     padding-bottom: 0.45rem !important;
@@ -5055,7 +5091,7 @@ html, body {
     font-size: 0.8rem !important;
   }
 
-  /* Hero on mobile */
+
   .hero-v2-layout {
     padding: 1.15rem 1rem !important;
   }
@@ -5121,7 +5157,7 @@ html, body {
     white-space: nowrap;
   }
 
-  /* Catalog layout: 1 column, horizontal category chips */
+
   .catalog-three-col,
   .catalog-layout-grid,
   .catalog-grid-wrapper {
@@ -5165,7 +5201,7 @@ html, body {
     width: auto !important;
   }
 
-  /* Search & filter bar: touch-friendly, prevent iOS input zoom */
+
   .controls-bar,
   .search-sort-row,
   .filter-controls-row {
@@ -5182,7 +5218,7 @@ html, body {
     font-size: 16px !important;
   }
 
-  /* Project cards: clean vertical stack */
+
   .project-dossier {
     padding: 0.9rem !important;
   }
@@ -5235,7 +5271,7 @@ html, body {
     max-height: 120px !important;
   }
 
-  /* Modals on mobile */
+
   .modal-card,
   .paper-modal-box,
   .suggest-modal-box {
@@ -5251,7 +5287,7 @@ html, body {
     grid-template-columns: 1fr !important;
   }
 
-  /* Footer on mobile */
+
   .site-footer .footer-grid,
   .footer-columns {
     grid-template-columns: 1fr !important;
@@ -5282,9 +5318,7 @@ html, body {
   }
 }
 
-/* ==========================================================================
-   4. Mobile Fixes: Nav Tabs, Hero Overflow, Card Gap & Spec-Table URLs
-   ========================================================================== */
+
 .hero-main-col,
 .hero-visual-col {
   min-width: 0;
@@ -5307,7 +5341,7 @@ html, body {
 }
 
 @media (max-width: 768px) {
-  /* 1. Compact single-row swipeable navigation tabs (replaces tall vertical stack) */
+
   .nav-folder-tabs {
     display: flex !important;
     flex-direction: row !important;
@@ -5338,7 +5372,7 @@ html, body {
     display: none !important;
   }
 
-  /* 2. Hero fits 100% inside mobile viewport with zero right-edge clipping */
+
   .hero-wrap,
   .hero-dossier.hero-v2,
   .hero-v2-layout,
@@ -5388,7 +5422,7 @@ html, body {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 
-  /* 3. Project card: eliminate vertical empty gap & wrap action buttons cleanly */
+
   .dossier-header {
     display: flex !important;
     flex-direction: column !important;
@@ -5436,7 +5470,7 @@ html, body {
     min-height: 38px !important;
   }
 
-  /* 4. Spec table (Platforms / Project Website): 1 column + safe URL wrapping */
+
   .spec-table {
     display: grid !important;
     grid-template-columns: 1fr !important;
@@ -5463,9 +5497,7 @@ html, body {
   }
 }
 
-/* ==========================================================================
-   5. GitHub Latest Release Block & Project Comparison Tool (Bottom-Left FAB)
-   ========================================================================== */
+
 .gh-release-card {
   margin: 0.85rem 0 1.05rem;
   padding: 0.75rem 0.95rem;
@@ -5656,7 +5688,7 @@ html[data-theme="light"] .gh-release-notes {
   font-weight: 700;
 }
 
-/* Repo Stars Stamp */
+
 .stamp-repo-stars {
   display: inline-flex;
   align-items: center;
@@ -5678,7 +5710,7 @@ html[data-theme="light"] .stamp-repo-stars {
   background: rgba(245, 158, 11, 0.22);
 }
 
-/* Bottom-Left Floating Compare Icon Button */
+
 .floating-compare-fab {
   position: fixed;
   left: 18px;
@@ -5721,7 +5753,7 @@ html[data-theme="light"] .stamp-repo-stars {
   border: 1.5px solid #000000;
 }
 
-/* Compare Projects Modal */
+
 #modal-compare {
   position: fixed;
   inset: 0;
@@ -6005,7 +6037,7 @@ html[data-theme="light"] .compare-result-table th {
   }
 }
 
-/* Discord 1-Click Review Button, Modal & Toast */
+
 .discord-review-btn {
   padding: 0.45rem 0.9rem;
   font-size: 0.82rem;
@@ -6128,7 +6160,7 @@ html[data-theme="light"] .dr-alert-error {
   border-color: #ef4444;
 }
 
-/* Redesigned Expenses / Fundraiser Tab */
+
 .exp-redesign-sheet {
   display: flex;
   flex-direction: column;
@@ -6354,7 +6386,7 @@ html[data-theme="light"] .exp-goal-big {
   }
 }
 
-/* Launcher Login Mode Pills */
+
 .login-mode-pills {
   display: inline-flex;
   flex-wrap: wrap;
@@ -6410,7 +6442,7 @@ html[data-theme="light"] .login-mode-multi_account {
   color: #0369a1;
 }
 
-/* Safe Alternatives SEO Callout */
+
 .safe-alternatives-box {
   margin-top: 0.9rem;
   padding: 0.95rem 1.05rem;
@@ -6440,7 +6472,7 @@ html[data-theme="light"] .login-mode-multi_account {
   gap: 0.45rem;
 }
 
-/* README Badge Widget */
+
 .readme-badge-box {
   margin-top: 0.85rem;
   padding: 0.65rem 0.9rem;
@@ -6480,9 +6512,7 @@ html[data-theme="light"] .login-mode-multi_account {
   gap: 0.45rem;
 }
 
-/* =========================================================================
-   Compact Responsive Redesign for Tabs 01 (Guide), 02 (Submit), 04 (Report), 05 (Discussions)
-   ========================================================================= */
+
 .ml-tab-shell {
   display: flex;
   flex-direction: column;
@@ -6653,7 +6683,7 @@ html[data-theme="light"] .login-mode-multi_account {
   color: var(--ink-muted);
 }
 
-/* Slim 4-Step Pipeline Strip */
+
 .ml-stepper-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -6702,7 +6732,7 @@ html[data-theme="light"] .login-mode-multi_account {
   color: var(--ink-muted);
 }
 
-/* Submit & Report Workspaces */
+
 .ml-workspace-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 310px;
@@ -6756,7 +6786,7 @@ html[data-theme="light"] .login-mode-multi_account {
   color: #fff;
 }
 
-/* Compact Discussions Hub */
+
 .ml-disc-actions {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -6865,7 +6895,7 @@ html[data-theme="light"] .login-mode-multi_account {
   overflow: hidden;
 }
 
-/* Mobile & Tablet Adaptation */
+
 @media (max-width: 960px) {
   .ml-stepper-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6913,9 +6943,7 @@ html[data-theme="light"] .login-mode-multi_account {
   }
 }
 
-/* ==========================================================================
-   Project Views + Live Viewers Bar & Launcher/Mod Update Logger
-   ========================================================================== */
+
 .dossier-top-right {
   display: inline-flex;
   align-items: center;
@@ -7127,9 +7155,7 @@ html[data-theme="light"] .ml-log-count {
   }
 }
 
-/* ==========================================================================
-   MeowLab ↔ MeowLab Tech Ecosystem Switcher & Smooth Portal Transition
-   ========================================================================== */
+
 .brand-eco-group {
   display: inline-flex;
   align-items: center;
@@ -7232,9 +7258,7 @@ html[data-theme="light"] .eco-pill-tech:hover {
   transform: scale(1);
 }
 
-/* ==========================================================================
-   Google AdSense Clean Responsive Containers
-   ========================================================================== */
+
 .ml-ad-slot {
   position: relative;
   width: 100%;

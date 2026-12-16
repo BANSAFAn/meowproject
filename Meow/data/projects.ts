@@ -4,15 +4,6 @@ import nodePath from 'node:path';
 import addedDatesJson from './added-dates.json';
 import { LANG_CODES, type LangCode } from '../i18n/translations';
 
-/**
- * Every catalog entry lives in its own folder:
- *
- *   src/projects/<slug>/project.json        – language-independent data
- *   src/projects/<slug>/locales/<lang>.json – tagline, description, features, screenshot captions
- *   public/projects/<slug>/                 – icon + screenshots
- *
- * Folders are discovered automatically, nothing has to be registered here.
- */
 
 export type ProjectCategory = 'launcher' | 'client' | 'modpack' | 'mod' | 'shader' | 'resourcepack' | 'server' | 'website' | 'youtuber' | 'project';
 export type LauncherLoginMode = 'license' | 'license_offline' | 'multi_account';
@@ -42,7 +33,6 @@ export interface ProjectMeta {
   shortName: string;
   category: ProjectCategory;
   icon: string;
-  /** ISO 3166-1 alpha-2 code (e.g. "CN", "US") or "GLOBAL" when there is no single country */
   country: string;
   developer: string;
   license: string;
@@ -55,19 +45,15 @@ export interface ProjectMeta {
   };
   platforms: string[];
   website?: string;
-  /** YouTuber-specific metadata */
   banner?: string | null;
   youtubeUrl?: string;
   youtubeChannelId?: string;
   latestVideos?: { id: string; title: string; published?: string }[];
-  /** Server-specific metadata */
   serverIp?: string;
   serverOnline?: string;
   primaryLang?: string;
   licenseRequired?: boolean;
-  /** Launcher-only account/login modes */
   loginModes?: LauncherLoginMode[];
-  /** Empty array = proprietary / closed source */
   sourceLinks: ProjectSourceLink[];
   issueThreadNumber: number;
   issueSearchTerm: string;
@@ -130,7 +116,6 @@ function loadProjectAddedTimestamps(): Record<string, number> {
       }
     }
   } catch {
-    // Fallback handled per-project via fs.statSync below
   }
   return map;
 }

@@ -6,6 +6,11 @@ export const GET: APIRoute = ({ site, url }) => {
 
   const entries = PROJECTS.map((p) => {
     const status = p.dangerReport ? 'dangerous' : p.verified ? 'verified' : 'unverified';
+    const iconUrl = p.icon
+      ? (p.icon.startsWith('http') ? p.icon : `${origin}${p.icon}`)
+      : `${origin}/favicon.svg`;
+    const ukTagline = (p.locales as any)?.uk?.tagline || '';
+    const enTagline = (p.locales as any)?.en?.tagline || '';
     return {
       slug: p.slug,
       name: p.name,
@@ -16,6 +21,9 @@ export const GET: APIRoute = ({ site, url }) => {
       openSource: Boolean(p.isOpenSource),
       license: p.license || 'Proprietary',
       country: p.country || 'GLOBAL',
+      icon: iconUrl,
+      tagline: ukTagline || enTagline,
+      taglineEn: enTagline || ukTagline,
       website: p.website || '',
       url: `${origin}/project/${p.slug}/`,
       ...(p.dangerReport
@@ -23,7 +31,9 @@ export const GET: APIRoute = ({ site, url }) => {
             dangerReport: {
               summary: p.dangerReport.summary || '',
               reasonType: p.dangerReport.reasonType || '',
+              reason: p.dangerReport.reason || '',
               reportedAt: p.dangerReport.reportedAt || '',
+              evidenceLinks: Array.isArray(p.dangerReport.evidenceLinks) ? p.dangerReport.evidenceLinks.slice(0, 4) : [],
             },
           }
         : {}),

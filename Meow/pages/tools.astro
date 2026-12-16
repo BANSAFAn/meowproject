@@ -6,25 +6,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Інструменти для Minecraft — Перевірка сервера, Краш-логи, JVM-прапори, Незер та Скін | MeowLab</title>
+    <title>MeowLab Tools — Minecraft Server Status, Crash Analyzer, JVM Flags, Nether &amp; Skin</title>
     <meta
       name="description"
-      content="Безкоштовні онлайн-інструменти для гравців та адмінів Minecraft на MeowLab: перевірка статусу сервера, аналізатор краш-логів, генератор Aikar's/ZGC JVM-прапорів, калькулятор Незеру та пошук скіна/UUID."
+      content="Free browser-based Minecraft utilities on MeowLab: live server status checker, crash log analyzer, Aikar's/ZGC JVM flags generator, Nether portal calculator, and Skin/UUID lookup."
     />
     <link rel="canonical" href="https://meowlab.fun/tools/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
       :root {
-        --bg: #111110;
-        --surface: #181816;
-        --surface-2: #21211e;
-        --ink: #f2eedc;
-        --muted: #a8a496;
+        --bg: #10100f;
+        --surface: #171715;
+        --surface-2: #1f1f1c;
+        --ink: #f3efe0;
+        --muted: #a7a395;
         --accent: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.14);
         --green: #22c55e;
         --red: #ef4444;
         --blue: #38bdf8;
-        --border: rgba(242, 238, 220, 0.14);
+        --border: rgba(243, 239, 224, 0.12);
+        --border-strong: rgba(243, 239, 224, 0.22);
         --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
@@ -36,83 +38,109 @@
         color: var(--ink);
         line-height: 1.55;
         background-image:
-          linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-        background-size: 28px 28px;
+          radial-gradient(circle at 18% 0%, rgba(245, 158, 11, 0.08), transparent 42%),
+          linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+        background-size: 100% 100%, 28px 28px, 28px 28px;
       }
       a { color: var(--accent); text-decoration: none; }
       a:hover { text-decoration: underline; }
-      .wrap { max-width: 1120px; margin: 0 auto; padding: 1.4rem 1.25rem 4rem; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
       .topbar {
-        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-        padding-bottom: 1.15rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+        display: flex; align-items: center; justify-content: space-between; gap: 0.85rem;
+        padding-bottom: 1.1rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
       }
       .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 900; font-size: 1.05rem; color: var(--ink); }
       .brand:hover { text-decoration: none; }
-      .nav-links { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+      .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
       .btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-        padding: 0.45rem 0.85rem; border-radius: 9px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem;
+        height: 36px; padding: 0 0.85rem; border-radius: 9px;
         border: 1px solid var(--border); background: var(--surface);
-        color: var(--ink); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+        color: var(--ink); font-size: 0.82rem; font-weight: 700; cursor: pointer;
         transition: border-color 0.15s, background 0.15s, transform 0.1s;
       }
       .btn:hover { border-color: var(--accent); background: var(--surface-2); text-decoration: none; }
       .btn:active { transform: scale(0.98); }
       .btn-primary { background: var(--accent); color: #111; border-color: var(--accent); }
       .btn-primary:hover { filter: brightness(1.08); background: var(--accent); color: #111; }
-      .btn-green { background: rgba(34, 197, 94, 0.16); color: #4ade80; border-color: rgba(34, 197, 94, 0.4); }
-      .hero {
-        margin-top: 1.65rem; padding: 1.5rem 1.65rem; border-radius: 14px;
-        background: var(--surface); border: 1px solid var(--border);
+      .btn-green { background: rgba(34, 197, 94, 0.15); color: #4ade80; border-color: rgba(34, 197, 94, 0.38); }
+      .lang-select {
+        height: 36px; padding: 0 0.65rem; border-radius: 9px;
+        border: 1px solid var(--border); background: var(--surface-2);
+        color: var(--ink); font-family: var(--mono); font-size: 0.78rem; font-weight: 700;
+        cursor: pointer;
       }
-      .kicker { font-family: var(--mono); font-size: 0.74rem; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; }
-      h1 { margin: 0.35rem 0 0.45rem; font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.15; }
-      .subtitle { color: var(--muted); max-width: 760px; margin: 0; font-size: 0.94rem; }
+      .hero {
+        margin-top: 1.5rem; padding: 1.5rem 1.6rem; border-radius: 16px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+        border: 1px solid var(--border);
+      }
+      .kicker { font-family: var(--mono); font-size: 0.72rem; font-weight: 800; color: var(--accent); letter-spacing: 0.09em; }
+      h1 { margin: 0.35rem 0 0.45rem; font-size: clamp(1.45rem, 3vw, 2.05rem); line-height: 1.15; letter-spacing: -0.01em; }
+      .subtitle { color: var(--muted); max-width: 740px; margin: 0; font-size: 0.92rem; }
       .tool-tabs {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 0.65rem; margin-top: 1.35rem;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.65rem; margin-top: 1.3rem;
       }
       .tool-tab {
-        display: flex; align-items: center; gap: 0.65rem; text-align: left;
-        padding: 0.75rem 0.95rem; border-radius: 12px;
+        display: flex; align-items: center; gap: 0.75rem; text-align: left;
+        padding: 0.8rem 0.95rem; border-radius: 12px;
         border: 1px solid var(--border); background: var(--surface);
         color: var(--ink); cursor: pointer; transition: all 0.15s ease;
       }
-      .tool-tab:hover { border-color: rgba(245, 158, 11, 0.45); background: var(--surface-2); }
+      .tool-tab:hover { border-color: var(--border-strong); background: var(--surface-2); transform: translateY(-1px); }
       .tool-tab.is-active {
         border-color: var(--accent);
-        background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.04));
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.03));
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
       }
-      .tool-tab-ico { font-size: 1.3rem; line-height: 1; }
+      .tab-ico-box {
+        width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+        color: var(--muted); transition: all 0.15s ease;
+      }
+      .tool-tab.is-active .tab-ico-box {
+        background: var(--accent-soft); border-color: rgba(245, 158, 11, 0.45); color: var(--accent);
+      }
       .tool-tab-title { font-weight: 800; font-size: 0.88rem; display: block; }
       .tool-tab-sub { font-size: 0.73rem; color: var(--muted); display: block; margin-top: 0.1rem; }
       .panel {
-        display: none; margin-top: 1.25rem; padding: 1.4rem 1.5rem;
-        border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
+        display: none; margin-top: 1.2rem; padding: 1.45rem 1.55rem;
+        border-radius: 16px; background: var(--surface); border: 1px solid var(--border);
       }
       .panel.is-active { display: block; }
-      .panel h2 { margin: 0 0 0.35rem; font-size: 1.22rem; }
+      .panel-head { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.35rem; }
+      .panel-head h2 { margin: 0; font-size: 1.2rem; }
       .panel-desc { margin: 0 0 1.15rem; font-size: 0.86rem; color: var(--muted); }
       .row { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: flex-end; }
-      .field { display: flex; flex-direction: column; gap: 0.28rem; flex: 1 1 180px; }
+      .field { display: flex; flex-direction: column; gap: 0.3rem; flex: 1 1 180px; }
       .field label { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
       input[type="text"], input[type="number"], select, textarea {
-        width: 100%; padding: 0.55rem 0.75rem; border-radius: 9px;
+        width: 100%; padding: 0.56rem 0.78rem; border-radius: 10px;
         border: 1px solid var(--border); background: var(--surface-2);
-        color: var(--ink); font-size: 0.88rem; font-family: var(--mono);
+        color: var(--ink); font-size: 0.86rem; font-family: var(--mono);
       }
-      textarea { min-height: 170px; resize: vertical; font-size: 0.78rem; line-height: 1.45; }
+      textarea { min-height: 170px; resize: vertical; font-size: 0.78rem; line-height: 1.48; }
       input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+      .dropzone {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+        padding: 0.85rem 1rem; border-radius: 11px; margin-bottom: 0.75rem;
+        border: 1.5px dashed var(--border-strong); background: rgba(255,255,255,0.02);
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .dropzone.is-drag { border-color: var(--accent); background: var(--accent-soft); }
+      .dropzone-left { display: flex; align-items: center; gap: 0.65rem; font-size: 0.83rem; color: var(--muted); }
       .result-box {
-        margin-top: 1rem; padding: 1rem 1.15rem; border-radius: 11px;
-        background: #0d0d0c; border: 1px solid var(--border);
+        margin-top: 1rem; padding: 1rem 1.15rem; border-radius: 12px;
+        background: #0c0c0b; border: 1px solid var(--border);
       }
       .srv-card { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
       .srv-icon { width: 64px; height: 64px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); object-fit: cover; }
       .pill {
         display: inline-flex; align-items: center; gap: 0.35rem;
-        padding: 0.2rem 0.55rem; border-radius: 999px; font-family: var(--mono);
+        padding: 0.2rem 0.58rem; border-radius: 999px; font-family: var(--mono);
         font-size: 0.74rem; font-weight: 800;
       }
       .pill-on { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
@@ -126,90 +154,131 @@
       .issue-card.sev-ok { border-left-color: var(--green); }
       pre {
         margin: 0; padding: 0.95rem; border-radius: 10px;
-        background: #0b0b0a; border: 1px solid var(--border);
+        background: #0a0a09; border: 1px solid var(--border);
         overflow: auto; font-family: var(--mono); font-size: 0.78rem; color: #e5e7eb;
         white-space: pre-wrap; word-break: break-word;
       }
       .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
       .subcard {
-        padding: 1rem 1.1rem; border-radius: 11px;
+        padding: 1.05rem 1.15rem; border-radius: 12px;
         background: var(--surface-2); border: 1px solid var(--border);
       }
-      .subcard h3 { margin: 0 0 0.65rem; font-size: 0.98rem; }
+      .subcard h3 { margin: 0 0 0.7rem; font-size: 0.96rem; display: flex; align-items: center; gap: 0.45rem; }
       .skin-preview { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 0.85rem; }
       .skin-preview img { border-radius: 10px; background: #0c0c0b; border: 1px solid var(--border); padding: 0.35rem; }
-      .quick-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
+      .quick-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.65rem; }
       .quick-chip {
-        font-family: var(--mono); font-size: 0.72rem; padding: 0.2rem 0.55rem;
-        border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2);
-        color: var(--muted); cursor: pointer;
+        font-family: var(--mono); font-size: 0.72rem; padding: 0.22rem 0.58rem;
+        border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2);
+        color: var(--muted); cursor: pointer; transition: all 0.14s ease;
       }
       .quick-chip:hover { color: var(--ink); border-color: var(--accent); }
+      code { font-family: var(--mono); font-size: 0.85em; padding: 0.1rem 0.35rem; border-radius: 5px; background: rgba(255,255,255,0.08); color: #fde68a; }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header class="topbar">
         <a href="/" class="brand">
-          <img src="/favicon.svg" alt="MeowLab" width="28" height="28" />
+          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
           <span>MeowLab Tools</span>
         </a>
         <nav class="nav-links">
-          <a href="/" class="btn">← Каталог</a>
-          <a href="/api/" class="btn">🔌 Open API</a>
-          <a href="/compare/" class="btn">⚖️ Порівняння</a>
+          <a href="/" class="btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span data-i18n="navCatalog">Каталог</span>
+          </a>
+          <a href="/api/" class="btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Open API</span>
+          </a>
+          <a href="/compare/" class="btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 9l7-6 7 6"/><path d="M5 15l7 6 7-6"/></svg>
+            <span data-i18n="navCompare">Порівняння</span>
+          </a>
+          <select id="tools-lang" class="lang-select" aria-label="Language">
+            <option value="uk">UA — Українська</option>
+            <option value="en">EN — English</option>
+            <option value="de">DE — Deutsch</option>
+            <option value="pl">PL — Polski</option>
+            <option value="be">BE — Беларуская</option>
+            <option value="kk">KK — Қазақша</option>
+            <option value="cs">CS — Čeština</option>
+            <option value="ro">RO — Română</option>
+            <option value="mo">MO — Moldovenească</option>
+            <option value="hu">HU — Magyar</option>
+            <option value="fr">FR — Français</option>
+            <option value="es">ES — Español</option>
+            <option value="tr">TR — Türkçe</option>
+            <option value="zh">ZH — 简体中文</option>
+            <option value="ja">JA — 日本語</option>
+          </select>
         </nav>
       </header>
 
       <section class="hero">
-        <div class="kicker">MINECRAFT UTILITIES // 100% У БРАУЗЕРІ</div>
-        <h1>Інструменти для гравців та адмінів Minecraft</h1>
-        <p class="subtitle">
-          Усе працює миттєво без реєстрації: перевіряй будь-який сервер, знаходь причину крашу з <code>latest.log</code>, генеруй оптимальні JVM-прапори та рахуй координати Незеру чи скін гравця.
+        <div class="kicker" data-i18n="kicker">MINECRAFT UTILITIES // 100% CLIENT-SIDE</div>
+        <h1 data-i18n="heroTitle">Інструменти для гравців та адмінів Minecraft</h1>
+        <p class="subtitle" data-i18n="heroSub">
+          Усе працює миттєво у твоєму браузері без реєстрації: статус серверів, аналіз краш-логів, генератор JVM-прапорів, координати Незеру та пошук скіна.
         </p>
 
         <div class="tool-tabs" role="tablist">
           <button type="button" class="tool-tab is-active" data-tab="server">
-            <span class="tool-tab-ico">🌐</span>
+            <span class="tab-ico-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
+            </span>
             <span>
-              <span class="tool-tab-title">Статус сервера</span>
-              <span class="tool-tab-sub">Онлайн, MOTD, версія, іконка</span>
+              <span class="tool-tab-title" data-i18n="tabServer">Статус сервера</span>
+              <span class="tool-tab-sub" data-i18n="tabServerSub">Онлайн, MOTD, версія, іконка</span>
             </span>
           </button>
+
           <button type="button" class="tool-tab" data-tab="crash">
-            <span class="tool-tab-ico">🩺</span>
+            <span class="tab-ico-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            </span>
             <span>
-              <span class="tool-tab-title">Аналізатор краш-логів</span>
-              <span class="tool-tab-sub">Знайти проблемний мод або Java</span>
+              <span class="tool-tab-title" data-i18n="tabCrash">Аналізатор краш-логів</span>
+              <span class="tool-tab-sub" data-i18n="tabCrashSub">Знайти проблемний мод або Java</span>
             </span>
           </button>
+
           <button type="button" class="tool-tab" data-tab="jvm">
-            <span class="tool-tab-ico">⚡</span>
+            <span class="tab-ico-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
             <span>
-              <span class="tool-tab-title">Генератор JVM-прапорів</span>
-              <span class="tool-tab-sub">Aikar's G1GC та ZGC (.bat / .sh)</span>
+              <span class="tool-tab-title" data-i18n="tabJvm">Генератор JVM-прапорів</span>
+              <span class="tool-tab-sub" data-i18n="tabJvmSub">Aikar's G1GC та ZGC (.bat / .sh)</span>
             </span>
           </button>
+
           <button type="button" class="tool-tab" data-tab="calc">
-            <span class="tool-tab-ico">🧭</span>
+            <span class="tab-ico-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </span>
             <span>
-              <span class="tool-tab-title">Незер, Стеки та Скін</span>
-              <span class="tool-tab-sub">Координати ×8, UUID і 3D-скін</span>
+              <span class="tool-tab-title" data-i18n="tabCalc">Незер, Стеки та Скін</span>
+              <span class="tool-tab-sub" data-i18n="tabCalcSub">Координати ×8, UUID і скін</span>
             </span>
           </button>
         </div>
       </section>
 
-      <!-- TOOL 1: SERVER STATUS -->
+      
       <section class="panel is-active" id="panel-server">
-        <h2>🌐 Перевірка статусу Minecraft-сервера</h2>
-        <p class="panel-desc">Введи будь-яку IP-адресу Java-сервера, щоб миттєво перевірити онлайн, версію, MOTD та іконку.</p>
+        <div class="panel-head">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg>
+          <h2 data-i18n="srvTitle">Перевірка статусу Minecraft-сервера</h2>
+        </div>
+        <p class="panel-desc" data-i18n="srvDesc">Введи будь-яку IP-адресу Java-сервера, щоб миттєво перевірити онлайн, версію, MOTD та іконку.</p>
         <div class="row">
           <div class="field" style="flex: 2 1 260px;">
-            <label for="srv-ip">IP-адреса сервера (Java Edition)</label>
-            <input id="srv-ip" type="text" placeholder="mc.hypixel.net або play.pika-network.net" value="mc.hypixel.net" />
+            <label for="srv-ip" data-i18n="srvLabel">IP-адреса сервера (Java Edition)</label>
+            <input id="srv-ip" type="text" placeholder="mc.hypixel.net" value="mc.hypixel.net" />
           </div>
-          <button type="button" id="srv-check-btn" class="btn btn-primary" style="height: 40px;">Перевірити</button>
+          <button type="button" id="srv-check-btn" class="btn btn-primary" style="height: 40px;" data-i18n="srvBtn">Перевірити</button>
         </div>
         <div class="quick-chips">
           <button type="button" class="quick-chip" data-srv="mc.hypixel.net">mc.hypixel.net</button>
@@ -221,41 +290,56 @@
         <div id="srv-out" class="result-box" style="display:none;"></div>
       </section>
 
-      <!-- TOOL 2: CRASH LOG ANALYZER -->
+      
       <section class="panel" id="panel-crash">
-        <h2>🩺 Аналізатор краш-логів (latest.log / crash-report)</h2>
-        <p class="panel-desc">Встав текст краш-репорту або перетягни файл — аналіз виконується <strong>локально у твоєму браузері</strong> (нічого не відправляється на сервер).</p>
-        <div class="row" style="margin-bottom:0.65rem;">
-          <input type="file" id="crash-file" accept=".log,.txt" style="max-width:320px;" />
-          <button type="button" id="crash-analyze-btn" class="btn btn-primary">Проаналізувати лог</button>
-          <button type="button" id="crash-clear-btn" class="btn">Очистити</button>
+        <div class="panel-head">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <h2 data-i18n="crashTitle">Аналізатор краш-логів (latest.log / crash-report)</h2>
         </div>
-        <textarea id="crash-input" placeholder="Встав сюди вміст crash-report або latest.log..."></textarea>
+        <p class="panel-desc" data-i18n="crashDesc">Встав текст краш-репорту або перетягни файл — аналіз виконується локально у твоєму браузері без відправки на сервер.</p>
+
+        <div class="dropzone" id="crash-dropzone">
+          <div class="dropzone-left">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="crash-file-label" data-i18n="crashDrop">Перетягни .log / .txt файл сюди або обери з диска</span>
+          </div>
+          <div class="row">
+            <input type="file" id="crash-file" accept=".log,.txt" hidden />
+            <button type="button" id="crash-pick-btn" class="btn" data-i18n="crashPick">Обрати файл</button>
+            <button type="button" id="crash-analyze-btn" class="btn btn-primary" data-i18n="crashBtn">Проаналізувати</button>
+            <button type="button" id="crash-clear-btn" class="btn" data-i18n="clearBtn">Очистити</button>
+          </div>
+        </div>
+
+        <textarea id="crash-input" placeholder="Paste crash-report or latest.log content here..."></textarea>
         <div id="crash-out" class="result-box" style="display:none;"></div>
       </section>
 
-      <!-- TOOL 3: JVM FLAGS GENERATOR -->
+      
       <section class="panel" id="panel-jvm">
-        <h2>⚡ Генератор JVM-прапорів запуску сервера</h2>
-        <p class="panel-desc">Обери обсяг ОЗП, ядро сервера та профіль збирача сміття (Aikar's G1GC або Generational ZGC для Java 21+).</p>
+        <div class="panel-head">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <h2 data-i18n="jvmTitle">Генератор JVM-прапорів запуску сервера</h2>
+        </div>
+        <p class="panel-desc" data-i18n="jvmDesc">Обери обсяг ОЗП, профіль збирача сміття (Aikar's G1GC або Generational ZGC для Java 21+) та скачай готовий скрипт.</p>
         <div class="row">
           <div class="field">
-            <label for="jvm-ram">Оперативна пам'ять (RAM): <span id="jvm-ram-val">6</span> ГБ</label>
+            <label for="jvm-ram"><span data-i18n="jvmRam">Оперативна пам'ять (RAM)</span>: <span id="jvm-ram-val">6</span> GB</label>
             <input id="jvm-ram" type="range" min="2" max="32" step="1" value="6" />
           </div>
           <div class="field">
-            <label for="jvm-gc">Профіль GC</label>
+            <label for="jvm-gc" data-i18n="jvmGc">Профіль GC</label>
             <select id="jvm-gc">
-              <option value="aikars">Aikar's Flags (G1GC — стандарт)</option>
+              <option value="aikars">Aikar's Flags (G1GC)</option>
               <option value="zgc">Generational ZGC (Java 21+)</option>
             </select>
           </div>
           <div class="field">
-            <label for="jvm-jar">Назва JAR-файлу</label>
+            <label for="jvm-jar" data-i18n="jvmJar">JAR-файл</label>
             <input id="jvm-jar" type="text" value="purpur.jar" />
           </div>
           <div class="field">
-            <label for="jvm-os">Скрипт для ОС</label>
+            <label for="jvm-os" data-i18n="jvmOs">Операційна система</label>
             <select id="jvm-os">
               <option value="win">Windows (start.bat)</option>
               <option value="linux">Linux / macOS (start.sh)</option>
@@ -263,25 +347,31 @@
           </div>
         </div>
         <div class="result-box">
-          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
-            <span class="pill pill-info" id="jvm-hint">Оптимізовано під 6 ГБ (Aikar's G1GC)</span>
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+            <span class="pill pill-info" id="jvm-hint">6 GB · Aikar's G1GC</span>
             <div class="row">
-              <button type="button" id="jvm-copy" class="btn btn-primary" style="padding:0.32rem 0.7rem;font-size:0.78rem;">Копіювати</button>
-              <button type="button" id="jvm-dl" class="btn btn-green" style="padding:0.32rem 0.7rem;font-size:0.78rem;">Завантажити файл</button>
+              <button type="button" id="jvm-copy" class="btn btn-primary" data-i18n="copyBtn">Копіювати</button>
+              <button type="button" id="jvm-dl" class="btn btn-green" data-i18n="dlBtn">Завантажити</button>
             </div>
           </div>
           <pre id="jvm-out"></pre>
         </div>
       </section>
 
-      <!-- TOOL 4: NETHER + STACKS + SKIN/UUID -->
+      
       <section class="panel" id="panel-calc">
-        <h2>🧭 Калькулятор Незеру, Стеків та Пошук Скіна / UUID</h2>
-        <p class="panel-desc">Миттєвий перерахунок порталів Оверворлд ↔ Незер, підрахунок шалкерів і перегляд скіна гравця.</p>
+        <div class="panel-head">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <h2 data-i18n="calcTitle">Калькулятор Незеру, Стеків та Пошук Скіна / UUID</h2>
+        </div>
+        <p class="panel-desc" data-i18n="calcDesc">Миттєвий перерахунок порталів Оверворлд ↔ Незер, підрахунок шалкерів і перегляд скіна гравця.</p>
 
         <div class="grid-2">
           <div class="subcard">
-            <h3>🔥 Координати порталу (Оверворлд ↔ Незер)</h3>
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+              <span data-i18n="netherTitle">Координати порталу (Overworld ↔ Nether)</span>
+            </h3>
             <div class="row">
               <div class="field"><label>Overworld X</label><input id="ow-x" type="number" value="800" /></div>
               <div class="field"><label>Overworld Z</label><input id="ow-z" type="number" value="-400" /></div>
@@ -292,19 +382,22 @@
             </div>
             <div style="margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
               <code id="tp-cmd">/tp @s 100 ~ -50</code>
-              <button type="button" id="copy-tp" class="btn" style="padding:0.28rem 0.65rem;font-size:0.76rem;">Копіювати /tp</button>
+              <button type="button" id="copy-tp" class="btn" style="height:30px;font-size:0.76rem;" data-i18n="copyBtn">Копіювати</button>
             </div>
           </div>
 
           <div class="subcard">
-            <h3>📦 Калькулятор стеків і шалкерів</h3>
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              <span data-i18n="stacksTitle">Калькулятор стеків і шалкерів</span>
+            </h3>
             <div class="row">
-              <div class="field"><label>Кількість блоків / предметів</label><input id="stk-items" type="number" min="0" value="1728" /></div>
+              <div class="field"><label data-i18n="itemsCount">Кількість предметів</label><input id="stk-items" type="number" min="0" value="1728" /></div>
               <div class="field">
-                <label>Розмір стеку</label>
+                <label data-i18n="stackSize">Розмір стеку</label>
                 <select id="stk-size">
-                  <option value="64">64 (блоки)</option>
-                  <option value="16">16 (перли / сніжки)</option>
+                  <option value="64">64</option>
+                  <option value="16">16</option>
                 </select>
               </div>
             </div>
@@ -313,13 +406,16 @@
         </div>
 
         <div class="subcard" style="margin-top:1rem;">
-          <h3>🧑 Пошук гравця Minecraft (Скін + UUID)</h3>
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span data-i18n="skinTitle">Пошук гравця Minecraft (Скін + UUID)</span>
+          </h3>
           <div class="row">
             <div class="field" style="flex:2 1 220px;">
-              <label for="skin-nick">Нікнейм гравця (Java Edition)</label>
+              <label for="skin-nick" data-i18n="skinLabel">Нікнейм гравця (Java Edition)</label>
               <input id="skin-nick" type="text" placeholder="Notch, Dream, Jeb_..." value="Notch" />
             </div>
-            <button type="button" id="skin-btn" class="btn btn-primary" style="height: 40px;">Знайти скін</button>
+            <button type="button" id="skin-btn" class="btn btn-primary" style="height: 40px;" data-i18n="skinBtn">Знайти скін</button>
           </div>
           <div id="skin-out" class="skin-preview" style="display:none;"></div>
         </div>
@@ -327,7 +423,227 @@
     </div>
 
     <script is:inline>
-      // --- Tab switching ---
+      const I18N = {
+        uk: {
+          navCatalog: 'Каталог', navCompare: 'Порівняння',
+          kicker: 'MINECRAFT UTILITIES // 100% У БРАУЗЕРІ',
+          heroTitle: 'Інструменти для гравців та адмінів Minecraft',
+          heroSub: 'Усе працює миттєво у твоєму браузері без реєстрації: статус серверів, аналіз краш-логів, генератор JVM-прапорів, координати Незеру та пошук скіна.',
+          tabServer: 'Статус сервера', tabServerSub: 'Онлайн, MOTD, версія, іконка',
+          tabCrash: 'Аналізатор краш-логів', tabCrashSub: 'Знайти проблемний мод або Java',
+          tabJvm: 'Генератор JVM-прапорів', tabJvmSub: "Aikar's G1GC та ZGC (.bat / .sh)",
+          tabCalc: 'Незер, Стеки та Скін', tabCalcSub: 'Координати ×8, UUID і скін',
+          srvTitle: 'Перевірка статусу Minecraft-сервера', srvDesc: 'Введи будь-яку IP-адресу Java-сервера, щоб миттєво перевірити онлайн, версію, MOTD та іконку.',
+          srvLabel: 'IP-адреса сервера (Java Edition)', srvBtn: 'Перевірити',
+          crashTitle: 'Аналізатор краш-логів (latest.log / crash-report)', crashDesc: 'Встав текст краш-репорту або перетягни файл — аналіз виконується локально у браузері без відправки на сервер.',
+          crashDrop: 'Перетягни .log / .txt файл сюди або обери з диска', crashPick: 'Обрати файл', crashBtn: 'Проаналізувати', clearBtn: 'Очистити',
+          jvmTitle: 'Генератор JVM-прапорів запуску сервера', jvmDesc: "Обери обсяг ОЗП, профіль збирача сміття (Aikar's G1GC або Generational ZGC для Java 21+) та скачай готовий скрипт.",
+          jvmRam: "Оперативна пам'ять (RAM)", jvmGc: 'Профіль GC', jvmJar: 'JAR-файл', jvmOs: 'Операційна система',
+          copyBtn: 'Копіювати', dlBtn: 'Завантажити',
+          calcTitle: 'Калькулятор Незеру, Стеків та Пошук Скіна / UUID', calcDesc: 'Миттєвий перерахунок порталів Оверворлд ↔ Незер, підрахунок шалкерів і перегляд скіна гравця.',
+          netherTitle: 'Координати порталу (Overworld ↔ Nether)', stacksTitle: 'Калькулятор стеків і шалкерів',
+          itemsCount: 'Кількість предметів', stackSize: 'Розмір стеку',
+          skinTitle: 'Пошук гравця Minecraft (Скін + UUID)', skinLabel: 'Нікнейм гравця (Java Edition)', skinBtn: 'Знайти скін',
+        },
+        en: {
+          navCatalog: 'Catalog', navCompare: 'Compare',
+          kicker: 'MINECRAFT UTILITIES // 100% CLIENT-SIDE',
+          heroTitle: 'Tools for Minecraft Players & Server Admins',
+          heroSub: 'Everything runs instantly in your browser with zero login: live server status, crash log analyzer, JVM flags generator, Nether coordinates, and Skin/UUID lookup.',
+          tabServer: 'Server Status', tabServerSub: 'Online, MOTD, version, icon',
+          tabCrash: 'Crash Log Analyzer', tabCrashSub: 'Find broken mods or Java issues',
+          tabJvm: 'JVM Flags Generator', tabJvmSub: "Aikar's G1GC & ZGC (.bat / .sh)",
+          tabCalc: 'Nether, Stacks & Skin', tabCalcSub: 'Coords ×8, UUID & skin viewer',
+          srvTitle: 'Minecraft Server Status Checker', srvDesc: 'Enter any Java server IP to check live players, version, MOTD, and icon.',
+          srvLabel: 'Server IP Address (Java Edition)', srvBtn: 'Check',
+          crashTitle: 'Crash Log Analyzer (latest.log / crash-report)', crashDesc: 'Paste a crash report or drop a log file — analysis runs 100% locally in your browser.',
+          crashDrop: 'Drag & drop a .log / .txt file here or pick from disk', crashPick: 'Choose File', crashBtn: 'Analyze Log', clearBtn: 'Clear',
+          jvmTitle: 'Server JVM Startup Flags Generator', jvmDesc: "Pick RAM size and garbage collector (Aikar's G1GC or Generational ZGC for Java 21+) and download your start script.",
+          jvmRam: 'Memory (RAM)', jvmGc: 'GC Profile', jvmJar: 'JAR Filename', jvmOs: 'Operating System',
+          copyBtn: 'Copy', dlBtn: 'Download',
+          calcTitle: 'Nether Calculator, Stacks & Skin / UUID Lookup', calcDesc: 'Instant Overworld ↔ Nether portal coordinates, shulker box math, and Java player skin viewer.',
+          netherTitle: 'Portal Coordinates (Overworld ↔ Nether)', stacksTitle: 'Stacks & Shulker Boxes',
+          itemsCount: 'Item Count', stackSize: 'Stack Size',
+          skinTitle: 'Minecraft Player Lookup (Skin + UUID)', skinLabel: 'Player Username (Java Edition)', skinBtn: 'Lookup Skin',
+        },
+        de: {
+          navCatalog: 'Katalog', navCompare: 'Vergleich', kicker: 'MINECRAFT-TOOLS // 100% IM BROWSER',
+          heroTitle: 'Werkzeuge für Minecraft-Spieler & Admins', heroSub: 'Alles läuft sofort im Browser ohne Login: Serverstatus, Crash-Log-Analyse, JVM-Flags, Nether-Rechner und Skin-Suche.',
+          tabServer: 'Serverstatus', tabServerSub: 'Online, MOTD, Version, Icon', tabCrash: 'Crash-Log-Analyse', tabCrashSub: 'Fehlerhafte Mods & Java finden',
+          tabJvm: 'JVM-Flags-Generator', tabJvmSub: "Aikar's G1GC & ZGC (.bat / .sh)", tabCalc: 'Nether, Stacks & Skin', tabCalcSub: 'Koordinaten ×8, UUID & Skin',
+          srvTitle: 'Minecraft-Serverstatus prüfen', srvDesc: 'Gib eine Java-Server-IP ein, um Spielerzahl, Version und MOTD zu prüfen.', srvLabel: 'Server-IP (Java Edition)', srvBtn: 'Prüfen',
+          crashTitle: 'Crash-Log-Analysator', crashDesc: 'Füge ein Crash-Log ein oder ziehe eine Datei hierher — 100% lokal im Browser.', crashDrop: '.log / .txt Datei hier ablegen oder auswählen', crashPick: 'Datei wählen', crashBtn: 'Analysieren', clearBtn: 'Leeren',
+          jvmTitle: 'JVM-Startparameter-Generator', jvmDesc: "Wähle RAM und GC-Profil (Aikar's G1GC oder ZGC Java 21+) und lade das Startskript herunter.", jvmRam: 'Arbeitsspeicher (RAM)', jvmGc: 'GC-Profil', jvmJar: 'JAR-Datei', jvmOs: 'Betriebssystem',
+          copyBtn: 'Kopieren', dlBtn: 'Herunterladen', calcTitle: 'Nether-Rechner, Stacks & Skin / UUID', calcDesc: 'Portal-Koordinaten, Shulker-Berechnung und Skin-Suche.',
+          netherTitle: 'Portal-Koordinaten (Overworld ↔ Nether)', stacksTitle: 'Stacks & Shulker-Kisten', itemsCount: 'Anzahl', stackSize: 'Stack-Größe',
+          skinTitle: 'Minecraft-Spielersuche (Skin + UUID)', skinLabel: 'Spielername (Java Edition)', skinBtn: 'Skin suchen',
+        },
+        pl: {
+          navCatalog: 'Katalog', navCompare: 'Porównanie', kicker: 'NARZĘDZIA MINECRAFT // 100% W PRZEGLĄDARCE',
+          heroTitle: 'Narzędzia dla graczy i adminów Minecraft', heroSub: 'Wszystko działa lokalnie bez logowania: status serwera, analiza crash-logów, flagi JVM, koordynaty Netheru i wyszukiwanie skina.',
+          tabServer: 'Status serwera', tabServerSub: 'Online, MOTD, wersja, ikona', tabCrash: 'Analizator crash-logów', tabCrashSub: 'Wykryj problematyczny mod lub Javę',
+          tabJvm: 'Generator flag JVM', tabJvmSub: "Aikar's G1GC i ZGC (.bat / .sh)", tabCalc: 'Nether, Staki i Skin', tabCalcSub: 'Koordynaty ×8, UUID i skin',
+          srvTitle: 'Sprawdzanie statusu serwera Minecraft', srvDesc: 'Wpisz IP serwera Java, aby sprawdzić liczbę graczy, wersję i MOTD.', srvLabel: 'Adres IP serwera (Java Edition)', srvBtn: 'Sprawdź',
+          crashTitle: 'Analizator crash-logów', crashDesc: 'Wklej log błędu lub upuść plik — analiza działa lokalnie w przeglądarce.', crashDrop: 'Upuść plik .log / .txt tutaj lub wybierz z dysku', crashPick: 'Wybierz plik', crashBtn: 'Analizuj', clearBtn: 'Wyczyść',
+          jvmTitle: 'Generator flag startowych JVM', jvmDesc: "Wybierz RAM i profil GC (Aikar's G1GC lub ZGC Java 21+) i pobierz skrypt.", jvmRam: 'Pamięć RAM', jvmGc: 'Profil GC', jvmJar: 'Plik JAR', jvmOs: 'System operacyjny',
+          copyBtn: 'Kopiuj', dlBtn: 'Pobierz', calcTitle: 'Kalkulator Netheru, Staków i Skin / UUID', calcDesc: 'Przeliczanie portali, shulkerów i podgląd skina gracza.',
+          netherTitle: 'Koordynaty portalu (Overworld ↔ Nether)', stacksTitle: 'Staki i Shulker Boxy', itemsCount: 'Liczba przedmiotów', stackSize: 'Rozmiar staku',
+          skinTitle: 'Wyszukiwarka gracza (Skin + UUID)', skinLabel: 'Nick gracza (Java Edition)', skinBtn: 'Szukaj skina',
+        },
+        fr: {
+          navCatalog: 'Catalogue', navCompare: 'Comparer', kicker: 'OUTILS MINECRAFT // 100% NAVIGATEUR',
+          heroTitle: 'Outils pour joueurs et admins Minecraft', heroSub: 'Tout fonctionne instantanément dans votre navigateur : statut serveur, analyse de crash, drapeaux JVM, Nether et skins.',
+          tabServer: 'Statut serveur', tabServerSub: 'Joueurs, MOTD, version', tabCrash: 'Analyseur de crash', tabCrashSub: 'Détecter les mods ou Java',
+          tabJvm: 'Drapeaux JVM', tabJvmSub: "Aikar's G1GC & ZGC", tabCalc: 'Nether, Stacks & Skin', tabCalcSub: 'Coords ×8, UUID et skin',
+          srvTitle: 'Vérificateur de serveur Minecraft', srvDesc: 'Entrez une IP Java pour voir les joueurs en ligne et la version.', srvLabel: 'IP du serveur (Java)', srvBtn: 'Vérifier',
+          crashTitle: 'Analyseur de crash-report', crashDesc: 'Collez votre log ou glissez un fichier — analyse 100% locale.', crashDrop: 'Glissez un fichier .log / .txt ici', crashPick: 'Choisir fichier', crashBtn: 'Analyser', clearBtn: 'Effacer',
+          jvmTitle: 'Générateur de drapeaux JVM', jvmDesc: 'Choisissez la RAM et le profil GC puis téléchargez le script.', jvmRam: 'Mémoire (RAM)', jvmGc: 'Profil GC', jvmJar: 'Fichier JAR', jvmOs: 'Système',
+          copyBtn: 'Copier', dlBtn: 'Télécharger', calcTitle: 'Nether, Stacks & Skin / UUID', calcDesc: 'Coordonnées portail, shulkers et aperçu de skin.',
+          netherTitle: 'Portail (Overworld ↔ Nether)', stacksTitle: 'Stacks & Shulkers', itemsCount: 'Quantité', stackSize: 'Taille du stack',
+          skinTitle: 'Recherche joueur (Skin + UUID)', skinLabel: 'Pseudo (Java Edition)', skinBtn: 'Rechercher',
+        },
+        es: {
+          navCatalog: 'Catálogo', navCompare: 'Comparar', kicker: 'HERRAMIENTAS MINECRAFT // 100% EN NAVEGADOR',
+          heroTitle: 'Herramientas para jugadores y admins de Minecraft', heroSub: 'Todo funciona al instante en tu navegador: estado de servidores, analizador de crash, flags JVM, Nether y skins.',
+          tabServer: 'Estado del servidor', tabServerSub: 'Online, MOTD, versión', tabCrash: 'Analizador de crash', tabCrashSub: 'Detectar mods o Java',
+          tabJvm: 'Generador JVM', tabJvmSub: "Aikar's G1GC y ZGC", tabCalc: 'Nether, Stacks y Skin', tabCalcSub: 'Coords ×8, UUID y skin',
+          srvTitle: 'Comprobar estado de servidor', srvDesc: 'Introduce cualquier IP Java para ver jugadores y versión.', srvLabel: 'IP del servidor (Java)', srvBtn: 'Comprobar',
+          crashTitle: 'Analizador de crash-report', crashDesc: 'Pega el log o arrastra el archivo — análisis 100% local.', crashDrop: 'Arrastra un archivo .log / .txt aquí', crashPick: 'Elegir archivo', crashBtn: 'Analizar', clearBtn: 'Limpiar',
+          jvmTitle: 'Generador de flags JVM', jvmDesc: 'Elige RAM y perfil GC para descargar el script de inicio.', jvmRam: 'Memoria (RAM)', jvmGc: 'Perfil GC', jvmJar: 'Archivo JAR', jvmOs: 'Sistema',
+          copyBtn: 'Copiar', dlBtn: 'Descargar', calcTitle: 'Nether, Stacks y Skin / UUID', calcDesc: 'Coordenadas de portales, shulkers y visor de skins.',
+          netherTitle: 'Coordenadas de portal', stacksTitle: 'Stacks y Shulkers', itemsCount: 'Cantidad', stackSize: 'Tamaño de stack',
+          skinTitle: 'Buscar jugador (Skin + UUID)', skinLabel: 'Usuario (Java Edition)', skinBtn: 'Buscar skin',
+        },
+        cs: {
+          navCatalog: 'Katalog', navCompare: 'Porovnání', kicker: 'NÁSTROJE MINECRAFT // 100% V PROHLÍŽEČI',
+          heroTitle: 'Nástroje pro hráče a adminy Minecraftu', heroSub: 'Vše běží okamžitě v prohlížeči: stav serveru, analýza pádů, JVM flagy, Nether a vyhledání skinu.',
+          tabServer: 'Stav serveru', tabServerSub: 'Online, MOTD, verze', tabCrash: 'Analýza crash-logů', tabCrashSub: 'Najít vadný mod nebo Javu',
+          tabJvm: 'JVM Flagy', tabJvmSub: "Aikar's G1GC a ZGC", tabCalc: 'Nether, Stacky a Skin', tabCalcSub: 'Souřadnice ×8, UUID a skin',
+          srvTitle: 'Kontrola stavu serveru', srvDesc: 'Zadej IP adresu Java serveru pro zobrazení online hráčů.', srvLabel: 'IP serveru (Java)', srvBtn: 'Zkontrolovat',
+          crashTitle: 'Analyzátor crash-logů', crashDesc: 'Vlož log nebo přetáhni soubor — vše běží lokálně.', crashDrop: 'Přetáhni .log / .txt soubor sem', crashPick: 'Vybrat soubor', crashBtn: 'Analyzovat', clearBtn: 'Vyčistit',
+          jvmTitle: 'Generátor JVM flagů', jvmDesc: 'Vyber RAM a GC profil a stáhni spouštěcí skript.', jvmRam: 'Paměť (RAM)', jvmGc: 'GC profil', jvmJar: 'JAR soubor', jvmOs: 'Systém',
+          copyBtn: 'Kopírovat', dlBtn: 'Stáhnout', calcTitle: 'Nether, Stacky a Skin / UUID', calcDesc: 'Portály, shulkery a náhled skinu.',
+          netherTitle: 'Souřadnice portálu', stacksTitle: 'Stacky a Shulkery', itemsCount: 'Počet', stackSize: 'Velikost stacku',
+          skinTitle: 'Vyhledat hráče (Skin + UUID)', skinLabel: 'Jméno hráče (Java)', skinBtn: 'Najít skin',
+        },
+        tr: {
+          navCatalog: 'Katalog', navCompare: 'Karşılaştır', kicker: 'MINECRAFT ARAÇLARI // %100 TARAYICIDA',
+          heroTitle: 'Minecraft Oyuncuları ve Yöneticileri için Araçlar', heroSub: 'Kayıt olmadan tarayıcıda anında çalışır: sunucu durumu, çökme analizi, JVM bayrakları, Nether ve skin arama.',
+          tabServer: 'Sunucu Durumu', tabServerSub: 'Çevrimiçi, MOTD, sürüm', tabCrash: 'Çökme Analizcisi', tabCrashSub: 'Hatalı mod veya Java bul',
+          tabJvm: 'JVM Bayrakları', tabJvmSub: "Aikar's G1GC ve ZGC", tabCalc: 'Nether, Stack & Skin', tabCalcSub: 'Koordinat ×8, UUID & skin',
+          srvTitle: 'Minecraft Sunucu Durumu', srvDesc: 'Oyuncu sayısı ve sürümü görmek için Java IP girin.', srvLabel: 'Sunucu IP (Java)', srvBtn: 'Kontrol Et',
+          crashTitle: 'Çökme Günlüğü Analizcisi', crashDesc: 'Log yapıştırın veya dosya bırakın — yerel analiz.', crashDrop: '.log / .txt dosyasını buraya bırakın', crashPick: 'Dosya Seç', crashBtn: 'Analiz Et', clearBtn: 'Temizle',
+          jvmTitle: 'JVM Başlatma Bayrakları', jvmDesc: 'RAM ve GC profilini seçip betiği indirin.', jvmRam: 'Bellek (RAM)', jvmGc: 'GC Profili', jvmJar: 'JAR Dosyası', jvmOs: 'İşletim Sistemi',
+          copyBtn: 'Kopyala', dlBtn: 'İndir', calcTitle: 'Nether, Stack ve Skin / UUID', calcDesc: 'Portal koordinatları, shulker hesabı ve skin.',
+          netherTitle: 'Portal Koordinatları', stacksTitle: 'Stack & Shulker', itemsCount: 'Adet', stackSize: 'Stack Boyutu',
+          skinTitle: 'Oyuncu Arama (Skin + UUID)', skinLabel: 'Kullanıcı Adı (Java)', skinBtn: 'Skin Ara',
+        },
+        zh: {
+          navCatalog: '目录', navCompare: '项目对比', kicker: 'MINECRAFT 实用工具 // 100% 本地运行',
+          heroTitle: 'Minecraft 玩家与服主实用工具箱', heroSub: '无需登录、浏览器即时运行：服务器状态检测、崩溃日志分析、JVM 启动参数生成、下界坐标换算与皮肤/UUID 查询。',
+          tabServer: '服务器状态', tabServerSub: '在线人数、MOTD、版本与图标', tabCrash: '崩溃日志分析', tabCrashSub: '快速定位冲突模组或 Java 版本',
+          tabJvm: 'JVM 参数生成', tabJvmSub: "Aikar's G1GC 与 ZGC (.bat / .sh)", tabCalc: '下界、堆叠与皮肤', tabCalcSub: '坐标 ×8、潜影盒与皮肤查询',
+          srvTitle: 'Minecraft 服务器状态检测', srvDesc: '输入任意 Java 版服务器地址，实时查看在线人数、版本、MOTD 与图标。', srvLabel: '服务器 IP 地址 (Java 版)', srvBtn: '检测',
+          crashTitle: '崩溃日志分析器 (latest.log / crash-report)', crashDesc: '粘贴崩溃日志或拖入文件 — 全部在本地浏览器分析，不会上传。', crashDrop: '拖拽 .log / .txt 文件到此处或点击选择', crashPick: '选择文件', crashBtn: '开始分析', clearBtn: '清空',
+          jvmTitle: '服务器 JVM 启动参数生成器', jvmDesc: "选择内存大小和垃圾回收器（Aikar's G1GC 或 Java 21+ ZGC）并下载启动脚本。", jvmRam: '分配内存 (RAM)', jvmGc: 'GC 方案', jvmJar: '服务端 JAR 名称', jvmOs: '操作系统',
+          copyBtn: '复制', dlBtn: '下载脚本', calcTitle: '下界坐标、堆叠与皮肤/UUID 查询', calcDesc: '主世界 ↔ 下界传送门坐标换算、潜影盒计算与玩家皮肤预览。',
+          netherTitle: '传送门坐标 (主世界 ↔ 下界)', stacksTitle: '组数与潜影盒计算', itemsCount: '物品总数', stackSize: '每组数量',
+          skinTitle: 'Minecraft 玩家查询 (皮肤 + UUID)', skinLabel: '玩家 ID (Java 版)', skinBtn: '查询皮肤',
+        },
+        ja: {
+          navCatalog: 'カタログ', navCompare: '比較', kicker: 'MINECRAFT ツール // 100% ブラウザ完結',
+          heroTitle: 'Minecraft プレイヤー・サーバー管理者向けツール', heroSub: 'ログイン不要・ブラウザ内で即座に動作：サーバー稼働確認、クラッシュログ解析、JVMフラグ生成、ネザー座標計算、スキン/UUID検索。',
+          tabServer: 'サーバー状態', tabServerSub: '人数・MOTD・バージョン・アイコン', tabCrash: 'クラッシュ解析', tabCrashSub: '原因MODやJava不一致を特定',
+          tabJvm: 'JVMフラグ生成', tabJvmSub: "Aikar's G1GC / ZGC (.bat / .sh)", tabCalc: 'ネザー・スタック・スキン', tabCalcSub: '座標×8・UUID・スキン表示',
+          srvTitle: 'Minecraft サーバー状態チェッカー', srvDesc: 'Java版サーバーのIPを入力してオンライン人数やバージョンを即座に確認。', srvLabel: 'サーバーIP (Java版)', srvBtn: '確認',
+          crashTitle: 'クラッシュログ解析 (latest.log / crash-report)', crashDesc: 'ログを貼り付けるかファイルをドロップ — ブラウザ内でローカル解析されます。', crashDrop: '.log / .txt ファイルをここにドロップ、または選択', crashPick: 'ファイル選択', crashBtn: '解析する', clearBtn: 'クリア',
+          jvmTitle: 'サーバー起動用 JVM フラグ生成', jvmDesc: "RAM容量とGC方式（Aikar's G1GC または Java 21+ ZGC）を選んでスクリプトを作成。", jvmRam: '割り当てメモリ (RAM)', jvmGc: 'GC プロファイル', jvmJar: 'JARファイル名', jvmOs: 'OS',
+          copyBtn: 'コピー', dlBtn: 'ダウンロード', calcTitle: 'ネザー座標・スタック・スキン / UUID 検索', calcDesc: 'オーバーワールド ↔ ネザー座標変換、シュルカー計算、スキン表示。',
+          netherTitle: 'ポータル座標 (Overworld ↔ Nether)', stacksTitle: 'スタック・シュルカー計算', itemsCount: 'アイテム総数', stackSize: 'スタック数',
+          skinTitle: 'プレイヤー検索 (スキン + UUID)', skinLabel: 'プレイヤー名 (Java版)', skinBtn: 'スキン検索',
+        },
+        be: {
+          navCatalog: 'Каталог', navCompare: 'Параўнанне', kicker: 'MINECRAFT ІНСТРУМЕНТЫ // 100% У БРАЎЗЕРЫ',
+          heroTitle: 'Інструменты для гульцоў і адмінаў Minecraft', heroSub: 'Усё працуе імгненна ў браўзеры: статус сервераў, аналіз краш-логаў, JVM-сцягі, каардынаты Незера і скін.',
+          tabServer: 'Статус сервера', tabServerSub: 'Анлайн, MOTD, версія', tabCrash: 'Аналізатар краш-логаў', tabCrashSub: 'Знайсці праблемны мод або Java',
+          tabJvm: 'JVM-сцягі', tabJvmSub: "Aikar's G1GC і ZGC", tabCalc: 'Незер, стэкі і скін', tabCalcSub: 'Каардынаты ×8, UUID і скін',
+          srvTitle: 'Праверка статусу сервера', srvDesc: 'Увядзі IP Java-сервера, каб убачыць анлайн і версію.', srvLabel: 'IP сервера (Java)', srvBtn: 'Праверыць',
+          crashTitle: 'Аналізатар краш-логаў', crashDesc: 'Устаў лог або перацягні файл — аналіз выконваецца лакальна.', crashDrop: 'Перацягні .log / .txt сюды', crashPick: 'Абраць файл', crashBtn: 'Аналізаваць', clearBtn: 'Ачысціць',
+          jvmTitle: 'Генератар JVM-сцягоў', jvmDesc: 'Абяры RAM і профіль GC, каб спампаваць скрыпт запуску.', jvmRam: 'Памяць (RAM)', jvmGc: 'Профіль GC', jvmJar: 'JAR файл', jvmOs: 'Сістэма',
+          copyBtn: 'Капіяваць', dlBtn: 'Спампаваць', calcTitle: 'Незер, стэкі і скін / UUID', calcDesc: 'Парталы, шалкеры і прагляд скіна.',
+          netherTitle: 'Каардынаты партала', stacksTitle: 'Стэкі і шалкеры', itemsCount: 'Колькасць', stackSize: 'Памер стэка',
+          skinTitle: 'Пошук гульца (Скін + UUID)', skinLabel: 'Нік гульца (Java)', skinBtn: 'Знайсці скін',
+        },
+        kk: {
+          navCatalog: 'Каталог', navCompare: 'Салыстыру', kicker: 'MINECRAFT ҚҰРАЛДАРЫ // 100% БРАУЗЕРДЕ',
+          heroTitle: 'Minecraft ойыншылары мен админдеріне арналған құралдар', heroSub: 'Тіркеусіз браузерде лезде жұмыс істейді: сервер күйі, краш-лог талдау, JVM жалаушалары, Незер және скин.',
+          tabServer: 'Сервер күйі', tabServerSub: 'Онлайн, MOTD, нұсқа', tabCrash: 'Краш-лог талдаушы', tabCrashSub: 'Ақаулы модты немесе Java-ны табу',
+          tabJvm: 'JVM жалаушалары', tabJvmSub: "Aikar's G1GC және ZGC", tabCalc: 'Незер, стек және скин', tabCalcSub: 'Координат ×8, UUID және скин',
+          srvTitle: 'Сервер күйін тексеру', srvDesc: 'Онлайн мен нұсқаны көру үшін Java IP енгізіңіз.', srvLabel: 'Сервер IP (Java)', srvBtn: 'Тексеру',
+          crashTitle: 'Краш-лог талдаушы', crashDesc: 'Логты қойыңыз немесе файлды тастаңыз — жергілікті талдау.', crashDrop: '.log / .txt файлын осында тастаңыз', crashPick: 'Файл таңдау', crashBtn: 'Талдау', clearBtn: 'Тазалау',
+          jvmTitle: 'JVM жалауша генераторы', jvmDesc: 'RAM және GC профилін таңдап скриптті жүктеңіз.', jvmRam: 'Жад (RAM)', jvmGc: 'GC профилі', jvmJar: 'JAR файлы', jvmOs: 'Жүйе',
+          copyBtn: 'Көшіру', dlBtn: 'Жүктеу', calcTitle: 'Незер, стек және скин / UUID', calcDesc: 'Портал координаттары, шалкерлер және скин.',
+          netherTitle: 'Портал координаттары', stacksTitle: 'Стек және шалкерлер', itemsCount: 'Саны', stackSize: 'Стек өлшемі',
+          skinTitle: 'Ойыншы іздеу (Скин + UUID)', skinLabel: 'Ойыншы аты (Java)', skinBtn: 'Скин табу',
+        },
+        ro: {
+          navCatalog: 'Catalog', navCompare: 'Comparație', kicker: 'UNELTE MINECRAFT // 100% ÎN BROWSER',
+          heroTitle: 'Unelte pentru jucători și admini Minecraft', heroSub: 'Totul rulează instant în browser: status server, analiză crash-log, flag-uri JVM, Nether și skin.',
+          tabServer: 'Status server', tabServerSub: 'Online, MOTD, versiune', tabCrash: 'Analizator crash-log', tabCrashSub: 'Găsește modul sau Java cu eroare',
+          tabJvm: 'Flag-uri JVM', tabJvmSub: "Aikar's G1GC și ZGC", tabCalc: 'Nether, Stack-uri & Skin', tabCalcSub: 'Coordonate ×8, UUID și skin',
+          srvTitle: 'Verificare status server', srvDesc: 'Introdu IP-ul unui server Java pentru a vedea jucătorii live.', srvLabel: 'IP server (Java)', srvBtn: 'Verifică',
+          crashTitle: 'Analizator crash-log', crashDesc: 'Lipește log-ul sau trage fișierul — analiza rulează local.', crashDrop: 'Trage fișierul .log / .txt aici', crashPick: 'Alege fișier', crashBtn: 'Analizează', clearBtn: 'Curăță',
+          jvmTitle: 'Generator flag-uri JVM', jvmDesc: 'Alege RAM și profilul GC pentru a descărca scriptul.', jvmRam: 'Memorie (RAM)', jvmGc: 'Profil GC', jvmJar: 'Fișier JAR', jvmOs: 'Sistem',
+          copyBtn: 'Copiază', dlBtn: 'Descarcă', calcTitle: 'Nether, Stack-uri și Skin / UUID', calcDesc: 'Portaluri, shulker-e și previzualizare skin.',
+          netherTitle: 'Coordonate portal', stacksTitle: 'Stack-uri și Shulker-e', itemsCount: 'Cantitate', stackSize: 'Mărime stack',
+          skinTitle: 'Căutare jucător (Skin + UUID)', skinLabel: 'Nume jucător (Java)', skinBtn: 'Caută skin',
+        },
+        mo: {
+          navCatalog: 'Catalog', navCompare: 'Comparație', kicker: 'UNELTE MINECRAFT // 100% ÎN BROWSER',
+          heroTitle: 'Unelte pentru jucători și admini Minecraft', heroSub: 'Totul rulează instant în browser: status server, analiză crash-log, flag-uri JVM, Nether și skin.',
+          tabServer: 'Status server', tabServerSub: 'Online, MOTD, versiune', tabCrash: 'Analizator crash-log', tabCrashSub: 'Găsește modul sau Java cu eroare',
+          tabJvm: 'Flag-uri JVM', tabJvmSub: "Aikar's G1GC și ZGC", tabCalc: 'Nether, Stack-uri & Skin', tabCalcSub: 'Coordonate ×8, UUID și skin',
+          srvTitle: 'Verificare status server', srvDesc: 'Introdu IP-ul unui server Java pentru a vedea jucătorii live.', srvLabel: 'IP server (Java)', srvBtn: 'Verifică',
+          crashTitle: 'Analizator crash-log', crashDesc: 'Lipește log-ul sau trage fișierul — analiza rulează local.', crashDrop: 'Trage fișierul .log / .txt aici', crashPick: 'Alege fișier', crashBtn: 'Analizează', clearBtn: 'Curăță',
+          jvmTitle: 'Generator flag-uri JVM', jvmDesc: 'Alege RAM și profilul GC pentru a descărca scriptul.', jvmRam: 'Memorie (RAM)', jvmGc: 'Profil GC', jvmJar: 'Fișier JAR', jvmOs: 'Sistem',
+          copyBtn: 'Copiază', dlBtn: 'Descarcă', calcTitle: 'Nether, Stack-uri și Skin / UUID', calcDesc: 'Portaluri, shulker-e și previzualizare skin.',
+          netherTitle: 'Coordonate portal', stacksTitle: 'Stack-uri și Shulker-e', itemsCount: 'Cantitate', stackSize: 'Mărime stack',
+          skinTitle: 'Căutare jucător (Skin + UUID)', skinLabel: 'Nume jucător (Java)', skinBtn: 'Caută skin',
+        },
+        hu: {
+          navCatalog: 'Katalógus', navCompare: 'Összehasonlítás', kicker: 'MINECRAFT ESZKÖZÖK // 100% BÖNGÉSZŐBEN',
+          heroTitle: 'Eszközök Minecraft játékosoknak és adminoknak', heroSub: 'Minden azonnal működik a böngészőben: szerverállapot, crash-log elemzés, JVM flagek, Nether és skin.',
+          tabServer: 'Szerverállapot', tabServerSub: 'Online, MOTD, verzió', tabCrash: 'Crash-log elemző', tabCrashSub: 'Hibás mod vagy Java keresése',
+          tabJvm: 'JVM flagek', tabJvmSub: "Aikar's G1GC és ZGC", tabCalc: 'Nether, Stack & Skin', tabCalcSub: 'Koordináták ×8, UUID és skin',
+          srvTitle: 'Szerverállapot ellenőrző', srvDesc: 'Adj meg egy Java szerver IP-t az élő adatokhoz.', srvLabel: 'Szerver IP (Java)', srvBtn: 'Ellenőrzés',
+          crashTitle: 'Crash-log elemző', crashDesc: 'Illeszd be a logot vagy húzd ide a fájlt — helyi elemzés.', crashDrop: 'Húzd ide a .log / .txt fájlt', crashPick: 'Fájl választása', crashBtn: 'Elemzés', clearBtn: 'Törlés',
+          jvmTitle: 'JVM indítási flagek generátor', jvmDesc: 'Válaszd ki a RAM-ot és a GC profilt a szkript letöltéséhez.', jvmRam: 'Memória (RAM)', jvmGc: 'GC profil', jvmJar: 'JAR fájl', jvmOs: 'Rendszer',
+          copyBtn: 'Másolás', dlBtn: 'Letöltés', calcTitle: 'Nether, Stack és Skin / UUID', calcDesc: 'Portál koordináták, shulker számítás és skin.',
+          netherTitle: 'Portál koordináták', stacksTitle: 'Stack és Shulker', itemsCount: 'Darabszám', stackSize: 'Stack méret',
+          skinTitle: 'Játékos keresés (Skin + UUID)', skinLabel: 'Játékosnév (Java)', skinBtn: 'Skin keresése',
+        },
+      };
+
+      const langSelect = document.getElementById('tools-lang');
+      function detectLang() {
+        const saved = localStorage.getItem('meowlab_tools_lang') || localStorage.getItem('meowlab_lang');
+        if (saved && I18N[saved]) return saved;
+        const nav = String(navigator.language || 'uk').toLowerCase().slice(0, 2);
+        return I18N[nav] ? nav : 'uk';
+      }
+      function applyLang(code) {
+        const dict = I18N[code] || I18N.en;
+        document.documentElement.lang = code;
+        langSelect.value = code;
+        localStorage.setItem('meowlab_tools_lang', code);
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && dict[key]) el.textContent = dict[key];
+        });
+      }
+      langSelect.addEventListener('change', () => applyLang(langSelect.value));
+      applyLang(detectLang());
+
       const tabs = document.querySelectorAll('.tool-tab');
       const panels = document.querySelectorAll('.panel');
       function switchTab(id) {
@@ -336,21 +652,20 @@
       }
       tabs.forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
-      // --- Tool 1: Live Server Status ---
       const srvIpEl = document.getElementById('srv-ip');
       const srvOutEl = document.getElementById('srv-out');
       async function checkServer() {
         const ip = (srvIpEl.value || '').trim();
         if (!ip) return;
         srvOutEl.style.display = 'block';
-        srvOutEl.innerHTML = '<span style="color:var(--muted);font-family:var(--mono);">Підключення до ' + ip.replace(/</g, '&lt;') + '...</span>';
+        srvOutEl.innerHTML = '<span style="color:var(--muted);font-family:var(--mono);">Checking ' + ip.replace(/</g, '&lt;') + '...</span>';
         const t0 = performance.now();
         try {
           const res = await fetch('https://api.mcstatus.io/v2/status/java/' + encodeURIComponent(ip));
           const ms = Math.round(performance.now() - t0);
           const d = await res.json();
           if (!d.online) {
-            srvOutEl.innerHTML = `<span class="pill pill-off">● ОФЛАЙН</span> <span style="margin-left:0.5rem;color:var(--muted);font-size:0.85rem;">Сервер <code>${ip.replace(/</g,'&lt;')}</code> не відповідає (${ms} ms).</span>`;
+            srvOutEl.innerHTML = `<span class="pill pill-off">OFFLINE</span> <span style="margin-left:0.5rem;color:var(--muted);font-size:0.85rem;"><code>${ip.replace(/</g,'&lt;')}</code> (${ms} ms)</span>`;
             return;
           }
           const motd = (d.motd && d.motd.clean ? d.motd.clean : '').replace(/</g, '&lt;').replace(/\n/g, '<br>');
@@ -362,72 +677,117 @@
               <img src="${icon}" alt="Server icon" class="srv-icon" />
               <div style="flex:1;min-width:220px;">
                 <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-                  <span class="pill pill-on">● ОНЛАЙН</span>
-                  <span class="pill pill-info">${(d.players?.online ?? 0).toLocaleString()} / ${(d.players?.max ?? 0).toLocaleString()} гравців</span>
+                  <span class="pill pill-on">ONLINE</span>
+                  <span class="pill pill-info">${(d.players?.online ?? 0).toLocaleString()} / ${(d.players?.max ?? 0).toLocaleString()}</span>
                   <span class="pill" style="background:rgba(255,255,255,0.08);">${ver}</span>
                   <span style="font-family:var(--mono);font-size:0.75rem;color:var(--muted);">${d.host || ip}:${d.port || 25565} · ${ms} ms</span>
                 </div>
                 <div style="font-family:var(--mono);font-size:0.8rem;color:var(--ink);background:rgba(255,255,255,0.04);padding:0.55rem 0.75rem;border-radius:8px;margin-bottom:0.65rem;">${motd || '—'}</div>
-                <a href="${submitUrl}" target="_blank" rel="noopener" class="btn btn-green" style="font-size:0.78rem;padding:0.32rem 0.7rem;">+ Додати цей сервер у MeowLab</a>
+                <a href="${submitUrl}" target="_blank" rel="noopener" class="btn btn-green" style="height:30px;font-size:0.76rem;">+ Submit to MeowLab</a>
               </div>
             </div>`;
         } catch (err) {
-          srvOutEl.innerHTML = `<span class="pill pill-off">ПОМИЛКА</span> ${String(err)}`;
+          srvOutEl.innerHTML = `<span class="pill pill-off">ERROR</span> ${String(err)}`;
         }
       }
       document.getElementById('srv-check-btn').addEventListener('click', checkServer);
       srvIpEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkServer(); });
       document.querySelectorAll('.quick-chip').forEach((c) => c.addEventListener('click', () => { srvIpEl.value = c.dataset.srv; checkServer(); }));
 
-      // --- Tool 2: Crash Log Analyzer ---
       const crashInput = document.getElementById('crash-input');
       const crashOut = document.getElementById('crash-out');
-      document.getElementById('crash-file').addEventListener('change', async (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        crashInput.value = await f.text();
+      const crashFile = document.getElementById('crash-file');
+      const crashDropzone = document.getElementById('crash-dropzone');
+      const crashFileLabel = document.getElementById('crash-file-label');
+
+      document.getElementById('crash-pick-btn').addEventListener('click', () => crashFile.click());
+      async function loadCrashFile(file) {
+        if (!file) return;
+        crashFileLabel.textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
+        crashInput.value = await file.text();
         analyzeCrash();
+      }
+      crashFile.addEventListener('change', (e) => loadCrashFile(e.target.files?.[0]));
+      crashDropzone.addEventListener('dragover', (e) => { e.preventDefault(); crashDropzone.classList.add('is-drag'); });
+      crashDropzone.addEventListener('dragleave', () => crashDropzone.classList.remove('is-drag'));
+      crashDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        crashDropzone.classList.remove('is-drag');
+        loadCrashFile(e.dataTransfer?.files?.[0]);
       });
       document.getElementById('crash-clear-btn').addEventListener('click', () => {
         crashInput.value = '';
         crashOut.style.display = 'none';
+        applyLang(langSelect.value);
       });
       function analyzeCrash() {
         const txt = crashInput.value || '';
         if (!txt.trim()) return;
+        const isUk = langSelect.value === 'uk';
         const findings = [];
         const classVer = txt.match(/class file version (\d+)\.0/i);
         if (/UnsupportedClassVersionError/i.test(txt) || classVer) {
           const map = { '61': 'Java 17', '65': 'Java 21', '66': 'Java 22', '52': 'Java 8' };
-          const need = classVer && map[classVer[1]] ? map[classVer[1]] : 'новіша версія Java (17 або 21)';
-          findings.push({ sev: 'high', title: 'Невідповідна версія Java', desc: `Мод або Minecraft потребує <b>${need}</b>. Обери відповідну Java у налаштуваннях екземпляра лаунчера (XMCL / Prism).` });
+          const need = classVer && map[classVer[1]] ? map[classVer[1]] : 'Java 17 / 21';
+          findings.push({
+            sev: 'high',
+            title: isUk ? 'Невідповідна версія Java' : 'Java Version Mismatch',
+            desc: isUk
+              ? `Потрібна <b>${need}</b>. Обери її в налаштуваннях екземпляра лаунчера (XMCL / Prism).`
+              : `Requires <b>${need}</b>. Select it in your launcher instance Java settings (XMCL / Prism).`,
+          });
         }
         if (/OutOfMemoryError/i.test(txt)) {
-          findings.push({ sev: 'high', title: 'Недостатньо оперативної пам’яті (OutOfMemoryError)', desc: 'Грі не вистачило виділеної RAM. Збільш ліміт пам’яті в лаунчері (наприклад, до 4–8 ГБ для модпаків) і не виділяй більше 70% від усієї ОЗП ПК.' });
+          findings.push({
+            sev: 'high',
+            title: isUk ? 'Недостатньо ОЗП (OutOfMemoryError)' : 'Out of Memory (OutOfMemoryError)',
+            desc: isUk
+              ? 'Збільш виділену RAM у лаунчері (4–8 GB для модпаків, але не більше 70% RAM ПК).'
+              : 'Increase allocated RAM in your launcher (4–8 GB for modpacks, max 70% of system RAM).',
+          });
         }
         if (/ModResolutionException|Missing or unsupported mandatory dependencies|requires any version of/i.test(txt)) {
           const mods = [...txt.matchAll(/Mod ['"]([a-z0-9_-]+)['"]/gi)].map((m) => m[1]).slice(0, 6);
-          findings.push({ sev: 'high', title: 'Бракує обов’язкової залежності мода', desc: `Один із модів потребує додаткову бібліотеку або іншу версію залежності.${mods.length ? ' Згадані моди: <code>' + [...new Set(mods)].join('</code>, <code>') + '</code>.' : ''}` });
+          findings.push({
+            sev: 'high',
+            title: isUk ? 'Бракує обов’язкової залежності мода' : 'Missing Mod Dependency',
+            desc: (isUk ? 'Встанови потрібну бібліотеку або онови версію мода.' : 'Install the required library mod or matching version.')
+              + (mods.length ? ' <code>' + [...new Set(mods)].join('</code>, <code>') + '</code>' : ''),
+          });
         }
         if (/MixinApplyError|MixinTransformerError|InvalidMixinException/i.test(txt)) {
           const mix = [...txt.matchAll(/from mod ([a-z0-9_-]+)|([a-z0-9_-]+\.mixins\.json)/gi)].map((m) => m[1] || m[2]).slice(0, 6);
-          findings.push({ sev: 'high', title: 'Конфлікт Mixin між модами', desc: `Два моди змінюють один і той самий код гри або мод не підходить під цю версію Minecraft.${mix.length ? ' Підозрювані: <code>' + [...new Set(mix)].join('</code>, <code>') + '</code>.' : ''}` });
+          findings.push({
+            sev: 'high',
+            title: isUk ? 'Конфлікт Mixin між модами' : 'Mixin Mod Conflict',
+            desc: (isUk ? 'Конфлікт або несумісна версія мода.' : 'Incompatible mod version or mod conflict detected.')
+              + (mix.length ? ' <code>' + [...new Set(mix)].join('</code>, <code>') + '</code>' : ''),
+          });
         }
         if (/GLFW error 65542|atio6axx\.dll|nvoglv64\.dll|ig75icd64\.dll|Pixel format not accelerated/i.test(txt)) {
-          findings.push({ sev: 'high', title: 'Збій відеодрайвера / OpenGL', desc: 'Онови драйвер відеокарти (NVIDIA / AMD / Intel) з офіційного сайту та переконайся, що Minecraft запускається на дискретній відеокарті.' });
+          findings.push({
+            sev: 'high',
+            title: isUk ? 'Збій відеодрайвера / OpenGL' : 'GPU Driver / OpenGL Crash',
+            desc: isUk
+              ? 'Онови драйвер NVIDIA / AMD / Intel з офіційного сайту.'
+              : 'Update your NVIDIA / AMD / Intel graphics driver from the official vendor website.',
+          });
         }
         const jars = [...txt.matchAll(/([a-zA-Z0-9._-]+\.jar)/g)].map((m) => m[1]).filter((j) => !/minecraft|lwjgl|guava|netty|log4j|gson/i.test(j));
         const uniqueJars = [...new Set(jars)].slice(0, 8);
         if (findings.length === 0) {
-          findings.push({ sev: 'ok', title: 'Типових критичних патернів не виявлено', desc: 'Перевір останні 20 рядків із тегом <code>Caused by:</code> у лозі або скинь лог у наш Discord для допомоги спільноти.' });
+          findings.push({
+            sev: 'ok',
+            title: isUk ? 'Типових критичних патернів не виявлено' : 'No common crash signature matched',
+            desc: isUk ? 'Перевір рядки <code>Caused by:</code> у кінці логу.' : 'Inspect the last <code>Caused by:</code> lines at the bottom of the log.',
+          });
         }
         crashOut.style.display = 'block';
         crashOut.innerHTML = findings.map((f) => `<div class="issue-card sev-${f.sev}"><strong>${f.title}</strong><div style="font-size:0.84rem;color:var(--muted);margin-top:0.25rem;">${f.desc}</div></div>`).join('')
-          + (uniqueJars.length ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem;">Згадані JAR-файли модів у стеку: ${uniqueJars.map((j) => '<code>' + j + '</code>').join(' ')}</div>` : '');
+          + (uniqueJars.length ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem;">JARs: ${uniqueJars.map((j) => '<code>' + j + '</code>').join(' ')}</div>` : '');
       }
       document.getElementById('crash-analyze-btn').addEventListener('click', analyzeCrash);
 
-      // --- Tool 3: JVM Flags Generator ---
       const ramEl = document.getElementById('jvm-ram');
       const ramVal = document.getElementById('jvm-ram-val');
       const gcEl = document.getElementById('jvm-gc');
@@ -443,11 +803,11 @@
         const isWin = osEl.value === 'win';
         let flags = '';
         if (gc === 'zgc') {
-          jvmHint.textContent = `Оптимізовано під ${ram} ГБ (Generational ZGC · Java 21+)`;
+          jvmHint.textContent = `${ram} GB · Generational ZGC (Java 21+)`;
           flags = `java -Xms${ram}G -Xmx${ram}G -XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch -XX:+DisableExplicitGC -jar ${jar} --nogui`;
         } else {
           const highRam = ram >= 12;
-          jvmHint.textContent = `Оптимізовано під ${ram} ГБ (Aikar's G1GC${highRam ? ' · 12GB+ preset' : ''})`;
+          jvmHint.textContent = `${ram} GB · Aikar's G1GC${highRam ? ' (12GB+)' : ''}`;
           flags = [
             `java -Xms${ram}G -Xmx${ram}G`,
             '-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200',
@@ -477,7 +837,6 @@
         URL.revokeObjectURL(a.href);
       });
 
-      // --- Tool 4: Nether + Stacks + Skin/UUID ---
       const owX = document.getElementById('ow-x');
       const owZ = document.getElementById('ow-z');
       const neX = document.getElementById('ne-x');
@@ -515,7 +874,7 @@
         const stacks = Math.floor(remAfterShulker / sz);
         const rem = remAfterShulker % sz;
         const totalStacks = (total / sz).toFixed(2).replace(/\.00$/, '');
-        stkOut.innerHTML = `<div>Шалкерів (27 слотів): <b style="color:var(--accent);">${shulkers}</b></div><div>Стеків: <b style="color:var(--green);">${stacks}</b> + залишок <b>${rem}</b> шт.</div><div style="color:var(--muted);margin-top:0.25rem;">Разом у стеках: ${totalStacks}</div>`;
+        stkOut.innerHTML = `<div>Shulkers (27 slots): <b style="color:var(--accent);">${shulkers}</b></div><div>Stacks: <b style="color:var(--green);">${stacks}</b> + <b>${rem}</b></div><div style="color:var(--muted);margin-top:0.25rem;">Total stacks: ${totalStacks}</div>`;
       }
       stkItems.addEventListener('input', updateStacks);
       stkSize.addEventListener('change', updateStacks);
@@ -527,10 +886,10 @@
         const nick = (skinNick.value || '').trim();
         if (!nick) return;
         skinOut.style.display = 'flex';
-        skinOut.innerHTML = '<span style="color:var(--muted);font-family:var(--mono);">Завантаження профілю...</span>';
+        skinOut.innerHTML = '<span style="color:var(--muted);font-family:var(--mono);">Loading profile...</span>';
         try {
           const res = await fetch('https://api.ashcon.app/mojang/v2/user/' + encodeURIComponent(nick));
-          if (!res.ok) throw new Error('Гравця не знайдено (HTTP ' + res.status + ')');
+          if (!res.ok) throw new Error('Player not found (HTTP ' + res.status + ')');
           const d = await res.json();
           const uuid = d.uuid;
           const bodyUrl = 'https://mc-heads.net/body/' + encodeURIComponent(uuid) + '/150';
@@ -541,11 +900,11 @@
               <div style="font-size:1.1rem;font-weight:900;">${d.username}</div>
               <div style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);">UUID: <code>${uuid}</code></div>
               <div class="row" style="margin-top:0.25rem;">
-                <a href="${skinPng}" target="_blank" rel="noopener" class="btn btn-green" style="font-size:0.78rem;padding:0.35rem 0.75rem;">⬇ Завантажити скін (.png)</a>
+                <a href="${skinPng}" target="_blank" rel="noopener" class="btn btn-green" style="height:32px;font-size:0.78rem;">Download Skin (.png)</a>
               </div>
             </div>`;
         } catch (err) {
-          skinOut.innerHTML = `<span class="pill pill-off">ПОМИЛКА</span> <span style="font-size:0.84rem;">${String(err.message || err)}</span>`;
+          skinOut.innerHTML = `<span class="pill pill-off">ERROR</span> <span style="font-size:0.84rem;">${String(err.message || err)}</span>`;
         }
       }
       document.getElementById('skin-btn').addEventListener('click', lookupSkin);

@@ -117,7 +117,6 @@ async function main() {
       changed = true;
     }
 
-    // Keep project.json latestVideos synced if changed
     if (vids.length > 0) {
       const prevIds = (meta.latestVideos || []).map((v) => v.id).join(',');
       const nextIds = vids.map((v) => v.id).join(',');

@@ -25,7 +25,6 @@ export const GET: APIRoute = ({ site, url }) => {
       .map((l) => ({ loc: `${origin}/${l}/`, priority: '0.95', pathSuffix: '/', allowedLangs: langs })),
   ];
 
-  // Categories (UI fully translated in all 13 languages)
   PREFIXES.forEach((cat) => {
     const suffix = `/category/${cat}/`;
     urls.push({ loc: `${origin}${suffix}`, priority: '0.85', pathSuffix: suffix, allowedLangs: langs });
@@ -36,7 +35,6 @@ export const GET: APIRoute = ({ site, url }) => {
       });
   });
 
-  // Projects: ONLY include languages that actually have a translation (avoids thin/duplicate fallback pages in Google index)
   PROJECTS.forEach((p) => {
     const suffix = `/project/${p.slug}/`;
     const available = p.availableLangs?.length ? p.availableLangs : ['uk'];
@@ -48,13 +46,11 @@ export const GET: APIRoute = ({ site, url }) => {
       });
   });
 
-  // Static X vs Y Comparison SEO Pages
   urls.push({ loc: `${origin}/compare/`, priority: '0.85', pathSuffix: '/compare/' });
   COMPARE_PAIRS.forEach((cp) => {
     urls.push({ loc: `${origin}/compare/${cp.pair}/`, priority: '0.85', pathSuffix: `/compare/${cp.pair}/` });
   });
 
-  // Legal, API Docs, Tools & Info pages
   urls.push({ loc: `${origin}/tools/`, priority: '0.85', pathSuffix: '/tools/' });
   urls.push({ loc: `${origin}/api/`, priority: '0.8', pathSuffix: '/api/' });
   urls.push({ loc: `${origin}/privacy/`, priority: '0.5', pathSuffix: '/privacy/' });

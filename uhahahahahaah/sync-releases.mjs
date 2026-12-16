@@ -122,7 +122,6 @@ async function fetchModrinthHistory(mrSlug, limit = 6) {
     const versions = await res.json();
     if (!Array.isArray(versions) || versions.length === 0) return null;
 
-    // Deduplicate by version_number + date so we show distinct releases (not 4 identical loader builds)
     const seen = new Set();
     const history = [];
     for (const v of versions) {
@@ -172,7 +171,6 @@ async function fetchGithubReleasesHistory(ownerRepo, limit = 6) {
             changelog: cleanReleaseNotes(r.body || ''),
             source: 'github',
           }));
-          // Prefer latest non-prerelease as primary headline if available
           const primary = history.find((r) => !r.prerelease) || history[0];
           return {
             repo: ownerRepo,
@@ -183,7 +181,6 @@ async function fetchGithubReleasesHistory(ownerRepo, limit = 6) {
         }
       }
     }
-    // Fallback to tags if no GitHub Releases exist
     const tagRes = await fetch(`https://api.github.com/repos/${ownerRepo}/tags?per_page=${Math.min(limit, 4)}`, { headers: ghHeaders });
     if (tagRes.ok) {
       const tags = await tagRes.json();
@@ -321,7 +318,6 @@ async function main() {
   let updatedReleases = 0;
   let updatedStars = 0;
 
-  // 1. Fetch repository stars for ALL open-source repos (GitHub, GitLab, Codeberg, Gitea)
   for (const { slug, meta } of entries) {
     const target = extractRepoTarget(meta.sourceLinks);
     if (!target) continue;
@@ -333,7 +329,6 @@ async function main() {
     }
   }
 
-  // 2. Fetch releases & changelog history (multi-release for launchers & mods via GitHub + Modrinth)
   for (const { slug, meta } of entries) {
     const isLoggerCategory = meta.category === 'launcher' || meta.category === 'mod';
     const ghLink = (meta.sourceLinks || []).find((s) => /github\.com\//i.test(s.url || ''));
