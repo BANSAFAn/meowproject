@@ -1,18 +1,3 @@
-/**
- * MeowLab Serverless Discord Bot (Cloudflare Workers HTTP Interactions)
- * ---------------------------------------------------------------------
- * Folder: KFQrncrqoiwqumrcqwoinrqwrcqwoiqwrqwoicuqwcmqwoemqwmcqw/
- * Endpoint: https://meowlab.fun/api/discord/interactions
- * Secret (Cloudflare Dashboard -> Secrets): DISCORD_PUBLIC_KEY
- *
- * Built-in Anti-Spam Protection:
- *  - Per-user cooldown: 5s between commands
- *  - Per-user sliding window: max 6 commands / 60s
- *  - Per-channel cooldown: 2s between public responses
- *  - Zero mention abuse: allowed_mentions = { parse: [] }
- *  - Ephemeral replies for errors, cooldown warnings, and optional private=true
- */
-
 const enc = new TextEncoder();
 
 const USER_COOLDOWN_MS = 5000;
