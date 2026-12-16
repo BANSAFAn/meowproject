@@ -1,0 +1,35 @@
+{
+  "slug": "waystones",
+  "name": "Waystones",
+  "shortName": "Waystones",
+  "category": "mod",
+  "icon": "/projects/waystones/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Waystones Team",
+  "license": "All Rights Reserved",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "MC 1.16.5–26.4"
+  ],
+  "website": "https://modrinth.com/mod/waystones",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/TwelveIterations/Waystones"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Waystones",
+  "tags": [
+    "Adventure",
+    "Magic",
+    "Transportation",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

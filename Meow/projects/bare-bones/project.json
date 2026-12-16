@@ -1,0 +1,26 @@
+{
+  "slug": "bare-bones",
+  "name": "Bare Bones",
+  "shortName": "Bare Bones",
+  "category": "resourcepack",
+  "icon": "/projects/bare-bones/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Bare Bones Team",
+  "license": "All Rights Reserved",
+  "verified": false,
+  "platforms": [
+    "Minecraft",
+    "MC 1.10–1.9.4"
+  ],
+  "website": "https://modrinth.com/resourcepack/bare-bones",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "resourcepack: Bare Bones",
+  "tags": [
+    "16x",
+    "Simplistic",
+    "Vanilla-like",
+    "Minecraft"
+  ],
+  "screenshots": []
+}

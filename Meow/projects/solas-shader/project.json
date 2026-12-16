@@ -1,0 +1,34 @@
+{
+  "slug": "solas-shader",
+  "name": "Solas Shader",
+  "shortName": "Solas Shader",
+  "category": "shader",
+  "icon": "/projects/solas-shader/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Solas Shader Team",
+  "license": "All Rights Reserved",
+  "verified": true,
+  "platforms": [
+    "Iris",
+    "Optifine",
+    "MC 1.12–26.3"
+  ],
+  "website": "https://modrinth.com/shader/solas-shader",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Septonious/Solas-Shader"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "shader: Solas Shader",
+  "tags": [
+    "Colored-lighting",
+    "Fantasy",
+    "Pbr",
+    "Iris",
+    "Optifine"
+  ],
+  "screenshots": []
+}

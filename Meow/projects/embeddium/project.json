@@ -1,0 +1,33 @@
+{
+  "slug": "embeddium",
+  "name": "Embeddium",
+  "shortName": "Embeddium",
+  "category": "mod",
+  "icon": "/projects/embeddium/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Embeddium Team",
+  "license": "LGPL-3.0-only",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "MC 1.16.5–24w14potato"
+  ],
+  "website": "https://modrinth.com/mod/embeddium",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/FiniteReality/embeddium"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Embeddium",
+  "tags": [
+    "Optimization",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

@@ -776,6 +776,66 @@ async function handleServersApi(request, env, url) {
   });
 }
 
+async function handleSafetyApi(request, env, url) {
+  const corsHeaders = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+  };
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: corsHeaders });
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return json({ ok: false, error: 'method_not_allowed' }, 405, corsHeaders);
+  }
+
+  const assetUrl = new URL('/api/safety.json', url.origin);
+  const res = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: 'GET' }));
+  if (!res.ok) return json({ ok: false, error: 'safety_api_unavailable' }, 503, corsHeaders);
+
+  const data = await res.json();
+  let list = Array.isArray(data.projects) ? data.projects : [];
+
+  const statusFilter = (url.searchParams.get('status') || '').trim().toLowerCase();
+  const category = (url.searchParams.get('category') || '').trim().toLowerCase();
+  const slug = (url.searchParams.get('slug') || '').trim().toLowerCase();
+  const q = (url.searchParams.get('q') || '').trim().toLowerCase();
+
+  if (statusFilter === 'verified' || statusFilter === 'dangerous' || statusFilter === 'unverified') {
+    list = list.filter((p) => p.status === statusFilter);
+  }
+  if (category) {
+    list = list.filter((p) => String(p.category || '').toLowerCase() === category);
+  }
+  if (slug) {
+    list = list.filter((p) => String(p.slug || '').toLowerCase() === slug);
+  }
+  if (q) {
+    list = list.filter((p) => `${p.name || ''} ${p.slug || ''} ${p.category || ''}`.toLowerCase().includes(q));
+  }
+
+  const out = {
+    ...data,
+    total: list.length,
+    filters: {
+      ...(statusFilter ? { status: statusFilter } : {}),
+      ...(category ? { category } : {}),
+      ...(slug ? { slug } : {}),
+      ...(q ? { q } : {}),
+    },
+    projects: list,
+  };
+
+  return new Response(request.method === 'HEAD' ? null : JSON.stringify(out, null, 2) + '\n', {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400',
+      ...corsHeaders,
+    },
+  });
+}
+
 function getStatsStub(env) {
   if (!env.PROJECT_STATS) return null;
   const id = env.PROJECT_STATS.idFromName('global');
@@ -823,6 +883,10 @@ export default {
     if (url.pathname === '/api/servers' || url.pathname === '/api/servers/' || url.pathname === '/api/servers.json') {
       try { return await handleServersApi(request, env, url); }
       catch { return json({ ok: false, error: 'servers_api_error' }, 500, { 'Access-Control-Allow-Origin': '*' }); }
+    }
+    if (url.pathname === '/api/safety' || url.pathname === '/api/safety/' || url.pathname === '/api/safety.json') {
+      try { return await handleSafetyApi(request, env, url); }
+      catch { return json({ ok: false, error: 'safety_api_error' }, 500, { 'Access-Control-Allow-Origin': '*' }); }
     }
 
     if (url.pathname === '/api/views/ping' && request.method === 'POST') {
@@ -875,7 +939,7 @@ export default {
     if (url.pathname === '/api/review/status') {
       return json({ ok: true, enabled: hasConfig(env) });
     }
-    if (url.pathname.startsWith('/api/')) {
+    if (url.pathname.startsWith('/api/') && url.pathname !== '/api/') {
       return json({ ok: false, error: 'not_found' }, 404);
     }
 

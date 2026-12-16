@@ -1,0 +1,30 @@
+{
+  "slug": "xaeros-minimap",
+  "name": "Xaero's Minimap",
+  "shortName": "Xaero's Minimap",
+  "category": "mod",
+  "icon": "/projects/xaeros-minimap/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Xaero's Minimap Team",
+  "license": "All Rights Reserved",
+  "verified": false,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "Quilt",
+    "MC 1.12.2–26.4"
+  ],
+  "website": "https://modrinth.com/mod/xaeros-minimap",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Xaero's Minimap",
+  "tags": [
+    "Adventure",
+    "Transportation",
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

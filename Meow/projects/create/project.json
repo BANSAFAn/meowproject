@@ -1,0 +1,34 @@
+{
+  "slug": "create",
+  "name": "Create",
+  "shortName": "Create",
+  "category": "mod",
+  "icon": "/projects/create/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Create Team",
+  "license": "LicenseRef-Create-Mod-License",
+  "verified": true,
+  "platforms": [
+    "Forge",
+    "Neoforge",
+    "MC 1.18.2–1.21.1"
+  ],
+  "website": "https://modrinth.com/mod/create",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Creators-of-Create/Create"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Create",
+  "tags": [
+    "Decoration",
+    "Technology",
+    "Utility",
+    "Forge",
+    "Neoforge"
+  ],
+  "screenshots": []
+}

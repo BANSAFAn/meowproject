@@ -1,0 +1,27 @@
+{
+  "slug": "salwyrr-client",
+  "name": "Salwyrr Client",
+  "shortName": "Salwyrr Client",
+  "category": "client",
+  "icon": "/projects/salwyrr-client/icon.webp",
+  "country": "FR",
+  "developer": "Salwyrr Team",
+  "license": "Proprietary",
+  "verified": false,
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "website": "https://www.salwyrr.com",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "client: Salwyrr Client",
+  "tags": [
+    "PvP",
+    "FPS Boost",
+    "Offline",
+    "1.8–1.21"
+  ],
+  "screenshots": []
+}

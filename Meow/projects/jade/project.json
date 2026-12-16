@@ -1,0 +1,34 @@
+{
+  "slug": "jade",
+  "name": "Jade 🔍",
+  "shortName": "Jade 🔍",
+  "category": "mod",
+  "icon": "/projects/jade/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Jade 🔍 Team",
+  "license": "CC-BY-NC-SA-4.0",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "Quilt",
+    "MC 1.16.4–26w14a"
+  ],
+  "website": "https://modrinth.com/mod/jade",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Snownee/Jade"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Jade 🔍",
+  "tags": [
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

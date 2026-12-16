@@ -1,0 +1,34 @@
+{
+  "slug": "makeup-ultra-fast",
+  "name": "MakeUp - Ultra Fast",
+  "shortName": "MakeUp - Ultra Fast",
+  "category": "shader",
+  "icon": "/projects/makeup-ultra-fast/icon.webp",
+  "country": "GLOBAL",
+  "developer": "MakeUp - Ultra Fast Team",
+  "license": "LGPL-3.0-or-later",
+  "verified": true,
+  "platforms": [
+    "Iris",
+    "Optifine",
+    "MC 1.12.2–26.3"
+  ],
+  "website": "https://modrinth.com/shader/makeup-ultra-fast-shaders",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/javiergcim/MakeUpUltraFast"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "shader: MakeUp - Ultra Fast",
+  "tags": [
+    "Potato",
+    "Semi-realistic",
+    "Shadows",
+    "Iris",
+    "Optifine"
+  ],
+  "screenshots": []
+}

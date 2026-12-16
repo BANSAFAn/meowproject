@@ -1,0 +1,35 @@
+{
+  "slug": "ae2",
+  "name": "Applied Energistics 2",
+  "shortName": "Applied Energistics 2",
+  "category": "mod",
+  "icon": "/projects/ae2/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Applied Energistics 2 Team",
+  "license": "LicenseRef-Multiple",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "MC 1.18–26.3"
+  ],
+  "website": "https://modrinth.com/mod/ae2",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Applied Energistics 2",
+  "tags": [
+    "Storage",
+    "Technology",
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

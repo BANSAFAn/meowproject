@@ -54,7 +54,8 @@ export const GET: APIRoute = ({ site, url }) => {
     urls.push({ loc: `${origin}/compare/${cp.pair}/`, priority: '0.85', pathSuffix: `/compare/${cp.pair}/` });
   });
 
-  // Legal & Info pages (AdSense / trust compliance)
+  // Legal, API Docs & Info pages
+  urls.push({ loc: `${origin}/api/`, priority: '0.8', pathSuffix: '/api/' });
   urls.push({ loc: `${origin}/privacy/`, priority: '0.5', pathSuffix: '/privacy/' });
   urls.push({ loc: `${origin}/about/`, priority: '0.6', pathSuffix: '/about/' });
 

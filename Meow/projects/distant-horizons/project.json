@@ -1,0 +1,34 @@
+{
+  "slug": "distant-horizons",
+  "name": "Distant Horizons",
+  "shortName": "Distant Horizons",
+  "category": "mod",
+  "icon": "/projects/distant-horizons/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Distant Horizons Team",
+  "license": "LGPL-3.0-only",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "MC 1.12.2–26.4"
+  ],
+  "website": "https://modrinth.com/mod/distanthorizons",
+  "sourceLinks": [
+    {
+      "host": "gitlab",
+      "label": "GitLab",
+      "url": "https://gitlab.com/distant-horizons-team/distant-horizons"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Distant Horizons",
+  "tags": [
+    "Optimization",
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

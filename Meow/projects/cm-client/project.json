@@ -1,0 +1,27 @@
+{
+  "slug": "cm-client",
+  "name": "CM-Pack Client",
+  "shortName": "CM-Pack Client",
+  "category": "client",
+  "icon": "/projects/cm-client/icon.webp",
+  "country": "PL",
+  "developer": "CM-Pack Team",
+  "license": "Proprietary",
+  "verified": false,
+  "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+  ],
+  "website": "https://cm-pack.pl",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "client: CM-Pack Client",
+  "tags": [
+    "PvP",
+    "FPS Boost",
+    "1.8.8",
+    "Low-End PC"
+  ],
+  "screenshots": []
+}

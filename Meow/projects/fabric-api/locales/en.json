@@ -1,0 +1,10 @@
+{
+  "tagline": "Lightweight and modular API providing common hooks and intercompatibility measures utilized by mods using the Fabric toolchain.",
+  "description": "Lightweight and modular API providing common hooks and intercompatibility measures utilized by mods using the Fabric toolchain. Available on Modrinth for Fabric, MC 1.14–26w14a.",
+  "features": [
+    "Supported: Fabric, MC 1.14–26w14a",
+    "Tags: Library, Fabric",
+    "Official Modrinth page: https://modrinth.com/mod/fabric-api"
+  ],
+  "screenshotCaptions": []
+}

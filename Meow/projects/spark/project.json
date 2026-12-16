@@ -1,0 +1,34 @@
+{
+  "slug": "spark",
+  "name": "spark",
+  "shortName": "spark",
+  "category": "mod",
+  "icon": "/projects/spark/icon.webp",
+  "country": "GLOBAL",
+  "developer": "spark Team",
+  "license": "GPL-3.0-only",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "Quilt",
+    "MC 1.16.5–26.4"
+  ],
+  "website": "https://modrinth.com/mod/spark",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/lucko/spark"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: spark",
+  "tags": [
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

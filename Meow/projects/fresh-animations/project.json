@@ -1,0 +1,26 @@
+{
+  "slug": "fresh-animations",
+  "name": "Fresh Animations",
+  "shortName": "Fresh Animations",
+  "category": "resourcepack",
+  "icon": "/projects/fresh-animations/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Fresh Animations Team",
+  "license": "LicenseRef-See-Terms-of-Use-in-Description",
+  "verified": false,
+  "platforms": [
+    "Minecraft",
+    "MC 1.13.2–26.4"
+  ],
+  "website": "https://modrinth.com/resourcepack/fresh-animations",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "resourcepack: Fresh Animations",
+  "tags": [
+    "Entities",
+    "Tweaks",
+    "Vanilla-like",
+    "Minecraft"
+  ],
+  "screenshots": []
+}

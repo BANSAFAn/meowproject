@@ -1,0 +1,35 @@
+{
+  "slug": "biomes-o-plenty",
+  "name": "Biomes O' Plenty",
+  "shortName": "Biomes O' Plenty",
+  "category": "mod",
+  "icon": "/projects/biomes-o-plenty/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Biomes O' Plenty Team",
+  "license": "All Rights Reserved",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "MC 1.10–26.4"
+  ],
+  "website": "https://modrinth.com/mod/biomes-o-plenty",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Glitchfiend/BiomesOPlenty"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Biomes O' Plenty",
+  "tags": [
+    "Adventure",
+    "Decoration",
+    "Worldgen",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

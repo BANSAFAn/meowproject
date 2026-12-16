@@ -1,0 +1,27 @@
+{
+  "slug": "badlion-client",
+  "name": "Badlion Client",
+  "shortName": "Badlion Client",
+  "category": "client",
+  "icon": "/projects/badlion-client/icon.webp",
+  "country": "US",
+  "developer": "ESL / Badlion",
+  "license": "Proprietary",
+  "verified": false,
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "website": "https://client.badlion.net",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "client: Badlion Client",
+  "tags": [
+    "PvP",
+    "FPS Boost",
+    "Minigames",
+    "Cosmetics"
+  ],
+  "screenshots": []
+}

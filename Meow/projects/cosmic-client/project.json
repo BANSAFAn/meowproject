@@ -1,0 +1,26 @@
+{
+  "slug": "cosmic-client",
+  "name": "Cosmic Client",
+  "shortName": "Cosmic Client",
+  "category": "client",
+  "icon": "/projects/cosmic-client/icon.webp",
+  "country": "US",
+  "developer": "Cosmic Games",
+  "license": "Proprietary",
+  "verified": false,
+  "platforms": [
+    "Windows",
+    "macOS"
+  ],
+  "website": "https://cosmicclient.com",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "client: Cosmic Client",
+  "tags": [
+    "PvP",
+    "Factions",
+    "Skyblock",
+    "Prison"
+  ],
+  "screenshots": []
+}

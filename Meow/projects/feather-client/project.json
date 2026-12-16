@@ -1,0 +1,30 @@
+{
+  "slug": "feather-client",
+  "name": "Feather Client",
+  "shortName": "Feather Client",
+  "category": "client",
+  "icon": "/projects/feather-client/icon.webp",
+  "country": "US",
+  "developer": "Feather LLC",
+  "license": "Proprietary",
+  "verified": false,
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "Fabric",
+    "Forge"
+  ],
+  "website": "https://feathermc.com",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "client: Feather Client",
+  "tags": [
+    "PvP",
+    "FPS Boost",
+    "Mods",
+    "Voice Chat",
+    "Hosting"
+  ],
+  "screenshots": []
+}

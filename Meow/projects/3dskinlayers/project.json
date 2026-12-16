@@ -1,0 +1,35 @@
+{
+  "slug": "3dskinlayers",
+  "name": "3D Skin Layers",
+  "shortName": "3D Skin Layers",
+  "category": "mod",
+  "icon": "/projects/3dskinlayers/icon.webp",
+  "country": "GLOBAL",
+  "developer": "3D Skin Layers Team",
+  "license": "LicenseRef-tr7zw-Protective-License",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "Quilt",
+    "MC 1.12.2–26.4"
+  ],
+  "website": "https://modrinth.com/mod/3dskinlayers",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/tr7zw/3d-skin-layers"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: 3D Skin Layers",
+  "tags": [
+    "Adventure",
+    "Decoration",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "simple-voice-chat",
+  "name": "Simple Voice Chat",
+  "shortName": "Simple Voice Chat",
+  "category": "mod",
+  "icon": "/projects/simple-voice-chat/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Simple Voice Chat Team",
+  "license": "All Rights Reserved",
+  "verified": true,
+  "platforms": [
+    "Bukkit",
+    "Bungeecord",
+    "Fabric",
+    "Folia",
+    "MC 1.12–26w14a"
+  ],
+  "website": "https://modrinth.com/mod/simple-voice-chat",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/henkelmax/simple-voice-chat"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Simple Voice Chat",
+  "tags": [
+    "Adventure",
+    "Social",
+    "Utility",
+    "Bukkit",
+    "Bungeecord"
+  ],
+  "screenshots": []
+}

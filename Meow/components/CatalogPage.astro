@@ -96,7 +96,7 @@ function getCategoryHref(targetLang: LangCode, category: string) {
   return targetLang === 'uk' ? `/category/${category}/` : `/${targetLang}/category/${category}/`;
 }
 
-const PREFIXES = ['launcher', 'modpack', 'mod', 'client', 'server', 'website', 'youtuber', 'project'] as const;
+const PREFIXES = ['launcher', 'modpack', 'mod', 'shader', 'resourcepack', 'client', 'server', 'website', 'youtuber', 'project'] as const;
 
 const categoryCounts: Record<string, number> = Object.fromEntries(
   PREFIXES.map((c) => [c, PROJECTS.filter((p) => p.category === c).length]),
@@ -215,6 +215,8 @@ const seoCategoryMap: Record<string, string> = {
   launcher: t.catLauncher,
   modpack: t.catModpack,
   mod: t.catMod,
+  shader: (t as any).catShader || 'Шейдери',
+  resourcepack: (t as any).catResourcepack || 'Ресурспаки',
   client: t.catClient,
   server: t.catServer,
   website: t.catWebsite,
@@ -372,6 +374,8 @@ const clientConfig = {
     launcher: t.catLauncher,
     modpack: t.catModpack,
     mod: t.catMod,
+    shader: (t as any).catShader || 'Шейдери',
+    resourcepack: (t as any).catResourcepack || 'Ресурспаки',
     client: t.catClient,
     server: t.catServer,
     website: t.catWebsite,
@@ -572,9 +576,11 @@ const clientConfig = {
                     { key: 'launcher', label: t.catLauncher },
                     { key: 'modpack', label: t.catModpack },
                     { key: 'mod', label: t.catMod },
+                    { key: 'shader', label: (t as any).catShader || 'Шейдери' },
+                    { key: 'resourcepack', label: (t as any).catResourcepack || 'Ресурспаки' },
+                    { key: 'client', label: t.catClient },
                     { key: 'server', label: t.catServer },
                     { key: 'youtuber', label: t.catYoutuber || 'Ютубери' },
-                    { key: 'website', label: t.catWebsite },
                   ].map((c) => (
                     <a
                       href={getCategoryHref(lang, c.key)}

@@ -1,0 +1,10 @@
+{
+  "tagline": "Allows for render distances greater than the server's view-distance",
+  "description": "Allows for render distances greater than the server's view-distance Available on Modrinth for Fabric, MC 1.16.2–26.4.",
+  "features": [
+    "Supported: Fabric, MC 1.16.2–26.4",
+    "Tags: Fabric",
+    "Official Modrinth page: https://modrinth.com/mod/bobby"
+  ],
+  "screenshotCaptions": []
+}

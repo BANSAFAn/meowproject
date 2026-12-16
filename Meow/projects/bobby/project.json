@@ -1,0 +1,29 @@
+{
+  "slug": "bobby",
+  "name": "Bobby",
+  "shortName": "Bobby",
+  "category": "mod",
+  "icon": "/projects/bobby/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Bobby Team",
+  "license": "LGPL-3.0-only",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "MC 1.16.2–26.4"
+  ],
+  "website": "https://modrinth.com/mod/bobby",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Johni0702/bobby"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Bobby",
+  "tags": [
+    "Fabric"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,10 @@
+{
+  "tagline": "Сучасний швидкий переглядач рецептів із деревом крафту та підтримкою JEI/REI.",
+  "description": "Сучасний швидкий переглядач рецептів із деревом крафту та підтримкою JEI/REI. Доступно на Modrinth для Fabric, Forge, Neoforge, Quilt, MC 1.18.2–1.21.1.",
+  "features": [
+    "Підтримка: Fabric, Forge, Neoforge, Quilt, MC 1.18.2–1.21.1",
+    "Категорії: Library, Utility, Fabric, Forge",
+    "Офіційна сторінка Modrinth: https://modrinth.com/mod/emi"
+  ],
+  "screenshotCaptions": []
+}

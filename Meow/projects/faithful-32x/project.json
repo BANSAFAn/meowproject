@@ -1,0 +1,31 @@
+{
+  "slug": "faithful-32x",
+  "name": "Faithful 32x",
+  "shortName": "Faithful 32x",
+  "category": "resourcepack",
+  "icon": "/projects/faithful-32x/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Faithful 32x Team",
+  "license": "LicenseRef-Faithful-License",
+  "verified": true,
+  "platforms": [
+    "Minecraft",
+    "MC 1.10–b1.7.3"
+  ],
+  "website": "https://modrinth.com/resourcepack/faithful-32x",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Faithful-Resource-Pack/Faithful-Java-32x"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "resourcepack: Faithful 32x",
+  "tags": [
+    "32x",
+    "Vanilla-like",
+    "Minecraft"
+  ],
+  "screenshots": []
+}

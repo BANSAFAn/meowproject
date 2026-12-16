@@ -1,0 +1,35 @@
+{
+  "slug": "journeymap",
+  "name": "JourneyMap",
+  "shortName": "JourneyMap",
+  "category": "mod",
+  "icon": "/projects/journeymap/icon.webp",
+  "country": "GLOBAL",
+  "developer": "JourneyMap Team",
+  "license": "All Rights Reserved",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "Paper",
+    "MC 1.12.2–26.4"
+  ],
+  "website": "https://modrinth.com/mod/journeymap",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/TeamJM/journeymap"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: JourneyMap",
+  "tags": [
+    "Adventure",
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

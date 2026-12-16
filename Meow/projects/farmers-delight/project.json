@@ -1,0 +1,34 @@
+{
+  "slug": "farmers-delight",
+  "name": "Farmer's Delight",
+  "shortName": "Farmer's Delight",
+  "category": "mod",
+  "icon": "/projects/farmers-delight/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Farmer's Delight Team",
+  "license": "MIT",
+  "verified": true,
+  "platforms": [
+    "Forge",
+    "Neoforge",
+    "MC 1.18.2–1.21.1"
+  ],
+  "website": "https://modrinth.com/mod/farmers-delight",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/vectorwing/FarmersDelight"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Farmer's Delight",
+  "tags": [
+    "Decoration",
+    "Equipment",
+    "Food",
+    "Forge",
+    "Neoforge"
+  ],
+  "screenshots": []
+}

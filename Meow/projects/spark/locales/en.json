@@ -1,0 +1,10 @@
+{
+  "tagline": "spark is a performance profiler for Minecraft clients, servers and proxies.",
+  "description": "spark is a performance profiler for Minecraft clients, servers and proxies. Available on Modrinth for Fabric, Forge, Neoforge, Quilt, MC 1.16.5–26.4.",
+  "features": [
+    "Supported: Fabric, Forge, Neoforge, Quilt, MC 1.16.5–26.4",
+    "Tags: Utility, Fabric, Forge",
+    "Official Modrinth page: https://modrinth.com/mod/spark"
+  ],
+  "screenshotCaptions": []
+}

@@ -1,0 +1,10 @@
+{
+  "tagline": "Підтримка з’єднаних текстур (CTM) у стилі OptiFine для Fabric із Sodium.",
+  "description": "Підтримка з’єднаних текстур (CTM) у стилі OptiFine для Fabric із Sodium. Доступно на Modrinth для Fabric, Forge, Neoforge, Quilt, MC 1.17.1–26.3.",
+  "features": [
+    "Підтримка: Fabric, Forge, Neoforge, Quilt, MC 1.17.1–26.3",
+    "Категорії: Decoration, Utility, Fabric, Forge",
+    "Офіційна сторінка Modrinth: https://modrinth.com/mod/continuity"
+  ],
+  "screenshotCaptions": []
+}

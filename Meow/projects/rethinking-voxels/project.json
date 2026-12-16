@@ -1,0 +1,33 @@
+{
+  "slug": "rethinking-voxels",
+  "name": "Rethinking Voxels",
+  "shortName": "Rethinking Voxels",
+  "category": "shader",
+  "icon": "/projects/rethinking-voxels/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Rethinking Voxels Team",
+  "license": "LicenseRef-Complementary-Agreement",
+  "verified": true,
+  "platforms": [
+    "Iris",
+    "Optifine",
+    "MC 1.19.2–1.21.9"
+  ],
+  "website": "https://modrinth.com/shader/rethinking-voxels",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/gri573/rethinking-voxels"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "shader: Rethinking Voxels",
+  "tags": [
+    "Colored-lighting",
+    "Shadows",
+    "Iris",
+    "Optifine"
+  ],
+  "screenshots": []
+}

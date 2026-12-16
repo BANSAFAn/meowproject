@@ -1,0 +1,32 @@
+{
+  "slug": "3d-default",
+  "name": "3D Default",
+  "shortName": "3D Default",
+  "category": "resourcepack",
+  "icon": "/projects/3d-default/icon.webp",
+  "country": "GLOBAL",
+  "developer": "3D Default Team",
+  "license": "GPL-3.0-only",
+  "verified": true,
+  "platforms": [
+    "Minecraft",
+    "MC 1.14–26.4"
+  ],
+  "website": "https://modrinth.com/resourcepack/3d-default",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/GeForceLegend/Minecraft-3D-Default"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "resourcepack: 3D Default",
+  "tags": [
+    "Blocks",
+    "Models",
+    "Vanilla-like",
+    "Minecraft"
+  ],
+  "screenshots": []
+}

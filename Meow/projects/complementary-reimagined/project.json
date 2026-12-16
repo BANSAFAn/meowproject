@@ -1,0 +1,33 @@
+{
+  "slug": "complementary-reimagined",
+  "name": "Complementary Shaders - Reimagined",
+  "shortName": "Complementary Shaders - Reimagined",
+  "category": "shader",
+  "icon": "/projects/complementary-reimagined/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Complementary Shaders - Reimagined Team",
+  "license": "LicenseRef-Custom",
+  "verified": true,
+  "platforms": [
+    "Iris",
+    "Optifine",
+    "MC 1.10–26.4"
+  ],
+  "website": "https://modrinth.com/shader/complementary-reimagined",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "shader: Complementary Shaders - Reimagined",
+  "tags": [
+    "Colored-lighting",
+    "Vanilla-like",
+    "Iris",
+    "Optifine"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "icons-rp",
+  "name": "Icons",
+  "shortName": "Icons",
+  "category": "resourcepack",
+  "icon": "/projects/icons-rp/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Icons Team",
+  "license": "All Rights Reserved",
+  "verified": false,
+  "platforms": [
+    "Minecraft",
+    "MC 1.17.1–26.3"
+  ],
+  "website": "https://modrinth.com/resourcepack/icons",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "resourcepack: Icons",
+  "tags": [
+    "Gui",
+    "Utility",
+    "Vanilla-like",
+    "Minecraft"
+  ],
+  "screenshots": []
+}

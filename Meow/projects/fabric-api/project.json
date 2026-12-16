@@ -1,0 +1,30 @@
+{
+  "slug": "fabric-api",
+  "name": "Fabric API",
+  "shortName": "Fabric API",
+  "category": "mod",
+  "icon": "/projects/fabric-api/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Fabric API Team",
+  "license": "Apache-2.0",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "MC 1.14–26w14a"
+  ],
+  "website": "https://modrinth.com/mod/fabric-api",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/FabricMC/fabric-api"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Fabric API",
+  "tags": [
+    "Library",
+    "Fabric"
+  ],
+  "screenshots": []
+}

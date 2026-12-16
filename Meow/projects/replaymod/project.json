@@ -1,0 +1,32 @@
+{
+  "slug": "replaymod",
+  "name": "ReplayMod",
+  "shortName": "ReplayMod",
+  "category": "mod",
+  "icon": "/projects/replaymod/icon.webp",
+  "country": "GLOBAL",
+  "developer": "ReplayMod Team",
+  "license": "GPL-3.0-or-later",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "MC 1.10.2–26.3"
+  ],
+  "website": "https://modrinth.com/mod/replaymod",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/ReplayMod/ReplayMod"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: ReplayMod",
+  "tags": [
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

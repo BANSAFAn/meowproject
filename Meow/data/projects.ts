@@ -14,9 +14,9 @@ import { LANG_CODES, type LangCode } from '../i18n/translations';
  * Folders are discovered automatically, nothing has to be registered here.
  */
 
-export type ProjectCategory = 'launcher' | 'client' | 'modpack' | 'mod' | 'server' | 'website' | 'youtuber' | 'project';
+export type ProjectCategory = 'launcher' | 'client' | 'modpack' | 'mod' | 'shader' | 'resourcepack' | 'server' | 'website' | 'youtuber' | 'project';
 export type LauncherLoginMode = 'license' | 'license_offline' | 'multi_account';
-export const PREFIXES = ['launcher', 'modpack', 'mod', 'client', 'server', 'website', 'youtuber', 'project'] as const;
+export const PREFIXES = ['launcher', 'modpack', 'mod', 'shader', 'resourcepack', 'client', 'server', 'website', 'youtuber', 'project'] as const;
 export type SourceHost = 'github' | 'gitlab' | 'gitea' | 'sourceforge' | 'gitee' | 'cnb';
 
 export interface ProjectSourceLink {

@@ -1,0 +1,30 @@
+{
+  "slug": "essential-mod",
+  "name": "Essential",
+  "shortName": "Essential",
+  "category": "client",
+  "icon": "/projects/essential-mod/icon.webp",
+  "country": "US",
+  "developer": "Spark Universe",
+  "license": "Proprietary",
+  "verified": false,
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "Fabric",
+    "Forge",
+    "NeoForge"
+  ],
+  "website": "https://essential.gg",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "client: Essential",
+  "tags": [
+    "Multiplayer",
+    "Friends",
+    "Cosmetics",
+    "Screenshots"
+  ],
+  "screenshots": []
+}

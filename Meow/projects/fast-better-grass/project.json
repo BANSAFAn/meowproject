@@ -1,0 +1,32 @@
+{
+  "slug": "fast-better-grass",
+  "name": "Fast Better Grass",
+  "shortName": "Fast Better Grass",
+  "category": "resourcepack",
+  "icon": "/projects/fast-better-grass/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Fast Better Grass Team",
+  "license": "MIT",
+  "verified": true,
+  "platforms": [
+    "Minecraft",
+    "MC 1.19–26.4"
+  ],
+  "website": "https://modrinth.com/resourcepack/fast-better-grass",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Fabulously-Optimized/fabulously-optimized/tree/main/Resource%20Packs/Fast%20Better%20Grass"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "resourcepack: Fast Better Grass",
+  "tags": [
+    "Decoration",
+    "Models",
+    "Tweaks",
+    "Minecraft"
+  ],
+  "screenshots": []
+}

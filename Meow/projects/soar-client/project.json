@@ -1,0 +1,33 @@
+{
+  "slug": "soar-client",
+  "name": "Soar Client",
+  "shortName": "Soar Client",
+  "category": "client",
+  "icon": "/projects/soar-client/icon.webp",
+  "country": "JP",
+  "developer": "EldoDebug",
+  "license": "GPL-3.0",
+  "verified": true,
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "website": "https://github.com/EldoDebug/Soar-Client-8",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/EldoDebug/Soar-Client-8"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "client: Soar Client",
+  "tags": [
+    "Open Source",
+    "PvP",
+    "FPS Boost",
+    "Modern UI"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,10 @@
+{
+  "tagline": "Перетворює другий шар скіна гравця на об’ємну 3D-геометрію без втрати FPS.",
+  "description": "Перетворює другий шар скіна гравця на об’ємну 3D-геометрію без втрати FPS. Доступно на Modrinth для Fabric, Forge, Neoforge, Quilt, MC 1.12.2–26.4.",
+  "features": [
+    "Підтримка: Fabric, Forge, Neoforge, Quilt, MC 1.12.2–26.4",
+    "Категорії: Adventure, Decoration, Fabric, Forge",
+    "Офіційна сторінка Modrinth: https://modrinth.com/mod/3dskinlayers"
+  ],
+  "screenshotCaptions": []
+}

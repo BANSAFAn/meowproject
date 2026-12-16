@@ -1,0 +1,10 @@
+{
+  "tagline": "Пришвидшує рендеринг сутностей, інтерфейсів, тексту й карт для помітного приросту FPS.",
+  "description": "Пришвидшує рендеринг сутностей, інтерфейсів, тексту й карт для помітного приросту FPS. Доступно на Modrinth для Fabric, Forge, Neoforge, Quilt, MC 1.18.2–26.4.",
+  "features": [
+    "Підтримка: Fabric, Forge, Neoforge, Quilt, MC 1.18.2–26.4",
+    "Категорії: Optimization, Fabric, Forge",
+    "Офіційна сторінка Modrinth: https://modrinth.com/mod/immediatelyfast"
+  ],
+  "screenshotCaptions": []
+}

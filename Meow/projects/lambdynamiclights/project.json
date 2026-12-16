@@ -1,0 +1,35 @@
+{
+  "slug": "lambdynamiclights",
+  "name": "LambDynamicLights - Dynamic Lights",
+  "shortName": "LambDynamicLights - Dynamic Lights",
+  "category": "mod",
+  "icon": "/projects/lambdynamiclights/icon.webp",
+  "country": "GLOBAL",
+  "developer": "LambDynamicLights - Dynamic Lights Team",
+  "license": "LicenseRef-Lambda-License",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Neoforge",
+    "Quilt",
+    "MC 1.16.2–26.4"
+  ],
+  "website": "https://modrinth.com/mod/lambdynamiclights",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/LambdAurora/LambDynamicLights"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: LambDynamicLights - Dynamic Lights",
+  "tags": [
+    "Adventure",
+    "Decoration",
+    "Utility",
+    "Fabric",
+    "Neoforge"
+  ],
+  "screenshots": []
+}

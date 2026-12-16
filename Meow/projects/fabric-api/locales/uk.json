@@ -1,0 +1,10 @@
+{
+  "tagline": "Офіційна базова бібліотека API, необхідна для більшості модів на Fabric.",
+  "description": "Офіційна базова бібліотека API, необхідна для більшості модів на Fabric. Доступно на Modrinth для Fabric, MC 1.14–26w14a.",
+  "features": [
+    "Підтримка: Fabric, MC 1.14–26w14a",
+    "Категорії: Library, Fabric",
+    "Офіційна сторінка Modrinth: https://modrinth.com/mod/fabric-api"
+  ],
+  "screenshotCaptions": []
+}

@@ -1,0 +1,10 @@
+{
+  "tagline": "Adds a full screen world map which shows you what you have explored in the world. Works great together with Xaero's Minimap.",
+  "description": "Adds a full screen world map which shows you what you have explored in the world. Works great together with Xaero's Minimap. Available on Modrinth for Fabric, Forge, Neoforge, Quilt, MC 1.12.2–26.4.",
+  "features": [
+    "Supported: Fabric, Forge, Neoforge, Quilt, MC 1.12.2–26.4",
+    "Tags: Adventure, Transportation, Utility, Fabric, Forge",
+    "Official Modrinth page: https://modrinth.com/mod/xaeros-world-map"
+  ],
+  "screenshotCaptions": []
+}

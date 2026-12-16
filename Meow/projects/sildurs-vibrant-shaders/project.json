@@ -1,0 +1,28 @@
+{
+  "slug": "sildurs-vibrant-shaders",
+  "name": "Sildur's Vibrant Shaders",
+  "shortName": "Sildur's Vibrant Shaders",
+  "category": "shader",
+  "icon": "/projects/sildurs-vibrant-shaders/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Sildur's Vibrant Shaders Team",
+  "license": "All Rights Reserved",
+  "verified": false,
+  "platforms": [
+    "Iris",
+    "Optifine",
+    "MC 1.10–26.4"
+  ],
+  "website": "https://modrinth.com/shader/sildurs-vibrant-shaders",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "shader: Sildur's Vibrant Shaders",
+  "tags": [
+    "Atmosphere",
+    "Fantasy",
+    "Semi-realistic",
+    "Iris",
+    "Optifine"
+  ],
+  "screenshots": []
+}

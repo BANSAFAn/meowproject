@@ -1,0 +1,32 @@
+{
+  "slug": "xalis-enhanced-vanilla",
+  "name": "xali's Enhanced Vanilla",
+  "shortName": "xali's Enhanced Vanilla",
+  "category": "resourcepack",
+  "icon": "/projects/xalis-enhanced-vanilla/icon.webp",
+  "country": "GLOBAL",
+  "developer": "xali's Enhanced Vanilla Team",
+  "license": "CC-BY-NC-4.0",
+  "verified": true,
+  "platforms": [
+    "Minecraft",
+    "MC 1.13–1.21"
+  ],
+  "website": "https://modrinth.com/resourcepack/xalis-enhanced-vanilla",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "resourcepack: xali's Enhanced Vanilla",
+  "tags": [
+    "16x",
+    "Environment",
+    "Vanilla-like",
+    "Minecraft"
+  ],
+  "screenshots": []
+}

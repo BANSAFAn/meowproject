@@ -1,0 +1,28 @@
+{
+  "slug": "kappa-shader",
+  "name": "Kappa Shader",
+  "shortName": "Kappa Shader",
+  "category": "shader",
+  "icon": "/projects/kappa-shader/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Kappa Shader Team",
+  "license": "All Rights Reserved",
+  "verified": false,
+  "platforms": [
+    "Iris",
+    "Optifine",
+    "MC 1.16–1.21.4"
+  ],
+  "website": "https://modrinth.com/shader/kappa-shader",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "shader: Kappa Shader",
+  "tags": [
+    "Atmosphere",
+    "Colored-lighting",
+    "Pbr",
+    "Iris",
+    "Optifine"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "litematica",
+  "name": "Litematica",
+  "shortName": "Litematica",
+  "category": "mod",
+  "icon": "/projects/litematica/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Litematica Team",
+  "license": "LGPL-3.0-only",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Liteloader",
+    "Ornithe",
+    "MC 1.12–26.4"
+  ],
+  "website": "https://modrinth.com/mod/litematica",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/sakura-ryoko/litematica"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Litematica",
+  "tags": [
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

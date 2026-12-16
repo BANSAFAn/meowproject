@@ -1,0 +1,27 @@
+{
+  "slug": "batmod",
+  "name": "BatMod",
+  "shortName": "BatMod",
+  "category": "client",
+  "icon": "/projects/batmod/icon.webp",
+  "country": "GLOBAL",
+  "developer": "BatMod Team",
+  "license": "Proprietary",
+  "verified": false,
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "website": "https://batmod.com",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "client: BatMod",
+  "tags": [
+    "PvP",
+    "HUD",
+    "FPS Boost",
+    "Cosmetics"
+  ],
+  "screenshots": []
+}

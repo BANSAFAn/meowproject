@@ -1,0 +1,393 @@
+---
+import { PROJECTS } from '../../data/projects';
+
+const servers = PROJECTS.filter((p) => p.category === 'server' && p.serverIp);
+const offlineRe = /(без\s*ліцензії|no-?license|cracked|offline|піратк|non-?premium)/i;
+const offlineCount = servers.filter((s) => offlineRe.test(`${(s.tags || []).join(' ')} ${s.license || ''}`)).length;
+const licensedCount = servers.length - offlineCount;
+const verifiedCount = PROJECTS.filter((p) => p.verified).length;
+const dangerCount = PROJECTS.filter((p) => p.dangerReport).length;
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeowLab Open API — Документація та пісочниця для лаунчерів Minecraft</title>
+    <meta
+      name="description"
+      content="Безкоштовний публічний CORS REST API MeowLab для Minecraft-лаунчерів та ботів: каталог живих серверів (/api/servers) і реєстр безпеки (/api/safety). Без ключів і авторизації."
+    />
+    <link rel="canonical" href="https://meowlab.fun/api/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root {
+        --bg: #111110;
+        --surface: #181816;
+        --surface-2: #20201d;
+        --ink: #f2eedc;
+        --muted: #a8a496;
+        --accent: #f59e0b;
+        --green: #22c55e;
+        --red: #ef4444;
+        --blue: #38bdf8;
+        --border: rgba(242, 238, 220, 0.14);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 900; font-size: 1.05rem; color: var(--ink); }
+      .brand:hover { text-decoration: none; }
+      .nav-links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        padding: 0.45rem 0.85rem; border-radius: 8px;
+        border: 1px solid var(--border); background: var(--surface);
+        color: var(--ink); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .btn:hover { border-color: var(--accent); background: var(--surface-2); text-decoration: none; }
+      .btn-primary { background: var(--accent); color: #111; border-color: var(--accent); }
+      .btn-primary:hover { filter: brightness(1.08); background: var(--accent); color: #111; }
+      .hero {
+        margin-top: 2rem; padding: 1.75rem; border-radius: 14px;
+        background: var(--surface); border: 1px solid var(--border);
+      }
+      .kicker { font-family: var(--mono); font-size: 0.75rem; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; }
+      h1 { margin: 0.4rem 0 0.6rem; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.15; }
+      .subtitle { color: var(--muted); max-width: 760px; margin: 0 0 1.25rem; font-size: 0.96rem; }
+      .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
+      .kpi {
+        padding: 0.85rem 1rem; border-radius: 10px;
+        background: var(--surface-2); border: 1px solid var(--border);
+      }
+      .kpi-val { font-family: var(--mono); font-size: 1.35rem; font-weight: 900; color: var(--ink); }
+      .kpi-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 0.15rem; }
+      .section { margin-top: 2.25rem; }
+      .section h2 { font-size: 1.25rem; margin: 0 0 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+      .endpoint-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+      .card {
+        padding: 1.25rem; border-radius: 12px; background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .ep-head { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 0.65rem; }
+      .method {
+        font-family: var(--mono); font-size: 0.74rem; font-weight: 900;
+        padding: 0.18rem 0.5rem; border-radius: 6px;
+        background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35);
+      }
+      .ep-path { font-family: var(--mono); font-size: 0.92rem; font-weight: 800; color: var(--ink); }
+      .params { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.82rem; }
+      .params th, .params td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+      .params th { color: var(--muted); font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; }
+      code {
+        font-family: var(--mono); font-size: 0.82em; padding: 0.12rem 0.35rem;
+        border-radius: 5px; background: rgba(255,255,255,0.08); color: #fde68a;
+      }
+      .playground {
+        padding: 1.25rem; border-radius: 12px; background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .pg-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; margin-bottom: 0.9rem; }
+      .field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 130px; }
+      .field label { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+      .field select, .field input {
+        height: 36px; padding: 0 0.65rem; border-radius: 8px;
+        border: 1px solid var(--border); background: var(--surface-2);
+        color: var(--ink); font-size: 0.84rem; font-family: var(--mono);
+      }
+      .url-bar {
+        display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.8rem;
+        border-radius: 8px; background: #0c0c0b; border: 1px solid var(--border);
+        font-family: var(--mono); font-size: 0.82rem; overflow-x: auto; margin-bottom: 0.75rem;
+      }
+      .url-bar span { flex: 1; white-space: nowrap; color: #93c5fd; }
+      .pg-meta { display: flex; gap: 0.75rem; flex-wrap: wrap; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); margin-bottom: 0.6rem; }
+      .pg-meta b { color: var(--green); }
+      pre {
+        margin: 0; padding: 1rem; border-radius: 10px;
+        background: #0c0c0b; border: 1px solid var(--border);
+        overflow: auto; max-height: 420px; font-family: var(--mono); font-size: 0.78rem;
+        color: #e5e7eb; line-height: 1.5;
+      }
+      .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+      .tab {
+        padding: 0.35rem 0.75rem; border-radius: 8px; border: 1px solid var(--border);
+        background: var(--surface-2); color: var(--muted); font-family: var(--mono);
+        font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      }
+      .tab.is-active { background: rgba(245, 158, 11, 0.18); color: var(--accent); border-color: rgba(245, 158, 11, 0.45); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="MeowLab" width="28" height="28" />
+          <span>MeowLab Open API</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/" class="btn">← Каталог</a>
+          <a href="/api/servers" target="_blank" rel="noopener" class="btn">/api/servers</a>
+          <a href="/api/safety" target="_blank" rel="noopener" class="btn">/api/safety</a>
+          <a href="https://github.com/BANSAFAn/meowproject" target="_blank" rel="noopener" class="btn">GitHub</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="kicker">OPEN REST API // ZERO AUTH // CORS ENABLED</div>
+        <h1>Публічний API MeowLab для лаунчерів Minecraft та ботів</h1>
+        <p class="subtitle">
+          Вбудовуй живий каталог перевірених серверів та базу безпеки лаунчерів/модів у свій Minecraft-лаунчер, Discord-бот або сайт.
+          Працює з Cloudflare Edge, підтримує CORS (<code>*</code>), не потребує API-ключів та авторизації.
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-val">{servers.length}</div>
+            <div class="kpi-lbl">Серверів у /api/servers ({licensedCount} ліц. · {offlineCount} пір.)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">{PROJECTS.length}</div>
+            <div class="kpi-lbl">Проєктів у /api/safety ({verifiedCount} verified · {dangerCount} danger)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">0 ₴</div>
+            <div class="kpi-lbl">Безкоштовно, без токенів і лімітів</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">15 мов</div>
+            <div class="kpi-lbl">Параметр <code>?lang=uk|en|de|pl|zh|ja...</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>1. Ендпоінти</h2>
+        <div class="endpoint-grid">
+          <div class="card">
+            <div class="ep-head">
+              <span class="method">GET</span>
+              <span class="ep-path">https://meowlab.fun/api/servers</span>
+            </div>
+            <p style="margin:0;font-size:0.86rem;color:var(--muted);">
+              Повертає список перевірених Minecraft-серверів із IP, портом, іконкою (WebP), версіями, тегами, рейтингом, країною та режимом доступу.
+            </p>
+            <table class="params">
+              <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+              <tbody>
+                <tr><td><code>mode</code></td><td><code>license</code> (лише ліцензія) або <code>offline</code> (без ліцензії)</td></tr>
+                <tr><td><code>lang</code></td><td>Мова опису: <code>uk</code>, <code>en</code>, <code>de</code>, <code>pl</code>, <code>zh</code>, <code>ja</code>...</td></tr>
+                <tr><td><code>compact</code></td><td><code>1</code> — прибирає вкладений об'єкт <code>locales</code> (менший трафік)</td></tr>
+                <tr><td><code>tag</code></td><td>Фільтр за тегом, напр. <code>SkyBlock</code>, <code>PvP</code>, <code>Anarchy</code></td></tr>
+                <tr><td><code>country</code></td><td>ISO-код країни, напр. <code>US</code>, <code>DE</code>, <code>PL</code>, <code>UA</code></td></tr>
+                <tr><td><code>q</code></td><td>Пошук за назвою, IP або тегом</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="ep-head">
+              <span class="method">GET</span>
+              <span class="ep-path">https://meowlab.fun/api/safety</span>
+            </div>
+            <p style="margin:0;font-size:0.86rem;color:var(--muted);">
+              Публічний реєстр безпеки MeowLab для перевірки статусу лаунчерів, модів, клієнтів, шейдерів і сайтів (<code>verified</code> / <code>dangerous</code> / <code>unverified</code>).
+            </p>
+            <table class="params">
+              <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+              <tbody>
+                <tr><td><code>status</code></td><td><code>verified</code>, <code>dangerous</code> або <code>unverified</code></td></tr>
+                <tr><td><code>category</code></td><td><code>launcher</code>, <code>mod</code>, <code>client</code>, <code>shader</code>, <code>server</code>...</td></tr>
+                <tr><td><code>slug</code></td><td>Точний slug проєкту, напр. <code>prismlauncher</code>, <code>tlauncher</code></td></tr>
+                <tr><td><code>q</code></td><td>Пошук за назвою або slug</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>2. Жива пісочниця (Live API Tester)</h2>
+        <div class="playground">
+          <div class="pg-controls">
+            <div class="field">
+              <label>ENDPOINT</label>
+              <select id="pg-ep">
+                <option value="servers">/api/servers</option>
+                <option value="safety">/api/safety</option>
+              </select>
+            </div>
+            <div class="field" id="f-mode">
+              <label>mode</label>
+              <select id="pg-mode">
+                <option value="">(усі)</option>
+                <option value="license">license</option>
+                <option value="offline">offline</option>
+              </select>
+            </div>
+            <div class="field" id="f-lang">
+              <label>lang</label>
+              <select id="pg-lang">
+                <option value="uk">uk</option>
+                <option value="en">en</option>
+                <option value="de">de</option>
+                <option value="pl">pl</option>
+                <option value="zh">zh</option>
+                <option value="ja">ja</option>
+              </select>
+            </div>
+            <div class="field" id="f-status" style="display:none;">
+              <label>status</label>
+              <select id="pg-status">
+                <option value="">(усі)</option>
+                <option value="verified">verified</option>
+                <option value="dangerous">dangerous</option>
+                <option value="unverified">unverified</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>q (пошук)</label>
+              <input id="pg-q" type="text" placeholder="hypixel, skyblock..." />
+            </div>
+            <button type="button" id="pg-run" class="btn btn-primary">▶ Виконати запит</button>
+          </div>
+
+          <div class="url-bar">
+            <span id="pg-url">https://meowlab.fun/api/servers?lang=uk&amp;compact=1</span>
+            <button type="button" id="pg-copy" class="btn" style="padding:0.25rem 0.6rem;font-size:0.75rem;">Копіювати</button>
+          </div>
+
+          <div class="pg-meta" id="pg-meta">Натисни «Виконати запит», щоб отримати живий JSON прямо з API.</div>
+          <pre id="pg-out">// Результат запиту з'явиться тут...</pre>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>3. Приклади інтеграції в лаунчери</h2>
+        <div class="card">
+          <div class="tabs" id="code-tabs">
+            <button type="button" class="tab is-active" data-lang="js">JS / TypeScript (Electron / XMCL)</button>
+            <button type="button" class="tab" data-lang="java">Java</button>
+            <button type="button" class="tab" data-lang="cs">C# (.NET)</button>
+            <button type="button" class="tab" data-lang="rust">Rust</button>
+            <button type="button" class="tab" data-lang="curl">cURL</button>
+          </div>
+          <pre id="code-sample"></pre>
+        </div>
+      </section>
+    </div>
+
+    <script is:inline>
+      const epEl = document.getElementById('pg-ep');
+      const modeEl = document.getElementById('pg-mode');
+      const langEl = document.getElementById('pg-lang');
+      const statusEl = document.getElementById('pg-status');
+      const qEl = document.getElementById('pg-q');
+      const urlEl = document.getElementById('pg-url');
+      const metaEl = document.getElementById('pg-meta');
+      const outEl = document.getElementById('pg-out');
+
+      function buildUrl() {
+        const ep = epEl.value;
+        document.getElementById('f-mode').style.display = ep === 'servers' ? '' : 'none';
+        document.getElementById('f-lang').style.display = ep === 'servers' ? '' : 'none';
+        document.getElementById('f-status').style.display = ep === 'safety' ? '' : 'none';
+
+        const p = new URLSearchParams();
+        if (ep === 'servers') {
+          if (modeEl.value) p.set('mode', modeEl.value);
+          if (langEl.value) p.set('lang', langEl.value);
+          p.set('compact', '1');
+        } else {
+          if (statusEl.value) p.set('status', statusEl.value);
+        }
+        if (qEl.value.trim()) p.set('q', qEl.value.trim());
+        const qs = p.toString();
+        const path = ep === 'servers' ? '/api/servers' : '/api/safety';
+        const full = `${location.origin}${path}${qs ? '?' + qs : ''}`;
+        urlEl.textContent = full;
+        return full;
+      }
+
+      [epEl, modeEl, langEl, statusEl, qEl].forEach((el) => el.addEventListener('input', buildUrl));
+      buildUrl();
+
+      document.getElementById('pg-copy').addEventListener('click', () => {
+        navigator.clipboard?.writeText(urlEl.textContent || '');
+      });
+
+      document.getElementById('pg-run').addEventListener('click', async () => {
+        const target = buildUrl();
+        metaEl.textContent = 'Виконую запит...';
+        const t0 = performance.now();
+        try {
+          const res = await fetch(target);
+          const ms = Math.round(performance.now() - t0);
+          const data = await res.json();
+          const listKey = Array.isArray(data.servers) ? 'servers' : 'projects';
+          const preview = { ...data, [listKey]: (data[listKey] || []).slice(0, 5) };
+          metaEl.innerHTML = `HTTP <b>${res.status}</b> · <b>${ms} ms</b> · Знайдено: <b>${data.total ?? 0}</b> (показано перші 5 записів)`;
+          outEl.textContent = JSON.stringify(preview, null, 2);
+        } catch (err) {
+          metaEl.textContent = 'Помилка запиту: ' + String(err);
+          outEl.textContent = String(err);
+        }
+      });
+
+      const SNIPPETS = {
+        js: `// Fetch licensed or offline servers for your launcher
+const mode = isMicrosoftAccount ? 'license' : 'offline';
+const res = await fetch(\`https://meowlab.fun/api/servers?mode=\${mode}&lang=uk&compact=1\`);
+const { total, servers } = await res.json();
+console.log(\`Loaded \${total} servers:\`, servers[0].name, servers[0].ip);`,
+        java: `HttpClient client = HttpClient.newHttpClient();
+HttpRequest req = HttpRequest.newBuilder()
+    .uri(URI.create("https://meowlab.fun/api/servers?mode=license&lang=en&compact=1"))
+    .GET().build();
+HttpResponse<String> res = client.send(req, HttpResponse.BodyHandlers.ofString());
+System.out.println(res.body());`,
+        cs: `using var http = new HttpClient();
+var json = await http.GetStringAsync("https://meowlab.fun/api/servers?mode=license&lang=en&compact=1");
+Console.WriteLine(json);`,
+        rust: `let body = reqwest::get("https://meowlab.fun/api/servers?mode=license&lang=en&compact=1")
+    .await?
+    .text()
+    .await?;
+println!("{body}");`,
+        curl: `# Get all offline/cracked servers in Ukrainian
+curl -s "https://meowlab.fun/api/servers?mode=offline&lang=uk&compact=1" | jq '.total, .servers[0]'
+
+# Check safety status of a launcher
+curl -s "https://meowlab.fun/api/safety?slug=tlauncher" | jq '.projects[0]'`,
+      };
+
+      const codeEl = document.getElementById('code-sample');
+      const tabs = document.querySelectorAll('#code-tabs .tab');
+      function selectTab(lang) {
+        tabs.forEach((b) => b.classList.toggle('is-active', b.dataset.lang === lang));
+        codeEl.textContent = SNIPPETS[lang] || SNIPPETS.js;
+      }
+      tabs.forEach((b) => b.addEventListener('click', () => selectTab(b.dataset.lang)));
+      selectTab('js');
+    </script>
+  </body>
+</html>

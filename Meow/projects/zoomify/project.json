@@ -1,0 +1,33 @@
+{
+  "slug": "zoomify",
+  "name": "Zoomify (Zoom)",
+  "shortName": "Zoomify (Zoom)",
+  "category": "mod",
+  "icon": "/projects/zoomify/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Zoomify (Zoom) Team",
+  "license": "LGPL-3.0-only",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Neoforge",
+    "Quilt",
+    "MC 1.18–26.4-snapshot-1"
+  ],
+  "website": "https://modrinth.com/mod/zoomify",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/isXander/Zoomify"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Zoomify (Zoom)",
+  "tags": [
+    "Utility",
+    "Fabric",
+    "Neoforge"
+  ],
+  "screenshots": []
+}

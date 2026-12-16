@@ -1,0 +1,33 @@
+{
+  "slug": "complementary-unbound",
+  "name": "Complementary Shaders - Unbound",
+  "shortName": "Complementary Shaders - Unbound",
+  "category": "shader",
+  "icon": "/projects/complementary-unbound/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Complementary Shaders - Unbound Team",
+  "license": "LicenseRef-Custom",
+  "verified": true,
+  "platforms": [
+    "Iris",
+    "Optifine",
+    "MC 1.10–26.4"
+  ],
+  "website": "https://modrinth.com/shader/complementary-unbound",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "shader: Complementary Shaders - Unbound",
+  "tags": [
+    "Colored-lighting",
+    "Fantasy",
+    "Iris",
+    "Optifine"
+  ],
+  "screenshots": []
+}

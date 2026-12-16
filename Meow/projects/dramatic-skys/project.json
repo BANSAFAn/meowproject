@@ -1,0 +1,26 @@
+{
+  "slug": "dramatic-skys",
+  "name": "Dramatic Skys",
+  "shortName": "Dramatic Skys",
+  "category": "resourcepack",
+  "icon": "/projects/dramatic-skys/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Dramatic Skys Team",
+  "license": "All Rights Reserved",
+  "verified": false,
+  "platforms": [
+    "Minecraft",
+    "MC 1.10–26.4-snapshot-9"
+  ],
+  "website": "https://modrinth.com/resourcepack/dramatic-skys",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "resourcepack: Dramatic Skys",
+  "tags": [
+    "Environment",
+    "Realistic",
+    "Tweaks",
+    "Minecraft"
+  ],
+  "screenshots": []
+}

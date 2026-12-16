@@ -1,0 +1,35 @@
+{
+  "slug": "appleskin",
+  "name": "AppleSkin",
+  "shortName": "AppleSkin",
+  "category": "mod",
+  "icon": "/projects/appleskin/icon.webp",
+  "country": "GLOBAL",
+  "developer": "AppleSkin Team",
+  "license": "Unlicense",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "Quilt",
+    "MC 1.10.2–26.3"
+  ],
+  "website": "https://modrinth.com/mod/appleskin",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/squeek502/AppleSkin"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: AppleSkin",
+  "tags": [
+    "Food",
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

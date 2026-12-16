@@ -1,0 +1,30 @@
+{
+  "slug": "xaeros-world-map",
+  "name": "Xaero's World Map",
+  "shortName": "Xaero's World Map",
+  "category": "mod",
+  "icon": "/projects/xaeros-world-map/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Xaero's World Map Team",
+  "license": "All Rights Reserved",
+  "verified": false,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "Quilt",
+    "MC 1.12.2–26.4"
+  ],
+  "website": "https://modrinth.com/mod/xaeros-world-map",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Xaero's World Map",
+  "tags": [
+    "Adventure",
+    "Transportation",
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

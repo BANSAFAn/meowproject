@@ -1,0 +1,34 @@
+{
+  "slug": "jei",
+  "name": "Just Enough Items (JEI)",
+  "shortName": "Just Enough Items (JEI)",
+  "category": "mod",
+  "icon": "/projects/jei/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Just Enough Items (JEI) Team",
+  "license": "MIT",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Neoforge",
+    "MC 1.10–26.4"
+  ],
+  "website": "https://modrinth.com/mod/jei",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/mezz/JustEnoughItems"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Just Enough Items (JEI)",
+  "tags": [
+    "Library",
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

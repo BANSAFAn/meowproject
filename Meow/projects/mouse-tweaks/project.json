@@ -1,0 +1,35 @@
+{
+  "slug": "mouse-tweaks",
+  "name": "Mouse Tweaks",
+  "shortName": "Mouse Tweaks",
+  "category": "mod",
+  "icon": "/projects/mouse-tweaks/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Mouse Tweaks Team",
+  "license": "BSD-3-Clause",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Forge",
+    "Modloader",
+    "Neoforge",
+    "MC 1.16.2–b1.7.3"
+  ],
+  "website": "https://modrinth.com/mod/mouse-tweaks",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/YaLTeR/MouseTweaks"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Mouse Tweaks",
+  "tags": [
+    "Storage",
+    "Utility",
+    "Fabric",
+    "Forge"
+  ],
+  "screenshots": []
+}

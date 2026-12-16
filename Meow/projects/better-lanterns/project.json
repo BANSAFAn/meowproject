@@ -1,0 +1,26 @@
+{
+  "slug": "better-lanterns",
+  "name": "Better Lanterns",
+  "shortName": "Better Lanterns",
+  "category": "resourcepack",
+  "icon": "/projects/better-lanterns/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Better Lanterns Team",
+  "license": "All Rights Reserved",
+  "verified": false,
+  "platforms": [
+    "Minecraft",
+    "MC 1.19–26.4"
+  ],
+  "website": "https://modrinth.com/resourcepack/better-lanterns",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "resourcepack: Better Lanterns",
+  "tags": [
+    "16x",
+    "Tweaks",
+    "Vanilla-like",
+    "Minecraft"
+  ],
+  "screenshots": []
+}

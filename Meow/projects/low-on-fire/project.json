@@ -1,0 +1,26 @@
+{
+  "slug": "low-on-fire",
+  "name": "Low On Fire",
+  "shortName": "Low On Fire",
+  "category": "resourcepack",
+  "icon": "/projects/low-on-fire/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Low On Fire Team",
+  "license": "All Rights Reserved",
+  "verified": false,
+  "platforms": [
+    "Minecraft",
+    "MC 1.10–26.3-snapshot-9"
+  ],
+  "website": "https://modrinth.com/resourcepack/low-on-fire",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "resourcepack: Low On Fire",
+  "tags": [
+    "16x",
+    "Tweaks",
+    "Utility",
+    "Minecraft"
+  ],
+  "screenshots": []
+}

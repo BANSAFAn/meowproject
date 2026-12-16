@@ -1,0 +1,36 @@
+{
+  "slug": "chunky",
+  "name": "Chunky",
+  "shortName": "Chunky",
+  "category": "mod",
+  "icon": "/projects/chunky/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Chunky Team",
+  "license": "GPL-3.0-only",
+  "verified": true,
+  "platforms": [
+    "Bukkit",
+    "Fabric",
+    "Folia",
+    "Forge",
+    "MC 1.13.2–26.4"
+  ],
+  "website": "https://modrinth.com/mod/chunky",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/pop4959/Chunky"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Chunky",
+  "tags": [
+    "Optimization",
+    "Utility",
+    "Worldgen",
+    "Bukkit",
+    "Fabric"
+  ],
+  "screenshots": []
+}

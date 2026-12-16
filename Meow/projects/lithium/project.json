@@ -1,0 +1,33 @@
+{
+  "slug": "lithium",
+  "name": "Lithium",
+  "shortName": "Lithium",
+  "category": "mod",
+  "icon": "/projects/lithium/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Lithium Team",
+  "license": "LGPL-3.0-only",
+  "verified": true,
+  "platforms": [
+    "Fabric",
+    "Neoforge",
+    "Quilt",
+    "MC 1.16.2–26.4"
+  ],
+  "website": "https://modrinth.com/mod/lithium",
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/caffeinemc/lithium-fabric"
+    }
+  ],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "mod: Lithium",
+  "tags": [
+    "Optimization",
+    "Fabric",
+    "Neoforge"
+  ],
+  "screenshots": []
+}

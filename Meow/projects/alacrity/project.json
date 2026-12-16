@@ -1,0 +1,26 @@
+{
+  "slug": "alacrity",
+  "name": "Alacrity",
+  "shortName": "Alacrity",
+  "category": "resourcepack",
+  "icon": "/projects/alacrity/icon.webp",
+  "country": "GLOBAL",
+  "developer": "Alacrity Team",
+  "license": "All Rights Reserved",
+  "verified": false,
+  "platforms": [
+    "Minecraft",
+    "MC 1.15–26.3"
+  ],
+  "website": "https://modrinth.com/resourcepack/alacrity",
+  "sourceLinks": [],
+  "issueThreadNumber": 0,
+  "issueSearchTerm": "resourcepack: Alacrity",
+  "tags": [
+    "32x",
+    "Environment",
+    "Models",
+    "Minecraft"
+  ],
+  "screenshots": []
+}
