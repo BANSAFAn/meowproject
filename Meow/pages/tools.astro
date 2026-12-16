@@ -1,0 +1,555 @@
+---
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Інструменти для Minecraft — Перевірка сервера, Краш-логи, JVM-прапори, Незер та Скін | MeowLab</title>
+    <meta
+      name="description"
+      content="Безкоштовні онлайн-інструменти для гравців та адмінів Minecraft на MeowLab: перевірка статусу сервера, аналізатор краш-логів, генератор Aikar's/ZGC JVM-прапорів, калькулятор Незеру та пошук скіна/UUID."
+    />
+    <link rel="canonical" href="https://meowlab.fun/tools/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root {
+        --bg: #111110;
+        --surface: #181816;
+        --surface-2: #21211e;
+        --ink: #f2eedc;
+        --muted: #a8a496;
+        --accent: #f59e0b;
+        --green: #22c55e;
+        --red: #ef4444;
+        --blue: #38bdf8;
+        --border: rgba(242, 238, 220, 0.14);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 1.4rem 1.25rem 4rem; }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        padding-bottom: 1.15rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 900; font-size: 1.05rem; color: var(--ink); }
+      .brand:hover { text-decoration: none; }
+      .nav-links { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+        padding: 0.45rem 0.85rem; border-radius: 9px;
+        border: 1px solid var(--border); background: var(--surface);
+        color: var(--ink); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+        transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      }
+      .btn:hover { border-color: var(--accent); background: var(--surface-2); text-decoration: none; }
+      .btn:active { transform: scale(0.98); }
+      .btn-primary { background: var(--accent); color: #111; border-color: var(--accent); }
+      .btn-primary:hover { filter: brightness(1.08); background: var(--accent); color: #111; }
+      .btn-green { background: rgba(34, 197, 94, 0.16); color: #4ade80; border-color: rgba(34, 197, 94, 0.4); }
+      .hero {
+        margin-top: 1.65rem; padding: 1.5rem 1.65rem; border-radius: 14px;
+        background: var(--surface); border: 1px solid var(--border);
+      }
+      .kicker { font-family: var(--mono); font-size: 0.74rem; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; }
+      h1 { margin: 0.35rem 0 0.45rem; font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.15; }
+      .subtitle { color: var(--muted); max-width: 760px; margin: 0; font-size: 0.94rem; }
+      .tool-tabs {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.65rem; margin-top: 1.35rem;
+      }
+      .tool-tab {
+        display: flex; align-items: center; gap: 0.65rem; text-align: left;
+        padding: 0.75rem 0.95rem; border-radius: 12px;
+        border: 1px solid var(--border); background: var(--surface);
+        color: var(--ink); cursor: pointer; transition: all 0.15s ease;
+      }
+      .tool-tab:hover { border-color: rgba(245, 158, 11, 0.45); background: var(--surface-2); }
+      .tool-tab.is-active {
+        border-color: var(--accent);
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.04));
+      }
+      .tool-tab-ico { font-size: 1.3rem; line-height: 1; }
+      .tool-tab-title { font-weight: 800; font-size: 0.88rem; display: block; }
+      .tool-tab-sub { font-size: 0.73rem; color: var(--muted); display: block; margin-top: 0.1rem; }
+      .panel {
+        display: none; margin-top: 1.25rem; padding: 1.4rem 1.5rem;
+        border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
+      }
+      .panel.is-active { display: block; }
+      .panel h2 { margin: 0 0 0.35rem; font-size: 1.22rem; }
+      .panel-desc { margin: 0 0 1.15rem; font-size: 0.86rem; color: var(--muted); }
+      .row { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: flex-end; }
+      .field { display: flex; flex-direction: column; gap: 0.28rem; flex: 1 1 180px; }
+      .field label { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+      input[type="text"], input[type="number"], select, textarea {
+        width: 100%; padding: 0.55rem 0.75rem; border-radius: 9px;
+        border: 1px solid var(--border); background: var(--surface-2);
+        color: var(--ink); font-size: 0.88rem; font-family: var(--mono);
+      }
+      textarea { min-height: 170px; resize: vertical; font-size: 0.78rem; line-height: 1.45; }
+      input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+      .result-box {
+        margin-top: 1rem; padding: 1rem 1.15rem; border-radius: 11px;
+        background: #0d0d0c; border: 1px solid var(--border);
+      }
+      .srv-card { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+      .srv-icon { width: 64px; height: 64px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); object-fit: cover; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        padding: 0.2rem 0.55rem; border-radius: 999px; font-family: var(--mono);
+        font-size: 0.74rem; font-weight: 800;
+      }
+      .pill-on { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+      .pill-off { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+      .pill-info { background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.32); }
+      .issue-card {
+        padding: 0.85rem 1rem; border-radius: 10px; margin-bottom: 0.65rem;
+        background: var(--surface-2); border-left: 4px solid var(--accent);
+      }
+      .issue-card.sev-high { border-left-color: var(--red); }
+      .issue-card.sev-ok { border-left-color: var(--green); }
+      pre {
+        margin: 0; padding: 0.95rem; border-radius: 10px;
+        background: #0b0b0a; border: 1px solid var(--border);
+        overflow: auto; font-family: var(--mono); font-size: 0.78rem; color: #e5e7eb;
+        white-space: pre-wrap; word-break: break-word;
+      }
+      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+      .subcard {
+        padding: 1rem 1.1rem; border-radius: 11px;
+        background: var(--surface-2); border: 1px solid var(--border);
+      }
+      .subcard h3 { margin: 0 0 0.65rem; font-size: 0.98rem; }
+      .skin-preview { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 0.85rem; }
+      .skin-preview img { border-radius: 10px; background: #0c0c0b; border: 1px solid var(--border); padding: 0.35rem; }
+      .quick-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
+      .quick-chip {
+        font-family: var(--mono); font-size: 0.72rem; padding: 0.2rem 0.55rem;
+        border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2);
+        color: var(--muted); cursor: pointer;
+      }
+      .quick-chip:hover { color: var(--ink); border-color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="MeowLab" width="28" height="28" />
+          <span>MeowLab Tools</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/" class="btn">← Каталог</a>
+          <a href="/api/" class="btn">🔌 Open API</a>
+          <a href="/compare/" class="btn">⚖️ Порівняння</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="kicker">MINECRAFT UTILITIES // 100% У БРАУЗЕРІ</div>
+        <h1>Інструменти для гравців та адмінів Minecraft</h1>
+        <p class="subtitle">
+          Усе працює миттєво без реєстрації: перевіряй будь-який сервер, знаходь причину крашу з <code>latest.log</code>, генеруй оптимальні JVM-прапори та рахуй координати Незеру чи скін гравця.
+        </p>
+
+        <div class="tool-tabs" role="tablist">
+          <button type="button" class="tool-tab is-active" data-tab="server">
+            <span class="tool-tab-ico">🌐</span>
+            <span>
+              <span class="tool-tab-title">Статус сервера</span>
+              <span class="tool-tab-sub">Онлайн, MOTD, версія, іконка</span>
+            </span>
+          </button>
+          <button type="button" class="tool-tab" data-tab="crash">
+            <span class="tool-tab-ico">🩺</span>
+            <span>
+              <span class="tool-tab-title">Аналізатор краш-логів</span>
+              <span class="tool-tab-sub">Знайти проблемний мод або Java</span>
+            </span>
+          </button>
+          <button type="button" class="tool-tab" data-tab="jvm">
+            <span class="tool-tab-ico">⚡</span>
+            <span>
+              <span class="tool-tab-title">Генератор JVM-прапорів</span>
+              <span class="tool-tab-sub">Aikar's G1GC та ZGC (.bat / .sh)</span>
+            </span>
+          </button>
+          <button type="button" class="tool-tab" data-tab="calc">
+            <span class="tool-tab-ico">🧭</span>
+            <span>
+              <span class="tool-tab-title">Незер, Стеки та Скін</span>
+              <span class="tool-tab-sub">Координати ×8, UUID і 3D-скін</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TOOL 1: SERVER STATUS -->
+      <section class="panel is-active" id="panel-server">
+        <h2>🌐 Перевірка статусу Minecraft-сервера</h2>
+        <p class="panel-desc">Введи будь-яку IP-адресу Java-сервера, щоб миттєво перевірити онлайн, версію, MOTD та іконку.</p>
+        <div class="row">
+          <div class="field" style="flex: 2 1 260px;">
+            <label for="srv-ip">IP-адреса сервера (Java Edition)</label>
+            <input id="srv-ip" type="text" placeholder="mc.hypixel.net або play.pika-network.net" value="mc.hypixel.net" />
+          </div>
+          <button type="button" id="srv-check-btn" class="btn btn-primary" style="height: 40px;">Перевірити</button>
+        </div>
+        <div class="quick-chips">
+          <button type="button" class="quick-chip" data-srv="mc.hypixel.net">mc.hypixel.net</button>
+          <button type="button" class="quick-chip" data-srv="play.wynncraft.com">play.wynncraft.com</button>
+          <button type="button" class="quick-chip" data-srv="2b2t.org">2b2t.org</button>
+          <button type="button" class="quick-chip" data-srv="play.pika-network.net">play.pika-network.net</button>
+          <button type="button" class="quick-chip" data-srv="anarchia.gg">anarchia.gg</button>
+        </div>
+        <div id="srv-out" class="result-box" style="display:none;"></div>
+      </section>
+
+      <!-- TOOL 2: CRASH LOG ANALYZER -->
+      <section class="panel" id="panel-crash">
+        <h2>🩺 Аналізатор краш-логів (latest.log / crash-report)</h2>
+        <p class="panel-desc">Встав текст краш-репорту або перетягни файл — аналіз виконується <strong>локально у твоєму браузері</strong> (нічого не відправляється на сервер).</p>
+        <div class="row" style="margin-bottom:0.65rem;">
+          <input type="file" id="crash-file" accept=".log,.txt" style="max-width:320px;" />
+          <button type="button" id="crash-analyze-btn" class="btn btn-primary">Проаналізувати лог</button>
+          <button type="button" id="crash-clear-btn" class="btn">Очистити</button>
+        </div>
+        <textarea id="crash-input" placeholder="Встав сюди вміст crash-report або latest.log..."></textarea>
+        <div id="crash-out" class="result-box" style="display:none;"></div>
+      </section>
+
+      <!-- TOOL 3: JVM FLAGS GENERATOR -->
+      <section class="panel" id="panel-jvm">
+        <h2>⚡ Генератор JVM-прапорів запуску сервера</h2>
+        <p class="panel-desc">Обери обсяг ОЗП, ядро сервера та профіль збирача сміття (Aikar's G1GC або Generational ZGC для Java 21+).</p>
+        <div class="row">
+          <div class="field">
+            <label for="jvm-ram">Оперативна пам'ять (RAM): <span id="jvm-ram-val">6</span> ГБ</label>
+            <input id="jvm-ram" type="range" min="2" max="32" step="1" value="6" />
+          </div>
+          <div class="field">
+            <label for="jvm-gc">Профіль GC</label>
+            <select id="jvm-gc">
+              <option value="aikars">Aikar's Flags (G1GC — стандарт)</option>
+              <option value="zgc">Generational ZGC (Java 21+)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="jvm-jar">Назва JAR-файлу</label>
+            <input id="jvm-jar" type="text" value="purpur.jar" />
+          </div>
+          <div class="field">
+            <label for="jvm-os">Скрипт для ОС</label>
+            <select id="jvm-os">
+              <option value="win">Windows (start.bat)</option>
+              <option value="linux">Linux / macOS (start.sh)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
+            <span class="pill pill-info" id="jvm-hint">Оптимізовано під 6 ГБ (Aikar's G1GC)</span>
+            <div class="row">
+              <button type="button" id="jvm-copy" class="btn btn-primary" style="padding:0.32rem 0.7rem;font-size:0.78rem;">Копіювати</button>
+              <button type="button" id="jvm-dl" class="btn btn-green" style="padding:0.32rem 0.7rem;font-size:0.78rem;">Завантажити файл</button>
+            </div>
+          </div>
+          <pre id="jvm-out"></pre>
+        </div>
+      </section>
+
+      <!-- TOOL 4: NETHER + STACKS + SKIN/UUID -->
+      <section class="panel" id="panel-calc">
+        <h2>🧭 Калькулятор Незеру, Стеків та Пошук Скіна / UUID</h2>
+        <p class="panel-desc">Миттєвий перерахунок порталів Оверворлд ↔ Незер, підрахунок шалкерів і перегляд скіна гравця.</p>
+
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>🔥 Координати порталу (Оверворлд ↔ Незер)</h3>
+            <div class="row">
+              <div class="field"><label>Overworld X</label><input id="ow-x" type="number" value="800" /></div>
+              <div class="field"><label>Overworld Z</label><input id="ow-z" type="number" value="-400" /></div>
+            </div>
+            <div class="row" style="margin-top:0.65rem;">
+              <div class="field"><label>Nether X (÷8)</label><input id="ne-x" type="number" value="100" /></div>
+              <div class="field"><label>Nether Z (÷8)</label><input id="ne-z" type="number" value="-50" /></div>
+            </div>
+            <div style="margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <code id="tp-cmd">/tp @s 100 ~ -50</code>
+              <button type="button" id="copy-tp" class="btn" style="padding:0.28rem 0.65rem;font-size:0.76rem;">Копіювати /tp</button>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h3>📦 Калькулятор стеків і шалкерів</h3>
+            <div class="row">
+              <div class="field"><label>Кількість блоків / предметів</label><input id="stk-items" type="number" min="0" value="1728" /></div>
+              <div class="field">
+                <label>Розмір стеку</label>
+                <select id="stk-size">
+                  <option value="64">64 (блоки)</option>
+                  <option value="16">16 (перли / сніжки)</option>
+                </select>
+              </div>
+            </div>
+            <div id="stk-out" class="result-box" style="margin-top:0.75rem;font-family:var(--mono);font-size:0.84rem;"></div>
+          </div>
+        </div>
+
+        <div class="subcard" style="margin-top:1rem;">
+          <h3>🧑 Пошук гравця Minecraft (Скін + UUID)</h3>
+          <div class="row">
+            <div class="field" style="flex:2 1 220px;">
+              <label for="skin-nick">Нікнейм гравця (Java Edition)</label>
+              <input id="skin-nick" type="text" placeholder="Notch, Dream, Jeb_..." value="Notch" />
+            </div>
+            <button type="button" id="skin-btn" class="btn btn-primary" style="height: 40px;">Знайти скін</button>
+          </div>
+          <div id="skin-out" class="skin-preview" style="display:none;"></div>
+        </div>
+      </section>
+    </div>
+
+    <script is:inline>
+      // --- Tab switching ---
+      const tabs = document.querySelectorAll('.tool-tab');
+      const panels = document.querySelectorAll('.panel');
+      function switchTab(id) {
+        tabs.forEach((b) => b.classList.toggle('is-active', b.dataset.tab === id));
+        panels.forEach((p) => p.classList.toggle('is-active', p.id === 'panel-' + id));
+      }
+      tabs.forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+      // --- Tool 1: Live Server Status ---
+      const srvIpEl = document.getElementById('srv-ip');
+      const srvOutEl = document.getElementById('srv-out');
+      async function checkServer() {
+        const ip = (srvIpEl.value || '').trim();
+        if (!ip) return;
+        srvOutEl.style.display = 'block';
+        srvOutEl.innerHTML = '<span style="color:var(--muted);font-family:var(--mono);">Підключення до ' + ip.replace(/</g, '&lt;') + '...</span>';
+        const t0 = performance.now();
+        try {
+          const res = await fetch('https://api.mcstatus.io/v2/status/java/' + encodeURIComponent(ip));
+          const ms = Math.round(performance.now() - t0);
+          const d = await res.json();
+          if (!d.online) {
+            srvOutEl.innerHTML = `<span class="pill pill-off">● ОФЛАЙН</span> <span style="margin-left:0.5rem;color:var(--muted);font-size:0.85rem;">Сервер <code>${ip.replace(/</g,'&lt;')}</code> не відповідає (${ms} ms).</span>`;
+            return;
+          }
+          const motd = (d.motd && d.motd.clean ? d.motd.clean : '').replace(/</g, '&lt;').replace(/\n/g, '<br>');
+          const ver = (d.version && (d.version.name_clean || d.version.name_raw) || 'Java Edition').replace(/</g, '&lt;');
+          const icon = d.icon || '/favicon.svg';
+          const submitUrl = 'https://github.com/BANSAFAn/meowproject/issues/new?template=submit-project.yml&title=' + encodeURIComponent('server: ' + ip);
+          srvOutEl.innerHTML = `
+            <div class="srv-card">
+              <img src="${icon}" alt="Server icon" class="srv-icon" />
+              <div style="flex:1;min-width:220px;">
+                <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+                  <span class="pill pill-on">● ОНЛАЙН</span>
+                  <span class="pill pill-info">${(d.players?.online ?? 0).toLocaleString()} / ${(d.players?.max ?? 0).toLocaleString()} гравців</span>
+                  <span class="pill" style="background:rgba(255,255,255,0.08);">${ver}</span>
+                  <span style="font-family:var(--mono);font-size:0.75rem;color:var(--muted);">${d.host || ip}:${d.port || 25565} · ${ms} ms</span>
+                </div>
+                <div style="font-family:var(--mono);font-size:0.8rem;color:var(--ink);background:rgba(255,255,255,0.04);padding:0.55rem 0.75rem;border-radius:8px;margin-bottom:0.65rem;">${motd || '—'}</div>
+                <a href="${submitUrl}" target="_blank" rel="noopener" class="btn btn-green" style="font-size:0.78rem;padding:0.32rem 0.7rem;">+ Додати цей сервер у MeowLab</a>
+              </div>
+            </div>`;
+        } catch (err) {
+          srvOutEl.innerHTML = `<span class="pill pill-off">ПОМИЛКА</span> ${String(err)}`;
+        }
+      }
+      document.getElementById('srv-check-btn').addEventListener('click', checkServer);
+      srvIpEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkServer(); });
+      document.querySelectorAll('.quick-chip').forEach((c) => c.addEventListener('click', () => { srvIpEl.value = c.dataset.srv; checkServer(); }));
+
+      // --- Tool 2: Crash Log Analyzer ---
+      const crashInput = document.getElementById('crash-input');
+      const crashOut = document.getElementById('crash-out');
+      document.getElementById('crash-file').addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        crashInput.value = await f.text();
+        analyzeCrash();
+      });
+      document.getElementById('crash-clear-btn').addEventListener('click', () => {
+        crashInput.value = '';
+        crashOut.style.display = 'none';
+      });
+      function analyzeCrash() {
+        const txt = crashInput.value || '';
+        if (!txt.trim()) return;
+        const findings = [];
+        const classVer = txt.match(/class file version (\d+)\.0/i);
+        if (/UnsupportedClassVersionError/i.test(txt) || classVer) {
+          const map = { '61': 'Java 17', '65': 'Java 21', '66': 'Java 22', '52': 'Java 8' };
+          const need = classVer && map[classVer[1]] ? map[classVer[1]] : 'новіша версія Java (17 або 21)';
+          findings.push({ sev: 'high', title: 'Невідповідна версія Java', desc: `Мод або Minecraft потребує <b>${need}</b>. Обери відповідну Java у налаштуваннях екземпляра лаунчера (XMCL / Prism).` });
+        }
+        if (/OutOfMemoryError/i.test(txt)) {
+          findings.push({ sev: 'high', title: 'Недостатньо оперативної пам’яті (OutOfMemoryError)', desc: 'Грі не вистачило виділеної RAM. Збільш ліміт пам’яті в лаунчері (наприклад, до 4–8 ГБ для модпаків) і не виділяй більше 70% від усієї ОЗП ПК.' });
+        }
+        if (/ModResolutionException|Missing or unsupported mandatory dependencies|requires any version of/i.test(txt)) {
+          const mods = [...txt.matchAll(/Mod ['"]([a-z0-9_-]+)['"]/gi)].map((m) => m[1]).slice(0, 6);
+          findings.push({ sev: 'high', title: 'Бракує обов’язкової залежності мода', desc: `Один із модів потребує додаткову бібліотеку або іншу версію залежності.${mods.length ? ' Згадані моди: <code>' + [...new Set(mods)].join('</code>, <code>') + '</code>.' : ''}` });
+        }
+        if (/MixinApplyError|MixinTransformerError|InvalidMixinException/i.test(txt)) {
+          const mix = [...txt.matchAll(/from mod ([a-z0-9_-]+)|([a-z0-9_-]+\.mixins\.json)/gi)].map((m) => m[1] || m[2]).slice(0, 6);
+          findings.push({ sev: 'high', title: 'Конфлікт Mixin між модами', desc: `Два моди змінюють один і той самий код гри або мод не підходить під цю версію Minecraft.${mix.length ? ' Підозрювані: <code>' + [...new Set(mix)].join('</code>, <code>') + '</code>.' : ''}` });
+        }
+        if (/GLFW error 65542|atio6axx\.dll|nvoglv64\.dll|ig75icd64\.dll|Pixel format not accelerated/i.test(txt)) {
+          findings.push({ sev: 'high', title: 'Збій відеодрайвера / OpenGL', desc: 'Онови драйвер відеокарти (NVIDIA / AMD / Intel) з офіційного сайту та переконайся, що Minecraft запускається на дискретній відеокарті.' });
+        }
+        const jars = [...txt.matchAll(/([a-zA-Z0-9._-]+\.jar)/g)].map((m) => m[1]).filter((j) => !/minecraft|lwjgl|guava|netty|log4j|gson/i.test(j));
+        const uniqueJars = [...new Set(jars)].slice(0, 8);
+        if (findings.length === 0) {
+          findings.push({ sev: 'ok', title: 'Типових критичних патернів не виявлено', desc: 'Перевір останні 20 рядків із тегом <code>Caused by:</code> у лозі або скинь лог у наш Discord для допомоги спільноти.' });
+        }
+        crashOut.style.display = 'block';
+        crashOut.innerHTML = findings.map((f) => `<div class="issue-card sev-${f.sev}"><strong>${f.title}</strong><div style="font-size:0.84rem;color:var(--muted);margin-top:0.25rem;">${f.desc}</div></div>`).join('')
+          + (uniqueJars.length ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem;">Згадані JAR-файли модів у стеку: ${uniqueJars.map((j) => '<code>' + j + '</code>').join(' ')}</div>` : '');
+      }
+      document.getElementById('crash-analyze-btn').addEventListener('click', analyzeCrash);
+
+      // --- Tool 3: JVM Flags Generator ---
+      const ramEl = document.getElementById('jvm-ram');
+      const ramVal = document.getElementById('jvm-ram-val');
+      const gcEl = document.getElementById('jvm-gc');
+      const jarEl = document.getElementById('jvm-jar');
+      const osEl = document.getElementById('jvm-os');
+      const jvmOut = document.getElementById('jvm-out');
+      const jvmHint = document.getElementById('jvm-hint');
+      function updateJvm() {
+        const ram = Number(ramEl.value);
+        ramVal.textContent = String(ram);
+        const jar = (jarEl.value || 'server.jar').trim();
+        const gc = gcEl.value;
+        const isWin = osEl.value === 'win';
+        let flags = '';
+        if (gc === 'zgc') {
+          jvmHint.textContent = `Оптимізовано під ${ram} ГБ (Generational ZGC · Java 21+)`;
+          flags = `java -Xms${ram}G -Xmx${ram}G -XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch -XX:+DisableExplicitGC -jar ${jar} --nogui`;
+        } else {
+          const highRam = ram >= 12;
+          jvmHint.textContent = `Оптимізовано під ${ram} ГБ (Aikar's G1GC${highRam ? ' · 12GB+ preset' : ''})`;
+          flags = [
+            `java -Xms${ram}G -Xmx${ram}G`,
+            '-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200',
+            '-XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch',
+            highRam
+              ? '-XX:G1NewSizePercent=40 -XX:G1MaxNewSizePercent=50 -XX:G1HeapRegionSize=16M -XX:G1ReservePercent=15'
+              : '-XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20',
+            '-XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15',
+            '-XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32',
+            `-XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -jar ${jar} --nogui`,
+          ].join(' ');
+        }
+        jvmOut.textContent = isWin
+          ? `@echo off\ntitle Minecraft Server (${ram}GB)\n${flags}\npause`
+          : `#!/usr/bin/env bash\n${flags}\n`;
+      }
+      [ramEl, gcEl, jarEl, osEl].forEach((el) => el.addEventListener('input', updateJvm));
+      updateJvm();
+      document.getElementById('jvm-copy').addEventListener('click', () => navigator.clipboard?.writeText(jvmOut.textContent || ''));
+      document.getElementById('jvm-dl').addEventListener('click', () => {
+        const isWin = osEl.value === 'win';
+        const blob = new Blob([jvmOut.textContent || ''], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = isWin ? 'start.bat' : 'start.sh';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      // --- Tool 4: Nether + Stacks + Skin/UUID ---
+      const owX = document.getElementById('ow-x');
+      const owZ = document.getElementById('ow-z');
+      const neX = document.getElementById('ne-x');
+      const neZ = document.getElementById('ne-z');
+      const tpCmd = document.getElementById('tp-cmd');
+      function fromOw() {
+        const nx = Math.round(Number(owX.value || 0) / 8);
+        const nz = Math.round(Number(owZ.value || 0) / 8);
+        neX.value = String(nx);
+        neZ.value = String(nz);
+        tpCmd.textContent = `/tp @s ${nx} ~ ${nz}`;
+      }
+      function fromNe() {
+        const ox = Math.round(Number(neX.value || 0) * 8);
+        const oz = Math.round(Number(neZ.value || 0) * 8);
+        owX.value = String(ox);
+        owZ.value = String(oz);
+        tpCmd.textContent = `/tp @s ${ox} ~ ${oz}`;
+      }
+      owX.addEventListener('input', fromOw);
+      owZ.addEventListener('input', fromOw);
+      neX.addEventListener('input', fromNe);
+      neZ.addEventListener('input', fromNe);
+      document.getElementById('copy-tp').addEventListener('click', () => navigator.clipboard?.writeText(tpCmd.textContent || ''));
+
+      const stkItems = document.getElementById('stk-items');
+      const stkSize = document.getElementById('stk-size');
+      const stkOut = document.getElementById('stk-out');
+      function updateStacks() {
+        const total = Math.max(0, Math.floor(Number(stkItems.value || 0)));
+        const sz = Number(stkSize.value || 64);
+        const shulkerCap = sz * 27;
+        const shulkers = Math.floor(total / shulkerCap);
+        const remAfterShulker = total % shulkerCap;
+        const stacks = Math.floor(remAfterShulker / sz);
+        const rem = remAfterShulker % sz;
+        const totalStacks = (total / sz).toFixed(2).replace(/\.00$/, '');
+        stkOut.innerHTML = `<div>Шалкерів (27 слотів): <b style="color:var(--accent);">${shulkers}</b></div><div>Стеків: <b style="color:var(--green);">${stacks}</b> + залишок <b>${rem}</b> шт.</div><div style="color:var(--muted);margin-top:0.25rem;">Разом у стеках: ${totalStacks}</div>`;
+      }
+      stkItems.addEventListener('input', updateStacks);
+      stkSize.addEventListener('change', updateStacks);
+      updateStacks();
+
+      const skinNick = document.getElementById('skin-nick');
+      const skinOut = document.getElementById('skin-out');
+      async function lookupSkin() {
+        const nick = (skinNick.value || '').trim();
+        if (!nick) return;
+        skinOut.style.display = 'flex';
+        skinOut.innerHTML = '<span style="color:var(--muted);font-family:var(--mono);">Завантаження профілю...</span>';
+        try {
+          const res = await fetch('https://api.ashcon.app/mojang/v2/user/' + encodeURIComponent(nick));
+          if (!res.ok) throw new Error('Гравця не знайдено (HTTP ' + res.status + ')');
+          const d = await res.json();
+          const uuid = d.uuid;
+          const bodyUrl = 'https://mc-heads.net/body/' + encodeURIComponent(uuid) + '/150';
+          const skinPng = 'https://mc-heads.net/download/' + encodeURIComponent(uuid);
+          skinOut.innerHTML = `
+            <img src="${bodyUrl}" alt="${d.username}" height="180" />
+            <div style="display:flex;flex-direction:column;gap:0.45rem;">
+              <div style="font-size:1.1rem;font-weight:900;">${d.username}</div>
+              <div style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);">UUID: <code>${uuid}</code></div>
+              <div class="row" style="margin-top:0.25rem;">
+                <a href="${skinPng}" target="_blank" rel="noopener" class="btn btn-green" style="font-size:0.78rem;padding:0.35rem 0.75rem;">⬇ Завантажити скін (.png)</a>
+              </div>
+            </div>`;
+        } catch (err) {
+          skinOut.innerHTML = `<span class="pill pill-off">ПОМИЛКА</span> <span style="font-size:0.84rem;">${String(err.message || err)}</span>`;
+        }
+      }
+      document.getElementById('skin-btn').addEventListener('click', lookupSkin);
+      skinNick.addEventListener('keydown', (e) => { if (e.key === 'Enter') lookupSkin(); });
+    </script>
+  </body>
+</html>
