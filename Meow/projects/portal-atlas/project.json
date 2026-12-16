@@ -1,0 +1,23 @@
+{
+  "slug": "portal-atlas",
+  "name": "Portal Atlas",
+  "shortName": "Portal Atlas",
+  "category": "website",
+  "icon": "/favicon.svg",
+  "country": "Global",
+  "developer": "Community",
+  "license": "Open Source",
+  "platforms": [
+    "Web / Browser"
+  ],
+  "website": "https://play-minecraft.games/tools/portal-atlas/",
+  "sourceLinks": [],
+  "issueThreadNumber": 280,
+  "issueSearchTerm": "Portal Atlas",
+  "tags": [
+    "website",
+    "Web / Browser",
+    "Global"
+  ],
+  "screenshots": []
+}
