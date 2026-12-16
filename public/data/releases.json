@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T07:29:56.765Z",
+  "updatedAt": "2026-12-16T18:15:32.496Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -934,12 +934,12 @@
     "viaversion": {
       "repo": "ViaVersion/ViaVersion",
       "source": "github",
-      "tag": "5.13.0",
-      "name": "5.13.0",
-      "publishedAt": "2026-12-11",
-      "url": "https://github.com/ViaVersion/ViaVersion/releases/tag/5.13.0",
+      "tag": "5.13.2",
+      "name": "5.13.2",
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/ViaVersion/ViaVersion/releases/tag/5.13.2",
       "prerelease": false,
-      "changelog": "**Added 26.4 client support!**\n- Fixed \"out-of-order chat\" kicks when sending commands on 1.19-1.20.2 servers with a client clock behind the server's clock\n- Fixed item ids in lock components not being rewritten\n- Various small performance improvements and data handling fixes to older versions\n\nMinor/legacy changes:\n- Added `validate-1_8-entity-status-bits` config option, enabled by default, to remove glowing/elytra flying entity status bits sent by 1.8 servers (by EnZaXD)\n- Added `auto-team-name` config option to change the team name used by `auto-team` (by LeonTG)\n- Fixed multiple boss bars being displayed in 1.8->1.9, now only showing one (by EnZaXD)\n- Fixed living entity rotation from teleports in 1.8->1.9 (by Neiy0)\n- Fixed some splash potions falling back to water in 1.8->1.9 (by Beaness)\n- Improved idle movement packet emulation on 1.8 servers for 1.21.2+ clients (by Beaness)\n\nIf you want to get larger version updates early, consider supporting me via https://viaversion.com/donate. See the previous update notes for more info."
+      "changelog": "**Added 26.4.1 client support!** (now with a new protocol change from rc-4)\n\nChangelogs from 5.13.1:\n- 26.4 clients now get the 1.17 (by LeonTG)\n- Performance and memory allocation improvements\n- Other small fixes\n\nLegacy/creative mode fixes:\n- Fixed disconnects from creative mode clients selecting 26.4 potions in 26.3->26.4\n- Fixed compression order on older servers and session service injection on non-Paper servers (by AshleyThew)\n- Fixed possible kicks from sending too many packets when riding entities for 1.21.2+ clients on 1.8 servers (by Packsolite)\n\nIf you want to get larger version updates early, consider supporting me via https://viaversion.com/donate. See the previous update notes for more info."
     },
     "cloth-config": {
       "repo": "modrinth:cloth-config",
@@ -1006,6 +1006,1913 @@
           "source": "modrinth"
         }
       ]
+    },
+    "3d-default": {
+      "repo": "GeForceLegend/Minecraft-3D-Default",
+      "source": "github",
+      "tag": "Release-1.16.1",
+      "name": "3D Default Release 1.16.1",
+      "publishedAt": "2026-12-09",
+      "url": "https://github.com/GeForceLegend/Minecraft-3D-Default/releases/tag/Release-1.16.1",
+      "prerelease": false,
+      "changelog": "## Added\n\n- Added overlay for 26.4 new jukebox texture\n\n## Fixed\n\n- Fixed hay block model does not match texture in 26.3 and above (#60)\n- Fixed elements with `shade:false` in 26.3 and above"
+    },
+    "3dskinlayers": {
+      "repo": "tr7zw/3d-skin-layers",
+      "source": "github",
+      "tag": "1.12.0",
+      "name": "1.12.0(26.4.x-1.16.5)",
+      "publishedAt": "2026-12-09",
+      "url": "https://github.com/tr7zw/3d-Skin-Layers/releases/tag/1.12.0",
+      "prerelease": false,
+      "changelog": "## What's Changed\n* Added experimental 26.4 Fabric and NeoForge support\n* Fix? 3D Skin Layers Don't Render on Some Skulls #267\n\nThe 26.4 version needs some janky workarounds to access the skin texture. It might not work as well with other mods as before. Please report any issues where the skin stays 2d. As a byproduct, I might have fixed the player heads not always correctly loading their 3d layers. Same here, please provide feedback if this still happens or not.\n\n**Full Changelog**: https://github.com/tr7zw/3d-Skin-Layers/compare/1.11.4...1.12.0",
+      "history": [
+        {
+          "tag": "1.12.0",
+          "name": "1.12.0(26.4.x-1.16.5)",
+          "publishedAt": "2026-12-09",
+          "url": "https://github.com/tr7zw/3d-Skin-Layers/releases/tag/1.12.0",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Added experimental 26.4 Fabric and NeoForge support\n* Fix? 3D Skin Layers Don't Render on Some Skulls #267\n\nThe 26.4 version needs some janky workarounds to access the skin texture. It might not work as well with other mods as before. Please report any issues where the skin stays 2d. As a byproduct, I might have fixed the player heads not always correctly loading their 3d layers. Same here, please provide feedback if this still happens or not.\n\n**Full Changelog**: https://github.com/tr7zw/3d-Skin-Layers/compare/1.11.4...1.12.0",
+          "source": "github"
+        },
+        {
+          "tag": "1.11.4",
+          "name": "1.11.4(26.3.x-1.16.5) ",
+          "publishedAt": "2026-10-18",
+          "url": "https://github.com/tr7zw/3d-Skin-Layers/releases/tag/1.11.4",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Fix EMF resource packs not working on Forge, especially 1.20.1. Fix #303 Fix #290\n* Keep track of Resource loaded textures to not leak them. Related to #23\n* Added ms_my.json by @Dreadmare in https://github.com/tr7zw/3d-Skin-Layers/pull/324\n* Fixed existing Italian Localization file by @heytittino in https://github.com/tr7zw/3d-Skin-Layers/pull/325\n* Update libs fixing leak issues in combination with Fabric API\n* Update libs fixing a rare crash happening on Forge when loading many of my mods at once\n\n## New Contributors\n* @Dreadmare made their first contribution in https://github.com/tr7zw/3d-Skin-Layers/pull/324\n* @heytittino made their first contribution in https://github.com/tr7zw/3d-Skin-Layers/pull/325\n\n**Full Changelog**: https://github.com/tr7zw/3d-Skin-Layers/compare/1.11.3...1.11.4",
+          "source": "github"
+        },
+        {
+          "tag": "1.11.3",
+          "name": "1.11.3(26.3.x-1.16.5)",
+          "publishedAt": "2026-09-17",
+          "url": "https://github.com/tr7zw/3d-Skin-Layers/releases/tag/1.11.3",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Add 26.3 Fabric and NeoForge (Thanks @deanxbox for the quick pr)\n* Add 26.2 NeoForge\n* Update Russian translation by @ADevnin in https://github.com/tr7zw/3d-Skin-Layers/pull/314\n\n## New Contributors\n* @ADevnin made their first contribution in https://github.com/tr7zw/3d-Skin-Layers/pull/314\n\n**Full Changelog**: https://github.com/tr7zw/3d-Skin-Layers/compare/1.11.2...1.11.3",
+          "source": "github"
+        },
+        {
+          "tag": "1.11.2",
+          "name": "1.11.2(26.2.x-1.16.5)",
+          "publishedAt": "2026-06-18",
+          "url": "https://github.com/tr7zw/3d-Skin-Layers/releases/tag/1.11.2",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Add 26.2.x Fabric\n* Add 26.1.x NeoForge\n* Added debugging for #280 \n* Update pl_pl.json by @Fhilips613 in https://github.com/tr7zw/3d-Skin-Layers/pull/308\n* Update zh-cn by @NumberSir in https://github.com/tr7zw/3d-Skin-Layers/pull/306\n\n## Known issues\n* 26.2.x NeoForge will be released at a later point, it is so broken right now, that I can't even boot it\n\n## New Contributors\n* @Fhilips613 made their first contribution in https://github.com/tr7zw/3d-Skin-Layers/pull/308\n* @NumberSir made their first contribution in https://github.com/tr7zw/3d-Skin-Layers/pull/306\n\n**Full Changelog**: https://github.com/tr7zw/3d-Skin-Layers/compare/1.11.1...1.11.2",
+          "source": "github"
+        },
+        {
+          "tag": "1.11.1",
+          "name": "1.11.1(26.1.x-1.16.5)",
+          "publishedAt": "2026-04-01",
+          "url": "https://github.com/tr7zw/3d-Skin-Layers/releases/tag/1.11.1",
+          "prerelease": false,
+          "changelog": "## What's changed\n* Set 26.1.x as compatible (like 26.1.1)\n* Update libs to fix stuff like broken controls\n* Set clientside/java version flags on Curseforge\n\n**Full Changelog**: https://github.com/tr7zw/3d-Skin-Layers/compare/1.11.0...1.11.1",
+          "source": "github"
+        },
+        {
+          "tag": "1.11.0",
+          "name": "1.11.0(26.1-1.16.5)",
+          "publishedAt": "2026-03-27",
+          "url": "https://github.com/tr7zw/3d-Skin-Layers/releases/tag/1.11.0",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Add Fabric 26.1 support\n* Large build script and lib updates due to 26.1, please report any issues. Enter ``godmode`` into the recipe book for debugging ;)\n\n**Full Changelog**: https://github.com/tr7zw/3d-Skin-Layers/compare/1.10.2...1.11.0",
+          "source": "github"
+        }
+      ]
+    },
+    "ae2": {
+      "repo": "AppliedEnergistics/Applied-Energistics-2",
+      "source": "github",
+      "tag": "v26.1.15-beta",
+      "name": "26.1.15-beta for Minecraft 26.1.2",
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.1.15-beta",
+      "prerelease": false,
+      "changelog": "## What's Changed\n* Backport: Fix matter cannon particle direction and trail length by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9103\n* Only update charger clients when it actually drew power (#9004) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9106\n* Backport: Fix Curios integration handing out stack copies instead of live stacks (#9107) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9108\n* Fix #9041: Reset ForgeEnergyAdapter buffer after root commit by @vtlinneverdie-max in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9120\n\n## New Contributors\n* @vtlinneverdie-max made their first contribution in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9120\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.1.14-beta...v26.1.15-beta",
+      "history": [
+        {
+          "tag": "v26.3.3-alpha",
+          "name": "26.3.3-alpha for Minecraft 26.3",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.3.3-alpha",
+          "prerelease": true,
+          "changelog": "## What's Changed\n* Fix matter cannon particle direction and trail length by @JoelCranston in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9003\n* Only update charger clients when it actually drew power by @JoelCranston in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9004\n* Fix Curios integration handing out stack copies instead of live stacks by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9107\n* Fix block update in the destination level of spatial transitions by @kotisoff in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9112\n* 26.3 Fix double slabs dropping single when destroyed by @tiger31 in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9114\n* Fix ForgeEnergyAdapter permanently refusing FE after a commit leftover (#9120) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9124\n\n## New Contributors\n* @kotisoff made their first contribution in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9112\n* @tiger31 made their first contribution in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9114\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.3.2-alpha...v26.3.3-alpha",
+          "source": "github"
+        },
+        {
+          "tag": "v26.1.15-beta",
+          "name": "26.1.15-beta for Minecraft 26.1.2",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.1.15-beta",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Backport: Fix matter cannon particle direction and trail length by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9103\n* Only update charger clients when it actually drew power (#9004) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9106\n* Backport: Fix Curios integration handing out stack copies instead of live stacks (#9107) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9108\n* Fix #9041: Reset ForgeEnergyAdapter buffer after root commit by @vtlinneverdie-max in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9120\n\n## New Contributors\n* @vtlinneverdie-max made their first contribution in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9120\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.1.14-beta...v26.1.15-beta",
+          "source": "github"
+        },
+        {
+          "tag": "v26.3.2-alpha",
+          "name": "26.3.2-alpha for Minecraft 26.3",
+          "publishedAt": "2026-11-18",
+          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.3.2-alpha",
+          "prerelease": true,
+          "changelog": "## What's Changed\n* Generate the guide website with GuideME by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9023\n* Update Github Actions by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9043\n* (#8988) Fix closest meteorite cache lookups by @dajiaohuang in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9042\n* Update NeoForge to 26.3.0.100 by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9057\n* Fix storage cell LEDs when shader packs are enabled by rendering them as spider eyes by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9056\n* Use light_emission for emissive model faces by @embeddedt in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9053\n* Rely on standard behavior to clear blocks for tiny tnt by @voidsipp in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9061\n* Allow the guide on a bookshelf by @Mithi83 in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9075\n* Fix NetworkStatusScreen tooltip offset by @Mithi83 in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9020\n* Fix energy providers being dropped when extracting tiny amounts by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9078\n* Pass the pushed tag's version to Gradle in gradle",
+          "source": "github"
+        },
+        {
+          "tag": "v26.1.14-beta",
+          "name": "26.1.14-beta for Minecraft 26.1.2",
+          "publishedAt": "2026-11-18",
+          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.1.14-beta",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Fix invisible unit label in NumberEntryWidget by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9013\n* Fix cache for closest meteorite lookups by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9046\n* Use a minimal physics simulation for the compass needle by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9049\n* Fix storage cell LEDs when shader packs are enabled by rendering them as spider eyes by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9051\n* Use light_emission for emissive model faces by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9059\n* Allow the guide on a bookshelf by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9076\n* Fix energy providers being dropped when extracting tiny amounts by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9080\n* Skip unrelated key-space extraction probes in basic cells by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9081\n* Backport: Fix NetworkStatusScreen tooltip offset (#9020) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9086\n* Keep ingredient data components when encoding JEI crafting recipes by @shartte in https://github.com/AppliedEnergist",
+          "source": "github"
+        },
+        {
+          "tag": "neoforge/v19.2.20",
+          "name": "19.2.20 for Minecraft 1.21.1",
+          "publishedAt": "2026-11-18",
+          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/neoforge/v19.2.20",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Allow the guide on a bookshelf by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9077\n* Fix energy providers being dropped when extracting tiny amounts by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9079\n* Skip unrelated key-space extraction probes in basic cells by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9082\n* Fix the Transform Logic cache never being invalidated. (#9011) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9089\n* Backport: Automatic pattern restock (#8873) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9092\n* Fixes certain config commands not persisting (#9009) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9093\n* Fix flaky crafting gametests by waiting for the grid to be online (#9095) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9096\n* Backport: Preserve saved data of ManagedGridNodes that have not been created yet by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9101\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/neoforge/v19.2.19...neoforge/v19.2.20",
+          "source": "github"
+        },
+        {
+          "tag": "neoforge/v19.2.19",
+          "name": "19.2.19 for Minecraft 1.21.1",
+          "publishedAt": "2026-11-09",
+          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/neoforge/v19.2.19",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Fix inverted hasComponents() and base it on the component patch by @xingluo01 in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9040\n* Fix cache for closest meteorite lookups by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9047\n* Fix meteorite compass region lookup for borders and negative coordinates by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9048\n* Use a minimal physics simulation for the compass needle by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9050\n* Cache stack max damage for getFuzzySearchMaxValue by @Vonr in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/8891\n\n## New Contributors\n* @xingluo01 made their first contribution in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9040\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/neoforge/v19.2.18...neoforge/v19.2.19",
+          "source": "github"
+        }
+      ]
+    },
+    "appleskin": {
+      "repo": "squeek502/AppleSkin",
+      "source": "github",
+      "tag": "v3.0.9",
+      "name": "AppleSkin v3.0.9/v3.0.10",
+      "publishedAt": "2026-04-01",
+      "url": "https://github.com/squeek502/AppleSkin/releases/tag/v3.0.9",
+      "prerelease": false,
+      "changelog": "Added Fabric and NeoForge versions for Minecraft 26.1\n\nNeoForge versions only:\n- Fix HUD overlay elements not being hidden properly while mounted (saturation, restored hunger/saturation, restored health)\n- Fix the config option `showFoodValuesHudOverlay` not properly hiding saturation restored by held food\n\nFabric versions only:\n- Fix homepage URL in mod metadata file (https://github.com/squeek502/AppleSkin/pull/403)\n- Add Chinese translation of AppleSkin for the mod config screen (https://github.com/squeek502/AppleSkin/pull/411)\n\n**Update June 15, 2026**\n\n- Added v3.0.10 for Fabric and Minecraft 26.1.2\n  + Fixed compatibility with RoughlyEnoughItems (REI)\n  + Added Vietnamese translation (thanks @break08)\n\n**Update June 18, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.2\n\n**Update September 17, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.3",
+      "history": [
+        {
+          "tag": "v3.0.9",
+          "name": "AppleSkin v3.0.9/v3.0.10",
+          "publishedAt": "2026-04-01",
+          "url": "https://github.com/squeek502/AppleSkin/releases/tag/v3.0.9",
+          "prerelease": false,
+          "changelog": "Added Fabric and NeoForge versions for Minecraft 26.1\n\nNeoForge versions only:\n- Fix HUD overlay elements not being hidden properly while mounted (saturation, restored hunger/saturation, restored health)\n- Fix the config option `showFoodValuesHudOverlay` not properly hiding saturation restored by held food\n\nFabric versions only:\n- Fix homepage URL in mod metadata file (https://github.com/squeek502/AppleSkin/pull/403)\n- Add Chinese translation of AppleSkin for the mod config screen (https://github.com/squeek502/AppleSkin/pull/411)\n\n**Update June 15, 2026**\n\n- Added v3.0.10 for Fabric and Minecraft 26.1.2\n  + Fixed compatibility with RoughlyEnoughItems (REI)\n  + Added Vietnamese translation (thanks @break08)\n\n**Update June 18, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.2\n\n**Update September 17, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.3",
+          "source": "github"
+        },
+        {
+          "tag": "v2.5.2",
+          "name": "AppleSkin v2.5.2",
+          "publishedAt": "2026-01-22",
+          "url": "https://github.com/squeek502/AppleSkin/releases/tag/v2.5.2",
+          "prerelease": false,
+          "changelog": "This release is only for Fabric and Minecraft 1.20.1, since that version still sees use and has some stuff worth fixing. Changes:\n\n- Backported fix for hunger/saturation info not showing up in the JEI sidebar\n- Added new translations from the latest Fabric version of the mod",
+          "source": "github"
+        },
+        {
+          "tag": "v3.0.8",
+          "name": "AppleSkin v3.0.8",
+          "publishedAt": "2026-01-24",
+          "url": "https://github.com/squeek502/AppleSkin/releases/tag/v3.0.8",
+          "prerelease": false,
+          "changelog": "Fabric versions:\n\n- Fixed AppleSkin's tooltips not showing up in the JEI sidebar\n- Added support for Configured as a mod config screen provider\n- Fixed Mod Menu config button showing up when no supported config screen mod (Cloth Config or Configured) is installed\n\nNeoForge versions:\n\n- Fixed server crash from a client joining without the mod if the mod was installed on the server (this was a regression that started in 1.20.5; the mod has always been intended to be fully optional on both sides)\n- Added new translations from the latest Fabric version of the mod",
+          "source": "github"
+        },
+        {
+          "tag": "v3.0.5",
+          "name": "AppleSkin v3.0.5/v3.0.6/v3.0.7",
+          "publishedAt": "2024-08-01",
+          "url": "https://github.com/squeek502/AppleSkin/releases/tag/v3.0.5",
+          "prerelease": false,
+          "changelog": "- Fix possible crash when max health/max hunger is changing (https://github.com/squeek502/AppleSkin/issues/308)\n- NeoForge for Minecraft 1.21 version only:\n  + Fix `FoodValuesEvent` being erroneously fired twice for the same tooltip values (https://github.com/squeek502/AppleSkin/issues/316)\n  + Internally use NeoForge's `getFoodProperties` function (https://github.com/squeek502/AppleSkin/issues/316)\n\n**Update October 31, 2024**\n\n- Added v3.0.6 for Fabric/NeoForge and Minecraft 1.21/1.21.3\n  + *[1.21 Fabric version only]* Fixed AppleSkin tooltips not showing up in the JEI side pane (#326)\n  + Note: The 1.21 version works for 1.21 and 1.21.1 only; the 1.21.3 version is needed for 1.21.3\n\n**Update April 4, 2025**\n\n- Added v3.0.6 for Fabric/NeoForge and Minecraft 1.21.5 (#351, thanks @Currypan1229)\n  + *[Fabric version only]* Updated German localization (#337, thanks @Lucanoria)\n  + *[Fabric version only]* Added Brazilian Portuguese localization (#344, thanks @Xlr11)\n\n**Update June 4, 2025**\n\n- Added v3.0.7 for NeoForge and Minecraft 1.21/1.21.3/1.21.5\n  + Added integration with the NeoForge config screen (accessible from the Mods screen)\n\n**Update June 21, 2025**\n\n- Added versions for Minecraft 1.21.6/1.21.7\n  + Thanks to @Currypan1229 for the Fabric port (https://github.com/squeek502/AppleSkin/pull/360)\n\n**Update October 6, 2025**\n\n- Added Fabric version for Minecraft 1.21.9\n  + ",
+          "source": "github"
+        },
+        {
+          "tag": "v3.0.2",
+          "name": "AppleSkin v3.0.2/v3.0.3/v3.0.4",
+          "publishedAt": "2024-05-16",
+          "url": "https://github.com/squeek502/AppleSkin/releases/tag/v3.0.2",
+          "prerelease": false,
+          "changelog": "- Fix handling of the `HIDE_TOOLTIP` component\n  + Fabric version: fixes a crash when an ItemStack had both the `HIDE_TOOLTIP` component and the `FOOD` component (#302)\n  + NeoForge version: fixes the food value tooltip being drawn for ItemStacks with the `HIDE_TOOLTIP` component\n\n> Notes:\n> - AppleSkin v3.0.2/v3.0.3 for Minecraft 1.20.5 also works for Minecraft 1.20.6\n> - The NeoForge version requires NeoForge >= 20.5.14-beta\n\n**Update June 14, 2024**\n- Added Fabric and NeoForge versions for Minecraft 1.21\n\n**Update June 19, 2024**\n- Added v3.0.3 for NeoForge and Minecraft versions 1.20.5/1.20.6 and 1.21\n  + Fixed HUD overlays being shown when the GUI was hidden (via F1) (#306)\n\n**Update July 11, 2024**\n- Added v3.0.4 for NeoForge and Minecraft version 1.21\n  + Fixed for NeoForge >= 21.0.82-beta (#313)\n\n---\n\n- For Minecraft versions older than 1.20.5, see v2.5.1\n- AppleSkin will only support Fabric and NeoForge from now on; there will be no Forge version for 1.20.5 or any future Minecraft versions",
+          "source": "github"
+        },
+        {
+          "tag": "v3.0.0",
+          "name": "AppleSkin v3.0.0",
+          "publishedAt": "2024-04-26",
+          "url": "https://github.com/squeek502/AppleSkin/releases/tag/v3.0.0",
+          "prerelease": false,
+          "changelog": "- Updated for Minecraft 1.20.5\n    + Neoforge port done by @SAGESSE-CN (#296), thanks!\n- This version includes a **breaking change to the AppleSkin API**\n    + AppleSkin's `FoodValues` has been deleted in favor of `FoodComponent` (Fabric) or `FoodProperties` (Neoforge), and all events have been updated accordingly\n\n**Update May 10th, 2024**\n- Added v3.0.1 for NeoForge >= 20.5.14-beta (also works with Minecraft 1.20.6)\n\n---\n\n- For Minecraft versions older than 1.20.5, see v2.5.1\n- AppleSkin will only support Fabric and Neoforge from now on; there will be no Forge version for 1.20.5 or any future Minecraft versions",
+          "source": "github"
+        }
+      ]
+    },
+    "axiom": {
+      "repo": "modrinth:axiom",
+      "source": "modrinth",
+      "tag": "6.2.1",
+      "name": "Axiom 6.2.1",
+      "publishedAt": "2026-12-12",
+      "url": "https://modrinth.com/mod/axiom/version/hrU6J3Vc",
+      "prerelease": false,
+      "changelog": "- Updated to 26.4\n- Fixed crash with smooth tool\n- Fixed nbt related crash on older versions\n- Fixed fast place resetting cooldown when interacting with blocks (e.g. levers)\n- Optimized biome overlay renderer since biomes are now 1x1x1 instead of 4x4x4",
+      "history": [
+        {
+          "tag": "6.2.1",
+          "name": "Axiom 6.2.1",
+          "publishedAt": "2026-12-12",
+          "url": "https://modrinth.com/mod/axiom/version/hrU6J3Vc",
+          "prerelease": false,
+          "changelog": "- Updated to 26.4\n- Fixed crash with smooth tool\n- Fixed nbt related crash on older versions\n- Fixed fast place resetting cooldown when interacting with blocks (e.g. levers)\n- Optimized biome overlay renderer since biomes are now 1x1x1 instead of 4x4x4",
+          "source": "modrinth"
+        },
+        {
+          "tag": "6.2.0",
+          "name": "Axiom 6.2.0",
+          "publishedAt": "2026-12-07",
+          "url": "https://modrinth.com/mod/axiom/version/6TeiqRRk",
+          "prerelease": false,
+          "changelog": "- Made Axiom block rendering async and faster\n- Block rendering now supports 16m+ blocks using coloured cubes instead of textures\n- Use 1.20.1 as fallback data version for blueprints so really old blueprints can load\n- Image annotations now have a confirmation screen when the host is unrecognized\n- Reset tools, selection, etc. on dimension change\n- Various safety checks when running Axiom on a fabric server\n- Fix crash when imgui window has exactly 0 width or height\n- Removed point limit from PathTool\n- Hopefully fixed crash when using Chinese/Korean languages due to imgui atlas size limit\n- Hopefully fix issues with replace mode block rendering while iris shaders are active\n- Fix keybinds not being settable on 26.2 and below\n- Fix stairs-and-slabs path tool potentially crashing in rare cases due to invalid blocks\n- Fix shape tool restore having depth and endRadius swapped\n- Fix incorrect cutoff calculation for various shapes\n- Fix palette order being scrambled on restart\n- Only extend lowest block in column for Shape/Modelling tool extend to ground\n- Improve stamping behaviour on non-Y axes\n- Optimized AABB -> non-AABB selection conversion, should speed up a lot of stuff\n- Optimize convex hull rasterization\n- Optimize block colour calculations\n- Fix imgui error in stamp tool settings\n- Fix placement being off by 1 block after flipping clipboard\n- Fix various issues with the re",
+          "source": "modrinth"
+        },
+        {
+          "tag": "6.1.5",
+          "name": "Axiom 6.1.5",
+          "publishedAt": "2026-10-28",
+          "url": "https://modrinth.com/mod/axiom/version/Gm9DhTF6",
+          "prerelease": false,
+          "changelog": "- Fixed memory leak in builder tool rendering code\n- Fixed fast place skipping blocks sometimes\n- Added movement-based fast placing (i.e. fly upwards to place blocks in a tower)\n- Fixed unintended behaviour change with camera pan\n- Fixed dropdown search not working on 26.3",
+          "source": "modrinth"
+        },
+        {
+          "tag": "6.1.3",
+          "name": "Axiom 6.1.3",
+          "publishedAt": "2026-09-25",
+          "url": "https://modrinth.com/mod/axiom/version/CrfjL7cY",
+          "prerelease": false,
+          "changelog": "- Various bug fixes and improvements",
+          "source": "modrinth"
+        },
+        {
+          "tag": "6.1.2",
+          "name": "Axiom 6.1.2",
+          "publishedAt": "2026-09-19",
+          "url": "https://modrinth.com/mod/axiom/version/EjUybJv3",
+          "prerelease": false,
+          "changelog": "- Various bug fixes and improvements for 26.3",
+          "source": "modrinth"
+        },
+        {
+          "tag": "6.1.1",
+          "name": "Axiom 6.1.1",
+          "publishedAt": "2026-09-17",
+          "url": "https://modrinth.com/mod/axiom/version/agNVjngI",
+          "prerelease": false,
+          "changelog": "- Updated to 26.3",
+          "source": "modrinth"
+        }
+      ]
+    },
+    "biomes-o-plenty": {
+      "repo": "Glitchfiend/BiomesOPlenty",
+      "source": "github",
+      "tag": "BOP-1.7.10+2-2.0.2",
+      "name": "Biomes O' Plenty 2.0.2: Flower Power",
+      "publishedAt": "2014-07-11",
+      "url": "https://github.com/Glitchfiend/BiomesOPlenty/releases/tag/BOP-1.7.10%2B2-2.0.2",
+      "prerelease": false,
+      "changelog": "Another day, another BOP release. Unfortunately ATG integration hasn't yet been added, but it's still on the agenda. Unfortunately though, it may only come for 1.7.10. This is because TTFTCUTS (The developer of ATG) and I have added additional tags for the biome dictionary to reduce the work required in the long term to support ATG. As these changes were only pulled to Forge in 1.7.10, the support will also only come with it.\n\nThere's the odd few other things I would've liked to have in this release, however as we didn't yet have any recommended builds which supported 1.7.10 I figured sooner is better than later.\n\nFor those of you whose eyes cannot bear to look at the commit log (I've heard piranhas lurk there), here is a summarised change log:\n\n```\n  Version 2.0.2 '11-07-14'\n      - Fixed n must be positive crashes (Not had many of these, but they shouldn't occur now nonetheless)\n      - Fixed the roof of the Roofed Forest\n      - Added forwards/backwards compatibility with 1.7.10/1.7.2 (however you want to look at it)\n      - (Hopefully) fixed issues with sub-biome consistency (Props to Zeno410)\n      - Replaced capes with trails (for donators/helpers)\n      - Added config options for Ocean Filling and the Landmass Percentage (These may not be perfect, but they certainly do help)\n      - Tweaked the startup warning\n      - Added additional translations (Courtesy of fewizz, Th",
+      "history": [
+        {
+          "tag": "BOP-1.7.10+2-2.0.2",
+          "name": "Biomes O' Plenty 2.0.2: Flower Power",
+          "publishedAt": "2014-07-11",
+          "url": "https://github.com/Glitchfiend/BiomesOPlenty/releases/tag/BOP-1.7.10%2B2-2.0.2",
+          "prerelease": false,
+          "changelog": "Another day, another BOP release. Unfortunately ATG integration hasn't yet been added, but it's still on the agenda. Unfortunately though, it may only come for 1.7.10. This is because TTFTCUTS (The developer of ATG) and I have added additional tags for the biome dictionary to reduce the work required in the long term to support ATG. As these changes were only pulled to Forge in 1.7.10, the support will also only come with it.\n\nThere's the odd few other things I would've liked to have in this release, however as we didn't yet have any recommended builds which supported 1.7.10 I figured sooner is better than later.\n\nFor those of you whose eyes cannot bear to look at the commit log (I've heard piranhas lurk there), here is a summarised change log:\n\n```\n  Version 2.0.2 '11-07-14'\n      - Fixed n must be positive crashes (Not had many of these, but they shouldn't occur now nonetheless)\n      - Fixed the roof of the Roofed Forest\n      - Added forwards/backwards compatibility with 1.7.10/1.7.2 (however you want to look at it)\n      - (Hopefully) fixed issues with sub-biome consistency (Props to Zeno410)\n      - Replaced capes with trails (for donators/helpers)\n      - Added config options for Ocean Filling and the Landmass Percentage (These may not be perfect, but they certainly do help)\n      - Tweaked the startup warning\n      - Added additional translations (Courtesy of fewizz, Th",
+          "source": "github"
+        },
+        {
+          "tag": "BOP-1.7.2-2.0.1",
+          "name": "Biomes O' Plenty 2.0.1: Burn the Moss",
+          "publishedAt": "2014-06-19",
+          "url": "https://github.com/Glitchfiend/BiomesOPlenty/releases/tag/BOP-1.7.2-2.0.1",
+          "prerelease": false,
+          "changelog": "This release is more of a bug fix release than anything else but nonetheless, here it is. As stated in the 2.0.0 release post, all 2.0.x versions are backwards compatible in terms of world gen. This means that there will be no changes causing chunk errors/inconsistencies across seeds (whilst using the exact same config settings).\n\nAs the changes are not enormous from 2.0.0-2.0.1, i'll actually give you a summarised change log this time*:\n\n```\n  Version 2.0.1 '19-06-14'\n      - Fixed the metadata of gem drops\n      - Fixed moss crashes (hopefully once and for all)\n      - Re-added Forestry integration\n      - Changed the backup biome to be a random biome from any temperature type instead of the mushroom island\n```\n\n(Api) * (Changelog) (Deobf) * (Src) * (Universal) *\n(If you have no clue what any of these are, universal is the version that you are likely looking for)\n\nIf you'd like to show us support, feel free to donate to us on Patreon:\n\nhttp://patreon.com/Adubbz (Lead Programmer)\nhttp://patreon.com/Forstride (Lead Artist/Designer, Original Creator)\n\n*terms and conditions apply, batteries not included**\n*_batteries are included in some models_**\n***none of the above applies****\n****except for the part about 2.0.1 being released",
+          "source": "github"
+        },
+        {
+          "tag": "BOP-1.7.2-2.0.0",
+          "name": "Biomes O' Plenty 2.0.0: Weigh Heigh and Up She Rises",
+          "publishedAt": "2014-06-09",
+          "url": "https://github.com/Glitchfiend/BiomesOPlenty/releases/tag/BOP-1.7.2-2.0.0",
+          "prerelease": false,
+          "changelog": "At long last, the day has finally come. Whilst mod integration has been left out (for now), this build signifies relative stability and fixed world gen (for all 2.0.x versions). It has taken a LOT to get to this point, and we appreciate all the support that has been given.\n\nSo, without any further ado, welcome to 1.7:\n(If you have no clue what any of these are, universal is the version that you are likely looking for)\n\nNOTE: If you are experiencing a crash upon generating the nether, please redownload the mod as i just released a hotfix.\n\n(Api) * (Changelog) (Deobf) * (Src) * (Universal) *\n\nIf you'd like to show us support, feel free to donate to us on Patreon:\n\nhttp://patreon.com/Adubbz (Lead Programmer)\nhttp://patreon.com/Forstride (Lead Artist/Designer, Creator)",
+          "source": "github"
+        },
+        {
+          "tag": "BOP-b1.7.3",
+          "name": "Biomes O' Plenty for Beta 1.7.3: So Retro!",
+          "publishedAt": "2016-04-01",
+          "url": "https://github.com/Glitchfiend/BiomesOPlenty/releases/tag/BOP-b1.7.3",
+          "prerelease": false,
+          "changelog": "Introducing...\n\nEver wanted to use Biomes O' Plenty in Minecraft Beta 1.7.3?  Well, now you can!  We've added 3 new biomes to Beta 1.7.3, as well as improving 3 existing biomes!\n\nTo install, just download the ZIP file below, open your Beta 1.7.3 minecraft.jar file, delete the META-INF folder inside, and add the files in the ZIP file to the .jar file!\n\nHere are screenshots of the biomes added/changed!\n\nBirch Forest (New):\n\nConiferous Forest (New):\n\nJungle (New):\n\nSavanna (Vanilla Improvement):\n\nShrubland (Vanilla Improvement):\n\nSwamp (Vanilla Improvement):",
+          "source": "github"
+        },
+        {
+          "tag": "BOP-1.1.2-1.6.4",
+          "name": "Biomes O Plenty 1.1.2: Cross Dimensional Edition",
+          "publishedAt": "2013-09-25",
+          "url": "https://github.com/Glitchfiend/BiomesOPlenty/releases/tag/BOP-1.1.2-1.6.4",
+          "prerelease": false,
+          "changelog": "**Mod (For Users) (1.6.2/1.6.4)\nhttp://adf.ly/391097/www.mediafire.com/download/nxt74mpclbmhiwj/BiomesOPlenty-universal-1.6.4-1.1.2.51.jar**\n\n## Changelog\n\n```\n  Version 1.1.2 '25-09-13'\n- Fixed a crash bug on servers due to custom village materials. However, as a result of this, Forge 891 or later must be used in order to have villages generate with their appropriate new materials.\n    -  Added backwards compatibility with 1.6.2\n```\n\n###### Non-Adfly Download\n\nFor those of you that are heartless, or adfly is down/doesn't load.\n\nMod (For Users) (1.6.2/1.6.4)\nhttp://www.mediafire.com/download/nxt74mpclbmhiwj/BiomesOPlenty-universal-1.6.4-1.1.2.51.jar",
+          "source": "github"
+        },
+        {
+          "tag": "BOP-1.1.1-1.6.4",
+          "name": "Biomes O Plenty 1.1.1: Can't Forget the Bamboo",
+          "publishedAt": "2013-09-24",
+          "url": "https://github.com/Glitchfiend/BiomesOPlenty/releases/tag/BOP-1.1.1-1.6.4",
+          "prerelease": false,
+          "changelog": "**Mod (For Users) (1.6.4)\nhttp://adf.ly/391097/www.mediafire.com/download/1csk5m510cslur4/BiomesOPlenty-universal-1.6.4-1.1.1.48.jar**\n\n## Changelog\n\n```\n  Version 1.1.1 '24-09-13'\n- Gave bamboo new rendering\n```\n\n###### Non-Adfly Download\n\nFor those of you that are heartless, or adfly is down/doesn't load.\n\nMod (For Users) (1.6.4)\nhttp://www.mediafire.com/download/1csk5m510cslur4/BiomesOPlenty-universal-1.6.4-1.1.1.48.jar",
+          "source": "github"
+        }
+      ]
+    },
+    "bliss-shader": {
+      "repo": "X0nk/Bliss-Shader",
+      "source": "github",
+      "tag": "release11",
+      "name": "Bliss v2.1.2",
+      "publishedAt": "2025-11-23",
+      "url": "https://github.com/X0nk/Bliss-Shader/releases/tag/release11",
+      "prerelease": false,
+      "changelog": "THIS IS THE MOST RECENT PUBLIC RELEASE VERSION EQUIVALENT TO MODRINTH/CURSEFORGE\nIF YOU WANT, YOU CAN GO DOWNLOAD THE VERSIONS HOSTED ON GITHUB\nUSING THE BIG GREEN CODE BUTTON\n\nthis is only posted here for historical purposes."
+    },
+    "bobby": {
+      "repo": "Johni0702/bobby",
+      "source": "github",
+      "tag": "v5.2.18+mc26.4",
+      "name": "Version 5.2.18 for Minecraft 26.4",
+      "publishedAt": "2026-12-12",
+      "url": "https://github.com/Johni0702/bobby/releases/tag/v5.2.18%2Bmc26.4",
+      "prerelease": false,
+      "changelog": "- Update to Minecraft 26.4",
+      "history": [
+        {
+          "tag": "v5.2.18+mc26.4",
+          "name": "Version 5.2.18 for Minecraft 26.4",
+          "publishedAt": "2026-12-12",
+          "url": "https://github.com/Johni0702/bobby/releases/tag/v5.2.18%2Bmc26.4",
+          "prerelease": false,
+          "changelog": "- Update to Minecraft 26.4",
+          "source": "github"
+        },
+        {
+          "tag": "v5.2.17+mc26.3",
+          "name": "Version 5.2.17 for Minecraft 26.3",
+          "publishedAt": "2026-12-12",
+          "url": "https://github.com/Johni0702/bobby/releases/tag/v5.2.17%2Bmc26.3",
+          "prerelease": false,
+          "changelog": "- Fix chunks disappearing after the player on Minecraft 26.3 without Sodium (#470)\n- Fix sky not rendering properly with Sodium Extra's Fog Distance setting (#472)\n- Fix crash due to non-threadsafe access to `PalattedContainer` in `ChunkSerializer.fingerprint` (#469)",
+          "source": "github"
+        },
+        {
+          "tag": "v5.2.16+mc26.3",
+          "name": "Version 5.2.16 for Minecraft 26.3",
+          "publishedAt": "2026-10-06",
+          "url": "https://github.com/Johni0702/bobby/releases/tag/v5.2.16%2Bmc26.3",
+          "prerelease": false,
+          "changelog": "- Update to Minecraft 26.3",
+          "source": "github"
+        },
+        {
+          "tag": "v5.2.15+mc26.2",
+          "name": "Version 5.2.15 for Minecraft 26.2",
+          "publishedAt": "2026-07-12",
+          "url": "https://github.com/Johni0702/bobby/releases/tag/v5.2.15%2Bmc26.2",
+          "prerelease": false,
+          "changelog": "- Fix malicious server being able to overwrite local worlds if it can guess their names (thanks to Reginald Gillespie for reporting!)",
+          "source": "github"
+        },
+        {
+          "tag": "v5.2.13.1+mc26.1",
+          "name": "Version 5.2.13.1 for Minecraft 26.1",
+          "publishedAt": "2026-07-12",
+          "url": "https://github.com/Johni0702/bobby/releases/tag/v5.2.13.1%2Bmc26.1",
+          "prerelease": false,
+          "changelog": "- Fix malicious server being able to overwrite local worlds if it can guess their names (thanks to Reginald Gillespie for reporting!)",
+          "source": "github"
+        },
+        {
+          "tag": "v5.2.11.1+mc1.21.11",
+          "name": "Version 5.2.11.1 for Minecraft 1.21.11",
+          "publishedAt": "2026-07-12",
+          "url": "https://github.com/Johni0702/bobby/releases/tag/v5.2.11.1%2Bmc1.21.11",
+          "prerelease": false,
+          "changelog": "- Fix malicious server being able to overwrite local worlds if it can guess their names (thanks to Reginald Gillespie for reporting!)",
+          "source": "github"
+        }
+      ]
+    },
+    "chunky": {
+      "repo": "pop4959/Chunky",
+      "source": "github",
+      "tag": "1.5.0",
+      "name": "1.5.0",
+      "publishedAt": "2026-04-01",
+      "url": "https://github.com/pop4959/Chunky/releases/tag/1.5.0",
+      "prerelease": false,
+      "changelog": "Update Fabric, Forge, NeoForge to 26.1 (#463)",
+      "history": [
+        {
+          "tag": "1.5.0",
+          "name": "1.5.0",
+          "publishedAt": "2026-04-01",
+          "url": "https://github.com/pop4959/Chunky/releases/tag/1.5.0",
+          "prerelease": false,
+          "changelog": "Update Fabric, Forge, NeoForge to 26.1 (#463)",
+          "source": "github"
+        },
+        {
+          "tag": "1.4.0",
+          "name": "1.4.0",
+          "publishedAt": "2024-04-24",
+          "url": "https://github.com/pop4959/Chunky/releases/tag/1.4.0",
+          "prerelease": false,
+          "changelog": "Target Java 21",
+          "source": "github"
+        },
+        {
+          "tag": "1.3.0",
+          "name": "1.3.0",
+          "publishedAt": "2022-07-09",
+          "url": "https://github.com/pop4959/Chunky/releases/tag/1.3.0",
+          "prerelease": false,
+          "changelog": "Use Java 17 everywhere",
+          "source": "github"
+        },
+        {
+          "tag": "1.2.0",
+          "name": "1.2.0",
+          "publishedAt": "2021-01-03",
+          "url": "https://github.com/pop4959/Chunky/releases/tag/1.2.0",
+          "prerelease": false,
+          "changelog": "Multi-platform support",
+          "source": "github"
+        }
+      ]
+    },
+    "complementary-reimagined": {
+      "repo": "ComplementaryDevelopment/ComplementaryReimagined",
+      "source": "github",
+      "tag": "latest",
+      "name": "Latest Release",
+      "publishedAt": "2023-04-24",
+      "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined/releases/tag/latest",
+      "prerelease": false,
+      "changelog": ""
+    },
+    "complementary-unbound": {
+      "repo": "ComplementaryDevelopment/ComplementaryReimagined",
+      "source": "github",
+      "tag": "latest",
+      "name": "Latest Release",
+      "publishedAt": "2023-04-24",
+      "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined/releases/tag/latest",
+      "prerelease": false,
+      "changelog": ""
+    },
+    "continuity": {
+      "repo": "PepperCode1/Continuity",
+      "source": "github",
+      "tag": "v3.0.0+1.21.4",
+      "name": "3.0.0+1.21.4",
+      "publishedAt": "2024-12-27",
+      "url": "https://github.com/PepperCode1/Continuity/releases/tag/v3.0.0%2B1.21.4",
+      "prerelease": false,
+      "changelog": "- Port to Minecraft 1.21.4",
+      "history": [
+        {
+          "tag": "v3.0.0+1.21.4",
+          "name": "3.0.0+1.21.4",
+          "publishedAt": "2024-12-27",
+          "url": "https://github.com/PepperCode1/Continuity/releases/tag/v3.0.0%2B1.21.4",
+          "prerelease": false,
+          "changelog": "- Port to Minecraft 1.21.4",
+          "source": "github"
+        },
+        {
+          "tag": "v3.0.0+1.21.3",
+          "name": "3.0.0+1.21.3",
+          "publishedAt": "2024-12-04",
+          "url": "https://github.com/PepperCode1/Continuity/releases/tag/v3.0.0%2B1.21.3",
+          "prerelease": false,
+          "changelog": "The changes listed below are relative to the last full release, Continuity 2.0.2.\n\n### Fixes\n\n- Fix sprite paths starting with `assets/minecraft/` not being parsed correctly\n- Fix custom block layers not being applied to moving blocks\n- Fix `disableSolidCheck` using previously defined value instead of default value when no value was defined after a resource reload\n- Fix `overlay` method edge case where corner overlay would be applied when it shouldn't have been\n- Fix potential performance issues when resource packs add emissive item textures but emissive textures are disabled in the config\n\n### Compatibility Improvements\n\n- Add support for Fabric block appearance API\n- Improve mod compatibility of `overlay` method\n- Improve mod compatibility of default pack\n\n### Resource Pack Format Changes\n\n- Add `orient` property\n- Add `overlay_horizontal`, `overlay_vertical`, `overlay_horizontal+vertical`, and `overlay_vertical+horizontal` methods\n- Disallow relative and non-standard sprite paths when namespace is defined\n\nMore details about these changes can be found at the [wiki]().\n\n### Other Changes\n\n- Update and improve config screen\n- Add pack icon for glass pane culling fix pack\n- Slightly improve pack icon for default pack\n- Improve built-in pack descriptions\n- Add and update translations\n\t- Add European Spanish (es_es) translation\n\t- Add Mexican Spanish (es_mx) translation\n\t- Add Ma",
+          "source": "github"
+        },
+        {
+          "tag": "v3.0.0+1.21",
+          "name": "3.0.0+1.21",
+          "publishedAt": "2024-12-04",
+          "url": "https://github.com/PepperCode1/Continuity/releases/tag/v3.0.0%2B1.21",
+          "prerelease": false,
+          "changelog": "The changes listed below are relative to the last full release, Continuity 2.0.2.\n\n### Fixes\n\n- Fix sprite paths starting with `assets/minecraft/` not being parsed correctly\n- Fix custom block layers not being applied to moving blocks\n- Fix `disableSolidCheck` using previously defined value instead of default value when no value was defined after a resource reload\n- Fix `overlay` method edge case where corner overlay would be applied when it shouldn't have been\n- Fix potential performance issues when resource packs add emissive item textures but emissive textures are disabled in the config\n\n### Compatibility Improvements\n\n- Add support for Fabric block appearance API\n- Improve mod compatibility of `overlay` method\n- Improve mod compatibility of default pack\n\n### Resource Pack Format Changes\n\n- Add `orient` property\n- Add `overlay_horizontal`, `overlay_vertical`, `overlay_horizontal+vertical`, and `overlay_vertical+horizontal` methods\n- Disallow relative and non-standard sprite paths when namespace is defined\n\nMore details about these changes can be found at the [wiki]().\n\n### Other Changes\n\n- Update and improve config screen\n- Add pack icon for glass pane culling fix pack\n- Slightly improve pack icon for default pack\n- Improve built-in pack descriptions\n- Add and update translations\n\t- Add European Spanish (es_es) translation\n\t- Add Mexican Spanish (es_mx) translation\n\t- Add Ma",
+          "source": "github"
+        },
+        {
+          "tag": "v3.0.0+1.20.5",
+          "name": "3.0.0+1.20.5",
+          "publishedAt": "2024-12-04",
+          "url": "https://github.com/PepperCode1/Continuity/releases/tag/v3.0.0%2B1.20.5",
+          "prerelease": false,
+          "changelog": "The changes listed below are relative to the last full release, Continuity 2.0.2.\n\n### Fixes\n\n- Fix sprite paths starting with `assets/minecraft/` not being parsed correctly\n- Fix custom block layers not being applied to moving blocks\n- Fix `disableSolidCheck` using previously defined value instead of default value when no value was defined after a resource reload\n- Fix `overlay` method edge case where corner overlay would be applied when it shouldn't have been\n- Fix potential performance issues when resource packs add emissive item textures but emissive textures are disabled in the config\n\n### Compatibility Improvements\n\n- Add support for Fabric block appearance API\n- Improve mod compatibility of `overlay` method\n- Improve mod compatibility of default pack\n\n### Resource Pack Format Changes\n\n- Add `orient` property\n- Add `overlay_horizontal`, `overlay_vertical`, `overlay_horizontal+vertical`, and `overlay_vertical+horizontal` methods\n- Disallow relative and non-standard sprite paths when namespace is defined\n\nMore details about these changes can be found at the [wiki]().\n\n### Other Changes\n\n- Update and improve config screen\n- Add pack icon for glass pane culling fix pack\n- Slightly improve pack icon for default pack\n- Improve built-in pack descriptions\n- Add and update translations\n\t- Add European Spanish (es_es) translation\n\t- Add Mexican Spanish (es_mx) translation\n\t- Add Ma",
+          "source": "github"
+        },
+        {
+          "tag": "v3.0.0+1.20.2",
+          "name": "3.0.0+1.20.2",
+          "publishedAt": "2024-12-04",
+          "url": "https://github.com/PepperCode1/Continuity/releases/tag/v3.0.0%2B1.20.2",
+          "prerelease": false,
+          "changelog": "The changes listed below are relative to the last full release, Continuity 2.0.2.\n\n### Fixes\n\n- Fix sprite paths starting with `assets/minecraft/` not being parsed correctly\n- Fix custom block layers not being applied to moving blocks\n- Fix `disableSolidCheck` using previously defined value instead of default value when no value was defined after a resource reload\n- Fix `overlay` method edge case where corner overlay would be applied when it shouldn't have been\n- Fix potential performance issues when resource packs add emissive item textures but emissive textures are disabled in the config\n\n### Compatibility Improvements\n\n- Add support for Fabric block appearance API\n- Improve mod compatibility of `overlay` method\n- Improve mod compatibility of default pack\n\n### Resource Pack Format Changes\n\n- Add `orient` property\n- Add `overlay_horizontal`, `overlay_vertical`, `overlay_horizontal+vertical`, and `overlay_vertical+horizontal` methods\n- Disallow relative and non-standard sprite paths when namespace is defined\n\nMore details about these changes can be found at the [wiki]().\n\n### Other Changes\n\n- Update and improve config screen\n- Add pack icon for glass pane culling fix pack\n- Slightly improve pack icon for default pack\n- Improve built-in pack descriptions\n- Add and update translations\n\t- Add European Spanish (es_es) translation\n\t- Add Mexican Spanish (es_mx) translation\n\t- Add Ma",
+          "source": "github"
+        },
+        {
+          "tag": "v3.0.0+1.20.1",
+          "name": "3.0.0+1.20.1",
+          "publishedAt": "2024-12-04",
+          "url": "https://github.com/PepperCode1/Continuity/releases/tag/v3.0.0%2B1.20.1",
+          "prerelease": false,
+          "changelog": "The changes listed below are relative to the last full release, Continuity 2.0.2.\n\n### Fixes\n\n- Fix sprite paths starting with `assets/minecraft/` not being parsed correctly\n- Fix custom block layers not being applied to moving blocks\n- Fix `disableSolidCheck` using previously defined value instead of default value when no value was defined after a resource reload\n- Fix `overlay` method edge case where corner overlay would be applied when it shouldn't have been\n- Fix potential performance issues when resource packs add emissive item textures but emissive textures are disabled in the config\n\n### Compatibility Improvements\n\n- Add support for Fabric block appearance API\n- Improve mod compatibility of `overlay` method\n- Improve mod compatibility of default pack\n\n### Resource Pack Format Changes\n\n- Add `orient` property\n- Add `overlay_horizontal`, `overlay_vertical`, `overlay_horizontal+vertical`, and `overlay_vertical+horizontal` methods\n- Disallow relative and non-standard sprite paths when namespace is defined\n\nMore details about these changes can be found at the [wiki]().\n\n### Other Changes\n\n- Update and improve config screen\n- Add pack icon for glass pane culling fix pack\n- Slightly improve pack icon for default pack\n- Improve built-in pack descriptions\n- Add and update translations\n\t- Add European Spanish (es_es) translation\n\t- Add Mexican Spanish (es_mx) translation\n\t- Add Ma",
+          "source": "github"
+        }
+      ]
+    },
+    "create": {
+      "repo": "Creators-of-Create/Create",
+      "source": "github",
+      "tag": "mc1.21.1-6.0.10",
+      "name": "Create 6.0.10 for mc1.21.1",
+      "publishedAt": "2026-04-21",
+      "url": "https://github.com/Creators-of-Create/Create/releases/tag/mc1.21.1-6.0.10",
+      "prerelease": false,
+      "changelog": "Create 6.0.10:\n\n#### Gameplay Changes\n\n- Improve Recipe Viewer Sync in Stock Keepers and Allow selecting from 4 different modes:\n    - Disabled\n    - Sync only from Recipe Viewers\n    - Sync only to Recipe Viewers\n    - Sync from and to Recipe Viewers\n- Add keybinds for ctrl, shift and alt modifiers #10187\n\n#### Optimizations\n\n- Further optimize contraption collision\n- Optimize GlobalRailwayManager#playerLogin\n\n#### Bug Fixes\n\n- Fix warnings being logged for missing classes that create has mixins into\n- Fix backtanks not having the enchantment glint when worn #9792\n- Fix spouts not stopping items when filling them when the spout is also actively being filled #9621\n- Fix stock links on same storage (for example double chests) reporting the item amounts twice #9627\n- Fix older flywheel being loaded when a mod like vanillin is installed\n- Fix turntables not rotating players smoothly #8160\n- Fix rare crash with COntraptionSeatMappingPacket #7919\n- Fix tanks not updating correctly in specific cases #8535\n- Fix steam engines not filling with water if expanded after engines have been placed already #9342\n- Fix enchanted items disappearing in contraption storages #9788\n- Fix adjustable chain gearshifts causing a crash in specific setups #9046\n- Fix postbox duplication if someone breaks it while it is still being accessed #8759\n- Fix tools with efficiency not being faster when used in d",
+      "history": [
+        {
+          "tag": "mc1.21.1-6.0.10",
+          "name": "Create 6.0.10 for mc1.21.1",
+          "publishedAt": "2026-04-21",
+          "url": "https://github.com/Creators-of-Create/Create/releases/tag/mc1.21.1-6.0.10",
+          "prerelease": false,
+          "changelog": "Create 6.0.10:\n\n#### Gameplay Changes\n\n- Improve Recipe Viewer Sync in Stock Keepers and Allow selecting from 4 different modes:\n    - Disabled\n    - Sync only from Recipe Viewers\n    - Sync only to Recipe Viewers\n    - Sync from and to Recipe Viewers\n- Add keybinds for ctrl, shift and alt modifiers #10187\n\n#### Optimizations\n\n- Further optimize contraption collision\n- Optimize GlobalRailwayManager#playerLogin\n\n#### Bug Fixes\n\n- Fix warnings being logged for missing classes that create has mixins into\n- Fix backtanks not having the enchantment glint when worn #9792\n- Fix spouts not stopping items when filling them when the spout is also actively being filled #9621\n- Fix stock links on same storage (for example double chests) reporting the item amounts twice #9627\n- Fix older flywheel being loaded when a mod like vanillin is installed\n- Fix turntables not rotating players smoothly #8160\n- Fix rare crash with COntraptionSeatMappingPacket #7919\n- Fix tanks not updating correctly in specific cases #8535\n- Fix steam engines not filling with water if expanded after engines have been placed already #9342\n- Fix enchanted items disappearing in contraption storages #9788\n- Fix adjustable chain gearshifts causing a crash in specific setups #9046\n- Fix postbox duplication if someone breaks it while it is still being accessed #8759\n- Fix tools with efficiency not being faster when used in d",
+          "source": "github"
+        },
+        {
+          "tag": "mc1.21.1-6.0.9",
+          "name": "Create 6.0.9 for mc1.21.1",
+          "publishedAt": "2026-01-02",
+          "url": "https://github.com/Creators-of-Create/Create/releases/tag/mc1.21.1-6.0.9",
+          "prerelease": false,
+          "changelog": "Create 6.0.9:\n\n#### Optimizations\n\n- Slightly improve and optimize GlobalRailwayManager\n- Optimize memory & cpu usage of contraption collision generation\n\n#### Bug Fixes\n\n- Fix old clipboard schematics causing issues #9462\n- Fix floating point issues within GantryContraptionEntity #9481\n- Fix deployers not calling SyncedBlockEntity#notifyUpdate\n- Fix schematics sticking around after instant placement #9494\n- Fix block entities calling getChunk throwing UOE on contraptions on the client #9459\n- Fix seats not being bouncy\n- Fix nixie tubes and redstone links being powered by torches supporting them #8734\n- Fix precision issue in TrackNodeLocation #9509\n- Fix Item requirement for placard's being completely broken #9511\n- Fix ladders having shading when on contraptions\n- Fix clay crushing recipe not always giving 4 clay balls\n- Fix potion-based fluid recipes #9563\n- Fix schematicannons defaulting to skip missing blocks #9543\n- Fix server crashing when cauldrons being filled have their contents removed #9547\n- Fix bound cardboard recipe not using `#c:strings` tag #9501\n- Fix Furnace Minecart contraption not stopping when mining blocks #9630\n- Fix Portable Storage Interface Connection Issue #9624\n- Fix multiple typos in ponder scenes\n- Fix Factory gauges not reading the contents of the network when they've just been loaded\n- Fix blocks that specify BlockState#emissiveRendering not be",
+          "source": "github"
+        },
+        {
+          "tag": "mc1.21.1-6.0.8",
+          "name": "Create 6.0.8 for mc1.21.1",
+          "publishedAt": "2025-11-02",
+          "url": "https://github.com/Creators-of-Create/Create/releases/tag/mc1.21.1-6.0.8",
+          "prerelease": false,
+          "changelog": "Create 6.0.8:\n\n#### Bug Fixes\n\n- Fix StockKeeperRequestScreen focusing search box if the chat key is pressed when typing in the address box\n- Fix signals not reacting to redstone input #9444\n- Fix held-item based menus not working correctly #9433\n- Fix z-fighting between elevators and walls\n- Fix crash with certain mods that add spawn eggs\n- Fix copycat blocks and other blocks depending on ModelData not being rendered correctly on contraptions when using indirect or instanced rendering #9410 (1.21.1)\n- Fix threshold switches not correctly counting empty slots #9420 (1.21.1)",
+          "source": "github"
+        },
+        {
+          "tag": "mc1.20.1-6.0.8",
+          "name": "Create 6.0.8 for mc1.20.1",
+          "publishedAt": "2025-11-02",
+          "url": "https://github.com/Creators-of-Create/Create/releases/tag/mc1.20.1-6.0.8",
+          "prerelease": false,
+          "changelog": "Create 6.0.8:\n\n#### Bug Fixes\n\n- Fix StockKeeperRequestScreen focusing search box if the chat key is pressed when typing in the address box\n- Fix signals not reacting to redstone input #9444\n- Fix held-item based menus not working correctly #9433\n- Fix z-fighting between elevators and walls\n- Fix crash with certain mods that add spawn eggs\n- Fix copycat blocks and other blocks depending on ModelData not being rendered correctly on contraptions when using indirect or instanced rendering #9410 (1.21.1)\n- Fix threshold switches not correctly counting empty slots #9420 (1.21.1)",
+          "source": "github"
+        },
+        {
+          "tag": "mc1.21.1-6.0.7",
+          "name": "Create 6.0.7 for mc1.21.1",
+          "publishedAt": "2025-10-25",
+          "url": "https://github.com/Creators-of-Create/Create/releases/tag/mc1.21.1-6.0.7",
+          "prerelease": false,
+          "changelog": "Create 6.0.7:\n\n#### Gameplay Changes\n\n- Computer Craft Integration for Update 6 Blocks #7883\n- Expand Computer Craft integrations for more blocks #7453\n- Add Xaero's World Map compatibility for Create's Train Map feature #8109\n- Implement JEI support for StockKeeperRequestScreen; JEI's keybinds can now be used to find the uses and recipes for items/blocks that are listed in the stock list keeper section, request section and the craft section\n- Allow any wrench tagged with the wrenches tag to connect mechanical crafter's\n- Allow Train Tracks to be cleared by shift clicking into the air\n- Allow Logistically linked block items to clear their frequency by shift clicking into the air\n- Add a config option to prevent block dropping when contraption is replacing blocks #8456\n- Allow conditions to be used on retrieve package instruction #8554\n- Allow chain riding with a wrench in the offhand\n- Implement overstress animation for rotating visuals\n- Optimize package address checking #8189\n- Update BOP & Atmospheric compat #4709 #9338\n- Update BYG/BWG compat #7193 #7320\n\n#### Optimizations\n\n- Avoid double nbt → bytes serialization in contraption sync limiting\n- Optimize basin recipe lookup #9184 #9192\n- Improve the performance of TreeCutter #5785 #9284 #9327\n\n#### Bug Fixes\n\n- Fix using modifiers with keybinds for Create's keybindings #8633\n- Fix backtank's losing air when in bubble column",
+          "source": "github"
+        },
+        {
+          "tag": "mc1.20.1-6.0.7",
+          "name": "Create 6.0.7 for mc1.20.1",
+          "publishedAt": "2025-10-25",
+          "url": "https://github.com/Creators-of-Create/Create/releases/tag/mc1.20.1-6.0.7",
+          "prerelease": false,
+          "changelog": "Create 6.0.7:\n\n#### Gameplay Changes\n\n- Computer Craft Integration for Update 6 Blocks #7883\n- Expand Computer Craft integrations for more blocks #7453\n- Add Xaero's World Map compatibility for Create's Train Map feature #8109\n- Implement JEI support for StockKeeperRequestScreen; JEI's keybinds can now be used to find the uses and recipes for items/blocks that are listed in the stock list keeper section, request section and the craft section\n- Allow any wrench tagged with the wrenches tag to connect mechanical crafter's\n- Allow Train Tracks to be cleared by shift clicking into the air\n- Allow Logistically linked block items to clear their frequency by shift clicking into the air\n- Add a config option to prevent block dropping when contraption is replacing blocks #8456\n- Allow conditions to be used on retrieve package instruction #8554\n- Allow chain riding with a wrench in the offhand\n- Implement overstress animation for rotating visuals\n- Optimize package address checking #8189\n- Update BOP & Atmospheric compat #4709 #9338\n- Update BYG/BWG compat #7193 #7320\n\n#### Optimizations\n\n- Avoid double nbt → bytes serialization in contraption sync limiting\n- Optimize basin recipe lookup #9184 #9192\n- Improve the performance of TreeCutter #5785 #9284 #9327\n\n#### Bug Fixes\n\n- Fix using modifiers with keybinds for Create's keybindings #8633\n- Fix backtank's losing air when in bubble column",
+          "source": "github"
+        }
+      ]
+    },
+    "distant-horizons": {
+      "repo": "modrinth:distanthorizons",
+      "source": "modrinth",
+      "tag": "3.4.1-26.4",
+      "name": "3.4.1 - 26.4 neo/fabric",
+      "publishedAt": "2026-12-09",
+      "url": "https://modrinth.com/mod/distanthorizons/version/6z84fgxm",
+      "prerelease": false,
+      "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+      "history": [
+        {
+          "tag": "3.4.1-26.4",
+          "name": "3.4.1 - 26.4 neo/fabric",
+          "publishedAt": "2026-12-09",
+          "url": "https://modrinth.com/mod/distanthorizons/version/6z84fgxm",
+          "prerelease": false,
+          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "source": "modrinth"
+        },
+        {
+          "tag": "3.4.1-26.3",
+          "name": "3.4.1 - 26.3 neo/fabric",
+          "publishedAt": "2026-12-09",
+          "url": "https://modrinth.com/mod/distanthorizons/version/IhoXrCRh",
+          "prerelease": false,
+          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "source": "modrinth"
+        },
+        {
+          "tag": "3.4.1-26.2",
+          "name": "3.4.1 - 26.2 neo/fabric",
+          "publishedAt": "2026-12-09",
+          "url": "https://modrinth.com/mod/distanthorizons/version/P7LAZZ88",
+          "prerelease": false,
+          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "source": "modrinth"
+        },
+        {
+          "tag": "3.4.1-26.1.2",
+          "name": "3.4.1 - 26.1.2 neo/fabric",
+          "publishedAt": "2026-12-09",
+          "url": "https://modrinth.com/mod/distanthorizons/version/1ezNA5K5",
+          "prerelease": false,
+          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "source": "modrinth"
+        },
+        {
+          "tag": "3.4.1-1.21.11",
+          "name": "3.4.1 - 1.21.11 neo/fabric",
+          "publishedAt": "2026-12-09",
+          "url": "https://modrinth.com/mod/distanthorizons/version/nJU5El3j",
+          "prerelease": false,
+          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "source": "modrinth"
+        },
+        {
+          "tag": "3.4.1-1.21.10",
+          "name": "3.4.1 - 1.21.10 neo/fabric",
+          "publishedAt": "2026-12-09",
+          "url": "https://modrinth.com/mod/distanthorizons/version/Uqrh4WcV",
+          "prerelease": false,
+          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "source": "modrinth"
+        }
+      ]
+    },
+    "embeddium": {
+      "repo": "FiniteReality/embeddium",
+      "source": "github",
+      "tag": "neoforge-20.4-final",
+      "name": "neoforge-20.4-final",
+      "publishedAt": "2024-04-23",
+      "url": "https://github.com/FiniteReality/embeddium/releases/tag/neoforge-20.4-final",
+      "prerelease": false,
+      "changelog": "Merge remote-tracking branch 'origin/20.1/forge' into 20.4/neoforge",
+      "history": [
+        {
+          "tag": "neoforge-20.4-final",
+          "name": "neoforge-20.4-final",
+          "publishedAt": "2024-04-23",
+          "url": "https://github.com/FiniteReality/embeddium/releases/tag/neoforge-20.4-final",
+          "prerelease": false,
+          "changelog": "Merge remote-tracking branch 'origin/20.1/forge' into 20.4/neoforge",
+          "source": "github"
+        },
+        {
+          "tag": "neoforge-20.2-final",
+          "name": "neoforge-20.2-final",
+          "publishedAt": "2023-12-06",
+          "url": "https://github.com/FiniteReality/embeddium/releases/tag/neoforge-20.2-final",
+          "prerelease": false,
+          "changelog": "Change release type to STABLE",
+          "source": "github"
+        },
+        {
+          "tag": "mc1.20.2-0.5.3",
+          "name": "mc1.20.2-0.5.3",
+          "publishedAt": "2023-09-21",
+          "url": "https://github.com/FiniteReality/embeddium/releases/tag/mc1.20.2-0.5.3",
+          "prerelease": false,
+          "changelog": "1.20.2",
+          "source": "github"
+        },
+        {
+          "tag": "mc1.20.1-0.5.3",
+          "name": "mc1.20.1-0.5.3",
+          "publishedAt": "2023-09-18",
+          "url": "https://github.com/FiniteReality/embeddium/releases/tag/mc1.20.1-0.5.3",
+          "prerelease": false,
+          "changelog": "Bump version to 0.5.3",
+          "source": "github"
+        }
+      ]
+    },
+    "emi": {
+      "repo": "emilyploszaj/emi",
+      "source": "github",
+      "tag": "1.1.24+1.21.1",
+      "name": "EMI 1.1.24+1.21.1",
+      "publishedAt": "2026-05-13",
+      "url": "https://github.com/emilyploszaj/emi/releases/tag/1.1.24%2B1.21.1",
+      "prerelease": false,
+      "changelog": "### Tweaks\n* Adjusted mixin notification logging to properly avoid printing when empty.\n\n### Fixes\n* Fix inconsistent crashes due to mixin order, typically on Fabric 1.19.2 or 1.20.1 #1171\n* Fixed double applications of self-mutation mixins",
+      "history": [
+        {
+          "tag": "1.1.24+1.21.1",
+          "name": "EMI 1.1.24+1.21.1",
+          "publishedAt": "2026-05-13",
+          "url": "https://github.com/emilyploszaj/emi/releases/tag/1.1.24%2B1.21.1",
+          "prerelease": false,
+          "changelog": "### Tweaks\n* Adjusted mixin notification logging to properly avoid printing when empty.\n\n### Fixes\n* Fix inconsistent crashes due to mixin order, typically on Fabric 1.19.2 or 1.20.1 #1171\n* Fixed double applications of self-mutation mixins",
+          "source": "github"
+        },
+        {
+          "tag": "1.1.24+1.20.1",
+          "name": "EMI 1.1.24+1.20.1",
+          "publishedAt": "2026-05-13",
+          "url": "https://github.com/emilyploszaj/emi/releases/tag/1.1.24%2B1.20.1",
+          "prerelease": false,
+          "changelog": "### Tweaks\n* Adjusted mixin notification logging to properly avoid printing when empty.\n\n### Fixes\n* Fix inconsistent crashes due to mixin order, typically on Fabric 1.19.2 or 1.20.1 #1171\n* Fixed double applications of self-mutation mixins",
+          "source": "github"
+        },
+        {
+          "tag": "1.1.24+1.19.2",
+          "name": "EMI 1.1.24+1.19.2",
+          "publishedAt": "2026-05-13",
+          "url": "https://github.com/emilyploszaj/emi/releases/tag/1.1.24%2B1.19.2",
+          "prerelease": false,
+          "changelog": "### Tweaks\n* Adjusted mixin notification logging to properly avoid printing when empty.\n\n### Fixes\n* Fix inconsistent crashes due to mixin order, typically on Fabric 1.19.2 or 1.20.1 #1171\n* Fixed double applications of self-mutation mixins",
+          "source": "github"
+        },
+        {
+          "tag": "1.1.23+1.21.1",
+          "name": "EMI 1.1.23+1.21.1",
+          "publishedAt": "2026-05-10",
+          "url": "https://github.com/emilyploszaj/emi/releases/tag/1.1.23%2B1.21.1",
+          "prerelease": false,
+          "changelog": "### Additions\n* Add creative-only cheat mode #1043\n* Added support for specifying components in JSON rather than stringified NBT in newer versions #1132\n\n### Tweaks\n* Added recipe filling sanity checks #1125\n* Tweaked overflowing workstations in the recipe screen #1161\n* Various language updates (`ru_ru`, `es_ar`, `pl_pl`, `de_de`, `zh_tw`, `ja_jp`)\n* Added logging for Mixins that target EMI.\n\n### Fixes\n* Fix invalid nonexistent ID errors #935\n* Fix JEMI layout builder retention #951\n* Fix unenchantable items having enchantment recipes #938\n* Fix give component syntax for newer versions #1045\n* Fix duplicate cost rendering #1078\n\n### API\n* Added `EmiScreenBoundsProvider` and registration for custom non-handled screens",
+          "source": "github"
+        },
+        {
+          "tag": "1.1.23+1.20.1",
+          "name": "EMI 1.1.23+1.20.1",
+          "publishedAt": "2026-05-10",
+          "url": "https://github.com/emilyploszaj/emi/releases/tag/1.1.23%2B1.20.1",
+          "prerelease": false,
+          "changelog": "### Additions\n* Add creative-only cheat mode #1043\n* Added support for specifying components in JSON rather than stringified NBT in newer versions #1132\n\n### Tweaks\n* Added recipe filling sanity checks #1125\n* Tweaked overflowing workstations in the recipe screen #1161\n* Various language updates (`ru_ru`, `es_ar`, `pl_pl`, `de_de`, `zh_tw`, `ja_jp`)\n* Added logging for Mixins that target EMI.\n\n### Fixes\n* Fix invalid nonexistent ID errors #935\n* Fix JEMI layout builder retention #951\n* Fix unenchantable items having enchantment recipes #938\n* Fix give component syntax for newer versions #1045\n* Fix duplicate cost rendering #1078\n\n### API\n* Added `EmiScreenBoundsProvider` and registration for custom non-handled screens",
+          "source": "github"
+        },
+        {
+          "tag": "1.1.23+1.19.2",
+          "name": "EMI 1.1.23+1.19.2",
+          "publishedAt": "2026-05-10",
+          "url": "https://github.com/emilyploszaj/emi/releases/tag/1.1.23%2B1.19.2",
+          "prerelease": false,
+          "changelog": "### Additions\n* Add creative-only cheat mode #1043\n* Added support for specifying components in JSON rather than stringified NBT in newer versions #1132\n\n### Tweaks\n* Added recipe filling sanity checks #1125\n* Tweaked overflowing workstations in the recipe screen #1161\n* Various language updates (`ru_ru`, `es_ar`, `pl_pl`, `de_de`, `zh_tw`, `ja_jp`)\n* Added logging for Mixins that target EMI.\n\n### Fixes\n* Fix invalid nonexistent ID errors #935\n* Fix JEMI layout builder retention #951\n* Fix unenchantable items having enchantment recipes #938\n* Fix give component syntax for newer versions #1045\n* Fix duplicate cost rendering #1078\n\n### API\n* Added `EmiScreenBoundsProvider` and registration for custom non-handled screens",
+          "source": "github"
+        }
+      ]
+    },
+    "fabric-api": {
+      "repo": "FabricMC/fabric-api",
+      "source": "github",
+      "tag": "0.169.4+26.4",
+      "name": "[26.4] Fabric API 0.169.4+26.4",
+      "publishedAt": "2026-12-13",
+      "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.169.4%2B26.4",
+      "prerelease": false,
+      "changelog": "- Bump version (modmuss50)\n- skip PathfindingContextMixin lookup when LandPathTypeRegistry is empty (#5740) (Henry)\n- Validate custom suggestions early (#5739) (Patbox)\n- Add missing flurry music disc to c music disc tag (#5736) (TelepathicGrunt)\n- Do not use displayname for debug strings (#5732) (Drex)",
+      "history": [
+        {
+          "tag": "0.169.4+26.4",
+          "name": "[26.4] Fabric API 0.169.4+26.4",
+          "publishedAt": "2026-12-13",
+          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.169.4%2B26.4",
+          "prerelease": false,
+          "changelog": "- Bump version (modmuss50)\n- skip PathfindingContextMixin lookup when LandPathTypeRegistry is empty (#5740) (Henry)\n- Validate custom suggestions early (#5739) (Patbox)\n- Add missing flurry music disc to c music disc tag (#5736) (TelepathicGrunt)\n- Do not use displayname for debug strings (#5732) (Drex)",
+          "source": "github"
+        },
+        {
+          "tag": "0.169.4+26.3",
+          "name": "[26.3] Fabric API 0.169.4+26.3",
+          "publishedAt": "2026-12-13",
+          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.169.4%2B26.3",
+          "prerelease": false,
+          "changelog": "- Bump version (modmuss50)\n- skip PathfindingContextMixin lookup when LandPathTypeRegistry is empty (#5740) (Henry)\n- Do not use displayname for debug strings (#5732) (Drex)\n- Fix ClassCastException when accessing COMMAND_SOURCE_STACK on a player (#5727) (#5735) (modmuss, Drex)",
+          "source": "github"
+        },
+        {
+          "tag": "0.169.4+26.4.1",
+          "name": "[26.4.1-rc-1] Fabric API 0.169.4+26.4.1",
+          "publishedAt": "2026-12-13",
+          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.169.4%2B26.4.1",
+          "prerelease": true,
+          "changelog": "- Bump version (modmuss50)\n- skip PathfindingContextMixin lookup when LandPathTypeRegistry is empty (#5740) (Henry)\n- Validate custom suggestions early (#5739) (Patbox)\n- Add missing flurry music disc to c music disc tag (#5736) (TelepathicGrunt)\n- Do not use displayname for debug strings (#5732) (Drex)",
+          "source": "github"
+        },
+        {
+          "tag": "0.161.2+26.2",
+          "name": "[26.2] Fabric API 0.161.2+26.2",
+          "publishedAt": "2026-12-13",
+          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.161.2%2B26.2",
+          "prerelease": false,
+          "changelog": "- Bump version (modmuss50)\n- Do not use displayname for debug strings (#5732) (Drex)\n- Fix ClassCastException when accessing COMMAND_SOURCE_STACK on a player (#5727) (#5735) (modmuss, Drex)",
+          "source": "github"
+        },
+        {
+          "tag": "0.155.5+26.1.2",
+          "name": "[26.1.2] Fabric API 0.155.5+26.1.2",
+          "publishedAt": "2026-12-13",
+          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.155.5%2B26.1.2",
+          "prerelease": false,
+          "changelog": "- Bump version (modmuss50)\n- Do not use displayname for debug strings (#5732) (Drex)\n- Fix ClassCastException when accessing COMMAND_SOURCE_STACK on a player (#5727) (#5735) (modmuss, Drex)",
+          "source": "github"
+        },
+        {
+          "tag": "0.169.3+26.4.1",
+          "name": "[26.4.1-rc-1] Fabric API 0.169.3+26.4.1",
+          "publishedAt": "2026-12-10",
+          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.169.3%2B26.4.1",
+          "prerelease": true,
+          "changelog": "Initial release",
+          "source": "github"
+        }
+      ]
+    },
+    "faithful-32x": {
+      "repo": "Faithful-Resource-Pack/Faithful-Java-32x",
+      "source": "github",
+      "tag": "december-2026-release",
+      "name": "Faithful 32x – December 2026 Release",
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/Faithful-Resource-Pack/Faithful-32x-Java/releases/tag/december-2026-release",
+      "prerelease": false,
+      "changelog": "Watch your step! Faithful 32x is ready for Minecraft 26.4 and the Deep Freeze game drop.\n\nWe've brought the ice caves to 32x, from hanging icicles and ice crystals to the brittle ice under your feet. Frostbites, their babies, and the ice balls they throw have all been upscaled too. For your winter builds, there are also new textures for snow bricks, packed ice bricks, and calcite pillars.\n\nWe've also upscaled the new Flurry music disc and updated the jukebox, as well as the freezing potions and Arrow of Freezing. Alongside that, this update also brings partial support for Bedrock Edition's Music on the Move Add-On, were you will also find new textures for the disc press, the empty slots in its menu, and the dyed track discs.\n\nRegular ice and frosted ice have also been redone alongside the new blocks, and a few familiar textures like stone, lanterns, and diamond ore have been updated too.\n\nWe hope you stay warm this Christmas season, and we thank you for supporting Faithful!\n\nFor the full changelog, please visit our website.\n\n!Faithful 32x promotional image showing a towering calcite and blue ice castle amidst a frozen ocean, surrounded by towering icebergs. A Frostbite and its baby stand near the castle’s entrance, overlooking a molten ice bridge decorated with icicles, while a small chest boat floats in the water below."
+    },
+    "farmers-delight": {
+      "repo": "modrinth:farmers-delight",
+      "source": "modrinth",
+      "tag": "1.21.1-1.3.4",
+      "name": "Farmer's Delight 1.3.4 - 1.21.1",
+      "publishedAt": "2026-08-29",
+      "url": "https://modrinth.com/mod/farmers-delight/version/XTVZDOol",
+      "prerelease": false,
+      "changelog": "## 1.3.4\n\n### Fixes\n- Fixed a broken behavior when pushing Feasts with Pistons;\n- (1.21.1+) Fixed config \"generateFDChestLoot\" not properly disabling FD's extra chest loot generation;",
+      "history": [
+        {
+          "tag": "1.21.1-1.3.4",
+          "name": "Farmer's Delight 1.3.4 - 1.21.1",
+          "publishedAt": "2026-08-29",
+          "url": "https://modrinth.com/mod/farmers-delight/version/XTVZDOol",
+          "prerelease": false,
+          "changelog": "## 1.3.4\n\n### Fixes\n- Fixed a broken behavior when pushing Feasts with Pistons;\n- (1.21.1+) Fixed config \"generateFDChestLoot\" not properly disabling FD's extra chest loot generation;",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.20.1-1.3.4",
+          "name": "Farmer's Delight 1.3.4 - 1.20.1",
+          "publishedAt": "2026-08-29",
+          "url": "https://modrinth.com/mod/farmers-delight/version/SiIpcZzM",
+          "prerelease": false,
+          "changelog": "## 1.3.4\n\n### Fixes\n- Fixed a broken behavior when pushing Feasts with Pistons;",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.21.1-1.3.3",
+          "name": "Farmer's Delight 1.3.3 - 1.21.1",
+          "publishedAt": "2026-08-17",
+          "url": "https://modrinth.com/mod/farmers-delight/version/wpkbWnVh",
+          "prerelease": false,
+          "changelog": "## 1.3.3\n\n### Fixes\n- Fixed Rope reeling not working if the rope is touching the void layer (minimum build height);\n- Fixed suppressed packet error due to an unsafe property check in TomatoBlock;\n- Fixed Canvas Signs not keeping text color when NBT-copied (such as CTRL + middle-click);\n- (1.21+) Fixed Cooking Pot not comparing data components when merging meal output stacks (deciding to cook, meal slot to output slot etc);",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.20.1-1.3.3",
+          "name": "Farmer's Delight 1.3.3 - 1.20.1",
+          "publishedAt": "2026-08-17",
+          "url": "https://modrinth.com/mod/farmers-delight/version/UiX0eEUW",
+          "prerelease": false,
+          "changelog": "## 1.3.3\n\n### Fixes\n- Fixed Rope reeling not working if the rope is touching the void layer (minimum build height);\n- Fixed suppressed packet error due to an unsafe property check in TomatoBlock;\n- Fixed Canvas Signs not keeping text color when NBT-copied (such as CTRL + middle-click);",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.21.1-1.3.2",
+          "name": "Farmer's Delight 1.3.2 - 1.21.1",
+          "publishedAt": "2026-05-13",
+          "url": "https://modrinth.com/mod/farmers-delight/version/GbNuOZ4S",
+          "prerelease": false,
+          "changelog": "## 1.3.2\n\n### Updates\n- Fried Rice and Chicken Soup have been nerfed down to the 3-minute tier of meals, due to their ease of cooking;\n- Rice Bag has been removed from the `straw_blocks` tag, due to not being actually made with Straw.\n  - Instead, it has been directly added to `mineable/knife`, which is the main use of the tag above.\n- Added fuel values to the following items:\n  - Straw Bale: Smelts 5 items;\n  - Rope Fence and Rope Fence Gate: Smelts 1 item each;\n- (1.21+) Added Sable weight tagging to FD blocks which aren't covered by default tagging;\n- (1.21+) TomatoBlock now has broader compatibility checks for integration with different supports (thanks, MehVahdJukaar!);\n- (1.21+) Fuel values have been moved into a NeoForge datamap, `furnace_fuels.json`:\n  - The `FuelItem` and `FuelBlockItem` classes have been deprecated, and will be removed in the next major/minor update;\n\n### Fixes\n- Fixed occasional crash with a tag reference load order;\n- (1.21+) Fixed Rope Fences not being able to hold leashed animals in some circumstances;\n- (1.21+) Fixed Pumpkins having inverted slicing logic with the Silk Touch enchantment;\n- (1.21+) Fixed Cutting Board crash when the Fortune enchantment is disabled through datapacks;\n\n### Translations\n- Added:\n  - bg_bg (thanks, OmegaSleepy and friends!);\n- Updated:\n  - es_ar (thanks, MilanesaGG!);\n  - ja_jp (thanks, Abbage230!);\n  - ko_kr (thanks,",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.20.1-1.3.2",
+          "name": "Farmer's Delight 1.3.2 - 1.20.1",
+          "publishedAt": "2026-05-13",
+          "url": "https://modrinth.com/mod/farmers-delight/version/CsjS7EkP",
+          "prerelease": false,
+          "changelog": "## 1.3.2\n\n### Updates\n- Fried Rice and Chicken Soup have been nerfed down to the 3-minute tier of meals, due to their ease of cooking;\n- Rice Bag has been removed from the `straw_blocks` tag, due to not being actually made with Straw.\n  - Instead, it has been directly added to `mineable/knife`, which is the main use of the tag above.\n- Added fuel values to the following items:\n  - Straw Bale: Smelts 5 items;\n  - Rope Fence and Rope Fence Gate: Smelts 1 item each;\n\n### Fixes\n- Fixed occasional crash with a tag reference load order;\n\n### Translations\n- Added:\n  - bg_bg (thanks, OmegaSleepy and friends!);\n- Updated:\n  - es_ar (thanks, MilanesaGG!);\n  - ja_jp (thanks, Abbage230!);\n  - ko_kr (thanks, Kardane!);\n  - ru_ru (thanks, mpustovoi!);\n  - zh_cn, zh_tw, zh_hk and lzh;\n    - Thanks to BoredYukolin, deemsss2, MechtaSnezhevna and Kaohaaa for this translation batch!;",
+          "source": "modrinth"
+        }
+      ]
+    },
+    "fast-better-grass": {
+      "repo": "Fabulously-Optimized/fabulously-optimized",
+      "source": "github",
+      "tag": "v14.1.2",
+      "name": "14.1.2 for 26.2",
+      "publishedAt": "2026-11-01",
+      "url": "https://github.com/Fabulously-Optimized/fabulously-optimized/releases/tag/v14.1.2",
+      "prerelease": false,
+      "changelog": "- Updated Entity Model Features, Entity Texture Features, Better Block Entities, Cubes Without Borders, Ixeris, Sodium Extra\n  - Skyboxify update skipped as that version was removed from Modrinth\n- Backported Crash Assistant config updates\n- Updated Fabric Loader to 0.20.1"
+    },
+    "immediatelyfast": {
+      "repo": "RaphiMC/ImmediatelyFast",
+      "source": "github",
+      "tag": "v1.17.2",
+      "name": "ImmediatelyFast 1.17.2",
+      "publishedAt": "2026-12-14",
+      "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.17.2",
+      "prerelease": false,
+      "changelog": "**Changelog**\n* New optimization: Optimized GUI layer intersection lookup (Improves UI rendering performance. Most noticeable in complex screens and the F3 debug graphs)",
+      "history": [
+        {
+          "tag": "v1.17.2",
+          "name": "ImmediatelyFast 1.17.2",
+          "publishedAt": "2026-12-14",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.17.2",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* New optimization: Optimized GUI layer intersection lookup (Improves UI rendering performance. Most noticeable in complex screens and the F3 debug graphs)",
+          "source": "github"
+        },
+        {
+          "tag": "v1.16.6",
+          "name": "ImmediatelyFast 1.16.6",
+          "publishedAt": "2026-12-14",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.16.6",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* New optimization: Optimized GUI layer intersection lookup (Improves UI rendering performance. Most noticeable in complex screens and the F3 debug graphs)",
+          "source": "github"
+        },
+        {
+          "tag": "v1.15.4",
+          "name": "ImmediatelyFast 1.15.4",
+          "publishedAt": "2026-12-14",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.15.4",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* New optimization: Optimized GUI layer intersection lookup (Improves UI rendering performance. Most noticeable in complex screens and the F3 debug graphs)\n* New optimization: Batch animated GUI item atlas clears (~15% performance improvement when multiple different animated or enchanted items are on screen)\n* Fixed config file handle leak\n* Fixed exception when closing unused buffers",
+          "source": "github"
+        },
+        {
+          "tag": "v1.14.4",
+          "name": "ImmediatelyFast 1.14.4",
+          "publishedAt": "2026-12-14",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.14.4",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* New optimization: Optimized GUI layer intersection lookup (Improves UI rendering performance. Most noticeable in complex screens and the F3 debug graphs)\n* Fixed config file handle leak\n* Fixed exception when closing unused buffers",
+          "source": "github"
+        },
+        {
+          "tag": "v1.13.7",
+          "name": "ImmediatelyFast 1.13.7",
+          "publishedAt": "2026-12-14",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.13.7",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* Fixed config file handle leak\n* Fixed exception when closing unused buffers",
+          "source": "github"
+        },
+        {
+          "tag": "v1.8.8",
+          "name": "ImmediatelyFast 1.8.8",
+          "publishedAt": "2026-12-14",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.8.8",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* Fixed config file handle leak\n* Fixed exception when closing unused buffers\n* Fixed Cosmetica screen rendering",
+          "source": "github"
+        }
+      ]
+    },
+    "jade": {
+      "repo": "Snownee/Jade",
+      "source": "github",
+      "tag": "neoforge-26.4.2",
+      "name": "neoforge-26.4.2",
+      "publishedAt": "2026-12-15",
+      "url": "https://github.com/Snownee/Jade/releases/tag/neoforge-26.4.2",
+      "prerelease": false,
+      "changelog": "Publish version 26.4.2",
+      "history": [
+        {
+          "tag": "neoforge-26.4.2",
+          "name": "neoforge-26.4.2",
+          "publishedAt": "2026-12-15",
+          "url": "https://github.com/Snownee/Jade/releases/tag/neoforge-26.4.2",
+          "prerelease": false,
+          "changelog": "Publish version 26.4.2",
+          "source": "github"
+        },
+        {
+          "tag": "neoforge-26.4.1",
+          "name": "neoforge-26.4.1",
+          "publishedAt": "2026-12-09",
+          "url": "https://github.com/Snownee/Jade/releases/tag/neoforge-26.4.1",
+          "prerelease": false,
+          "changelog": "Publish version 26.4.1",
+          "source": "github"
+        },
+        {
+          "tag": "neoforge-26.3.5",
+          "name": "neoforge-26.3.5",
+          "publishedAt": "2026-10-02",
+          "url": "https://github.com/Snownee/Jade/releases/tag/neoforge-26.3.5",
+          "prerelease": false,
+          "changelog": "Publish version 26.3.5",
+          "source": "github"
+        },
+        {
+          "tag": "neoforge-26.3.4",
+          "name": "neoforge-26.3.4",
+          "publishedAt": "2026-10-02",
+          "url": "https://github.com/Snownee/Jade/releases/tag/neoforge-26.3.4",
+          "prerelease": false,
+          "changelog": "Publish version 26.3.4",
+          "source": "github"
+        }
+      ]
+    },
+    "jei": {
+      "repo": "mezz/JustEnoughItems",
+      "source": "github",
+      "tag": "v32.5.0",
+      "name": "v32.5.0",
+      "publishedAt": "2026-12-15",
+      "url": "https://github.com/mezz/JustEnoughItems/releases/tag/v32.5.0",
+      "prerelease": false,
+      "changelog": "Expose matching focuses in the recipe lookup API",
+      "history": [
+        {
+          "tag": "v32.5.0",
+          "name": "v32.5.0",
+          "publishedAt": "2026-12-15",
+          "url": "https://github.com/mezz/JustEnoughItems/releases/tag/v32.5.0",
+          "prerelease": false,
+          "changelog": "Expose matching focuses in the recipe lookup API",
+          "source": "github"
+        },
+        {
+          "tag": "v32.4.0",
+          "name": "v32.4.0",
+          "publishedAt": "2026-12-14",
+          "url": "https://github.com/mezz/JustEnoughItems/releases/tag/v32.4.0",
+          "prerelease": false,
+          "changelog": "Update NeoForge to 26.4.0.31-beta and Fabric API to 0.169.4",
+          "source": "github"
+        },
+        {
+          "tag": "v32.3.0",
+          "name": "v32.3.0",
+          "publishedAt": "2026-12-12",
+          "url": "https://github.com/mezz/JustEnoughItems/releases/tag/v32.3.0",
+          "prerelease": false,
+          "changelog": "Update Fabric API and NeoForge for Minecraft 26.4",
+          "source": "github"
+        },
+        {
+          "tag": "v32.2.0",
+          "name": "v32.2.0",
+          "publishedAt": "2026-12-09",
+          "url": "https://github.com/mezz/JustEnoughItems/releases/tag/v32.2.0",
+          "prerelease": false,
+          "changelog": "Add a recipe transfer context factory [skip-api-check]",
+          "source": "github"
+        }
+      ]
+    },
+    "journeymap": {
+      "repo": "modrinth:journeymap",
+      "source": "modrinth",
+      "tag": "26.4-6.0.12+paper",
+      "name": "journeymap-26.4-6.0.12+paper",
+      "publishedAt": "2026-12-10",
+      "url": "https://modrinth.com/mod/journeymap/version/zjX8FTRa",
+      "prerelease": false,
+      "changelog": "JourneyMap 26.4-6.0.12 for Minecraft 26.4\nRequirements:\n\n    Java 25\n    Minecraft 26.4\n    Paper 26.4.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.4-2.0.0\n\nCHANGELOG (2026-12-10-14:04:06):\n\nNew in 26.4-6.0.12\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Updated: Time and Day display are now calculated from Timelines\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with Controlify 4.0; Controlify support updated to v4.\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+      "history": [
+        {
+          "tag": "26.4-6.0.12+paper",
+          "name": "journeymap-26.4-6.0.12+paper",
+          "publishedAt": "2026-12-10",
+          "url": "https://modrinth.com/mod/journeymap/version/zjX8FTRa",
+          "prerelease": false,
+          "changelog": "JourneyMap 26.4-6.0.12 for Minecraft 26.4\nRequirements:\n\n    Java 25\n    Minecraft 26.4\n    Paper 26.4.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.4-2.0.0\n\nCHANGELOG (2026-12-10-14:04:06):\n\nNew in 26.4-6.0.12\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Updated: Time and Day display are now calculated from Timelines\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with Controlify 4.0; Controlify support updated to v4.\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.3-6.0.12+paper",
+          "name": "journeymap-26.3-6.0.12+paper",
+          "publishedAt": "2026-12-08",
+          "url": "https://modrinth.com/mod/journeymap/version/SLQbMLCB",
+          "prerelease": false,
+          "changelog": "JourneyMap 26.3-6.0.12 for Minecraft 26.3\nRequirements:\n\n    Java 25\n    Minecraft 26.3\n    Paper 26.3.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.3-2.0.0\n\nCHANGELOG (2026-12-08-17:22:33):\n\nNew in 26.3-6.0.12\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Updated: Time and Day display are now calculated from Timelines\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with Controlify 4.0; Controlify support updated to v4.\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.2-6.0.12+paper",
+          "name": "journeymap-26.2-6.0.12+paper",
+          "publishedAt": "2026-12-08",
+          "url": "https://modrinth.com/mod/journeymap/version/xlOkhaaw",
+          "prerelease": false,
+          "changelog": "JourneyMap 26.2-6.0.12 for Minecraft 26.2\nRequirements:\n\n    Java 25\n    Minecraft 26.2\n    Paper 26.2.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.2-2.0.0\n\nCHANGELOG (2026-12-08-17:21:58):\n\nNew in 26.2-6.0.12\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Updated: Time and Day display are now calculated from Timelines\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with Controlify 4.0; Controlify support updated to v4.\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.1.2-6.0.12+paper",
+          "name": "journeymap-26.1.2-6.0.12+paper",
+          "publishedAt": "2026-12-08",
+          "url": "https://modrinth.com/mod/journeymap/version/cm7tycPe",
+          "prerelease": false,
+          "changelog": "JourneyMap 26.1.2-6.0.12 for Minecraft 26.1.2\nRequirements:\n\n    Java 25\n    Minecraft 26.1.2\n    Paper 26.1.2.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v2.0.0-26.1\n\nCHANGELOG (2026-12-08-17:20:09):\n\nNew in 26.1.2-6.0.12\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Updated: Time and Day display are now calculated from Timelines\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with Controlify 4.0; Controlify support updated to v4.\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.21.1-6.0.11+neoforge",
+          "name": "journeymap-1.21.1-6.0.11+neoforge",
+          "publishedAt": "2026-12-08",
+          "url": "https://modrinth.com/mod/journeymap/version/qolm27Hq",
+          "prerelease": false,
+          "changelog": "JourneyMap 1.21.1-6.0.11 for Minecraft 1.21.1\nRequirements:\n\n    Java 21\n    Minecraft 1.21.1\n    NeoForge 21.1.228\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v2.0.0-1.21.1\n\nCHANGELOG (2026-12-08-17:19:00):\n\nNew in 1.21.1-6.0.11\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+          "source": "modrinth"
+        },
+        {
+          "tag": "1.20.1-6.0.9+forge",
+          "name": "journeymap-1.20.1-6.0.9+forge",
+          "publishedAt": "2026-12-08",
+          "url": "https://modrinth.com/mod/journeymap/version/qzSNw4XG",
+          "prerelease": false,
+          "changelog": "JourneyMap 1.20.1-6.0.9 for Minecraft 1.20.1\nRequirements:\n\n    Java 17\n    Minecraft 1.20.1\n    Forge 47.3.0\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v1.20.1-2.0.0\n\nCHANGELOG (2026-12-08-17:18:37):\n\nNew in 1.20.1-6.0.9\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.\n\nIMPORTANT\n\n    Addons built for 5.9 or 5.10 will not load or work with journeymap 6.0.0\n    Addon devs will need to update their plugins to support journeymap-api-2.0.0",
+          "source": "modrinth"
+        }
+      ]
+    },
+    "lambdynamiclights": {
+      "repo": "LambdAurora/LambDynamicLights",
+      "source": "github",
+      "tag": "v4.14.1+26.4",
+      "name": "LambDynamicLights 4.14.1 (26.4)",
+      "publishedAt": "2026-12-13",
+      "url": "https://github.com/LambdAurora/LambDynamicLights/releases/tag/v4.14.1%2B26.4",
+      "prerelease": false,
+      "changelog": "- Fixed NeoForge crash (#407).\n- Updated [Yumi Minecraft Libraries: Foundation].\n\n[SpruceUI]: https://github.com/LambdAurora/SpruceUI \"SpruceUI page\"\n[pridelib]: https://github.com/Queerbric/pridelib \"Pridelib page\"\n[Yumi Commons]: https://github.com/YumiProject/yumi-commons \"Yumi Commons page\"\n[Yumi Minecraft Libraries: Foundation]: https://github.com/YumiProject/yumi-minecraft-foundation-library \"Yumi Minecraft Foundation Library page\"\n[Sodium]: https://modrinth.com/mod/sodium \"Sodium Modrinth page\"\n[Canvas Renderer]: https://www.curseforge.com/minecraft/mc-mods/canvas-renderer \"Canvas Renderer CurseForge page\"\n[#115]: https://github.com/LambdAurora/LambDynamicLights/issues/115",
+      "history": [
+        {
+          "tag": "v4.14.1+26.4",
+          "name": "LambDynamicLights 4.14.1 (26.4)",
+          "publishedAt": "2026-12-13",
+          "url": "https://github.com/LambdAurora/LambDynamicLights/releases/tag/v4.14.1%2B26.4",
+          "prerelease": false,
+          "changelog": "- Fixed NeoForge crash (#407).\n- Updated [Yumi Minecraft Libraries: Foundation].\n\n[SpruceUI]: https://github.com/LambdAurora/SpruceUI \"SpruceUI page\"\n[pridelib]: https://github.com/Queerbric/pridelib \"Pridelib page\"\n[Yumi Commons]: https://github.com/YumiProject/yumi-commons \"Yumi Commons page\"\n[Yumi Minecraft Libraries: Foundation]: https://github.com/YumiProject/yumi-minecraft-foundation-library \"Yumi Minecraft Foundation Library page\"\n[Sodium]: https://modrinth.com/mod/sodium \"Sodium Modrinth page\"\n[Canvas Renderer]: https://www.curseforge.com/minecraft/mc-mods/canvas-renderer \"Canvas Renderer CurseForge page\"\n[#115]: https://github.com/LambdAurora/LambDynamicLights/issues/115",
+          "source": "github"
+        },
+        {
+          "tag": "v4.14.0+26.4",
+          "name": "LambDynamicLights 4.14.0 (26.4)",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/LambdAurora/LambDynamicLights/releases/tag/v4.14.0%2B26.4",
+          "prerelease": false,
+          "changelog": "- Updated to Minecraft 26.4.\n- Updated [SpruceUI].\n- Updated [Yumi Minecraft Libraries: Foundation].\n\n[SpruceUI]: https://github.com/LambdAurora/SpruceUI \"SpruceUI page\"\n[pridelib]: https://github.com/Queerbric/pridelib \"Pridelib page\"\n[Yumi Commons]: https://github.com/YumiProject/yumi-commons \"Yumi Commons page\"\n[Yumi Minecraft Libraries: Foundation]: https://github.com/YumiProject/yumi-minecraft-foundation-library \"Yumi Minecraft Foundation Library page\"\n[Sodium]: https://modrinth.com/mod/sodium \"Sodium Modrinth page\"\n[Canvas Renderer]: https://www.curseforge.com/minecraft/mc-mods/canvas-renderer \"Canvas Renderer CurseForge page\"\n[#115]: https://github.com/LambdAurora/LambDynamicLights/issues/115",
+          "source": "github"
+        },
+        {
+          "tag": "v4.13.1+26.3",
+          "name": "LambDynamicLights 4.13.1 (26.3)",
+          "publishedAt": "2026-12-07",
+          "url": "https://github.com/LambdAurora/LambDynamicLights/releases/tag/v4.13.1%2B26.3",
+          "prerelease": false,
+          "changelog": "- Fix light sources not being properly cleaned up when turning off dynamic lighting (#398).\n\n[SpruceUI]: https://github.com/LambdAurora/SpruceUI \"SpruceUI page\"\n[pridelib]: https://github.com/Queerbric/pridelib \"Pridelib page\"\n[Yumi Commons]: https://github.com/YumiProject/yumi-commons \"Yumi Commons page\"\n[Yumi Minecraft Libraries: Foundation]: https://github.com/YumiProject/yumi-minecraft-foundation-library \"Yumi Minecraft Foundation Library page\"\n[Sodium]: https://modrinth.com/mod/sodium \"Sodium Modrinth page\"\n[Canvas Renderer]: https://www.curseforge.com/minecraft/mc-mods/canvas-renderer \"Canvas Renderer CurseForge page\"\n[#115]: https://github.com/LambdAurora/LambDynamicLights/issues/115",
+          "source": "github"
+        },
+        {
+          "tag": "v4.12.5+26.2",
+          "name": "LambDynamicLights 4.12.5 (26.2)",
+          "publishedAt": "2026-12-07",
+          "url": "https://github.com/LambdAurora/LambDynamicLights/releases/tag/v4.12.5%2B26.2",
+          "prerelease": false,
+          "changelog": "- Backported some changes:\n  - Fix light sources not being properly cleaned up when turning off dynamic lighting (#398).\n\n[SpruceUI]: https://github.com/LambdAurora/SpruceUI \"SpruceUI page\"\n[pridelib]: https://github.com/Queerbric/pridelib \"Pridelib page\"\n[Yumi Commons]: https://github.com/YumiProject/yumi-commons \"Yumi Commons page\"\n[Yumi Minecraft Libraries: Foundation]: https://github.com/YumiProject/yumi-minecraft-foundation-library \"Yumi Minecraft Foundation Library page\"\n[Sodium]: https://modrinth.com/mod/sodium \"Sodium Modrinth page\"\n[Canvas Renderer]: https://www.curseforge.com/minecraft/mc-mods/canvas-renderer \"Canvas Renderer CurseForge page\"\n[#115]: https://github.com/LambdAurora/LambDynamicLights/issues/115",
+          "source": "github"
+        },
+        {
+          "tag": "v4.11.3+26.1.2",
+          "name": "LambDynamicLights 4.11.3 (26.1.2)",
+          "publishedAt": "2026-12-07",
+          "url": "https://github.com/LambdAurora/LambDynamicLights/releases/tag/v4.11.3%2B26.1.2",
+          "prerelease": false,
+          "changelog": "- Backported some changes:\n  - Fix light sources not being properly cleaned up when turning off dynamic lighting (#398).\n\n[SpruceUI]: https://github.com/LambdAurora/SpruceUI \"SpruceUI page\"\n[pridelib]: https://github.com/Queerbric/pridelib \"Pridelib page\"\n[Yumi Commons]: https://github.com/YumiProject/yumi-commons \"Yumi Commons page\"\n[Yumi Minecraft Libraries: Foundation]: https://github.com/YumiProject/yumi-minecraft-foundation-library \"Yumi Minecraft Foundation Library page\"\n[Sodium]: https://modrinth.com/mod/sodium \"Sodium Modrinth page\"\n[Canvas Renderer]: https://www.curseforge.com/minecraft/mc-mods/canvas-renderer \"Canvas Renderer CurseForge page\"\n[#115]: https://github.com/LambdAurora/LambDynamicLights/issues/115",
+          "source": "github"
+        },
+        {
+          "tag": "v4.8.12+1.21.1",
+          "name": "LambDynamicLights 4.8.12 (1.21.1)",
+          "publishedAt": "2026-12-07",
+          "url": "https://github.com/LambdAurora/LambDynamicLights/releases/tag/v4.8.12%2B1.21.1",
+          "prerelease": false,
+          "changelog": "- Notice: this is the End-of-Life update for LambDynamicLights on Minecraft 1.21.\n- Backported some changes:\n  - Fix light sources not being properly cleaned up when turning off dynamic lighting (#398).\n\n[SpruceUI]: https://github.com/LambdAurora/SpruceUI \"SpruceUI page\"\n[pridelib]: https://github.com/Queerbric/pridelib \"Pridelib page\"\n[Yumi Commons]: https://github.com/YumiProject/yumi-commons \"Yumi Commons page\"\n[Yumi Minecraft Libraries: Foundation]: https://github.com/YumiProject/yumi-minecraft-foundation-library \"Yumi Minecraft Foundation Library page\"\n[Sodium]: https://modrinth.com/mod/sodium \"Sodium Modrinth page\"\n[Canvas Renderer]: https://www.curseforge.com/minecraft/mc-mods/canvas-renderer \"Canvas Renderer CurseForge page\"\n[#115]: https://github.com/LambdAurora/LambDynamicLights/issues/115",
+          "source": "github"
+        }
+      ]
+    },
+    "litematica": {
+      "repo": "sakura-ryoko/litematica",
+      "source": "github",
+      "tag": "26.3-0.29.0",
+      "name": "26.3-0.29.0",
+      "publishedAt": "2026-09-22",
+      "url": "https://github.com/sakura-ryoko/litematica/releases/tag/26.3-0.29.0",
+      "prerelease": false,
+      "changelog": "- 26.3\n- Iris seems to work \"sort of\" in this version.",
+      "history": [
+        {
+          "tag": "26.3-0.29.0",
+          "name": "26.3-0.29.0",
+          "publishedAt": "2026-09-22",
+          "url": "https://github.com/sakura-ryoko/litematica/releases/tag/26.3-0.29.0",
+          "prerelease": false,
+          "changelog": "- 26.3\n- Iris seems to work \"sort of\" in this version.",
+          "source": "github"
+        },
+        {
+          "tag": "26.1.2-0.27.12",
+          "name": "26.1.2-0.27.12",
+          "publishedAt": "2026-08-29",
+          "url": "https://github.com/sakura-ryoko/litematica/releases/tag/26.1.2-0.27.12",
+          "prerelease": false,
+          "changelog": "- add: `materialListCountEnderCache` by using Chest Tracker / Ender Cache\n- add: `ignoreCropAge` ( #383 )\n- fix: Verifier rendering sub regions\n- fix: disable entity hitbox rendering while Schematic Rendering / Schematic Entity rendering is disabled\n- fix: Put `All` Tab under Render Layers Edit Screen",
+          "source": "github"
+        },
+        {
+          "tag": "26.2-0.28.6",
+          "name": "26.2-0.28.6",
+          "publishedAt": "2026-08-29",
+          "url": "https://github.com/sakura-ryoko/litematica/releases/tag/26.2-0.28.6",
+          "prerelease": false,
+          "changelog": "- add: `materialListCountEnderCache` by using Chest Tracker / Ender Cache\n- add: `ignoreCropAge` ( #383 )\n- fix: Verifier rendering sub regions\n- fix: disable entity hitbox rendering while Schematic Rendering / Schematic Entity rendering is disabled\n- fix: Put `All` Tab under Render Layers Edit Screen",
+          "source": "github"
+        },
+        {
+          "tag": "1.21.11-0.26.14",
+          "name": "1.21.11-0.26.14",
+          "publishedAt": "2026-08-29",
+          "url": "https://github.com/sakura-ryoko/litematica/releases/tag/1.21.11-0.26.14",
+          "prerelease": false,
+          "changelog": "- add: `materialListCountEnderCache` by using Chest Tracker / Ender Cache\n- add: `ignoreCropAge` ( #383 )\n- fix: Verifier rendering sub regions\n- fix: disable entity hitbox rendering while Schematic Rendering / Schematic Entity rendering is disabled\n- fix: Put `All` Tab under Render Layers Edit Screen",
+          "source": "github"
+        },
+        {
+          "tag": "26.1.2-0.27.11",
+          "name": "26.1.2-0.27.11",
+          "publishedAt": "2026-08-20",
+          "url": "https://github.com/sakura-ryoko/litematica/releases/tag/26.1.2-0.27.11",
+          "prerelease": false,
+          "changelog": "- Sync network protocol changes including Data Tag Compression packets & Unregister / only works while Protocol enabled.  This will greatly improve's Servux Pasting upload speed; and transition to the Servux Task Scheduler for Servux Paste.\n- Transition Litematic Data Holders to fully Data Tag compliant so that the Data has to be converted less often for transmission / compression.\n- add: InfoHudSync, Task Fill / Delete to Servux via Servux Task Manager\n- fix loading Sponge / Vanilla Structure NBT\n- sync inv preview items with MiniHUD",
+          "source": "github"
+        },
+        {
+          "tag": "26.2-0.28.5",
+          "name": "26.2-0.28.5",
+          "publishedAt": "2026-08-20",
+          "url": "https://github.com/sakura-ryoko/litematica/releases/tag/26.2-0.28.5",
+          "prerelease": false,
+          "changelog": "- Sync network protocol changes including Data Tag Compression packets & Unregister / only works while Protocol enabled.  This will greatly improve's Servux Pasting upload speed; and transition to the Servux Task Scheduler for Servux Paste.\n- Transition Litematic Data Holders to fully Data Tag compliant so that the Data has to be converted less often for transmission / compression.\n- add: InfoHudSync, Task Fill / Delete to Servux via Servux Task Manager\n- fix loading Sponge / Vanilla Structure NBT\n- sync inv preview items with MiniHUD",
+          "source": "github"
+        }
+      ]
+    },
+    "lithium": {
+      "repo": "caffeinemc/lithium-fabric",
+      "source": "github",
+      "tag": "mc26.4-0.27.0",
+      "name": "Lithium 0.27.0 for Minecraft 26.4.x Fabric",
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.4-0.27.0",
+      "prerelease": false,
+      "changelog": "Lithium 0.27.0 is the first release for Minecraft 26.4.x.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Changes\n- Update to Minecraft 26.4",
+      "history": [
+        {
+          "tag": "mc26.4-0.27.0",
+          "name": "Lithium 0.27.0 for Minecraft 26.4.x Fabric",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.4-0.27.0",
+          "prerelease": false,
+          "changelog": "Lithium 0.27.0 is the first release for Minecraft 26.4.x.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Changes\n- Update to Minecraft 26.4",
+          "source": "github"
+        },
+        {
+          "tag": "mc26.3-0.26.6",
+          "name": "Lithium 0.26.6 for Minecraft 26.3.x Fabric and Neoforge",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.3-0.26.6",
+          "prerelease": false,
+          "changelog": "Lithium 0.26.6 for Minecraft 26.3.x updates an optimization and improves mod compatibility.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Fixes\n- update partially outdated mob spawning optimization\n\n## Changes\n- improve mod compatibility of entity ticking optimization",
+          "source": "github"
+        },
+        {
+          "tag": "mc26.4-rc-2-0.27.0-beta.1",
+          "name": "Lithium 0.27.0-beta.1 for Minecraft 26.4.x Fabric",
+          "publishedAt": "2026-12-08",
+          "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.4-rc-2-0.27.0-beta.1",
+          "prerelease": true,
+          "changelog": "Lithium 0.27.0-beta.1 for Minecraft 26.4.x updates an optimization and improves mod compatibility.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Fixes\n- update partially outdated mob spawning optimization\n\n## Changes\n- improve mod compatibility of entity ticking optimization",
+          "source": "github"
+        },
+        {
+          "tag": "mc26.3-0.26.5",
+          "name": "Lithium 0.26.5 for Minecraft 26.3.x Fabric and Neoforge",
+          "publishedAt": "2026-12-06",
+          "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.3-0.26.5",
+          "prerelease": false,
+          "changelog": "Lithium 0.26.5 for Minecraft 26.3.x fixes many obscure issues.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Fixes\n- calculate and apply comparator update pattern of compound containers correctly\n- avoid clamping overstacked items in failed hopper extraction attempts\n- use last tick time in hopper cooldown logic correctly in interaction with sleeping hoppers optimization\n- order entity section iteration by packed chunk pos for hopper item entity pickup (#816)\n- avoid retaining occupied AcquirePoi retry entries\n- run updated mob behaviors when a started behavior during iteration modifies the active activities\n- register navigation when mob dismounts another mob to receive pathfinding block updates\n- use double constant instead of float in explosion block raycast step (#813)\n- count air for visual explosion size only if explosion damage calculator would actually explode it\n- create unknown chunk ticket when previous ticket has higher level\n- keep equipment tracking subscribed to non-empty item stacks when their size change\n- cast double to long to avoid nonvanilla saturation in sine function\n- save scheduled ticks in same order as vanilla\n- prevent patterns in optimized pseudo-rando",
+          "source": "github"
+        },
+        {
+          "tag": "mc26.3-0.26.4",
+          "name": "Lithium 0.26.4 for Minecraft 26.3.x Fabric and Neoforge",
+          "publishedAt": "2026-11-19",
+          "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.3-0.26.4",
+          "prerelease": false,
+          "changelog": "Lithium 0.26.4 for Minecraft 26.3.x fixes several issues.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Fixes\n- Avoid null entries in OrderedTickQueue and more improvements\n- Fix explosions not creating fire when exploding air",
+          "source": "github"
+        },
+        {
+          "tag": "mc26.3-0.26.3",
+          "name": "Lithium 0.26.3 for Minecraft 26.3.x Fabric and Neoforge",
+          "publishedAt": "2026-10-28",
+          "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.3-0.26.3",
+          "prerelease": false,
+          "changelog": "Lithium 0.26.3 for Minecraft 26.3.x fixes several issues.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Fixes\n- Avoid caching chest inventories when the corresponding block state is a chest half\n- Fix removed player memory leak in MapItemSavedData when maps are in item frames. Also avoid sending unnecessary map data packets\n- Fix entity step up movement collision not including hard entities",
+          "source": "github"
+        }
+      ]
+    },
+    "modernfix": {
+      "repo": "embeddedt/ModernFix",
+      "source": "github",
+      "tag": "5.26.2+1.20.1",
+      "name": "5.26.2+1.20.1",
+      "publishedAt": "2026-01-24",
+      "url": "https://github.com/embeddedt/ModernFix/releases/tag/5.26.2%2B1.20.1",
+      "prerelease": false,
+      "changelog": "**Note from the future:** ModernFix now uses continuous deployment, and GitHub releases are not generated anymore. You should either use the latest artifact from the last action run for your Minecraft version, or download from CurseForge/Modrinth directly.",
+      "history": [
+        {
+          "tag": "5.26.2+1.20.1",
+          "name": "5.26.2+1.20.1",
+          "publishedAt": "2026-01-24",
+          "url": "https://github.com/embeddedt/ModernFix/releases/tag/5.26.2%2B1.20.1",
+          "prerelease": false,
+          "changelog": "**Note from the future:** ModernFix now uses continuous deployment, and GitHub releases are not generated anymore. You should either use the latest artifact from the last action run for your Minecraft version, or download from CurseForge/Modrinth directly.",
+          "source": "github"
+        },
+        {
+          "tag": "5.26.1+1.21.1",
+          "name": "5.26.1+1.21.1",
+          "publishedAt": "2026-01-23",
+          "url": "https://github.com/embeddedt/ModernFix/releases/tag/5.26.1%2B1.21.1",
+          "prerelease": false,
+          "changelog": "",
+          "source": "github"
+        },
+        {
+          "tag": "5.26.1+1.20.1",
+          "name": "5.26.1+1.20.1",
+          "publishedAt": "2026-01-23",
+          "url": "https://github.com/embeddedt/ModernFix/releases/tag/5.26.1%2B1.20.1",
+          "prerelease": false,
+          "changelog": "",
+          "source": "github"
+        },
+        {
+          "tag": "5.26.0+1.21.1",
+          "name": "5.26.0+1.21.1",
+          "publishedAt": "2026-01-23",
+          "url": "https://github.com/embeddedt/ModernFix/releases/tag/5.26.0%2B1.21.1",
+          "prerelease": false,
+          "changelog": "",
+          "source": "github"
+        },
+        {
+          "tag": "5.26.0+1.20.1",
+          "name": "5.26.0+1.20.1",
+          "publishedAt": "2026-01-23",
+          "url": "https://github.com/embeddedt/ModernFix/releases/tag/5.26.0%2B1.20.1",
+          "prerelease": false,
+          "changelog": "",
+          "source": "github"
+        },
+        {
+          "tag": "5.25.2+1.20.1",
+          "name": "5.25.2+1.20.1",
+          "publishedAt": "2025-12-08",
+          "url": "https://github.com/embeddedt/ModernFix/releases/tag/5.25.2%2B1.20.1",
+          "prerelease": false,
+          "changelog": "Depending on the size of this release, there may be a human-readable changelog available on the wiki page.\n\n## Changes since 5.25.1+1.20.1\n\n  * Run formatter - embeddedt\n  * Mitigate dynres cache thrashing for blocks with more than 10,000 states - embeddedt",
+          "source": "github"
+        }
+      ]
+    },
+    "mouse-tweaks": {
+      "repo": "modrinth:mouse-tweaks",
+      "source": "modrinth",
+      "tag": "26.4-2.32-forge",
+      "name": "[26.4 Forge] Mouse Tweaks 2.32",
+      "publishedAt": "2026-12-10",
+      "url": "https://modrinth.com/mod/mouse-tweaks/version/6SvIXPoV",
+      "prerelease": false,
+      "changelog": "Updated to Minecraft 26.4.",
+      "history": [
+        {
+          "tag": "26.4-2.32-forge",
+          "name": "[26.4 Forge] Mouse Tweaks 2.32",
+          "publishedAt": "2026-12-10",
+          "url": "https://modrinth.com/mod/mouse-tweaks/version/6SvIXPoV",
+          "prerelease": false,
+          "changelog": "Updated to Minecraft 26.4.",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.4-2.32-neoforge",
+          "name": "[26.4 NeoForge] Mouse Tweaks 2.32",
+          "publishedAt": "2026-12-09",
+          "url": "https://modrinth.com/mod/mouse-tweaks/version/s17Qw4xN",
+          "prerelease": false,
+          "changelog": "Updated to Minecraft 26.4.",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.4-2.32-fabric",
+          "name": "[26.4 Fabric] Mouse Tweaks 2.32",
+          "publishedAt": "2026-12-09",
+          "url": "https://modrinth.com/mod/mouse-tweaks/version/pzdze2tj",
+          "prerelease": false,
+          "changelog": "Updated to Minecraft 26.4.",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.3-2.31-forge",
+          "name": "[26.3 Forge] Mouse Tweaks 2.31",
+          "publishedAt": "2026-09-20",
+          "url": "https://modrinth.com/mod/mouse-tweaks/version/nDrx0Wkc",
+          "prerelease": false,
+          "changelog": "Updated to Minecraft 26.3.",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.3-2.31-neoforge",
+          "name": "[26.3 NeoForge] Mouse Tweaks 2.31",
+          "publishedAt": "2026-09-15",
+          "url": "https://modrinth.com/mod/mouse-tweaks/version/f4tPRGDq",
+          "prerelease": false,
+          "changelog": "Updated to Minecraft 26.3.",
+          "source": "modrinth"
+        },
+        {
+          "tag": "26.3-2.31-fabric",
+          "name": "[26.3 Fabric] Mouse Tweaks 2.31",
+          "publishedAt": "2026-09-15",
+          "url": "https://modrinth.com/mod/mouse-tweaks/version/LeMuMhLv",
+          "prerelease": false,
+          "changelog": "Updated to Minecraft 26.3.",
+          "source": "modrinth"
+        }
+      ]
+    },
+    "replaymod": {
+      "repo": "ReplayMod/ReplayMod",
+      "source": "github",
+      "tag": "1.12.2-2.1.0",
+      "name": "1.12.2-2.1.0",
+      "publishedAt": "2018-01-19",
+      "url": "https://github.com/ReplayMod/ReplayMod/releases/tag/1.12.2-2.1.0",
+      "prerelease": false,
+      "changelog": "Merge branch '1.12.1-dev' into 1.12.2-dev",
+      "history": [
+        {
+          "tag": "1.12.2-2.1.0",
+          "name": "1.12.2-2.1.0",
+          "publishedAt": "2018-01-19",
+          "url": "https://github.com/ReplayMod/ReplayMod/releases/tag/1.12.2-2.1.0",
+          "prerelease": false,
+          "changelog": "Merge branch '1.12.1-dev' into 1.12.2-dev",
+          "source": "github"
+        },
+        {
+          "tag": "1.12.2-2.0.1-b1",
+          "name": "1.12.2-2.0.1-b1",
+          "publishedAt": "2017-09-19",
+          "url": "https://github.com/ReplayMod/ReplayMod/releases/tag/1.12.2-2.0.1-b1",
+          "prerelease": false,
+          "changelog": "Update to 1.12.2",
+          "source": "github"
+        },
+        {
+          "tag": "1.12.1-2.1.0",
+          "name": "1.12.1-2.1.0",
+          "publishedAt": "2018-01-19",
+          "url": "https://github.com/ReplayMod/ReplayMod/releases/tag/1.12.1-2.1.0",
+          "prerelease": false,
+          "changelog": "Merge branch '1.12-dev' into 1.12.1-dev",
+          "source": "github"
+        },
+        {
+          "tag": "1.12.1-2.0.1",
+          "name": "1.12.1-2.0.1",
+          "publishedAt": "2017-08-26",
+          "url": "https://github.com/ReplayMod/ReplayMod/releases/tag/1.12.1-2.0.1",
+          "prerelease": false,
+          "changelog": "Merge branch 1.12 into 1.12.1\n\n0d6c1ca Merge branch 1.11.2 into 1.12\n13bb0bd Merge branch 1.11-staging into 1.11.2-staging\n5257a41 Merge branch 1.10.2 into 1.11\n689f897 Merge branch 1.9.4 into 1.10.2\n0aed9c3 Merge branch 1.8.9 into 1.9.4\nf36ebf1 Merge branch 1.8 into 1.8.9\n08170b3 Downgrade FG to 2.1 because FG 2.2 is 1.9+ only\n41d2547 Update translations\n00e999f Fix replay not being closed when opened via URI scheme handler (fixes #92)\n767ea29 Fix book gui not being suppressed during replay (fixes #90)\n5b04edb Hide ReplayMod app entry from menus on Linux\n6aff99d Fix livelock during netty write to embedded channel (fixes #85)\n703805f Fix infinite loop in mc.scheduledTasks (fixes #86)\n922c039 Fix server with RM installed refusing clients without RM (fixes #76)\n7a4440c Update ReplayStudio\n0b9c56c Fix resource packs not working after first time jumping back in time\n933ee5f [Compat] Fix camera entity with BetterSprinting prior to 2.0.0 (fixes #78)\n83b1090 Fix hotbar being visible while spectating player (fixes #83)\n5c73117 [Compat] Fix invisible entities with Orange's 1.7 Animations (fixes #78)\n4704b29 Replace the RenderPlayer hook (used subclassing) with a mixin (fixes #79)\n0c226b0 Fix path at end of replay resulting in constant reloading (fixes #56)\n1b9b13e Rename render success sound to all lowercase (required for 1.11) (fixes #66)\nc2000b3 Fix only front-facing chunks visible fo",
+          "source": "github"
+        }
+      ]
+    },
+    "simple-voice-chat": {
+      "repo": "modrinth:simple-voice-chat",
+      "source": "modrinth",
+      "tag": "fabric-2.6.28+26.4",
+      "name": "Simple Voice Chat 2.6.28+26.4",
+      "publishedAt": "2026-12-12",
+      "url": "https://modrinth.com/mod/simple-voice-chat/version/jIagR3Ed",
+      "prerelease": true,
+      "changelog": "- Fixed ViaFabric compatibility\n- Fixed name tag icon rendering",
+      "history": [
+        {
+          "tag": "fabric-2.6.28+26.4",
+          "name": "Simple Voice Chat 2.6.28+26.4",
+          "publishedAt": "2026-12-12",
+          "url": "https://modrinth.com/mod/simple-voice-chat/version/jIagR3Ed",
+          "prerelease": true,
+          "changelog": "- Fixed ViaFabric compatibility\n- Fixed name tag icon rendering",
+          "source": "modrinth"
+        },
+        {
+          "tag": "neoforge-2.6.28+26.4",
+          "name": "Simple Voice Chat 2.6.28+26.4",
+          "publishedAt": "2026-12-12",
+          "url": "https://modrinth.com/mod/simple-voice-chat/version/jiwfevUx",
+          "prerelease": true,
+          "changelog": "- Fixed name tag icon rendering\n- Fixed crash with newer NeoForge versions\n- Fixed voice chat icons not hidden when hiding the HUD",
+          "source": "modrinth"
+        },
+        {
+          "tag": "forge-2.6.28+26.4",
+          "name": "Simple Voice Chat 2.6.28+26.4",
+          "publishedAt": "2026-12-12",
+          "url": "https://modrinth.com/mod/simple-voice-chat/version/3aljjZiF",
+          "prerelease": true,
+          "changelog": "- Fixed name tag icon rendering\n- Fixed voice chat icons not hidden when hiding the HUD",
+          "source": "modrinth"
+        },
+        {
+          "tag": "bukkit-2.6.28",
+          "name": "Simple Voice Chat 2.6.28",
+          "publishedAt": "2026-12-12",
+          "url": "https://modrinth.com/mod/simple-voice-chat/version/D1HSyonS",
+          "prerelease": true,
+          "changelog": "- Added support for 26.4",
+          "source": "modrinth"
+        },
+        {
+          "tag": "quilt-2.6.28+26.3",
+          "name": "Simple Voice Chat 2.6.28+26.3",
+          "publishedAt": "2026-12-12",
+          "url": "https://modrinth.com/mod/simple-voice-chat/version/rCy67DpM",
+          "prerelease": true,
+          "changelog": "- Fixed ViaFabric compatibility",
+          "source": "modrinth"
+        },
+        {
+          "tag": "fabric-1.21.11-2.6.28",
+          "name": "Simple Voice Chat 1.21.11-2.6.28",
+          "publishedAt": "2026-12-12",
+          "url": "https://modrinth.com/mod/simple-voice-chat/version/uaXPjKjo",
+          "prerelease": true,
+          "changelog": "- Fixed ViaFabric compatibility",
+          "source": "modrinth"
+        }
+      ]
+    },
+    "spark": {
+      "repo": "lucko/spark",
+      "source": "github",
+      "tag": "v1.10",
+      "name": "v1.10",
+      "publishedAt": "2022-11-13",
+      "url": "https://github.com/lucko/spark/releases/tag/v1.10",
+      "prerelease": false,
+      "changelog": "Bump version",
+      "history": [
+        {
+          "tag": "v1.10",
+          "name": "v1.10",
+          "publishedAt": "2022-11-13",
+          "url": "https://github.com/lucko/spark/releases/tag/v1.10",
+          "prerelease": false,
+          "changelog": "Bump version",
+          "source": "github"
+        },
+        {
+          "tag": "v1.9",
+          "name": "v1.9",
+          "publishedAt": "2022-04-24",
+          "url": "https://github.com/lucko/spark/releases/tag/v1.9",
+          "prerelease": false,
+          "changelog": "Bump minor version",
+          "source": "github"
+        },
+        {
+          "tag": "v1.8",
+          "name": "v1.8",
+          "publishedAt": "2022-01-30",
+          "url": "https://github.com/lucko/spark/releases/tag/v1.8",
+          "prerelease": false,
+          "changelog": "Bump version",
+          "source": "github"
+        },
+        {
+          "tag": "v1.7",
+          "name": "v1.7",
+          "publishedAt": "2021-12-28",
+          "url": "https://github.com/lucko/spark/releases/tag/v1.7",
+          "prerelease": false,
+          "changelog": "Include platform and system statistics in profiler viewer payload",
+          "source": "github"
+        }
+      ]
+    },
+    "super-duper-vanilla": {
+      "repo": "Eldeston/Super-Duper-Vanilla",
+      "source": "github",
+      "tag": "v1.3.5-beta.3",
+      "name": "Super Duper Vanilla v1.3.5",
+      "publishedAt": "2023-12-16",
+      "url": "https://github.com/Eldeston/Super-Duper-Vanilla/releases/tag/v1.3.5-beta.3",
+      "prerelease": false,
+      "changelog": "1.3.5 is here! This update comes with double layered aerogel clouds, improved bloom, more configuration settings, and mod support for physics ocean (not to be confused with physics water).\n\n# Patch Notes 1.3.1-1.3.5\nUpdated shader documentation (found inside the shader)\nUpdated FlameRender (C) Studios License to version 1.3\nUpdated shader pipeline GLSL version to 3.3\n\nAdded new emissive entities\nAdded specular highlight setting\nAdded new tonemapping settings\nAdded double aerogel clouds option\nAdded new 1.20 blocks for waving terrain\nAdded new 1.20 blocks for integrated PBR\nAdded settings for entity shadows and block entity shadows\nAdded mod support for physics ocean (not to be confused with physics water)\nAdded ru_RU.lang for Russian translation for 1.3.4 (1.3.5 is incomplete due to recent additions) (@Felix14-v2)\n\nImproved bloom calculation\n\nAdjusted default gamma\nAdjusted volumetric lighting\nAdjusted glint strength emission\n\nOptimized glowing outline for Optifine\nOptimized edge outline calculation\nOptimized lighting calculations\nOptimized vertex calculations\nOptimized sky calculations\nOptimized buffer writing\nOptimized PBR and iPBR\n\nFixed biome blending\nFixed bloom edge leak\nFixed block entity shading\nFixed inconsistent water noise\nFixed certain compatibility issues\nFixed world curvature for entities\nFixed inconsistent tonemapping settings\nFixed inconsistent lightning flash ("
+    },
+    "waystones": {
+      "repo": "TwelveIterations/Waystones",
+      "source": "github",
+      "tag": "v12.0.0",
+      "name": "v12.0.0",
+      "publishedAt": "2022-12-17",
+      "url": "https://github.com/TwelveIterations/Waystones/releases/tag/v12.0.0",
+      "prerelease": false,
+      "changelog": "",
+      "history": [
+        {
+          "tag": "v12.0.0",
+          "name": "v12.0.0",
+          "publishedAt": "2022-12-17",
+          "url": "https://github.com/TwelveIterations/Waystones/releases/tag/v12.0.0",
+          "prerelease": false,
+          "changelog": "",
+          "source": "github"
+        }
+      ]
+    },
+    "xaeros-minimap": {
+      "repo": "modrinth:xaeros-minimap",
+      "source": "modrinth",
+      "tag": "neoforge-26.4-26.6.6",
+      "name": "Xaero's Minimap 26.6.6",
+      "publishedAt": "2026-12-15",
+      "url": "https://modrinth.com/mod/xaeros-minimap/version/FO6GtJ8x",
+      "prerelease": false,
+      "changelog": "Read changelogs",
+      "history": [
+        {
+          "tag": "neoforge-26.4-26.6.6",
+          "name": "Xaero's Minimap 26.6.6",
+          "publishedAt": "2026-12-15",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/FO6GtJ8x",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
+        {
+          "tag": "fabric-26.4-26.6.4",
+          "name": "Xaero's Minimap 26.6.4",
+          "publishedAt": "2026-12-14",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/RtnsXSIr",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
+        {
+          "tag": "neoforge-26.4-26.6.5",
+          "name": "Xaero's Minimap 26.6.5",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/PxGWoVBA",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
+        {
+          "tag": "forge-26.4-26.6.5",
+          "name": "Xaero's Minimap 26.6.5",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/pK2W5GqG",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
+        {
+          "tag": "forge-26.3-26.6.5",
+          "name": "Xaero's Minimap 26.6.5",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/laiSOREa",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
+        {
+          "tag": "forge-26.2-26.6.5",
+          "name": "Xaero's Minimap 26.6.5",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/DC5rzFIK",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        }
+      ]
+    },
+    "xaeros-world-map": {
+      "repo": "modrinth:xaeros-world-map",
+      "source": "modrinth",
+      "tag": "neoforge-26.4-1.47.7",
+      "name": "Xaero's World Map 1.47.7",
+      "publishedAt": "2026-12-15",
+      "url": "https://modrinth.com/mod/xaeros-world-map/version/5GkMVEEm",
+      "prerelease": false,
+      "changelog": "Read changelogs",
+      "history": [
+        {
+          "tag": "neoforge-26.4-1.47.7",
+          "name": "Xaero's World Map 1.47.7",
+          "publishedAt": "2026-12-15",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/5GkMVEEm",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
+        {
+          "tag": "fabric-26.4-1.47.5",
+          "name": "Xaero's World Map 1.47.5",
+          "publishedAt": "2026-12-14",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/b2k8JmOb",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
+        {
+          "tag": "neoforge-26.4-1.47.6",
+          "name": "Xaero's World Map 1.47.6",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/nU9NvqdF",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
+        {
+          "tag": "forge-26.4-1.47.6",
+          "name": "Xaero's World Map 1.47.6",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/CDK4IO2A",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
+        {
+          "tag": "forge-26.3-1.47.6",
+          "name": "Xaero's World Map 1.47.6",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/O2GupzH8",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
+        {
+          "tag": "forge-26.2-1.47.6",
+          "name": "Xaero's World Map 1.47.6",
+          "publishedAt": "2026-12-13",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/USYvYRtu",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        }
+      ]
+    },
+    "xalis-enhanced-vanilla": {
+      "repo": "xalixilax/xali-s-Enhanced-Vanilla-16x",
+      "source": "github",
+      "tag": "v1.11.2",
+      "name": "v1.11.2",
+      "publishedAt": "2024-08-04",
+      "url": "https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x/releases/tag/v1.11.2",
+      "prerelease": false,
+      "changelog": "## What's Changed\n* Fix mipmap texture resolution by @BornToDoStuff in https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x/pull/13\n* Borntodostuff overlay enhancements - x_bricks and stone types by @BornToDoStuff in https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x/pull/11\n* Enhance build and update `pack.mcmeta`; by @HarvelsX in https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x/pull/17\n* Test workflow by @xalixilax in https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x/pull/19\n\n## New Contributors\n* @BornToDoStuff made their first contribution in https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x/pull/13\n* @xalixilax made their first contribution in https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x/pull/19\n\n**Full Changelog**: https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x/compare/v1.11.1...v1.11.2"
+    },
+    "zoomify": {
+      "repo": "isXander/Zoomify",
+      "source": "github",
+      "tag": "2.16.3+26.4",
+      "name": "Zoomify 2.16.3+26.4",
+      "publishedAt": "2026-09-28",
+      "url": "https://github.com/isXander/Zoomify/releases/tag/2.16.3%2B26.4",
+      "prerelease": false,
+      "changelog": "# Zoomify 2.16.3\n\n## Changes\n\n- Fix Controlify integration not being correctly enabled causing a crash when Controlify is installed",
+      "history": [
+        {
+          "tag": "2.16.3+26.4",
+          "name": "Zoomify 2.16.3+26.4",
+          "publishedAt": "2026-09-28",
+          "url": "https://github.com/isXander/Zoomify/releases/tag/2.16.3%2B26.4",
+          "prerelease": false,
+          "changelog": "# Zoomify 2.16.3\n\n## Changes\n\n- Fix Controlify integration not being correctly enabled causing a crash when Controlify is installed",
+          "source": "github"
+        },
+        {
+          "tag": "2.16.3+26.3",
+          "name": "Zoomify 2.16.3+26.3",
+          "publishedAt": "2026-09-23",
+          "url": "https://github.com/isXander/Zoomify/releases/tag/2.16.3%2B26.3",
+          "prerelease": false,
+          "changelog": "# Zoomify 2.16.3\n\n## Changes\n\n- Fix Controlify integration not being correctly enabled causing a crash when Controlify is installed",
+          "source": "github"
+        },
+        {
+          "tag": "2.16.3+26.2",
+          "name": "Zoomify 2.16.3+26.2",
+          "publishedAt": "2026-09-23",
+          "url": "https://github.com/isXander/Zoomify/releases/tag/2.16.3%2B26.2",
+          "prerelease": false,
+          "changelog": "# Zoomify 2.16.3\n\n## Changes\n\n- Fix Controlify integration not being correctly enabled causing a crash when Controlify is installed",
+          "source": "github"
+        },
+        {
+          "tag": "2.16.3+26.1",
+          "name": "Zoomify 2.16.3+26.1",
+          "publishedAt": "2026-09-23",
+          "url": "https://github.com/isXander/Zoomify/releases/tag/2.16.3%2B26.1",
+          "prerelease": false,
+          "changelog": "# Zoomify 2.16.3\n\n## Changes\n\n- Fix Controlify integration not being correctly enabled causing a crash when Controlify is installed",
+          "source": "github"
+        },
+        {
+          "tag": "2.16.2+26.3",
+          "name": "Zoomify 2.16.2+26.3",
+          "publishedAt": "2026-09-22",
+          "url": "https://github.com/isXander/Zoomify/releases/tag/2.16.2%2B26.3",
+          "prerelease": false,
+          "changelog": "# Zoomify 2.16.2\n\n## Changes\n\n- Port to 26.3",
+          "source": "github"
+        },
+        {
+          "tag": "2.16.2+26.2",
+          "name": "Zoomify 2.16.2+26.2",
+          "publishedAt": "2026-09-22",
+          "url": "https://github.com/isXander/Zoomify/releases/tag/2.16.2%2B26.2",
+          "prerelease": false,
+          "changelog": "# Zoomify 2.16.2\n\n## Changes\n\n- Port to 26.3",
+          "source": "github"
+        }
+      ]
     }
   },
   "stars": {
@@ -1035,12 +2942,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11207,
+      "count": 11214,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4711,
+      "count": 4710,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -1050,12 +2957,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11393,
+      "count": 11396,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1741,
+      "count": 1742,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -1085,12 +2992,12 @@
       "url": "https://github.com/shedaniel/ClothConfig"
     },
     "entityculling": {
-      "count": 347,
+      "count": 348,
       "platform": "github",
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1195,
+      "count": 1194,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -1100,7 +3007,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3928,
+      "count": 3929,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -1115,12 +3022,12 @@
       "url": "https://github.com/ens-gijs/minecraft-stronghold-locator"
     },
     "modmenu": {
-      "count": 690,
+      "count": 689,
       "platform": "github",
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2606,
+      "count": 2607,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -1135,12 +3042,12 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5891,
+      "count": 5892,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2270,
+      "count": 2269,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
@@ -1150,7 +3057,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12899,
+      "count": 12901,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -1160,7 +3067,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1661,
+      "count": 1662,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -1168,6 +3075,206 @@
       "count": 0,
       "platform": "github",
       "url": "https://github.com/VMRcompany/vmcraft"
+    },
+    "3d-default": {
+      "count": 460,
+      "platform": "github",
+      "url": "https://github.com/GeForceLegend/Minecraft-3D-Default"
+    },
+    "3dskinlayers": {
+      "count": 244,
+      "platform": "github",
+      "url": "https://github.com/tr7zw/3d-skin-layers"
+    },
+    "ae2": {
+      "count": 1852,
+      "platform": "github",
+      "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
+    },
+    "appleskin": {
+      "count": 401,
+      "platform": "github",
+      "url": "https://github.com/squeek502/AppleSkin"
+    },
+    "biomes-o-plenty": {
+      "count": 910,
+      "platform": "github",
+      "url": "https://github.com/Glitchfiend/BiomesOPlenty"
+    },
+    "bliss-shader": {
+      "count": 1026,
+      "platform": "github",
+      "url": "https://github.com/X0nk/Bliss-Shader"
+    },
+    "bobby": {
+      "count": 272,
+      "platform": "github",
+      "url": "https://github.com/Johni0702/bobby"
+    },
+    "chunky": {
+      "count": 763,
+      "platform": "github",
+      "url": "https://github.com/pop4959/Chunky"
+    },
+    "complementary-reimagined": {
+      "count": 381,
+      "platform": "github",
+      "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined"
+    },
+    "complementary-unbound": {
+      "count": 381,
+      "platform": "github",
+      "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined"
+    },
+    "continuity": {
+      "count": 348,
+      "platform": "github",
+      "url": "https://github.com/PepperCode1/Continuity"
+    },
+    "create": {
+      "count": 4677,
+      "platform": "github",
+      "url": "https://github.com/Creators-of-Create/Create"
+    },
+    "distant-horizons": {
+      "count": 425,
+      "platform": "gitlab",
+      "url": "https://gitlab.com/distant-horizons-team/distant-horizons"
+    },
+    "embeddium": {
+      "count": 281,
+      "platform": "github",
+      "url": "https://github.com/FiniteReality/embeddium"
+    },
+    "emi": {
+      "count": 417,
+      "platform": "github",
+      "url": "https://github.com/emilyploszaj/emi"
+    },
+    "fabric-api": {
+      "count": 3239,
+      "platform": "github",
+      "url": "https://github.com/FabricMC/fabric-api"
+    },
+    "faithful-32x": {
+      "count": 242,
+      "platform": "github",
+      "url": "https://github.com/Faithful-Resource-Pack/Faithful-Java-32x"
+    },
+    "farmers-delight": {
+      "count": 498,
+      "platform": "github",
+      "url": "https://github.com/vectorwing/FarmersDelight"
+    },
+    "fast-better-grass": {
+      "count": 1194,
+      "platform": "github",
+      "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
+    },
+    "immediatelyfast": {
+      "count": 350,
+      "platform": "github",
+      "url": "https://github.com/RaphiMC/ImmediatelyFast"
+    },
+    "jade": {
+      "count": 344,
+      "platform": "github",
+      "url": "https://github.com/Snownee/Jade"
+    },
+    "jei": {
+      "count": 1066,
+      "platform": "github",
+      "url": "https://github.com/mezz/JustEnoughItems"
+    },
+    "journeymap": {
+      "count": 152,
+      "platform": "github",
+      "url": "https://github.com/TeamJM/journeymap"
+    },
+    "lambdynamiclights": {
+      "count": 529,
+      "platform": "github",
+      "url": "https://github.com/LambdAurora/LambDynamicLights"
+    },
+    "litematica": {
+      "count": 894,
+      "platform": "github",
+      "url": "https://github.com/sakura-ryoko/litematica"
+    },
+    "lithium": {
+      "count": 2205,
+      "platform": "github",
+      "url": "https://github.com/caffeinemc/lithium-fabric"
+    },
+    "makeup-ultra-fast": {
+      "count": 279,
+      "platform": "github",
+      "url": "https://github.com/javiergcim/MakeUpUltraFast"
+    },
+    "miniature-shader": {
+      "count": 73,
+      "platform": "github",
+      "url": "https://github.com/mateuskreuch/minecraft-miniature-shader"
+    },
+    "modernfix": {
+      "count": 261,
+      "platform": "github",
+      "url": "https://github.com/embeddedt/ModernFix"
+    },
+    "mouse-tweaks": {
+      "count": 220,
+      "platform": "github",
+      "url": "https://github.com/YaLTeR/MouseTweaks"
+    },
+    "photon-shader": {
+      "count": 1970,
+      "platform": "github",
+      "url": "https://github.com/sixthsurge/photon"
+    },
+    "replaymod": {
+      "count": 1033,
+      "platform": "github",
+      "url": "https://github.com/ReplayMod/ReplayMod"
+    },
+    "rethinking-voxels": {
+      "count": 449,
+      "platform": "github",
+      "url": "https://github.com/gri573/rethinking-voxels"
+    },
+    "simple-voice-chat": {
+      "count": 755,
+      "platform": "github",
+      "url": "https://github.com/henkelmax/simple-voice-chat"
+    },
+    "solas-shader": {
+      "count": 165,
+      "platform": "github",
+      "url": "https://github.com/Septonious/Solas-Shader"
+    },
+    "spark": {
+      "count": 1354,
+      "platform": "github",
+      "url": "https://github.com/lucko/spark"
+    },
+    "super-duper-vanilla": {
+      "count": 179,
+      "platform": "github",
+      "url": "https://github.com/Eldeston/Super-Duper-Vanilla"
+    },
+    "waystones": {
+      "count": 420,
+      "platform": "github",
+      "url": "https://github.com/TwelveIterations/Waystones"
+    },
+    "xalis-enhanced-vanilla": {
+      "count": 17,
+      "platform": "github",
+      "url": "https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x"
+    },
+    "zoomify": {
+      "count": 139,
+      "platform": "github",
+      "url": "https://github.com/isXander/Zoomify"
     }
   }
 }
