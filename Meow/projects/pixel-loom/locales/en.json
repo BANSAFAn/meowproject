@@ -1,0 +1,12 @@
+{
+  "tagline": "On-device image processing and adjustable block palette",
+  "description": "Turn an image into flat Minecraft map art using concrete, wool and terracotta. Exclude blocks you cannot gather, adjust the crop and dithering, then check the material list. Split a mural into a grid of up to 4 × 4 maps and download the 128 × 128 tiles as PNGs and Sponge v3 schematics in one ZIP. This free browser tool is part of our BlockForge Games collection.",
+  "features": [
+    "On-device image processing and adjustable block palette",
+    "Single maps and tiled murals up to 512 × 512 blocks",
+    "Tile previews, schematics and CSV material counts"
+  ],
+  "screenshotCaptions": [
+    "—"
+  ]
+}
