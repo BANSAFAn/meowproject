@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:00:50.415Z",
+  "updatedAt": "2026-12-16T08:07:22.243Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -381,6 +381,14 @@
     "bliss-shader": {
       "issueNumber": 296,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/296",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "blocks-mods-mod-version-checker": {
+      "issueNumber": 346,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/346",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
