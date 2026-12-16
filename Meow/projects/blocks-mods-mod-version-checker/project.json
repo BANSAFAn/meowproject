@@ -1,0 +1,23 @@
+{
+  "slug": "blocks-mods-mod-version-checker",
+  "name": "Blocks & Mods Mod Version Checker",
+  "shortName": "Blocks & Mods Mod Version Checker",
+  "category": "website",
+  "icon": "/favicon.svg",
+  "country": "Global",
+  "developer": "Community",
+  "license": "Open Source",
+  "platforms": [
+    "Web / Browser"
+  ],
+  "website": "https://blocksandmods.com/mod-version-checker/",
+  "sourceLinks": [],
+  "issueThreadNumber": 283,
+  "issueSearchTerm": "Blocks & Mods Mod Version Checker",
+  "tags": [
+    "website",
+    "Web / Browser",
+    "Global"
+  ],
+  "screenshots": []
+}
