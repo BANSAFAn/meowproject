@@ -1,0 +1,13 @@
+{
+  "tagline": "Live 3D preview with a walk cycle",
+  "description": "Skin Studio is a free browser editor for classic 64×64 Minecraft skins. To draw a hood, unfold the head, paint across its labelled faces and turn the 3D preview to check the seams. Switch to the outer layer to add headphones or a hat without covering the original artwork. A mirror brush keeps the face symmetrical, and the fill tool stops at the edge of each face. The editor saves a draft in your browser and exports a PNG without a watermark or a sign-in. It uses the classic four-pixel arm layout.",
+  "features": [
+    "Live 3D preview with a walk cycle",
+    "Separate base and outer layers",
+    "Mirror painting and face-bounded fill",
+    "64×64 PNG export without a login"
+  ],
+  "screenshotCaptions": [
+    "—"
+  ]
+}
