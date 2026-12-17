@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T18:15:32.496Z",
+  "updatedAt": "2026-12-17T00:08:06.063Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2922,7 +2922,7 @@
       "url": "https://github.com/WER-CORE/CL-OpenSource"
     },
     "fluenlauncher": {
-      "count": 420,
+      "count": 419,
       "platform": "github",
       "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher"
     },
@@ -2947,7 +2947,7 @@
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4710,
+      "count": 4709,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -2957,12 +2957,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11396,
+      "count": 11400,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1742,
+      "count": 1741,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -2977,7 +2977,7 @@
       "url": "https://github.com/AllTheMods/ATM-9"
     },
     "backroomsff": {
-      "count": 126,
+      "count": 125,
       "platform": "github",
       "url": "https://github.com/SpacePotatoee/MinecraftFoundFootage"
     },
@@ -2997,7 +2997,7 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1194,
+      "count": 1193,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -3007,7 +3007,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3929,
+      "count": 3928,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3022,7 +3022,7 @@
       "url": "https://github.com/ens-gijs/minecraft-stronghold-locator"
     },
     "modmenu": {
-      "count": 689,
+      "count": 688,
       "platform": "github",
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
@@ -3042,12 +3042,12 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5892,
+      "count": 5894,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2269,
+      "count": 2268,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
@@ -3057,12 +3057,12 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12901,
+      "count": 12902,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2446,
+      "count": 2445,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
@@ -3092,22 +3092,22 @@
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
     "appleskin": {
-      "count": 401,
+      "count": 402,
       "platform": "github",
       "url": "https://github.com/squeek502/AppleSkin"
     },
     "biomes-o-plenty": {
-      "count": 910,
+      "count": 911,
       "platform": "github",
       "url": "https://github.com/Glitchfiend/BiomesOPlenty"
     },
     "bliss-shader": {
-      "count": 1026,
+      "count": 1027,
       "platform": "github",
       "url": "https://github.com/X0nk/Bliss-Shader"
     },
     "bobby": {
-      "count": 272,
+      "count": 271,
       "platform": "github",
       "url": "https://github.com/Johni0702/bobby"
     },
@@ -3127,12 +3127,12 @@
       "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined"
     },
     "continuity": {
-      "count": 348,
+      "count": 347,
       "platform": "github",
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4677,
+      "count": 4676,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3152,7 +3152,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3239,
+      "count": 3238,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
@@ -3167,12 +3167,12 @@
       "url": "https://github.com/vectorwing/FarmersDelight"
     },
     "fast-better-grass": {
-      "count": 1194,
+      "count": 1193,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "immediatelyfast": {
-      "count": 350,
+      "count": 349,
       "platform": "github",
       "url": "https://github.com/RaphiMC/ImmediatelyFast"
     },
@@ -3197,7 +3197,7 @@
       "url": "https://github.com/LambdAurora/LambDynamicLights"
     },
     "litematica": {
-      "count": 894,
+      "count": 893,
       "platform": "github",
       "url": "https://github.com/sakura-ryoko/litematica"
     },
@@ -3227,7 +3227,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1970,
+      "count": 1969,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
