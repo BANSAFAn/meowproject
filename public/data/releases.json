@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T00:08:06.063Z",
+  "updatedAt": "2026-12-17T05:45:41.106Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2922,7 +2922,7 @@
       "url": "https://github.com/WER-CORE/CL-OpenSource"
     },
     "fluenlauncher": {
-      "count": 419,
+      "count": 418,
       "platform": "github",
       "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher"
     },
@@ -2942,12 +2942,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11214,
+      "count": 11215,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4709,
+      "count": 4708,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11400,
+      "count": 11401,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3007,7 +3007,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3928,
+      "count": 3929,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3027,7 +3027,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2607,
+      "count": 2608,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3042,7 +3042,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5894,
+      "count": 5895,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3057,7 +3057,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12902,
+      "count": 12904,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3132,7 +3132,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4676,
+      "count": 4677,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
