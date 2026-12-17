@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T17:35:59.386Z",
+  "updatedAt": "2026-12-17T21:31:04.100Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2318,13 +2318,22 @@
     "lithium": {
       "repo": "caffeinemc/lithium-fabric",
       "source": "github",
-      "tag": "mc26.4-0.27.0",
-      "name": "Lithium 0.27.0 for Minecraft 26.4.x Fabric",
-      "publishedAt": "2026-12-08",
-      "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.4-0.27.0",
+      "tag": "mc26.4-0.27.1",
+      "name": "Lithium 0.27.1 for Minecraft 26.4.x Fabric and Neoforge",
+      "publishedAt": "2026-12-17",
+      "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.4-0.27.1",
       "prerelease": false,
-      "changelog": "Lithium 0.27.0 is the first release for Minecraft 26.4.x.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Changes\n- Update to Minecraft 26.4",
+      "changelog": "Lithium 0.27.1 for Minecraft 26.4.x fixes a few issues.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Fixes\n- fix: mixin apply crash in 26.4.1\n- fix: calculate comparator update pattern for non power-of-two max stack sizes correctly\n- fix: allow hoppers to sleep when two extract from the same double chest\n- fix: avoid counting overstacked items as \"full\" stack in most hopper logic like vanilla\n- fix: avoid caching open shulkerbox non-suffocation in experimental entity optimization\n- fix: set block tracker to null after invalidation in experimental entity optimization",
       "history": [
+        {
+          "tag": "mc26.4-0.27.1",
+          "name": "Lithium 0.27.1 for Minecraft 26.4.x Fabric and Neoforge",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.4-0.27.1",
+          "prerelease": false,
+          "changelog": "Lithium 0.27.1 for Minecraft 26.4.x fixes a few issues.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Fixes\n- fix: mixin apply crash in 26.4.1\n- fix: calculate comparator update pattern for non power-of-two max stack sizes correctly\n- fix: allow hoppers to sleep when two extract from the same double chest\n- fix: avoid counting overstacked items as \"full\" stack in most hopper logic like vanilla\n- fix: avoid caching open shulkerbox non-suffocation in experimental entity optimization\n- fix: set block tracker to null after invalidation in experimental entity optimization",
+          "source": "github"
+        },
         {
           "tag": "mc26.4-0.27.0",
           "name": "Lithium 0.27.0 for Minecraft 26.4.x Fabric",
@@ -2368,15 +2377,6 @@
           "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.3-0.26.4",
           "prerelease": false,
           "changelog": "Lithium 0.26.4 for Minecraft 26.3.x fixes several issues.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Fixes\n- Avoid null entries in OrderedTickQueue and more improvements\n- Fix explosions not creating fire when exploding air",
-          "source": "github"
-        },
-        {
-          "tag": "mc26.3-0.26.3",
-          "name": "Lithium 0.26.3 for Minecraft 26.3.x Fabric and Neoforge",
-          "publishedAt": "2026-10-28",
-          "url": "https://github.com/CaffeineMC/lithium/releases/tag/mc26.3-0.26.3",
-          "prerelease": false,
-          "changelog": "Lithium 0.26.3 for Minecraft 26.3.x fixes several issues.\n\nMake sure to take a backup of your world before using the mod and please report any bugs and mod compatibility issues at the issue tracker. You can check the description of each optimization and how to disable it when encountering a problem.\n\n## Fixes\n- Avoid caching chest inventories when the corresponding block state is a chest half\n- Fix removed player memory leak in MapItemSavedData when maps are in item frames. Also avoid sending unnecessary map data packets\n- Fix entity step up movement collision not including hard entities",
           "source": "github"
         }
       ]
@@ -2957,12 +2957,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11407,
+      "count": 11409,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1741,
+      "count": 1742,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3052,12 +3052,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6012,
+      "count": 6013,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12906,
+      "count": 12907,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3067,7 +3067,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1662,
+      "count": 1663,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -3182,7 +3182,7 @@
       "url": "https://github.com/Snownee/Jade"
     },
     "jei": {
-      "count": 1067,
+      "count": 1068,
       "platform": "github",
       "url": "https://github.com/mezz/JustEnoughItems"
     },
@@ -3227,7 +3227,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1969,
+      "count": 1968,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
@@ -3242,7 +3242,7 @@
       "url": "https://github.com/gri573/rethinking-voxels"
     },
     "simple-voice-chat": {
-      "count": 755,
+      "count": 756,
       "platform": "github",
       "url": "https://github.com/henkelmax/simple-voice-chat"
     },
