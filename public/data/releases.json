@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T11:57:42.812Z",
+  "updatedAt": "2026-12-17T17:35:59.386Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -70,13 +70,22 @@
     "gilealauncher": {
       "repo": "TensaCraft/GileaLauncher",
       "source": "github",
-      "tag": "v0.1.5",
-      "name": "GileaLauncher 0.1.5",
-      "publishedAt": "2026-11-20",
-      "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.5",
+      "tag": "v0.1.6",
+      "name": "GileaLauncher 0.1.6",
+      "publishedAt": "2026-12-17",
+      "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.6",
       "prerelease": false,
-      "changelog": "# v0.1.5\n\nChanges since `v0.1.4`.\n\n## New Features\n\n- **Net:** A host the system's DNS cannot find is looked up through Cloudflare and Google over HTTPS\n\n## Fixes\n\n- **Net:** A download waits up to a minute for a dropped network before the files left fail\n- **Install:** An install the network cut off tells the player plainly that a retry goes on",
+      "changelog": "# v0.1.6\n\nChanges since `v0.1.5`.\n\n## Fixes\n\n- **Loaders:** Mojang's mappings for a Forge or NeoForge install come through the launcher's downloader",
       "history": [
+        {
+          "tag": "v0.1.6",
+          "name": "GileaLauncher 0.1.6",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.6",
+          "prerelease": false,
+          "changelog": "# v0.1.6\n\nChanges since `v0.1.5`.\n\n## Fixes\n\n- **Loaders:** Mojang's mappings for a Forge or NeoForge install come through the launcher's downloader",
+          "source": "github"
+        },
         {
           "tag": "v0.1.5",
           "name": "GileaLauncher 0.1.5",
@@ -120,15 +129,6 @@
           "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.1",
           "prerelease": false,
           "changelog": "# v0.1.1\n\nChanges since `v0.1.0`.\n\n## New Features\n\n- **Horizon:** The preparer is asked which options it takes, and a build of another Minecraft is refused\n\n## Fixes\n\n- **Launch:** A module's game goes to the build's own server too, unless Play asks elsewhere",
-          "source": "github"
-        },
-        {
-          "tag": "v0.1.0",
-          "name": "GileaLauncher 0.1.0",
-          "publishedAt": "2026-11-02",
-          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.0",
-          "prerelease": false,
-          "changelog": "# v0.1.0\n\nChanges since `v0.0.19`.\n\n## New Features\n\n- **Theme:** Every colour is a token of tokens.css and follows the accent, with a guard in xtask\n- **Settings:** Backups go under Files, reports under Launcher, Tensa under Interface, About links the code\n- **Builds:** Set_loader puts a mod loader on a build or takes it back to vanilla, never under a running game\n- **Builds:** Vanilla builds offer a mod loader in their mods and shaders, and settings change it with a warning\n- **Builds:** A module may keep the loader of the builds it sets, and a server's build hides Change\n- **Accounts:** Profile cards with the whole figure, and Ely.by accounts launched through authlib-injector\n- **Skins:** An account on another auth server wears that server's skin, never a stranger's\n- **Accounts:** A module may add a kind of account its site signs in, played as an offline player\n- **Builds:** Vanilla builds take a mod loader, and a build changes its loader in settings\n- **Drops:** Files dropped on the window go where they land: mods, resource packs, shaders, skins, the build picture\n- **Launch:** A build may name a game a module brings, which installs it and gives the command that starts it\n- **Builds:** A module may offer another kind of build in the wizard, whose builds show only what their game takes\n- **Horizon:** Horizon 26.3 as an experimental build, installed signed, prepared and star",
           "source": "github"
         }
       ]
@@ -1814,6 +1814,15 @@
       "changelog": "- Bump version (modmuss50)\n- skip PathfindingContextMixin lookup when LandPathTypeRegistry is empty (#5740) (Henry)\n- Validate custom suggestions early (#5739) (Patbox)\n- Add missing flurry music disc to c music disc tag (#5736) (TelepathicGrunt)\n- Do not use displayname for debug strings (#5732) (Drex)",
       "history": [
         {
+          "tag": "0.169.5+26.4.1",
+          "name": "[26.4.1-rc-4] Fabric API 0.169.5+26.4.1",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.169.5%2B26.4.1",
+          "prerelease": true,
+          "changelog": "- Bump version (modmuss50)\n- Sync game rules, and retain 26.4(.0) support. (#5745) (modmuss)\n- 26.4.1-rc-4 (modmuss50)\n- 26.4.1-rc-3 (modmuss50)\n- 26.4.1-rc-2 (modmuss50)",
+          "source": "github"
+        },
+        {
           "tag": "0.169.4+26.4",
           "name": "[26.4] Fabric API 0.169.4+26.4",
           "publishedAt": "2026-12-13",
@@ -1856,15 +1865,6 @@
           "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.155.5%2B26.1.2",
           "prerelease": false,
           "changelog": "- Bump version (modmuss50)\n- Do not use displayname for debug strings (#5732) (Drex)\n- Fix ClassCastException when accessing COMMAND_SOURCE_STACK on a player (#5727) (#5735) (modmuss, Drex)",
-          "source": "github"
-        },
-        {
-          "tag": "0.169.3+26.4.1",
-          "name": "[26.4.1-rc-1] Fabric API 0.169.3+26.4.1",
-          "publishedAt": "2026-12-10",
-          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.169.3%2B26.4.1",
-          "prerelease": true,
-          "changelog": "Initial release",
           "source": "github"
         }
       ]
@@ -2564,13 +2564,22 @@
     "simple-voice-chat": {
       "repo": "modrinth:simple-voice-chat",
       "source": "modrinth",
-      "tag": "fabric-2.6.28+26.4",
-      "name": "Simple Voice Chat 2.6.28+26.4",
-      "publishedAt": "2026-12-12",
-      "url": "https://modrinth.com/mod/simple-voice-chat/version/jIagR3Ed",
+      "tag": "fabric-2.6.28+26.4.1",
+      "name": "Simple Voice Chat 2.6.28+26.4.1",
+      "publishedAt": "2026-12-17",
+      "url": "https://modrinth.com/mod/simple-voice-chat/version/yAnufIxa",
       "prerelease": true,
-      "changelog": "- Fixed ViaFabric compatibility\n- Fixed name tag icon rendering",
+      "changelog": "- Added support for 26.4.1",
       "history": [
+        {
+          "tag": "fabric-2.6.28+26.4.1",
+          "name": "Simple Voice Chat 2.6.28+26.4.1",
+          "publishedAt": "2026-12-17",
+          "url": "https://modrinth.com/mod/simple-voice-chat/version/yAnufIxa",
+          "prerelease": true,
+          "changelog": "- Added support for 26.4.1",
+          "source": "modrinth"
+        },
         {
           "tag": "fabric-2.6.28+26.4",
           "name": "Simple Voice Chat 2.6.28+26.4",
@@ -2612,15 +2621,6 @@
           "name": "Simple Voice Chat 2.6.28+26.3",
           "publishedAt": "2026-12-12",
           "url": "https://modrinth.com/mod/simple-voice-chat/version/rCy67DpM",
-          "prerelease": true,
-          "changelog": "- Fixed ViaFabric compatibility",
-          "source": "modrinth"
-        },
-        {
-          "tag": "fabric-1.21.11-2.6.28",
-          "name": "Simple Voice Chat 1.21.11-2.6.28",
-          "publishedAt": "2026-12-12",
-          "url": "https://modrinth.com/mod/simple-voice-chat/version/uaXPjKjo",
           "prerelease": true,
           "changelog": "- Fixed ViaFabric compatibility",
           "source": "modrinth"
@@ -2942,7 +2942,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11220,
+      "count": 11224,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11402,
+      "count": 11407,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3027,7 +3027,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2609,
+      "count": 2611,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3052,17 +3052,17 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6013,
+      "count": 6012,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12904,
+      "count": 12906,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2445,
+      "count": 2446,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
@@ -3152,7 +3152,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3238,
+      "count": 3239,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
@@ -3162,7 +3162,7 @@
       "url": "https://github.com/Faithful-Resource-Pack/Faithful-Java-32x"
     },
     "farmers-delight": {
-      "count": 498,
+      "count": 499,
       "platform": "github",
       "url": "https://github.com/vectorwing/FarmersDelight"
     },
@@ -3182,7 +3182,7 @@
       "url": "https://github.com/Snownee/Jade"
     },
     "jei": {
-      "count": 1066,
+      "count": 1067,
       "platform": "github",
       "url": "https://github.com/mezz/JustEnoughItems"
     },
@@ -3192,7 +3192,7 @@
       "url": "https://github.com/TeamJM/journeymap"
     },
     "lambdynamiclights": {
-      "count": 529,
+      "count": 530,
       "platform": "github",
       "url": "https://github.com/LambdAurora/LambDynamicLights"
     },
@@ -3202,7 +3202,7 @@
       "url": "https://github.com/sakura-ryoko/litematica"
     },
     "lithium": {
-      "count": 2205,
+      "count": 2206,
       "platform": "github",
       "url": "https://github.com/caffeinemc/lithium-fabric"
     },
