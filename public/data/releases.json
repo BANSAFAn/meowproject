@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:45:41.106Z",
+  "updatedAt": "2026-12-17T11:57:42.812Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2709,13 +2709,22 @@
     "xaeros-minimap": {
       "repo": "modrinth:xaeros-minimap",
       "source": "modrinth",
-      "tag": "neoforge-26.4-26.6.6",
-      "name": "Xaero's Minimap 26.6.6",
-      "publishedAt": "2026-12-15",
-      "url": "https://modrinth.com/mod/xaeros-minimap/version/FO6GtJ8x",
+      "tag": "forge-26.4-26.6.7",
+      "name": "Xaero's Minimap 26.6.7",
+      "publishedAt": "2026-12-17",
+      "url": "https://modrinth.com/mod/xaeros-minimap/version/4Ud4dilo",
       "prerelease": false,
       "changelog": "Read changelogs",
       "history": [
+        {
+          "tag": "forge-26.4-26.6.7",
+          "name": "Xaero's Minimap 26.6.7",
+          "publishedAt": "2026-12-17",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/4Ud4dilo",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
         {
           "tag": "neoforge-26.4-26.6.6",
           "name": "Xaero's Minimap 26.6.6",
@@ -2760,28 +2769,28 @@
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
-        },
-        {
-          "tag": "forge-26.2-26.6.5",
-          "name": "Xaero's Minimap 26.6.5",
-          "publishedAt": "2026-12-13",
-          "url": "https://modrinth.com/mod/xaeros-minimap/version/DC5rzFIK",
-          "prerelease": false,
-          "changelog": "Read changelogs",
-          "source": "modrinth"
         }
       ]
     },
     "xaeros-world-map": {
       "repo": "modrinth:xaeros-world-map",
       "source": "modrinth",
-      "tag": "neoforge-26.4-1.47.7",
-      "name": "Xaero's World Map 1.47.7",
-      "publishedAt": "2026-12-15",
-      "url": "https://modrinth.com/mod/xaeros-world-map/version/5GkMVEEm",
+      "tag": "forge-26.4-1.47.8",
+      "name": "Xaero's World Map 1.47.8",
+      "publishedAt": "2026-12-17",
+      "url": "https://modrinth.com/mod/xaeros-world-map/version/7rjpkVme",
       "prerelease": false,
       "changelog": "Read changelogs",
       "history": [
+        {
+          "tag": "forge-26.4-1.47.8",
+          "name": "Xaero's World Map 1.47.8",
+          "publishedAt": "2026-12-17",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/7rjpkVme",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
         {
           "tag": "neoforge-26.4-1.47.7",
           "name": "Xaero's World Map 1.47.7",
@@ -2823,15 +2832,6 @@
           "name": "Xaero's World Map 1.47.6",
           "publishedAt": "2026-12-13",
           "url": "https://modrinth.com/mod/xaeros-world-map/version/O2GupzH8",
-          "prerelease": false,
-          "changelog": "Read changelogs",
-          "source": "modrinth"
-        },
-        {
-          "tag": "forge-26.2-1.47.6",
-          "name": "Xaero's World Map 1.47.6",
-          "publishedAt": "2026-12-13",
-          "url": "https://modrinth.com/mod/xaeros-world-map/version/USYvYRtu",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
@@ -2937,12 +2937,12 @@
       "url": "https://github.com/TensaCraft/GileaLauncher"
     },
     "grubielauncher": {
-      "count": 16,
+      "count": 17,
       "platform": "github",
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11215,
+      "count": 11220,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11401,
+      "count": 11402,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3027,7 +3027,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2608,
+      "count": 2609,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3042,7 +3042,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5895,
+      "count": 5896,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3052,7 +3052,7 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6012,
+      "count": 6013,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },

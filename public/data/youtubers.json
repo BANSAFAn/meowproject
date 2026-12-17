@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:44:39.701Z",
+  "updatedAt": "2026-12-17T11:56:39.280Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -35,19 +35,19 @@
       "liveTitle": null,
       "latestVideos": [
         {
-          "id": "Yoib-lWc1M4",
-          "title": "язєфа і я знову прикалуюсь",
-          "published": "2026-12-05"
+          "id": "d62GOGsRKHc",
+          "title": "Українські Майнкрафтери ЗРАДНИКИ | Бірка, Кавун, Стеффанка, Лупрей",
+          "published": "2026-11-15"
         },
         {
-          "id": "tRlmStUYN0g",
-          "title": "язєфа і я ПОВЕРТАЮСЬ В РОБЛОКС",
-          "published": "2026-11-27"
+          "id": "Ci1ja1O8JLQ",
+          "title": "Бонні - Персонаж Якого Боявся Його ж Творець",
+          "published": "2026-10-10"
         },
         {
-          "id": "DKYLA9BHSc4",
-          "title": "язєфа і я вдруге страждаю в FNaF Security Breach",
-          "published": "2026-11-23"
+          "id": "ooGj173RVgI",
+          "title": "Що Люди Думали про Фнаф 1 в 2014",
+          "published": "2026-10-01"
         }
       ]
     },
@@ -85,6 +85,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "w5OXViV9jYk",
+          "title": "МАЙНКРАФТ, але ЦЕ 100% СТРУКТУРИ",
+          "published": "2026-12-17"
+        },
+        {
           "id": "XkL7pwnKA0Y",
           "title": "Вижив З Модом на МЕГАЛОФОБІЮ в Майнкрафт Українською",
           "published": "2026-12-10"
@@ -93,11 +98,6 @@
           "id": "mrT0DlRT6Cw",
           "title": "МАЙНКРАФТ, але БЛОКИ ЗНИКАЮТЬ коли Я БІЖУ",
           "published": "2026-12-09"
-        },
-        {
-          "id": "mr3u7sQXT0g",
-          "title": "ЗІГРАВ В НАЙСТРАШНІШИЙ МОД на ПАВУКІВ в МАЙНКРАФТ",
-          "published": "2026-12-03"
         }
       ]
     },
@@ -110,11 +110,6 @@
       "liveTitle": null,
       "latestVideos": [
         {
-          "id": "kd5uNy0uQWQ",
-          "title": "Три Ванільних Моди в Майнкрафт #shorts #minecraft #майнкрафт",
-          "published": "2026-07-25"
-        },
-        {
           "id": "3n8xEq-VbRU",
           "title": "Террарія - 1000 Годин ШЕДЕВРУ",
           "published": "2026-07-21"
@@ -123,6 +118,11 @@
           "id": "x88RUXiayKE",
           "title": "Тобі (не) Набридне Майнкрафт",
           "published": "2026-06-26"
+        },
+        {
+          "id": "qOHz0bS4_RI",
+          "title": "Ми Не Зрозуміли Майнкрафт Дропи..",
+          "published": "2026-06-07"
         }
       ]
     },
@@ -275,19 +275,19 @@
       "liveTitle": null,
       "latestVideos": [
         {
-          "id": "w1LhN89ZN2I",
-          "title": "GTA But I Feel Pain!",
-          "published": "2026-12-11"
-        },
-        {
           "id": "YJ6MBae2ODE",
           "title": "GTA 6 Without Breaking Any Laws!",
           "published": "2026-12-05"
         },
         {
-          "id": "bpHpXic_LOQ",
-          "title": "Walking Across The Entire Map In GTA 6!",
-          "published": "2026-11-22"
+          "id": "Ra6sNe8s2Hc",
+          "title": "If You Steal a Car in GTA 6, I’ll Pay For It!",
+          "published": "2026-11-21"
+        },
+        {
+          "id": "QQV-0OUGxGs",
+          "title": "Whatever You Steal in GTA 6, You Keep!",
+          "published": "2026-11-20"
         }
       ]
     },
