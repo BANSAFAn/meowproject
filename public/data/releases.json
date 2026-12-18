@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T00:56:36.554Z",
+  "updatedAt": "2026-12-18T06:06:07.072Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2024,13 +2024,22 @@
     "jade": {
       "repo": "Snownee/Jade",
       "source": "github",
-      "tag": "neoforge-26.4.2",
-      "name": "neoforge-26.4.2",
-      "publishedAt": "2026-12-15",
-      "url": "https://github.com/Snownee/Jade/releases/tag/neoforge-26.4.2",
+      "tag": "neoforge-26.4.3",
+      "name": "neoforge-26.4.3",
+      "publishedAt": "2026-12-18",
+      "url": "https://github.com/Snownee/Jade/releases/tag/neoforge-26.4.3",
       "prerelease": false,
-      "changelog": "Publish version 26.4.2",
+      "changelog": "Publish version 26.4.3",
       "history": [
+        {
+          "tag": "neoforge-26.4.3",
+          "name": "neoforge-26.4.3",
+          "publishedAt": "2026-12-18",
+          "url": "https://github.com/Snownee/Jade/releases/tag/neoforge-26.4.3",
+          "prerelease": false,
+          "changelog": "Publish version 26.4.3",
+          "source": "github"
+        },
         {
           "tag": "neoforge-26.4.2",
           "name": "neoforge-26.4.2",
@@ -2056,15 +2065,6 @@
           "url": "https://github.com/Snownee/Jade/releases/tag/neoforge-26.3.5",
           "prerelease": false,
           "changelog": "Publish version 26.3.5",
-          "source": "github"
-        },
-        {
-          "tag": "neoforge-26.3.4",
-          "name": "neoforge-26.3.4",
-          "publishedAt": "2026-10-02",
-          "url": "https://github.com/Snownee/Jade/releases/tag/neoforge-26.3.4",
-          "prerelease": false,
-          "changelog": "Publish version 26.3.4",
           "source": "github"
         }
       ]
@@ -2942,7 +2942,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11226,
+      "count": 11229,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11410,
+      "count": 11412,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3027,7 +3027,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2611,
+      "count": 2610,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3042,7 +3042,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5895,
+      "count": 5896,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3152,7 +3152,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3240,
+      "count": 3241,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
@@ -3177,12 +3177,12 @@
       "url": "https://github.com/RaphiMC/ImmediatelyFast"
     },
     "jade": {
-      "count": 344,
+      "count": 345,
       "platform": "github",
       "url": "https://github.com/Snownee/Jade"
     },
     "jei": {
-      "count": 1068,
+      "count": 1069,
       "platform": "github",
       "url": "https://github.com/mezz/JustEnoughItems"
     },
@@ -3217,7 +3217,7 @@
       "url": "https://github.com/mateuskreuch/minecraft-miniature-shader"
     },
     "modernfix": {
-      "count": 261,
+      "count": 262,
       "platform": "github",
       "url": "https://github.com/embeddedt/ModernFix"
     },
