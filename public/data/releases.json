@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T21:31:04.100Z",
+  "updatedAt": "2026-12-18T00:56:36.554Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -136,13 +136,22 @@
     "grubielauncher": {
       "repo": "MOJI6416/grubielauncher",
       "source": "github",
-      "tag": "2.3.3",
-      "name": "2.3.3",
-      "publishedAt": "2026-12-06",
-      "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.3",
+      "tag": "2.3.4",
+      "name": "2.3.4",
+      "publishedAt": "2026-12-18",
+      "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.4",
       "prerelease": false,
-      "changelog": "## Grubie Launcher 2.3.3\n\nA new look for the whole launcher, plus sign-in through authlib-injector servers, moving progress between accounts and better themes.\n\n### Highlights\n- Improved the whole interface: new icons, glass menus and dialogs, shorter texts, and Settings in 7 sections with icons instead of 13.\n- Added Catalog to the sidebar. The sidebar changes width when you drag its edge and folds to icons when you drag it far left, and search now sits in the middle of the top bar.\n- Improved the instance screen and New instance: a compact header and all tabs in one row, and New instance has a tab for each source, a version grid and a summary.\n- Added sign-in through authlib-injector servers such as Blessing Skin sites: enter the address or drag its button in, and pick a player if the account has several.\n- Added Move progress in Profile → Achievements: achievements and play time come over from your other account in this launcher.\n- Added a quick drive choice for the data folder: the launcher lists other drives with their free space and suggests one with room for instances, Java and worlds.\n- Improved themes: a Tooltips colour in the editor, an “As in theme” accent, and a readability check that also covers the picture and marks cards that are hard to read.\n- Improved the Content tab: updates are green with the old and new version, mods have a right-click menu, All in the cata",
+      "changelog": "## Grubie Launcher 2.3.4\n\nCompact notifications, smoother screen loading, sharper crash analysis and steadier starts on modest PCs.\n\n### Highlights\n- Improved notifications: a short title and one line of text, the rest opens under “Details”, and repeats show a counter instead of piling up.\n- Improved screen loading: each screen shows one placeholder shaped like its content, without blinking, and dialogs no longer open twice.\n- Improved crash analysis: the launcher recognizes many more causes, such as lack of memory, a graphics driver crash or a mod for another loader, and raises fewer false alarms.\n- Improved “AI crash analysis”: it reads the error itself and its causes, not just the end of the log, so its answers are more accurate.\n- Improved launching on PCs with little memory: the default memory never exceeds what the PC allows, “Java optimization” no longer takes it all at once, and the warning offers a launch that fits.\n- “Holiday decorations” now start on December 15, so the New Year snow is already falling.\n\n### Fixed\n- The game no longer hangs before it starts when the account’s sign-in server is slow to answer, and ReIndev with FoxLoader no longer hangs on its first start.\n- Sign-in and downloads no longer fail within a second on slow connections without IPv6, and an answer cut off midway is requested again instead of being reported as rejected.\n- The notification that",
       "history": [
+        {
+          "tag": "2.3.4",
+          "name": "2.3.4",
+          "publishedAt": "2026-12-18",
+          "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.4",
+          "prerelease": false,
+          "changelog": "## Grubie Launcher 2.3.4\n\nCompact notifications, smoother screen loading, sharper crash analysis and steadier starts on modest PCs.\n\n### Highlights\n- Improved notifications: a short title and one line of text, the rest opens under “Details”, and repeats show a counter instead of piling up.\n- Improved screen loading: each screen shows one placeholder shaped like its content, without blinking, and dialogs no longer open twice.\n- Improved crash analysis: the launcher recognizes many more causes, such as lack of memory, a graphics driver crash or a mod for another loader, and raises fewer false alarms.\n- Improved “AI crash analysis”: it reads the error itself and its causes, not just the end of the log, so its answers are more accurate.\n- Improved launching on PCs with little memory: the default memory never exceeds what the PC allows, “Java optimization” no longer takes it all at once, and the warning offers a launch that fits.\n- “Holiday decorations” now start on December 15, so the New Year snow is already falling.\n\n### Fixed\n- The game no longer hangs before it starts when the account’s sign-in server is slow to answer, and ReIndev with FoxLoader no longer hangs on its first start.\n- Sign-in and downloads no longer fail within a second on slow connections without IPv6, and an answer cut off midway is requested again instead of being reported as rejected.\n- The notification that",
+          "source": "github"
+        },
         {
           "tag": "2.3.3",
           "name": "2.3.3",
@@ -186,15 +195,6 @@
           "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.2.6",
           "prerelease": false,
           "changelog": "## Grubie Launcher 2.2.6\n\nTheme pictures placed the way you want, coloured panels, resource metrics for instances and easier drag and drop in the Mod Manager.\n\n### Highlights\n- Added Placement for the theme picture: Fill, with the visible part chosen by dragging the preview, Whole, with a blurred copy along the edges, or Stretch.\n- Added Panel colours to the theme editor: the sidebar and the top bar can have their own colour, and the text on them adjusts automatically.\n- Added Resources to an instance’s Statistics tab: game memory, process RAM, loading time and stutters for every launch, what changed between launches and memory advice.\n- Added a hint on the Shaders tab of the Mod Manager when the instance has no Iris or Oculus, with a button to install it.\n- Improved drag and drop in the Mod Manager library: the list scrolls when a mod reaches its edge, and all your groups appear at the bottom as drop targets.\n- Improved theme cards: each one now shows a small copy of the launcher in the theme’s colours and picture.\n\n### Fixed\n- The window buttons on Windows now follow the theme instead of staying dark in the Light theme.\n- My server on NeoForge 26.1 now starts on Linux and macOS.\n- Publishing an instance whose icon is a web link no longer stops at the logo upload.",
-          "source": "github"
-        },
-        {
-          "tag": "2.2.5",
-          "name": "2.2.5",
-          "publishedAt": "2026-11-03",
-          "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.2.5",
-          "prerelease": false,
-          "changelog": "## Grubie Launcher 2.2.5\n\nMake the launcher your own: themes and a theme gallery, interface scale, your own layout and deleting an instance from the menu.\n\n### Highlights\n- Added themes in Settings → Themes: the built-in OLED and Light, or your own from four colours and a background picture. A readability check keeps text legible.\n- Added the theme gallery: install a player’s theme in one click or publish yours from its card’s “…” menu; a moderator checks every theme. Themes can also be shared as a file or a code.\n- Added Interface scale from 80% to 150% in Settings → Interface (also Ctrl+=, Ctrl+−, Ctrl+0 and Ctrl+mouse wheel) and a separate Log text size for game logs and the server console.\n- Added Settings → Layout: hide and reorder sidebar items, collapse the sidebar to icons with Ctrl+B, choose the Play screen blocks and instance tabs, or pick a ready-made set.\n- Added Animations, High contrast, Background grain, Cover glow, notification volume, Start screen and what the launcher does when the game starts; Who’s talking can now pick its corner and monitor.\n- Added “Delete instance” to the right-click menu of instances in the library and the sidebar and to the “…” menu on the Play screen; the Delete key works in the library too.\n- Improved memory use: JVM optimization is now off by default for new players, so the game takes about 1 GB less RAM. It can be turned on in Setti",
           "source": "github"
         }
       ]
@@ -1157,7 +1157,7 @@
       "publishedAt": "2026-04-01",
       "url": "https://github.com/squeek502/AppleSkin/releases/tag/v3.0.9",
       "prerelease": false,
-      "changelog": "Added Fabric and NeoForge versions for Minecraft 26.1\n\nNeoForge versions only:\n- Fix HUD overlay elements not being hidden properly while mounted (saturation, restored hunger/saturation, restored health)\n- Fix the config option `showFoodValuesHudOverlay` not properly hiding saturation restored by held food\n\nFabric versions only:\n- Fix homepage URL in mod metadata file (https://github.com/squeek502/AppleSkin/pull/403)\n- Add Chinese translation of AppleSkin for the mod config screen (https://github.com/squeek502/AppleSkin/pull/411)\n\n**Update June 15, 2026**\n\n- Added v3.0.10 for Fabric and Minecraft 26.1.2\n  + Fixed compatibility with RoughlyEnoughItems (REI)\n  + Added Vietnamese translation (thanks @break08)\n\n**Update June 18, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.2\n\n**Update September 17, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.3",
+      "changelog": "Added Fabric and NeoForge versions for Minecraft 26.1\n\nNeoForge versions only:\n- Fix HUD overlay elements not being hidden properly while mounted (saturation, restored hunger/saturation, restored health)\n- Fix the config option `showFoodValuesHudOverlay` not properly hiding saturation restored by held food\n\nFabric versions only:\n- Fix homepage URL in mod metadata file (https://github.com/squeek502/AppleSkin/pull/403)\n- Add Chinese translation of AppleSkin for the mod config screen (https://github.com/squeek502/AppleSkin/pull/411)\n\n**Update June 15, 2026**\n\n- Added v3.0.10 for Fabric and Minecraft 26.1.2\n  + Fixed compatibility with RoughlyEnoughItems (REI)\n  + Added Vietnamese translation (thanks @break08)\n\n**Update June 18, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.2\n\n**Update September 17, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.3\n\n**Update December 17, 2026**\n\n- Added v3.0.10 for Fabric and Minecraft 26.4\n    + NeoForge version is blocked by https://github.com/neoforged/NeoForge/issues/3838",
       "history": [
         {
           "tag": "v3.0.9",
@@ -1165,7 +1165,7 @@
           "publishedAt": "2026-04-01",
           "url": "https://github.com/squeek502/AppleSkin/releases/tag/v3.0.9",
           "prerelease": false,
-          "changelog": "Added Fabric and NeoForge versions for Minecraft 26.1\n\nNeoForge versions only:\n- Fix HUD overlay elements not being hidden properly while mounted (saturation, restored hunger/saturation, restored health)\n- Fix the config option `showFoodValuesHudOverlay` not properly hiding saturation restored by held food\n\nFabric versions only:\n- Fix homepage URL in mod metadata file (https://github.com/squeek502/AppleSkin/pull/403)\n- Add Chinese translation of AppleSkin for the mod config screen (https://github.com/squeek502/AppleSkin/pull/411)\n\n**Update June 15, 2026**\n\n- Added v3.0.10 for Fabric and Minecraft 26.1.2\n  + Fixed compatibility with RoughlyEnoughItems (REI)\n  + Added Vietnamese translation (thanks @break08)\n\n**Update June 18, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.2\n\n**Update September 17, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.3",
+          "changelog": "Added Fabric and NeoForge versions for Minecraft 26.1\n\nNeoForge versions only:\n- Fix HUD overlay elements not being hidden properly while mounted (saturation, restored hunger/saturation, restored health)\n- Fix the config option `showFoodValuesHudOverlay` not properly hiding saturation restored by held food\n\nFabric versions only:\n- Fix homepage URL in mod metadata file (https://github.com/squeek502/AppleSkin/pull/403)\n- Add Chinese translation of AppleSkin for the mod config screen (https://github.com/squeek502/AppleSkin/pull/411)\n\n**Update June 15, 2026**\n\n- Added v3.0.10 for Fabric and Minecraft 26.1.2\n  + Fixed compatibility with RoughlyEnoughItems (REI)\n  + Added Vietnamese translation (thanks @break08)\n\n**Update June 18, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.2\n\n**Update September 17, 2026**\n\n- Added v3.0.10 for Fabric/NeoForge and Minecraft 26.3\n\n**Update December 17, 2026**\n\n- Added v3.0.10 for Fabric and Minecraft 26.4\n    + NeoForge version is blocked by https://github.com/neoforged/NeoForge/issues/3838",
           "source": "github"
         },
         {
@@ -2120,13 +2120,22 @@
     "journeymap": {
       "repo": "modrinth:journeymap",
       "source": "modrinth",
-      "tag": "26.4-6.0.12+paper",
-      "name": "journeymap-26.4-6.0.12+paper",
-      "publishedAt": "2026-12-10",
-      "url": "https://modrinth.com/mod/journeymap/version/zjX8FTRa",
+      "tag": "26.4.1-6.0.12+paper",
+      "name": "journeymap-26.4.1-6.0.12+paper",
+      "publishedAt": "2026-12-18",
+      "url": "https://modrinth.com/mod/journeymap/version/CAl1ZnhQ",
       "prerelease": false,
-      "changelog": "JourneyMap 26.4-6.0.12 for Minecraft 26.4\nRequirements:\n\n    Java 25\n    Minecraft 26.4\n    Paper 26.4.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.4-2.0.0\n\nCHANGELOG (2026-12-10-14:04:06):\n\nNew in 26.4-6.0.12\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Updated: Time and Day display are now calculated from Timelines\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with Controlify 4.0; Controlify support updated to v4.\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+      "changelog": "JourneyMap 26.4.1-6.0.12 for Minecraft 26.4.1\nRequirements:\n\n    Java 25\n    Minecraft 26.4.1\n    Paper 26.4.1.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.4.1-2.0.0\n\nCHANGELOG (2026-12-18-00:40:04):\n\nNew in 26.4.1-6.0.12\n\n    Fixed: Errors logged when switching servers or worlds while mapping.",
       "history": [
+        {
+          "tag": "26.4.1-6.0.12+paper",
+          "name": "journeymap-26.4.1-6.0.12+paper",
+          "publishedAt": "2026-12-18",
+          "url": "https://modrinth.com/mod/journeymap/version/CAl1ZnhQ",
+          "prerelease": false,
+          "changelog": "JourneyMap 26.4.1-6.0.12 for Minecraft 26.4.1\nRequirements:\n\n    Java 25\n    Minecraft 26.4.1\n    Paper 26.4.1.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.4.1-2.0.0\n\nCHANGELOG (2026-12-18-00:40:04):\n\nNew in 26.4.1-6.0.12\n\n    Fixed: Errors logged when switching servers or worlds while mapping.",
+          "source": "modrinth"
+        },
         {
           "tag": "26.4-6.0.12+paper",
           "name": "journeymap-26.4-6.0.12+paper",
@@ -2170,15 +2179,6 @@
           "url": "https://modrinth.com/mod/journeymap/version/qolm27Hq",
           "prerelease": false,
           "changelog": "JourneyMap 1.21.1-6.0.11 for Minecraft 1.21.1\nRequirements:\n\n    Java 21\n    Minecraft 1.21.1\n    NeoForge 21.1.228\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v2.0.0-1.21.1\n\nCHANGELOG (2026-12-08-17:19:00):\n\nNew in 1.21.1-6.0.11\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
-          "source": "modrinth"
-        },
-        {
-          "tag": "1.20.1-6.0.9+forge",
-          "name": "journeymap-1.20.1-6.0.9+forge",
-          "publishedAt": "2026-12-08",
-          "url": "https://modrinth.com/mod/journeymap/version/qzSNw4XG",
-          "prerelease": false,
-          "changelog": "JourneyMap 1.20.1-6.0.9 for Minecraft 1.20.1\nRequirements:\n\n    Java 17\n    Minecraft 1.20.1\n    Forge 47.3.0\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v1.20.1-2.0.0\n\nCHANGELOG (2026-12-08-17:18:37):\n\nNew in 1.20.1-6.0.9\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.\n\nIMPORTANT\n\n    Addons built for 5.9 or 5.10 will not load or work with journeymap 6.0.0\n    Addon devs will need to update their plugins to support journeymap-api-2.0.0",
           "source": "modrinth"
         }
       ]
@@ -2942,12 +2942,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11224,
+      "count": 11226,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4708,
+      "count": 4707,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11409,
+      "count": 11410,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3007,7 +3007,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3929,
+      "count": 3928,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3042,7 +3042,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5896,
+      "count": 5895,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3057,7 +3057,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12907,
+      "count": 12906,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3147,12 +3147,12 @@
       "url": "https://github.com/FiniteReality/embeddium"
     },
     "emi": {
-      "count": 417,
+      "count": 418,
       "platform": "github",
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3239,
+      "count": 3240,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
