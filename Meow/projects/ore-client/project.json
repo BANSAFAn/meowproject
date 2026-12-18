@@ -1,0 +1,30 @@
+{
+  "slug": "ore-client",
+  "name": "Ore Client",
+  "shortName": "Ore Client",
+  "category": "client",
+  "icon": "/favicon.svg",
+  "country": "USA",
+  "developer": "Community",
+  "license": "Open Source",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "website": "https://oreplugins.com/client?utm_source=meowlab&utm_medium=directory&utm_campaign=ore_client_your_server_your_style&utm_content=listing",
+  "sourceLinks": [],
+  "issueThreadNumber": 351,
+  "issueSearchTerm": "Ore Client",
+  "tags": [
+    "client",
+    "Windows",
+    "macOS",
+    "Linux",
+    "USA"
+  ],
+  "screenshots": [
+    "/projects/ore-client/screen-1.webp",
+    "/projects/ore-client/screen-2.webp"
+  ]
+}
