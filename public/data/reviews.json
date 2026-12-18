@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T17:33:28.515Z",
+  "updatedAt": "2026-12-18T20:38:22.743Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -1712,6 +1712,14 @@
     "opsucht": {
       "issueNumber": 246,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/246",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "ore-client": {
+      "issueNumber": 353,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/353",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
