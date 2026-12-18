@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T06:06:07.072Z",
+  "updatedAt": "2026-12-18T12:36:44.139Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -760,6 +760,15 @@
       "changelog": "- Add Simplified Chinese translation for Show Libraries: With Config (thanks KSS_JW)\n- Removed the long unused Patchwork Forge badge\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
       "history": [
         {
+          "tag": "v22.0.0-rc.2",
+          "name": "v22.0.0-rc.2 for 26.4.1",
+          "publishedAt": "2026-12-18",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-rc.2",
+          "prerelease": true,
+          "changelog": "- Mark as compatible with 26.4.1.\n- Parent mod hover icon now uses the same logic as the Quick Configure hover icon\n- Quick Configure can now be triggered via a keyboard\n- Fixed Quick Configure usage not having button click sounds",
+          "source": "github"
+        },
+        {
           "tag": "v21.0.3",
           "name": "v21.0.3 for 26.3",
           "publishedAt": "2026-12-10",
@@ -802,15 +811,6 @@
           "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-rc.1",
           "prerelease": true,
           "changelog": "- Port to 26.4\n- Add Simplified Chinese translation for Show Libraries: With Config (thanks KSS_JW)",
-          "source": "github"
-        },
-        {
-          "tag": "v22.0.0-beta.2",
-          "name": "v22.0.0-beta.2 for 26.4-rc-1",
-          "publishedAt": "2026-12-06",
-          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-beta.2",
-          "prerelease": true,
-          "changelog": "- Fix duplicate icon paths causing icons being overridden (closes #1151)",
           "source": "github"
         }
       ]
@@ -1806,13 +1806,31 @@
     "fabric-api": {
       "repo": "FabricMC/fabric-api",
       "source": "github",
-      "tag": "0.169.4+26.4",
-      "name": "[26.4] Fabric API 0.169.4+26.4",
-      "publishedAt": "2026-12-13",
-      "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.169.4%2B26.4",
+      "tag": "0.170.0+26.4.1",
+      "name": "[26.4.1] Fabric API 0.170.0+26.4.1",
+      "publishedAt": "2026-12-18",
+      "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.170.0%2B26.4.1",
       "prerelease": false,
-      "changelog": "- Bump version (modmuss50)\n- skip PathfindingContextMixin lookup when LandPathTypeRegistry is empty (#5740) (Henry)\n- Validate custom suggestions early (#5739) (Patbox)\n- Add missing flurry music disc to c music disc tag (#5736) (TelepathicGrunt)\n- Do not use displayname for debug strings (#5732) (Drex)",
+      "changelog": "- Bump version (modmuss50)\n- fix: tag alias datagen writing to the wrong directory (#5747) (Michael Hillcox)\n- Update contact links in fabric.mod.json (#5744) (Jab125)\n- Update loom and Build related tweaks (#5741) (modmuss)\n- Chunk large unrolled event invokers and make event creation cheaper (#5722) (Finn Rades)\n- 26.4.1 (modmuss50)",
       "history": [
+        {
+          "tag": "0.170.0+26.4.1",
+          "name": "[26.4.1] Fabric API 0.170.0+26.4.1",
+          "publishedAt": "2026-12-18",
+          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.170.0%2B26.4.1",
+          "prerelease": false,
+          "changelog": "- Bump version (modmuss50)\n- fix: tag alias datagen writing to the wrong directory (#5747) (Michael Hillcox)\n- Update contact links in fabric.mod.json (#5744) (Jab125)\n- Update loom and Build related tweaks (#5741) (modmuss)\n- Chunk large unrolled event invokers and make event creation cheaper (#5722) (Finn Rades)\n- 26.4.1 (modmuss50)",
+          "source": "github"
+        },
+        {
+          "tag": "0.170.0+26.3",
+          "name": "[26.3] Fabric API 0.170.0+26.3",
+          "publishedAt": "2026-12-18",
+          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.170.0%2B26.3",
+          "prerelease": false,
+          "changelog": "- Bump version (modmuss50)\n- Chunk large unrolled event invokers and make event creation cheaper (#5722) (Finn Rades)",
+          "source": "github"
+        },
         {
           "tag": "0.169.5+26.4.1",
           "name": "[26.4.1-rc-4] Fabric API 0.169.5+26.4.1",
@@ -1847,24 +1865,6 @@
           "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.169.4%2B26.4.1",
           "prerelease": true,
           "changelog": "- Bump version (modmuss50)\n- skip PathfindingContextMixin lookup when LandPathTypeRegistry is empty (#5740) (Henry)\n- Validate custom suggestions early (#5739) (Patbox)\n- Add missing flurry music disc to c music disc tag (#5736) (TelepathicGrunt)\n- Do not use displayname for debug strings (#5732) (Drex)",
-          "source": "github"
-        },
-        {
-          "tag": "0.161.2+26.2",
-          "name": "[26.2] Fabric API 0.161.2+26.2",
-          "publishedAt": "2026-12-13",
-          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.161.2%2B26.2",
-          "prerelease": false,
-          "changelog": "- Bump version (modmuss50)\n- Do not use displayname for debug strings (#5732) (Drex)\n- Fix ClassCastException when accessing COMMAND_SOURCE_STACK on a player (#5727) (#5735) (modmuss, Drex)",
-          "source": "github"
-        },
-        {
-          "tag": "0.155.5+26.1.2",
-          "name": "[26.1.2] Fabric API 0.155.5+26.1.2",
-          "publishedAt": "2026-12-13",
-          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.155.5%2B26.1.2",
-          "prerelease": false,
-          "changelog": "- Bump version (modmuss50)\n- Do not use displayname for debug strings (#5732) (Drex)\n- Fix ClassCastException when accessing COMMAND_SOURCE_STACK on a player (#5727) (#5735) (modmuss, Drex)",
           "source": "github"
         }
       ]
@@ -2942,7 +2942,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11229,
+      "count": 11231,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3027,7 +3027,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2610,
+      "count": 2611,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3042,7 +3042,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5896,
+      "count": 5897,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3057,7 +3057,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12906,
+      "count": 12907,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3087,12 +3087,12 @@
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
     "ae2": {
-      "count": 1852,
+      "count": 1854,
       "platform": "github",
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
     "appleskin": {
-      "count": 402,
+      "count": 403,
       "platform": "github",
       "url": "https://github.com/squeek502/AppleSkin"
     },
@@ -3132,7 +3132,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4677,
+      "count": 4679,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3152,7 +3152,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3241,
+      "count": 3242,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
@@ -3227,7 +3227,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1968,
+      "count": 1969,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
@@ -3252,7 +3252,7 @@
       "url": "https://github.com/Septonious/Solas-Shader"
     },
     "spark": {
-      "count": 1354,
+      "count": 1355,
       "platform": "github",
       "url": "https://github.com/lucko/spark"
     },
