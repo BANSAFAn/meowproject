@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T12:36:44.139Z",
+  "updatedAt": "2026-12-18T17:54:52.827Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2942,7 +2942,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11231,
+      "count": 11237,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,12 +2957,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11412,
+      "count": 11414,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1742,
+      "count": 1744,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -2992,7 +2992,7 @@
       "url": "https://github.com/shedaniel/ClothConfig"
     },
     "entityculling": {
-      "count": 348,
+      "count": 347,
       "platform": "github",
       "url": "https://github.com/tr7zw/EntityCulling"
     },
@@ -3027,7 +3027,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2611,
+      "count": 2612,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3042,7 +3042,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5897,
+      "count": 5898,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3052,7 +3052,7 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6013,
+      "count": 6014,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
@@ -3087,7 +3087,7 @@
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
     "ae2": {
-      "count": 1854,
+      "count": 1855,
       "platform": "github",
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
@@ -3157,7 +3157,7 @@
       "url": "https://github.com/FabricMC/fabric-api"
     },
     "faithful-32x": {
-      "count": 242,
+      "count": 243,
       "platform": "github",
       "url": "https://github.com/Faithful-Resource-Pack/Faithful-Java-32x"
     },
