@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T17:54:52.827Z",
+  "updatedAt": "2026-12-18T21:29:10.827Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -818,12 +818,12 @@
     "modrinth": {
       "repo": "modrinth/code",
       "source": "github",
-      "tag": "v0.24.2",
-      "name": "Modrinth App 0.24.2",
-      "publishedAt": "2026-12-11",
-      "url": "https://github.com/modrinth/code/releases/tag/v0.24.2",
+      "tag": "v0.25.0",
+      "name": "Modrinth App 0.25.0",
+      "publishedAt": "2026-12-18",
+      "url": "https://github.com/modrinth/code/releases/tag/v0.25.0",
       "prerelease": false,
-      "changelog": "## Changed\n- Improved consistency of instance context menus, add more options before opening an instance's page.\n- Improved the experience of duplicating instances. You can now set a new name + icon for the duplicate to help tell them apart.\n\n## Fixed\n- Improved accessing context menus with keyboard navigation. Shift+Enter will now open the context menu of the focused element. Leaving focus (ESC or Tab) will return focus to the original element.\n- Fixed many consistency issues with light mode, adding consistent shadows to cards and buttons to make them stand out more.\n- Fixed deleted shared instance notifications never going away. The notifications will now be deleted when attempting to review the content."
+      "changelog": "## Added\n\n- Added separate tabs for each content type on the Content tab: Mods, Resource packs, Data packs and Shaders.\n- Vanilla instances only show the Resource packs and Data packs tabs.\n- Search, filters and sorting only apply to the open tab.\n- Sorts and filters save separately for each tab.\n- \"Update all\" updates every tab.\n- Added custom groups to the Content tab, so you can sort your content into your own sections.\n- Select some content and click \"Group\" to make a group from it.\n- Drag one or more selected items between groups.\n- Rename, reorder, collapse or delete groups from their header.\n- Groups work for every content type except resource packs, we plan to do some exciting things in the new year for resource packs, stay tuned!\n- Added a \"Group by\" menu to the Content tab toolbar, with None, Custom groups and Environment options.\n- Your choice is remembered for each instance and content type.\n- Added Ctrl/Cmd-click to quickly select a row on the Content tab.\n- Added a Troubleshooting tab to instance settings.\n- \"Copy content list\" uploads a list of your installed content to paste.modrinth.com and copies the link to your clipboard.\n- The \"Copy content list\" dropdown can also copy the list as project names, file names or project links.\n- \"Export debug info\" saves a zip with the instance's logs, crash reports, configs and content list, with account details, IPs, usernam"
     },
     "skyblocker-modpack": {
       "repo": "SkyblockerMod/Skyblocker-modpack",
@@ -1094,6 +1094,15 @@
       "changelog": "## What's Changed\n* Backport: Fix matter cannon particle direction and trail length by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9103\n* Only update charger clients when it actually drew power (#9004) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9106\n* Backport: Fix Curios integration handing out stack copies instead of live stacks (#9107) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9108\n* Fix #9041: Reset ForgeEnergyAdapter buffer after root commit by @vtlinneverdie-max in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9120\n\n## New Contributors\n* @vtlinneverdie-max made their first contribution in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9120\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.1.14-beta...v26.1.15-beta",
       "history": [
         {
+          "tag": "v26.4.1-alpha",
+          "name": "26.4.1-alpha for Minecraft 26.4",
+          "publishedAt": "2026-12-18",
+          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.4.1-alpha",
+          "prerelease": true,
+          "changelog": "## What's Changed\n* Port to Minecraft 26.4 (NeoForge 26.4.1)\n* Add dark mode for AE2 screens\n* AE-style slot highlight, also for terminal slots\n* Fix pattern access terminal slots, facade item rendering, a crash rendering fluids in item lists, and a duplicate guidebook tip\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.3.3-alpha...v26.4.1-alpha",
+          "source": "github"
+        },
+        {
           "tag": "v26.3.3-alpha",
           "name": "26.3.3-alpha for Minecraft 26.3",
           "publishedAt": "2026-12-08",
@@ -1136,15 +1145,6 @@
           "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/neoforge/v19.2.20",
           "prerelease": false,
           "changelog": "## What's Changed\n* Allow the guide on a bookshelf by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9077\n* Fix energy providers being dropped when extracting tiny amounts by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9079\n* Skip unrelated key-space extraction probes in basic cells by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9082\n* Fix the Transform Logic cache never being invalidated. (#9011) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9089\n* Backport: Automatic pattern restock (#8873) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9092\n* Fixes certain config commands not persisting (#9009) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9093\n* Fix flaky crafting gametests by waiting for the grid to be online (#9095) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9096\n* Backport: Preserve saved data of ManagedGridNodes that have not been created yet by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9101\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/neoforge/v19.2.19...neoforge/v19.2.20",
-          "source": "github"
-        },
-        {
-          "tag": "neoforge/v19.2.19",
-          "name": "19.2.19 for Minecraft 1.21.1",
-          "publishedAt": "2026-11-09",
-          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/neoforge/v19.2.19",
-          "prerelease": false,
-          "changelog": "## What's Changed\n* Fix inverted hasComponents() and base it on the component patch by @xingluo01 in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9040\n* Fix cache for closest meteorite lookups by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9047\n* Fix meteorite compass region lookup for borders and negative coordinates by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9048\n* Use a minimal physics simulation for the compass needle by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9050\n* Cache stack max damage for getFuzzySearchMaxValue by @Vonr in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/8891\n\n## New Contributors\n* @xingluo01 made their first contribution in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9040\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/neoforge/v19.2.18...neoforge/v19.2.19",
           "source": "github"
         }
       ]
@@ -2942,7 +2942,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11237,
+      "count": 11238,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11414,
+      "count": 11417,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3027,7 +3027,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2612,
+      "count": 2613,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3052,12 +3052,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6014,
+      "count": 6015,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12907,
+      "count": 12909,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3112,7 +3112,7 @@
       "url": "https://github.com/Johni0702/bobby"
     },
     "chunky": {
-      "count": 763,
+      "count": 764,
       "platform": "github",
       "url": "https://github.com/pop4959/Chunky"
     },
@@ -3232,7 +3232,7 @@
       "url": "https://github.com/sixthsurge/photon"
     },
     "replaymod": {
-      "count": 1033,
+      "count": 1034,
       "platform": "github",
       "url": "https://github.com/ReplayMod/ReplayMod"
     },
