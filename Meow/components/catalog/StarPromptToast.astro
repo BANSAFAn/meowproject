@@ -1,0 +1,395 @@
+---
+import type { LangCode } from '../../i18n/translations';
+
+interface Props {
+  lang: LangCode;
+}
+
+const { lang } = Astro.props;
+
+const COPY: Record<LangCode, { badge: string; title: string; body: string; star: string; share: string; copied: string; close: string }> = {
+  uk: {
+    badge: 'ПІДТРИМАЙ OPEN-SOURCE',
+    title: 'Допоможи MeowLab стати популярним!',
+    body: 'У нашого репозиторію ще мало зірок на GitHub. Постав зірку проєкту та поділися сайтом із друзями, серверами й спільнотами — це реально допомагає проєкту рости!',
+    star: 'Поставити зірку',
+    share: 'Поділитися',
+    copied: 'Посилання скопійовано!',
+    close: 'Закрити',
+  },
+  en: {
+    badge: 'SUPPORT OPEN-SOURCE',
+    title: 'Help MeowLab grow!',
+    body: 'Our repository still has very few stars on GitHub. Drop a star to help MeowLab become popular and share the site everywhere with your friends and Minecraft communities!',
+    star: 'Star on GitHub',
+    share: 'Share site',
+    copied: 'Link copied!',
+    close: 'Close',
+  },
+  de: {
+    badge: 'OPEN-SOURCE UNTERSTÜTZEN',
+    title: 'Hilf MeowLab bekannter zu werden!',
+    body: 'Unser Repository hat noch wenige Sterne auf GitHub. Gib uns einen Stern und teile die Seite mit deinen Freunden und Minecraft-Communities!',
+    star: 'Stern geben',
+    share: 'Teilen',
+    copied: 'Link kopiert!',
+    close: 'Schließen',
+  },
+  pl: {
+    badge: 'WESPRZYJ OPEN-SOURCE',
+    title: 'Pomóż MeowLab zdobyć popularność!',
+    body: 'Nasze repozytorium ma jeszcze mało gwiazdek na GitHubie. Zostaw gwiazdkę i udostępnij stronę znajomym oraz społecznościom Minecraft!',
+    star: 'Daj gwiazdkę',
+    share: 'Udostępnij',
+    copied: 'Link skopiowany!',
+    close: 'Zamknij',
+  },
+  be: {
+    badge: 'ПАДТРЫМАЙ OPEN-SOURCE',
+    title: 'Дапамажы MeowLab стаць папулярным!',
+    body: 'У нашага рэпазіторыя яшчэ мала зорак на GitHub. Пастаў зорку праекту і падзяліся сайтам з сябрамі і супольнасцямі Minecraft!',
+    star: 'Паставіць зорку',
+    share: 'Падзяліцца',
+    copied: 'Спасылка скапіявана!',
+    close: 'Закрыць',
+  },
+  kk: {
+    badge: 'OPEN-SOURCE ҚОЛДАУ',
+    title: 'MeowLab-тың танымал болуына көмектес!',
+    body: 'Репозиторийде GitHub жұлдыздары әлі аз. Жобаға жұлдыз қойып, сайтты достарыңмен және Minecraft қауымдастықтарымен бөліс!',
+    star: 'Жұлдыз қою',
+    share: 'Бөлісу',
+    copied: 'Сілтеме көшірілді!',
+    close: 'Жабу',
+  },
+  cs: {
+    badge: 'PODPOŘ OPEN-SOURCE',
+    title: 'Pomoz MeowLab růst!',
+    body: 'Náš repozitář má na GitHubu zatím málo hvězdiček. Dej nám hvězdičku a sdílej web s přáteli a Minecraft komunitami!',
+    star: 'Dát hvězdičku',
+    share: 'Sdílet',
+    copied: 'Odkaz zkopírován!',
+    close: 'Zavřít',
+  },
+  ro: {
+    badge: 'SUSȚINE OPEN-SOURCE',
+    title: 'Ajută MeowLab să devină popular!',
+    body: 'Repozitoriul nostru are încă puține stele pe GitHub. Oferă o stea proiectului și distribuie site-ul prietenilor și comunităților Minecraft!',
+    star: 'Oferă o stea',
+    share: 'Distribuie',
+    copied: 'Link copiat!',
+    close: 'Închide',
+  },
+  mo: {
+    badge: 'SUSȚINE OPEN-SOURCE',
+    title: 'Ajută MeowLab să devină popular!',
+    body: 'Repozitoriul nostru are încă puține stele pe GitHub. Oferă o stea proiectului și distribuie site-ul prietenilor și comunităților Minecraft!',
+    star: 'Oferă o stea',
+    share: 'Distribuie',
+    copied: 'Link copiat!',
+    close: 'Închide',
+  },
+  hu: {
+    badge: 'TÁMOGASD AZ OPEN-SOURCE-T',
+    title: 'Segíts népszerűvé tenni a MeowLab-ot!',
+    body: 'A repónknak még kevés csillaga van GitHubon. Adj egy csillagot és oszd meg az oldalt barátaiddal és Minecraft közösségekben!',
+    star: 'Csillag adása',
+    share: 'Megosztás',
+    copied: 'Link másolva!',
+    close: 'Bezárás',
+  },
+  fr: {
+    badge: 'SOUTENIR L’OPEN-SOURCE',
+    title: 'Aide MeowLab à se faire connaître !',
+    body: 'Notre dépôt a encore peu d’étoiles sur GitHub. Mets une étoile au projet et partage le site partout avec tes amis et communautés Minecraft !',
+    star: 'Mettre une étoile',
+    share: 'Partager',
+    copied: 'Lien copié !',
+    close: 'Fermer',
+  },
+  es: {
+    badge: 'APOYA EL OPEN-SOURCE',
+    title: '¡Ayuda a que MeowLab sea popular!',
+    body: 'Nuestro repositorio todavía tiene pocas estrellas en GitHub. ¡Deja una estrella y comparte el sitio en todas partes con tus amigos y comunidades de Minecraft!',
+    star: 'Dar estrella',
+    share: 'Compartir',
+    copied: '¡Enlace copiado!',
+    close: 'Cerrar',
+  },
+  tr: {
+    badge: 'AÇIK KAYNAĞI DESTEKLE',
+    title: 'MeowLab’ın büyümesine yardım et!',
+    body: 'GitHub depomuzda henüz az yıldız var. Projenin popülerleşmesi için yıldız ver ve siteyi arkadaşlarınla, Minecraft topluluklarıyla paylaş!',
+    star: 'Yıldız Ver',
+    share: 'Paylaş',
+    copied: 'Bağlantı kopyalandı!',
+    close: 'Kapat',
+  },
+  zh: {
+    badge: '支持开源项目',
+    title: '帮助 MeowLab 被更多人看见！',
+    body: '我们的 GitHub 仓库目前 Star 还很少。欢迎点个 Star 支持开源，并把网站分享给你的朋友和 Minecraft 社区！',
+    star: '点亮 Star',
+    share: '分享网站',
+    copied: '链接已复制！',
+    close: '关闭',
+  },
+  ja: {
+    badge: 'オープンソースを応援',
+    title: 'MeowLabを広める手伝いをしてください！',
+    body: 'GitHubリポジトリのスターがまだ少ない状態です。スターを付けて応援し、友達やMinecraftコミュニティにもぜひ共有してください！',
+    star: 'GitHubでスター',
+    share: 'サイトを共有',
+    copied: 'リンクをコピーしました！',
+    close: '閉じる',
+  },
+};
+
+const c = COPY[lang] || COPY.en;
+---
+
+<aside
+  id="ml-star-toast"
+  class="ml-star-toast"
+  role="dialog"
+  aria-live="polite"
+  aria-label={c.title}
+  data-copied={c.copied}
+  data-share-title="MeowLab — Open Minecraft Catalog"
+  data-share-text={c.body}
+  hidden
+>
+  <div class="ml-star-head">
+    <span class="ml-star-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+      </svg>
+      <span>{c.badge}</span>
+    </span>
+    <button type="button" id="ml-star-close" class="ml-star-close" aria-label={c.close} title={c.close}>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+  <h3 class="ml-star-title">{c.title}</h3>
+  <p class="ml-star-body">{c.body}</p>
+  <div class="ml-star-actions">
+    <a
+      id="ml-star-gh-btn"
+      href="https://github.com/BANSAFAn/meowproject"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="ml-star-btn ml-star-btn-primary"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+      </svg>
+      <span>{c.star}</span>
+    </a>
+    <button type="button" id="ml-star-share-btn" class="ml-star-btn ml-star-btn-ghost">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+      </svg>
+      <span id="ml-star-share-label">{c.share}</span>
+    </button>
+  </div>
+</aside>
+
+<style>
+  .ml-star-toast {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 950;
+    width: min(360px, calc(100vw - 2rem));
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    background: #171715;
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
+    color: #f3efe0;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .ml-star-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .ml-star-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+  .ml-star-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #f59e0b;
+  }
+  .ml-star-close {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid rgba(243, 239, 224, 0.14);
+    background: transparent;
+    color: #a7a395;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .ml-star-close:hover {
+    color: #f3efe0;
+    border-color: rgba(243, 239, 224, 0.32);
+  }
+  .ml-star-title {
+    margin: 0 0 0.35rem;
+    font-size: 0.96rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .ml-star-body {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: #b7b2a2;
+  }
+  .ml-star-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .ml-star-btn {
+    flex: 1 1 130px;
+    height: 34px;
+    padding: 0 0.75rem;
+    border-radius: 9px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .ml-star-btn-primary {
+    background: #f59e0b;
+    color: #11110f;
+    border: 1px solid #f59e0b;
+  }
+  .ml-star-btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .ml-star-btn-ghost {
+    background: rgba(255, 255, 255, 0.04);
+    color: #f3efe0;
+    border: 1px solid rgba(243, 239, 224, 0.18);
+  }
+  .ml-star-btn-ghost:hover {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.1);
+  }
+  @media (max-width: 640px) {
+    .ml-star-toast {
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      width: auto;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const STORAGE_KEY = 'meowlab_star_toast_dismissed_at';
+    const COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+    let timerId = null;
+
+    function initStarToast() {
+      if (timerId) {
+        clearTimeout(timerId);
+        timerId = null;
+      }
+      const el = document.getElementById('ml-star-toast');
+      if (!el) return;
+
+      try {
+        const ts = Number(localStorage.getItem(STORAGE_KEY) || 0);
+        if (ts && Date.now() - ts < COOLDOWN_MS) return;
+      } catch (_) {}
+
+      const closeBtn = document.getElementById('ml-star-close');
+      const ghBtn = document.getElementById('ml-star-gh-btn');
+      const shareBtn = document.getElementById('ml-star-share-btn');
+      const shareLabel = document.getElementById('ml-star-share-label');
+
+      function dismiss() {
+        el.classList.remove('is-visible');
+        setTimeout(() => { el.hidden = true; }, 280);
+        try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch (_) {}
+      }
+
+      if (closeBtn && !closeBtn.dataset.bound) {
+        closeBtn.dataset.bound = '1';
+        closeBtn.addEventListener('click', dismiss);
+      }
+      if (ghBtn && !ghBtn.dataset.bound) {
+        ghBtn.dataset.bound = '1';
+        ghBtn.addEventListener('click', () => {
+          try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch (_) {}
+        });
+      }
+      if (shareBtn && !shareBtn.dataset.bound) {
+        shareBtn.dataset.bound = '1';
+        shareBtn.addEventListener('click', async () => {
+          const shareUrl = 'https://meowlab.fun/';
+          const shareTitle = el.getAttribute('data-share-title') || 'MeowLab';
+          const shareText = el.getAttribute('data-share-text') || '';
+          const copiedMsg = el.getAttribute('data-copied') || 'Copied!';
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+              dismiss();
+              return;
+            } catch (_) {}
+          }
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            if (shareLabel) {
+              const prev = shareLabel.textContent;
+              shareLabel.textContent = copiedMsg;
+              setTimeout(() => { shareLabel.textContent = prev; }, 2200);
+            }
+          } catch (_) {}
+        });
+      }
+
+      timerId = setTimeout(() => {
+        el.hidden = false;
+        requestAnimationFrame(() => el.classList.add('is-visible'));
+      }, 10000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initStarToast);
+    } else {
+      initStarToast();
+    }
+    document.addEventListener('astro:page-load', initStarToast);
+  })();
+</script>

@@ -23,6 +23,7 @@ import LangFlag from './icons/LangFlag.astro';
 import CatalogHeader from './catalog/CatalogHeader.astro';
 import CatalogFooter from './catalog/CatalogFooter.astro';
 import CatalogModals from './catalog/CatalogModals.astro';
+import StarPromptToast from './catalog/StarPromptToast.astro';
 import '../styles/catalog.css';
 import reviewsData from '../../public/data/reviews.json';
 import discussionsData from '../../public/data/discussions.json';
@@ -2711,6 +2712,8 @@ const clientConfig = {
       t={t}
       monobankUrl={MONOBANK_URL}
     />
+
+    <StarPromptToast lang={lang} />
 
     <script id="meow-catalog-config" type="application/json" set:html={JSON.stringify(clientConfig)}></script>
     <script defer src="/scripts/catalog-client.js"></script>
