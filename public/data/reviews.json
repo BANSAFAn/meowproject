@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T16:48:39.817Z",
+  "updatedAt": "2026-12-19T18:01:30.291Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -1722,8 +1722,21 @@
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/353",
       "averageRating": null,
       "totalRatings": 0,
-      "commentsCount": 0,
-      "reviews": []
+      "commentsCount": 1,
+      "reviews": [
+        {
+          "id": 7871982819,
+          "source": "github",
+          "author": "SwansonX-Dev",
+          "avatar": "https://avatars.githubusercontent.com/u/287105544?v=4",
+          "date": "2026-12-19",
+          "body": "Thanks for reviewing and adding Ore Client to the catalog! I'm the developer. A small metadata correction for this review thread: Ore Client is proprietary/closed source, developed by SwansonX LLC, as stated in the description and on the public listing. The review header currently says Open Source, and the project metadata lists Community as developer. The official site now also confirms that the Ore app Windows installer is signed by SwansonX LLC (v0.7.0), so the older unsigned-installer sentence is out of date. Could you update those fields when convenient? Current product page: https://oreplugins.com/app . Thanks again.",
+          "score": null,
+          "reactions": {},
+          "url": "https://github.com/BANSAFAn/meowproject/issues/353#issuecomment-7871982819",
+          "issueNum": 353
+        }
+      ]
     },
     "origin-realms": {
       "issueNumber": 107,
