@@ -1,0 +1,34 @@
+{
+  "slug": "ridnaworld",
+  "name": "RidnaWorld",
+  "shortName": "RidnaWorld",
+  "category": "server",
+  "icon": "/projects/ridnaworld/icon.png",
+  "country": "Україна",
+  "developer": "Community",
+  "license": "Open Source",
+  "platforms": [
+    "Java Edition 1.21.4 – 26.3"
+  ],
+  "website": "https://ridnaworld.com",
+  "sourceLinks": [],
+  "issueThreadNumber": 355,
+  "issueSearchTerm": "RidnaWorld",
+  "tags": [
+    "server",
+    "Java Edition 1.21.4 – 26.3",
+    "Україна"
+  ],
+  "screenshots": [
+    "/projects/ridnaworld/screen-1.png",
+    "/projects/ridnaworld/screen-2.png",
+    "/projects/ridnaworld/screen-3.png",
+    "/projects/ridnaworld/screen-4.png",
+    "/projects/ridnaworld/screen-5.png",
+    "/projects/ridnaworld/screen-6.png",
+    "/projects/ridnaworld/screen-7.png",
+    "/projects/ridnaworld/screen-8.png",
+    "/projects/ridnaworld/screen-9.png",
+    "/projects/ridnaworld/screen-10.png"
+  ]
+}
