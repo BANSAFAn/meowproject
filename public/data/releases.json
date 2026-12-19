@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:34:59.266Z",
+  "updatedAt": "2026-12-19T22:33:24.921Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2942,7 +2942,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11250,
+      "count": 11249,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11424,
+      "count": 11425,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -2987,7 +2987,7 @@
       "url": "https://github.com/bbsmc/app"
     },
     "cloth-config": {
-      "count": 263,
+      "count": 264,
       "platform": "github",
       "url": "https://github.com/shedaniel/ClothConfig"
     },
@@ -3027,7 +3027,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2614,
+      "count": 2615,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3042,7 +3042,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5897,
+      "count": 5898,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3057,7 +3057,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12907,
+      "count": 12908,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3162,7 +3162,7 @@
       "url": "https://github.com/Faithful-Resource-Pack/Faithful-Java-32x"
     },
     "farmers-delight": {
-      "count": 500,
+      "count": 501,
       "platform": "github",
       "url": "https://github.com/vectorwing/FarmersDelight"
     },
@@ -3227,7 +3227,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1970,
+      "count": 1969,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
