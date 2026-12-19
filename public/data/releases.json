@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T15:59:37.384Z",
+  "updatedAt": "2026-12-19T19:34:59.266Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2932,7 +2932,7 @@
       "url": "https://github.com/gorilla-devs/GDLauncher-Carbon"
     },
     "gilealauncher": {
-      "count": 5,
+      "count": 6,
       "platform": "github",
       "url": "https://github.com/TensaCraft/GileaLauncher"
     },
@@ -3002,12 +3002,12 @@
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "ferritecore": {
-      "count": 425,
+      "count": 426,
       "platform": "github",
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3929,
+      "count": 3930,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3252,7 +3252,7 @@
       "url": "https://github.com/Septonious/Solas-Shader"
     },
     "spark": {
-      "count": 1355,
+      "count": 1356,
       "platform": "github",
       "url": "https://github.com/lucko/spark"
     },
