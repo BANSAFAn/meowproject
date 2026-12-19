@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T21:29:10.827Z",
+  "updatedAt": "2026-12-19T00:50:05.337Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -1095,11 +1095,11 @@
       "history": [
         {
           "tag": "v26.4.1-alpha",
-          "name": "26.4.1-alpha for Minecraft 26.4",
+          "name": "26.4.1-alpha for Minecraft 26.4.1",
           "publishedAt": "2026-12-18",
           "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.4.1-alpha",
           "prerelease": true,
-          "changelog": "## What's Changed\n* Port to Minecraft 26.4 (NeoForge 26.4.1)\n* Add dark mode for AE2 screens\n* AE-style slot highlight, also for terminal slots\n* Fix pattern access terminal slots, facade item rendering, a crash rendering fluids in item lists, and a duplicate guidebook tip\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.3.3-alpha...v26.4.1-alpha",
+          "changelog": "## What's Changed\n* Port to Minecraft 26.4.1\n* Add dark mode for AE2 screens\n* AE-style slot highlight, also for terminal slots\n* Fix pattern access terminal slots, facade item rendering, a crash rendering fluids in item lists, and a duplicate guidebook tip\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.3.3-alpha...v26.4.1-alpha",
           "source": "github"
         },
         {
@@ -2942,7 +2942,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11238,
+      "count": 11240,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11417,
+      "count": 11419,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3027,7 +3027,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2613,
+      "count": 2614,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
