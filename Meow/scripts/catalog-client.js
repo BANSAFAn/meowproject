@@ -913,8 +913,29 @@
         }
 
         function syncLoginFilterVisibility() {
+          const isServerCat = activeCategory === 'server';
+          const licDd = document.querySelector('[data-paper-select="catalog-license-select"]');
+          if (licDd) {
+            licDd.querySelectorAll('[data-lic-scope="server"]').forEach((o) => {
+              o.style.display = isServerCat ? '' : 'none';
+            });
+            licDd.querySelectorAll('[data-lic-scope="software"]').forEach((o) => {
+              o.style.display = isServerCat ? 'none' : '';
+            });
+            const curLic = licenseSelect ? licenseSelect.value : 'all';
+            const invalidForServer = isServerCat && (curLic === 'permissive' || curLic === 'copyleft' || curLic === 'proprietary');
+            const invalidForSoftware = !isServerCat && (curLic === 'server-license' || curLic === 'server-offline');
+            if ((invalidForServer || invalidForSoftware) && licenseSelect) {
+              licenseSelect.value = 'all';
+              const trig = licDd.querySelector('.paper-select-trigger-text');
+              licDd.querySelectorAll('.paper-select-option').forEach((o) => {
+                const isAll = o.getAttribute('data-value') === 'all';
+                o.classList.toggle('is-selected', isAll);
+                if (isAll && trig) trig.textContent = o.getAttribute('data-label') || o.textContent.trim();
+              });
+            }
+          }
           if (sortOptionOnline) {
-            const isServerCat = activeCategory === 'server';
             sortOptionOnline.style.display = isServerCat ? '' : 'none';
             if (!isServerCat && sortSelect && sortSelect.value === 'online-desc') {
               sortSelect.value = 'featured';
@@ -1059,7 +1080,11 @@
             const okTag = activeTags.size === 0 || Array.from(activeTags).every((t) => cardTags.includes(t));
 
             let okLic = true;
-            if (licMode === 'permissive') {
+            if (licMode === 'server-license') {
+              okLic = card.getAttribute('data-server-access') === 'license';
+            } else if (licMode === 'server-offline') {
+              okLic = card.getAttribute('data-server-access') === 'offline';
+            } else if (licMode === 'permissive') {
               okLic = /\b(mit|apache|bsd|isc|unlicense|cc0|zlib|wtfpl)\b/.test(cardLic);
             } else if (licMode === 'copyleft') {
               okLic = /\b(gpl|agpl|lgpl|mpl|epl|eupl|cddl)\b/.test(cardLic);

@@ -85,6 +85,26 @@ const YOUTUBE_JOIN_URL = 'https://www.youtube.com/@Baneronetwo/join';
 const defaultSubmitIssueUrl = `${SITE_REPO_URL}/issues/new?template=submit-project.yml&title=${encodeURIComponent('project: ')}`;
 const submitPrUrl = `${SITE_REPO_URL}/pulls`;
 
+const SERVER_FILTER_LABELS: Record<LangCode, { license: string; offline: string }> = {
+  uk: { license: 'Потрібна ліцензія', offline: 'Піратка (без ліцензії)' },
+  en: { license: 'License Required', offline: 'Cracked / No License' },
+  de: { license: 'Lizenz erforderlich', offline: 'Cracked / Ohne Lizenz' },
+  pl: { license: 'Wymagana licencja (Premium)', offline: 'Non-Premium (Cracked)' },
+  be: { license: 'Патрэбна ліцэнзія', offline: 'Піратка (без ліцэнзіі)' },
+  kk: { license: 'Лицензия қажет', offline: 'Лицензиясыз (Cracked)' },
+  cs: { license: 'Vyžaduje originál', offline: 'Warez / Bez licence' },
+  ro: { license: 'Licență necesară', offline: 'Fără licență (Cracked)' },
+  mo: { license: 'Licență necesară', offline: 'Fără licență (Cracked)' },
+  hu: { license: 'Eredeti fiók szükséges', offline: 'Cracked / Licenc nélkül' },
+  fr: { license: 'Licence requise (Premium)', offline: 'Cracké / Sans licence' },
+  es: { license: 'Licencia requerida (Premium)', offline: 'No-Premium / Sin licencia' },
+  tr: { license: 'Orijinal Hesap Gerekli', offline: 'Korsan / Lisanssız' },
+  zh: { license: '需要正版账号', offline: '离线 / 非正版' },
+  ja: { license: '正規アカウント必須', offline: 'オフライン / 非正規' },
+};
+const srvFilterCopy = SERVER_FILTER_LABELS[lang] || SERVER_FILTER_LABELS.en;
+const SERVER_OFFLINE_RE = /(без\s*ліцензії|no-?license|cracked|offline|піратк|non-?premium)/i;
+
 function getLangHref(targetLang: LangCode) {
   return targetLang === 'uk' ? '/' : `/${targetLang}/`;
 }
@@ -696,15 +716,23 @@ const clientConfig = {
                       <button type="button" class="paper-select-option is-selected" data-value="all" data-label={t.licenseFilterAll}>
                         <span>{t.licenseFilterAll}</span>
                       </button>
-                      <button type="button" class="paper-select-option" data-value="permissive" data-label="MIT / Permissive">
+                      <button type="button" class="paper-select-option" data-value="server-license" data-lic-scope="server" data-label={srvFilterCopy.license} style={initialCategory === 'server' ? '' : 'display: none;'}>
+                        <span>{srvFilterCopy.license}</span>
+                        <span class="paper-select-opt-meta">LICENSE</span>
+                      </button>
+                      <button type="button" class="paper-select-option" data-value="server-offline" data-lic-scope="server" data-label={srvFilterCopy.offline} style={initialCategory === 'server' ? '' : 'display: none;'}>
+                        <span>{srvFilterCopy.offline}</span>
+                        <span class="paper-select-opt-meta">CRACKED</span>
+                      </button>
+                      <button type="button" class="paper-select-option" data-value="permissive" data-lic-scope="software" data-label="MIT / Permissive" style={initialCategory === 'server' ? 'display: none;' : ''}>
                         <span>MIT / Permissive</span>
                         <span class="paper-select-opt-meta">MIT</span>
                       </button>
-                      <button type="button" class="paper-select-option" data-value="copyleft" data-label="Copyleft (GPL / AGPL / LGPL)">
+                      <button type="button" class="paper-select-option" data-value="copyleft" data-lic-scope="software" data-label="Copyleft (GPL / AGPL / LGPL)" style={initialCategory === 'server' ? 'display: none;' : ''}>
                         <span>Copyleft (GPL / AGPL)</span>
                         <span class="paper-select-opt-meta">GPL</span>
                       </button>
-                      <button type="button" class="paper-select-option" data-value="proprietary" data-label={t.licenseFilterProprietary}>
+                      <button type="button" class="paper-select-option" data-value="proprietary" data-lic-scope="software" data-label={t.licenseFilterProprietary} style={initialCategory === 'server' ? 'display: none;' : ''}>
                         <span>{t.licenseFilterProprietary}</span>
                         <span class="paper-select-opt-meta">Closed</span>
                       </button>
@@ -894,6 +922,7 @@ const clientConfig = {
                   data-added-at={project.addedAt}
                   data-project-score={initialScore}
                   data-license={project.isOpenSource ? (project.license || '').toLowerCase() : 'proprietary'}
+                  data-server-access={project.category === 'server' ? (project.licenseRequired === false || SERVER_OFFLINE_RE.test(`${project.tags.join(' ')} ${project.license || ''}`) ? 'offline' : 'license') : ''}
                   data-opensource={project.isOpenSource ? 'true' : 'false'}
                   data-verified={project.verified ? 'true' : 'false'}
                   data-danger={project.dangerReport ? 'true' : 'false'}
