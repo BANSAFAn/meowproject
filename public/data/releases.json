@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T05:52:30.982Z",
+  "updatedAt": "2026-12-19T11:18:07.369Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -70,13 +70,22 @@
     "gilealauncher": {
       "repo": "TensaCraft/GileaLauncher",
       "source": "github",
-      "tag": "v0.1.6",
-      "name": "GileaLauncher 0.1.6",
-      "publishedAt": "2026-12-17",
-      "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.6",
+      "tag": "v0.1.7",
+      "name": "GileaLauncher 0.1.7",
+      "publishedAt": "2026-12-19",
+      "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.7",
       "prerelease": false,
-      "changelog": "# v0.1.6\n\nChanges since `v0.1.5`.\n\n## Fixes\n\n- **Loaders:** Mojang's mappings for a Forge or NeoForge install come through the launcher's downloader",
+      "changelog": "# v0.1.7\n\nChanges since `v0.1.6`.\n\n## Fixes\n\n- **Horizon:** Horizon's builds signed with its second release key are trusted",
       "history": [
+        {
+          "tag": "v0.1.7",
+          "name": "GileaLauncher 0.1.7",
+          "publishedAt": "2026-12-19",
+          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.7",
+          "prerelease": false,
+          "changelog": "# v0.1.7\n\nChanges since `v0.1.6`.\n\n## Fixes\n\n- **Horizon:** Horizon's builds signed with its second release key are trusted",
+          "source": "github"
+        },
         {
           "tag": "v0.1.6",
           "name": "GileaLauncher 0.1.6",
@@ -120,15 +129,6 @@
           "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.2",
           "prerelease": false,
           "changelog": "# v0.1.2\n\nChanges since `v0.1.1`.\n\n## Fixes\n\n- **Horizon:** The nightly's checksums are fetched anew at each daily look, so a newer build gets installed",
-          "source": "github"
-        },
-        {
-          "tag": "v0.1.1",
-          "name": "GileaLauncher 0.1.1",
-          "publishedAt": "2026-11-03",
-          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.1",
-          "prerelease": false,
-          "changelog": "# v0.1.1\n\nChanges since `v0.1.0`.\n\n## New Features\n\n- **Horizon:** The preparer is asked which options it takes, and a build of another Minecraft is refused\n\n## Fixes\n\n- **Launch:** A module's game goes to the build's own server too, unless Play asks elsewhere",
           "source": "github"
         }
       ]
@@ -760,6 +760,15 @@
       "changelog": "- Add Simplified Chinese translation for Show Libraries: With Config (thanks KSS_JW)\n- Removed the long unused Patchwork Forge badge\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
       "history": [
         {
+          "tag": "v22.0.0-rc.3",
+          "name": "v22.0.0-rc.3 for 26.4.1",
+          "publishedAt": "2026-12-19",
+          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-rc.3",
+          "prerelease": true,
+          "changelog": "- Close mod icon textures properly (#1165)",
+          "source": "github"
+        },
+        {
           "tag": "v22.0.0-rc.2",
           "name": "v22.0.0-rc.2 for 26.4.1",
           "publishedAt": "2026-12-18",
@@ -802,15 +811,6 @@
           "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v17.1.0-beta.2",
           "prerelease": true,
           "changelog": "- Add Simplified Chinese translation for Show Libraries: With Config (thanks KSS_JW)\n- Clamp mod list scroll to fix overshooting the maximum scroll when changing filters\n- Preserve the mod description widget's scroll position when entering another screen\n- Improve German translation (thanks creeperkatze, Crendgrim, Uiuiuiui0815, RaydanOMGr)\n- Pause screen mods buttons now use the pause screen's button style when determining what mod count text to use\n- Icon buttons now can have mod counts (closes #523)\n- Fix programmer art textures (#1145, closes #646)",
-          "source": "github"
-        },
-        {
-          "tag": "v22.0.0-rc.1",
-          "name": "v22.0.0-rc.1 for 26.4",
-          "publishedAt": "2026-12-09",
-          "url": "https://github.com/TerraformersMC/ModMenu/releases/tag/v22.0.0-rc.1",
-          "prerelease": true,
-          "changelog": "- Port to 26.4\n- Add Simplified Chinese translation for Show Libraries: With Config (thanks KSS_JW)",
           "source": "github"
         }
       ]
@@ -2942,7 +2942,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11241,
+      "count": 11245,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,12 +2957,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11419,
+      "count": 11420,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1744,
+      "count": 1746,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3132,7 +3132,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4679,
+      "count": 4681,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3227,7 +3227,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1969,
+      "count": 1970,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
