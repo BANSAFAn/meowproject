@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T04:38:13.839Z",
+  "updatedAt": "2026-12-19T10:34:34.217Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -1976,6 +1976,14 @@
     "rethinking-voxels": {
       "issueNumber": 333,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/333",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "ridnaworld": {
+      "issueNumber": 357,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/357",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
