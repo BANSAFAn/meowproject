@@ -62,27 +62,6 @@ MeowLab poskytuje bezplatné REST API s nulovým ověřením a povoleným CORS p
 | `GET /api/safety` | Stav bezpečnosti (`ověřeno`, `neověřeno`, `nebezpečné`), licence a zprávy o nebezpečí pro všechny projekty | `?status=dangerous`, `?category=launcher`, `?slug=tlauncher` |
 | `GET /badge/:slug.svg` | Vložitelné hodnocení SVG a odznak zápisu pro GitHub README | `https://meowlab.fun/badge/xmcl.svg` |
 
-```bash
-curl "https://meowlab.fun/api/servers?mode=license&lang=en&compact=1"
-```
-
----
-
-## Discord Bot
-
-MeowLab Discord Bot běží přímo na Cloudflare Workers (`POST /api/discord/interactions`) s pomíjivými odpověďmi (viditelnými pouze pro volajícího) a automatickou detekcí v 15 jazycích:
-
-- `/server <dotaz>` — Aktuální počet online, režim přístupu, verze, značky a ikona serveru.
-- `/safe <projekt>` — Bezpečnostní verdikt, důvody varování, odkazy na důkazy a bezpečné alternativy open source.
-- `/top-servers [režim]` — Top 10 serverů seřazených podle počtu hráčů v reálném čase.
-- `/meowlab` — Rychlý přehled ekosystémů a odkazy.
-
-Volitelný animovaný démon přítomnosti kočky (vyžaduje Node.js 22+):
-
-```bash
-DISCORD_BOT_TOKEN="your_token" node KFQrncrqoiwqumrcqwoinrqwrcqwoiqwrqwoicuqwcmqwoemqwmcqw/presence.mjs
-```
-
 ---
 
 ## Architecture & Tech Stack

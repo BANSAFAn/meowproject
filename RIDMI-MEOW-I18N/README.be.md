@@ -62,27 +62,6 @@ MeowLab забяспечвае бясплатны REST API без аўтэнты
 | `GET /api/safety` | Статус бяспекі (`праверана`, `неправерана`, `небяспечна`), ліцэнзіі і справаздачы аб небяспецы для ўсіх праектаў | `?status=dangerous`, `?category=launcher`, `?slug=tlauncher` |
 | `GET /badge/:slug.svg` | Рэйтынг убудаванага SVG і значок спісу для GitHub README | `https://meowlab.fun/badge/xmcl.svg` |
 
-```bash
-curl "https://meowlab.fun/api/servers?mode=license&lang=en&compact=1"
-```
-
----
-
-## Discord Bot
-
-Бот MeowLab Discord працуе непасрэдна на Cloudflare Workers (`POST /api/discord/interactions`) з эфемернымі адказамі (бачнымі толькі абаненту) і аўтаматычным выяўленнем 15 моў:
-
-- `/сервер <запыт>` — падлік у рэжыме онлайн, рэжым доступу, версіі, тэгі і значок сервера.
-- `/safe <праект>` — вердыкт аб бяспецы, прычыны папярэджання, спасылкі на доказы і бяспечныя альтэрнатывы з адкрытым зыходным кодам.
-- `/top-servers [mode]` — 10 лепшых сервераў, адсартаваных па колькасці гульцоў у рэальным часе.
-- `/meowlab` — Кароткі агляд экасістэмы і спасылкі.
-
-Дадатковы дэман аніміраванай прысутнасці кошкі (патрабуецца Node.js 22+):
-
-```bash
-DISCORD_BOT_TOKEN="your_token" node KFQrncrqoiwqumrcqwoinrqwrcqwoiqwrqwoicuqwcmqwoemqwmcqw/presence.mjs
-```
-
 ---
 
 ## Стэк архітэктуры і тэхналогій

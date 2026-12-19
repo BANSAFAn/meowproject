@@ -62,27 +62,6 @@ A MeowLab ingyenes, nulla hitelesítésű, CORS-kompatibilis REST API-t biztosí
 | `GET /api/safety` | Biztonsági állapot ("ellenőrzött", "ellenőrizetlen", "veszélyes"), engedélyek és veszélyjelentések minden projektre vonatkozóan | `?status=veszélyes`, `?category=launcher`, `?slug=tlauncher` |
 | `GET /badge/:slug.svg` | Beágyazható SVG-besorolási és listázási jelvény GitHub README-khoz | `https://meowlab.fun/badge/xmcl.svg` |
 
-```bash
-curl "https://meowlab.fun/api/servers?mode=license&lang=en&compact=1"
-```
-
----
-
-## Discord Bot
-
-A MeowLab Discord Bot közvetlenül a Cloudflare Workers-en ("POST /api/discord/interactions") fut efemer válaszokkal (csak a hívó számára látható) és automatikus 15 nyelvű észleléssel:
-
-- `/server <query>` – Élő online számlálás, hozzáférési mód, verziók, címkék és szerver ikon.
-- `/safe <project>` – Biztonsági ítélet, figyelmeztető okok, bizonyíték hivatkozások és biztonságos nyílt forráskódú alternatívák.
-- "/top-servers [mód]" — A 10 legjobb szerver valós idejű játékosok száma alapján rendezve.
-- "/meowlab" – Gyors ökoszisztéma áttekintés és hivatkozások.
-
-Opcionális animált macskajelenléti démon (Node.js 22+ szükséges):
-
-```bash
-DISCORD_BOT_TOKEN="your_token" node KFQrncrqoiwqumrcqwoinrqwrcqwoiqwrqwoicuqwcmqwoemqwmcqw/presence.mjs
-```
-
 ---
 
 ## Architecture & Tech Stack

@@ -62,27 +62,6 @@ MeowLab provides a free, zero-auth, CORS-enabled REST API for Minecraft launcher
 | `GET /api/safety` | Safety status (`verified`, `unverified`, `dangerous`), licenses, and danger reports for all projects | `?status=dangerous`, `?category=launcher`, `?slug=tlauncher` |
 | `GET /badge/:slug.svg` | Embeddable SVG rating & listing badge for GitHub READMEs | `https://meowlab.fun/badge/xmcl.svg` |
 
-```bash
-curl "https://meowlab.fun/api/servers?mode=license&lang=en&compact=1"
-```
-
----
-
-## Discord Bot
-
-The MeowLab Discord Bot runs directly on Cloudflare Workers (`POST /api/discord/interactions`) with ephemeral replies (visible only to the caller) and automatic 15-language detection:
-
-- `/server <query>` — Live online count, access mode, versions, tags, and server icon.
-- `/safe <project>` — Safety verdict, warning reasons, evidence links, and safe open-source alternatives.
-- `/top-servers [mode]` — Top 10 servers sorted by real-time player count.
-- `/meowlab` — Quick ecosystem overview and links.
-
-Optional animated cat presence daemon (requires Node.js 22+):
-
-```bash
-DISCORD_BOT_TOKEN="your_token" node KFQrncrqoiwqumrcqwoinrqwrcqwoiqwrqwoicuqwcmqwoemqwmcqw/presence.mjs
-```
-
 ---
 
 ## Architecture & Tech Stack

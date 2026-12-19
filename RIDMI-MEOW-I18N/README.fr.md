@@ -62,27 +62,6 @@ MeowLab fournit une API REST gratuite, sans authentification et compatible CORS 
 | `GET /api/sécurité` | Statut de sécurité (« vérifié », « non vérifié », « dangereux »), licences et rapports de danger pour tous les projets | `?status=dangereux`, `?category=launcher`, `?slug=tlauncher` |
 | `GET /badge/:slug.svg` | Badge de notation et de liste SVG intégrable pour les README GitHub | `https://meowlab.fun/badge/xmcl.svg` |
 
-```bash
-curl "https://meowlab.fun/api/servers?mode=license&lang=en&compact=1"
-```
-
----
-
-## Bot Discorde
-
-Le MeowLab Discord Bot s'exécute directement sur Cloudflare Workers (`POST /api/discord/interactions`) avec des réponses éphémères (visibles uniquement par l'appelant) et une détection automatique en 15 langues :
-
-- `/server <query>` — Décompte en ligne en direct, mode d'accès, versions, balises et icône du serveur.
-- `/safe <project>` — Verdict de sécurité, raisons d'avertissement, liens de preuves et alternatives open source sûres.
-- `/top-servers [mode]` — Top 10 des serveurs triés par nombre de joueurs en temps réel.
-- `/meowlab` — Aperçu rapide de l'écosystème et liens.
-
-Démon de présence de chat animé en option (nécessite Node.js 22+) :
-
-```bash
-DISCORD_BOT_TOKEN="your_token" node KFQrncrqoiwqumrcqwoinrqwrcqwoiqwrqwoicuqwcmqwoemqwmcqw/presence.mjs
-```
-
 ---
 
 ## Architecture et pile technologique

@@ -62,27 +62,6 @@ MeowLab Minecraft іске қосу құрылғыларына (XMCL сияқт�
 | `GET /api/safety` | Қауіпсіздік күйі ('тексерілген', 'тексерілмеген', 'қауіпті'), лицензиялар және барлық жобалар үшін қауіп есептері | `?күй=қауіпті`, `?санат=іске қосушы`, `?slug=tlauncher` |
 | `GET /белгіні/:slug.svg` | GitHub READMEs үшін ендірілген SVG рейтингі және листинг белгісі `https://meowlab.fun/badge/xmcl.svg` |
 
-```bash
-curl "https://meowlab.fun/api/servers?mode=license&lang=en&compact=1"
-```
-
----
-
-## Discord боты
-
-MeowLab Discord Bot тікелей Cloudflare Workers қолданбасында (`POST /api/discord/interactions`) эфемерлі жауаптармен (тек қоңырау шалушыға көрінеді) және автоматты 15 тілді анықтаумен жұмыс істейді:
-
-- `/server <query>` — Тікелей онлайн санау, кіру режимі, нұсқалар, тегтер және сервер белгішесі.
-- `/safe <project>` — Қауіпсіздік үкімі, ескерту себептері, дәлелдер сілтемелері және қауіпсіз ашық бастапқы коды бар баламалар.
-- `/топ-серверлер [режим]` — нақты уақыттағы ойыншылар саны бойынша сұрыпталған үздік 10 сервер.
-- `/meowlab` — экожүйені жылдам шолу және сілтемелер.
-
-Қосымша анимациялық мысық қатысу демоны (Node.js 22+ қажет):
-
-```bash
-DISCORD_BOT_TOKEN="your_token" node KFQrncrqoiwqumrcqwoinrqwrcqwoiqwrqwoicuqwcmqwoemqwmcqw/presence.mjs
-```
-
 ---
 
 ## Архитектура және техникалық стек
