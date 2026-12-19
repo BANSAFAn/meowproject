@@ -4,3 +4,6 @@
 [submodule "i10n-downloadform"]
 	path = i10n-downloadform
 	url = https://github.com/BANSAFAn/i10n-downloadform.git
+[submodule "meowlab-lang-web"]
+	path = meowlab-lang-web
+	url = https://github.com/BanikikikikiAI/meowlab-lang-web.git

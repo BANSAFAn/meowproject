@@ -89,7 +89,7 @@ function getLangHref(targetLang: LangCode) {
 }
 
 function getProjectHref(targetLang: LangCode, slug: string) {
-  return targetLang === 'uk' ? `/project/${slug}/` : `/${targetLang}/project/${slug}/`;
+  return targetLang === 'uk' ? `/project/${slug}/` : `/en/project/${slug}/`;
 }
 
 function getCategoryHref(targetLang: LangCode, category: string) {
@@ -210,7 +210,7 @@ const canonicalUrl = selectedProject
     : `${siteOrigin}${getLangHref(lang)}`;
 
 const seoPageTitle = pageTitle.includes('MeowLab') ? pageTitle : `${pageTitle} | MeowLab`;
-const seoKeywords = `meowlab, meowl, meowlabs, baneronetwo, meowlab.fun, meowlab.pp.ua, MeowProject, ${t.metaKeywords || ''}`;
+const seoKeywords = `meowlab, meowl, meowlabs, baneronetwo, meowlab.fun, MeowProject, ${t.metaKeywords || ''}`;
 const seoCategoryMap: Record<string, string> = {
   launcher: t.catLauncher,
   modpack: t.catModpack,
@@ -787,8 +787,8 @@ const clientConfig = {
                       <button type="button" class="paper-select-option is-selected" data-value="featured" data-label={t.sortFeatured}>
                         <span>{t.sortFeatured}</span>
                       </button>
-                      <button type="button" id="sort-option-online" class="paper-select-option" data-value="online-desc" data-label={lang === 'uk' ? 'За онлайном (сервери)' : 'By Live Online (Servers)'} style="display: none;">
-                        <span>{lang === 'uk' ? 'За онлайном' : 'Live Online'}</span>
+                      <button type="button" id="sort-option-online" class="paper-select-option" data-value="online-desc" data-label={t.sortOnline} style="display: none;">
+                        <span>{t.sortOnline}</span>
                         <span class="paper-select-opt-meta">LIVE</span>
                       </button>
                       <button type="button" class="paper-select-option" data-value="rating-desc" data-label={t.sortRating}>

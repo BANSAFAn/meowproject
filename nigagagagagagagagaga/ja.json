@@ -183,7 +183,7 @@
   "confidentialityModalTitle": "機密保持規定",
   "confidentialityModalText": "1. 投稿の公開性：GitHub、GitLab、Codeberg、またはワンクリック Discord 経由の申請・危険報告・コメント・翻訳はすべて公開され、ミラー間で同期されます。パスワード、セッショントークン、第三者の個人情報は絶対に投稿しないでください。2. 報告の審査：危険バッジを付与する前に管理者が証拠を確認します。3. 資金の透明性：アーカイブ・スポンサー表記およびコミュニティ募金（達成済みの meowlab.fun ドメインと進行中の i10n 目標）は「収支報告」タブで公開しています。",
   "termsModalTitle": "利用規約および免責事項",
-  "termsModalText": "1. オープンカタログ（Global Alpha）：MeowLab（meowlab.fun、meowlab.pp.ua から 301 リダイレクト）および i10n エコシステム（翻訳・Zig 製オープンソースアプリ）は GPL-3.0 ライセンスで公開されています。2. 免責事項：カタログ情報は公開ソース（GitHub、GitLab、Codeberg）およびコミュニティレビューに基づき現状有姿で提供されます。ダウンロード時は必ず公式リンクを確認してください。3. お問い合わせ：Discord (discord.com/invite/FEyMjn3mtA)、メール baneronetwo@memeware.net、または GitHub Issues。",
+  "termsModalText": "1. オープンカタログ（Global Alpha）：MeowLab（meowlab.fun、meowlab.fun から 301 リダイレクト）および i10n エコシステム（翻訳・Zig 製オープンソースアプリ）は GPL-3.0 ライセンスで公開されています。2. 免責事項：カタログ情報は公開ソース（GitHub、GitLab、Codeberg）およびコミュニティレビューに基づき現状有姿で提供されます。ダウンロード時は必ず公式リンクを確認してください。3. お問い合わせ：Discord (discord.com/invite/FEyMjn3mtA)、メール baneronetwo@memeware.net、または GitHub Issues。",
   "navReport": "通報",
   "dangerBadgeLabel": "危険",
   "dangerTooltip": "クリックして確認済みの危険理由と証拠を表示",
@@ -502,5 +502,6 @@
   "newsApiDesc": "Minecraft ランチャー開発者とコミュニティ向けに、無料の公開 REST API <strong>meowlab.fun/api/servers</strong> を開放しました！どのランチャーでも検証済みサーバーカタログ（28+ 稼働中サーバー）をアカウント種別（<code>?mode=license</code> / <code>?mode=offline</code>）、言語、タグ、バージョン、アイコン付きで即座に統合可能 — API キーや認証は一切不要です。",
   "newsApiChip1": "🔌 GET /api/servers (CORS)",
   "newsApiChip2": "🛡️ 正規・オフライン絞り込み (?mode=)",
-  "newsApiChip3": "🚀 XMCL や各種ランチャーに対応"
+  "newsApiChip3": "🚀 XMCL や各種ランチャーに対応",
+  "sortOnline": "リアルタイム接続数"
 }

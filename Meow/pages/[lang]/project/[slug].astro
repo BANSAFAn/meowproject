@@ -1,21 +1,13 @@
 ---
 import CatalogPage from '../../../components/CatalogPage.astro';
-import { LANGUAGES, type LangCode } from '../../../i18n/translations';
+import { type LangCode } from '../../../i18n/translations';
 import { PROJECTS } from '../../../data/projects';
 
 export function getStaticPaths() {
-  const paths: { params: { lang: LangCode; slug: string }; props: { lang: LangCode; slug: string } }[] = [];
-  const validLangs = new Set(Object.keys(LANGUAGES) as LangCode[]);
-  PROJECTS.forEach((p) => {
-    const langs = (p.availableLangs || ['uk', 'en']).filter((l): l is LangCode => l !== 'uk' && validLangs.has(l as LangCode));
-    langs.forEach((lang) => {
-      paths.push({
-        params: { lang, slug: p.slug },
-        props: { lang, slug: p.slug },
-      });
-    });
-  });
-  return paths;
+  return PROJECTS.map((p) => ({
+    params: { lang: 'en' as LangCode, slug: p.slug },
+    props: { lang: 'en' as LangCode, slug: p.slug },
+  }));
 }
 
 interface Props {

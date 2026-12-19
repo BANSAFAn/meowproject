@@ -30,7 +30,7 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain public/data/youtubers.json public/data/releases.json Meow/projects/)" ]; then
             git config user.name "meowblin[bot]"
-            git config user.email "bot@meowlab.pp.ua"
+            git config user.email "bot@meowlab.fun"
             git add public/data/youtubers.json public/data/releases.json Meow/projects/
             git commit -m "chore(sync): update live YouTubers status and GitHub releases"
             git pull --rebase origin main

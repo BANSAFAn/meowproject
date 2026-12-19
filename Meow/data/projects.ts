@@ -90,6 +90,16 @@ const localeFiles = import.meta.glob<ProjectLocale>('../projects/*/locales/*.jso
   eager: true,
   import: 'default',
 });
+const externalProjectLocales = import.meta.glob<Record<string, ProjectLocale>>('../../meowlab-lang-web/projects/*.json', {
+  eager: true,
+  import: 'default',
+});
+
+function getProjectLocale(slug: string, code: LangCode): ProjectLocale | undefined {
+  const ext = externalProjectLocales[`../../meowlab-lang-web/projects/${code}.json`]?.[slug];
+  if (ext && (ext.tagline || ext.description)) return ext;
+  return localeFiles[`../projects/${slug}/locales/${code}.json`];
+}
 
 function slugFromPath(path: string) {
   return path.split('/projects/')[1].split('/')[0];
@@ -127,20 +137,19 @@ const DEFAULT_ORDER = ['xmcl', 'hmcl', 'atm9', 'sodium', 'lunarclient'];
 export const PROJECTS: ProjectEntry[] = Object.entries(metaFiles)
   .map(([path, meta]) => {
     const slug = slugFromPath(path);
-    const base = localeFiles[`../projects/${slug}/locales/uk.json`] ??
-      localeFiles[`../projects/${slug}/locales/en.json`];
+    const base = getProjectLocale(slug, 'uk') ?? getProjectLocale(slug, 'en');
     if (!base) throw new Error(`Project "${slug}" has no locales/uk.json or locales/en.json`);
 
     const minDescLen = meta.category === 'youtuber' ? 1 : 20;
     const availableLangs: LangCode[] = LANG_CODES.filter((code) => {
-      const loc = localeFiles[`../projects/${slug}/locales/${code}.json`];
+      const loc = getProjectLocale(slug, code);
       return Boolean(loc && loc.description && loc.description.trim().length >= minDescLen);
     });
 
-    const enFallback = localeFiles[`../projects/${slug}/locales/en.json`] ?? base;
+    const enFallback = getProjectLocale(slug, 'en') ?? base;
     const locales = Object.fromEntries(
       LANG_CODES.map((code) => {
-        const loc = localeFiles[`../projects/${slug}/locales/${code}.json`];
+        const loc = getProjectLocale(slug, code);
         return [code, loc ?? (code === 'uk' ? base : enFallback)];
       }),
     ) as Record<LangCode, ProjectLocale>;

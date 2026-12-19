@@ -159,7 +159,7 @@
   "privacyModalTitle": "Polityka prywatności (Uczciwie i otwarcie)",
   "privacyModalText": "1. No User Database or Tracking: MeowLab (meowlab.fun) is an open non-commercial catalog with no site accounts, ad trackers, or data selling. 2. Public Interaction: reviews, [rating](0-100) scores, danger reports, translations, Discussions, and project proposals work via public GitHub, GitLab, and Codeberg Issues (as well as 1-click Discord reviews). 3. Browser Storage (localStorage / sessionStorage): used strictly for theme preference, language choice (13 languages), project comparison selection, and caching Fluffies.",
   "termsModalTitle": "Warunki korzystania i prawa autorskie",
-  "termsModalText": "1. Open Catalog (Global Alpha): MeowLab (meowlab.fun, with a 301 redirect from meowlab.pp.ua) and the i10n ecosystem (translations and open-source Zig desktop app) are open-source under GPL-3.0. 2. Disclaimer: The catalog is provided as-is based on public sources (GitHub, GitLab, Codeberg) and community reviews. Always verify official download links. 3. Contact: Discord (discord.com/invite/FEyMjn3mtA), email baneronetwo@memeware.net, or GitHub Issues.",
+  "termsModalText": "1. Open Catalog (Global Alpha): MeowLab (meowlab.fun) and the i10n ecosystem (translations and open-source Zig desktop app) are open-source under GPL-3.0. 2. Disclaimer: The catalog is provided as-is based on public sources (GitHub, GitLab, Codeberg) and community reviews. Always verify official download links. 3. Contact: Discord (discord.com/invite/FEyMjn3mtA), email baneronetwo@memeware.net, or GitHub Issues.",
   "serverIpLabel": "IP serwera",
   "serverOnlineLabel": "Gracze online",
   "serverLicenseRequired": "Wymagana licencja",
@@ -496,5 +496,14 @@
   "badgeHint": "Dodaj tę odznakę do README na GitHub, aby podlinkować stronę projektu w MeowLab:",
   "badgeCopyMd": "Kopiuj Markdown",
   "badgeCopyHtml": "Kopiuj HTML",
-  "compareHubLink": "Porównania projektów (X vs Y)"
+  "compareHubLink": "Porównania projektów (X vs Y)",
+  "sortOnline": "Gracze online",
+  "catShader": "Shadery",
+  "catResourcepack": "Paczki zasobów",
+  "newsApiBadge": "NOWOŚĆ // PUBLICZNE API DLA LAUNCHERÓW",
+  "newsApiTitle": "Otwarte publiczne MeowLab API dla launcherów Minecraft!",
+  "newsApiDesc": "Uruchomiliśmy darmowe, otwarte REST API <strong>meowlab.fun/api/servers</strong> dla twórców launcherów Minecraft! Każdy launcher może teraz zintegrować katalog 128+ zweryfikowanych serwerów z filtrowaniem trybu (<code>?mode=license</code> / <code>?mode=offline</code>), języków, tagów i ikon — bez kluczy API.",
+  "newsApiChip1": "GET /api/servers (CORS)",
+  "newsApiChip2": "Premium & Non-Premium (?mode=)",
+  "newsApiChip3": "Gotowe dla XMCL i launcherów"
 }

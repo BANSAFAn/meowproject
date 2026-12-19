@@ -799,7 +799,7 @@ function getStatsStub(env) {
 
 const CANONICAL_HOST = 'meowlab.fun';
 const REDIRECT_HOSTS = new Set(['meowlab.pp.ua', 'www.meowlab.pp.ua', 'www.meowlab.fun']);
-const BLOCKED_BOT_RE = /(AhrefsBot|KeenableBot|SemrushBot|MJ12bot|Bytespider|PetalBot|GPTBot|CCBot|ClaudeBot|DataForSeoBot|sitewatch\/)/i;
+const BLOCKED_BOT_RE = /(AhrefsBot|KeenableBot|SemrushBot|MJ12bot|Bytespider|PetalBot|GPTBot|CCBot|ClaudeBot|DataForSeoBot|Reflectio|sitewatch\/)/i;
 
 export default {
   async fetch(request, env, ctx) {
@@ -813,13 +813,13 @@ export default {
       });
     }
 
-    if (REDIRECT_HOSTS.has(url.hostname.toLowerCase()) && !url.pathname.startsWith('/api/')) {
+    if (REDIRECT_HOSTS.has(url.hostname.toLowerCase())) {
       const target = `https://${CANONICAL_HOST}${url.pathname}${url.search}`;
       return new Response(null, {
         status: 301,
         headers: {
           Location: target,
-          'Cache-Control': 'public, max-age=86400',
+          'Cache-Control': 'public, max-age=86400, s-maxage=604800',
         },
       });
     }
@@ -924,7 +924,13 @@ export default {
       const assetRes = await env.ASSETS.fetch(request);
       if (assetRes.ok) {
         const headers = new Headers(assetRes.headers);
-        if (!headers.has('Cache-Control')) {
+        const isImmutable = url.pathname.startsWith('/_astro/') || url.pathname.startsWith('/icons/') || /\.(jpg|jpeg|png|webp|svg|woff2)$/i.test(url.pathname);
+        const isDataOrScript = url.pathname.startsWith('/data/') || url.pathname.startsWith('/scripts/') || url.pathname.startsWith('/i18n/');
+        if (isImmutable) {
+          headers.set('Cache-Control', 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400');
+        } else if (isDataOrScript) {
+          headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
+        } else if (!headers.has('Cache-Control')) {
           headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
         }
         const toCache = new Response(assetRes.body, { status: assetRes.status, headers });
@@ -939,10 +945,14 @@ export default {
         const target = reqLang.toLowerCase() === 'uk'
           ? `/project/${projSlug}/${url.search}`
           : `/en/project/${projSlug}/${url.search}`;
-        return new Response(null, {
-          status: 302,
-          headers: { Location: target, 'Cache-Control': 'public, max-age=3600' },
+        const redir = new Response(null, {
+          status: 301,
+          headers: { Location: target, 'Cache-Control': 'public, max-age=86400, s-maxage=604800' },
         });
+        if (request.method === 'GET') {
+          ctx.waitUntil(caches.default.put(cacheKey, redir.clone()));
+        }
+        return redir;
       }
       return assetRes;
     }

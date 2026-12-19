@@ -10,7 +10,7 @@ const STEP_SUMMARY_PATH = process.env.GITHUB_STEP_SUMMARY;
 
 function configureBotGitAuthor() {
   execSync('git config user.name "meowblin"');
-  execSync('git config user.email "meowblin@meowlab.pp.ua"');
+  execSync('git config user.email "meowblin@meowlab.fun"');
 }
 
 const RATING_REGEX = /(?:\[rating\]\(\s*(100|[1-9]?\d)\s*\)|\[rating:\s*(100|[1-9]?\d)(?:\s*\/\s*100)?\s*\]|rating:\s*(100|[1-9]?\d))/i;

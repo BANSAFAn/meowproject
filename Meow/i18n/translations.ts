@@ -1,18 +1,18 @@
-import uk from '../../nigagagagagagagagaga/uk.json';
-import en from '../../nigagagagagagagagaga/en.json';
-import de from '../../nigagagagagagagagaga/de.json';
-import pl from '../../nigagagagagagagagaga/pl.json';
-import be from '../../nigagagagagagagagaga/be.json';
-import kk from '../../nigagagagagagagagaga/kk.json';
-import cs from '../../nigagagagagagagagaga/cs.json';
-import ro from '../../nigagagagagagagagaga/ro.json';
-import mo from '../../nigagagagagagagagaga/mo.json';
-import hu from '../../nigagagagagagagagaga/hu.json';
-import fr from '../../nigagagagagagagagaga/fr.json';
-import es from '../../nigagagagagagagagaga/es.json';
-import tr from '../../nigagagagagagagagaga/tr.json';
-import zh from '../../nigagagagagagagagaga/zh.json';
-import ja from '../../nigagagagagagagagaga/ja.json';
+import uk from '../../meowlab-lang-web/ui/uk.json';
+import en from '../../meowlab-lang-web/ui/en.json';
+import de from '../../meowlab-lang-web/ui/de.json';
+import pl from '../../meowlab-lang-web/ui/pl.json';
+import be from '../../meowlab-lang-web/ui/be.json';
+import kk from '../../meowlab-lang-web/ui/kk.json';
+import cs from '../../meowlab-lang-web/ui/cs.json';
+import ro from '../../meowlab-lang-web/ui/ro.json';
+import mo from '../../meowlab-lang-web/ui/mo.json';
+import hu from '../../meowlab-lang-web/ui/hu.json';
+import fr from '../../meowlab-lang-web/ui/fr.json';
+import es from '../../meowlab-lang-web/ui/es.json';
+import tr from '../../meowlab-lang-web/ui/tr.json';
+import zh from '../../meowlab-lang-web/ui/zh.json';
+import ja from '../../meowlab-lang-web/ui/ja.json';
 
 export const LANGUAGES = {
   uk: { code: 'uk', label: 'Українська', short: 'UA', ogLocale: 'uk_UA' },

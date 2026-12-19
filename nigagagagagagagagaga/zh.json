@@ -183,7 +183,7 @@
   "confidentialityModalTitle": "保密规定",
   "confidentialityModalText": "1. 公开提交：通过 GitHub、GitLab、Codeberg 或一键 Discord 提交的所有申请、病毒/诈骗举报、评论与翻译均为公开内容并同步至各镜像。请勿发布密码、会话令牌或第三方个人隐私。2. 举报核验：管理团队会在审核证据后再标记“危险”徽章。3. 资金透明：已归档、赞助商徽章及社区筹款（含已完成的 meowlab.fun 域名和进行中的 i10n 目标）均在“支出公示”页公开。",
   "termsModalTitle": "使用条款与免责声明",
-  "termsModalText": "1. 开放目录（Global Alpha）：MeowLab（meowlab.fun，原 meowlab.pp.ua 已 301 重定向）及 i10n 生态（翻译与开源 Zig 应用）均以 GPL-3.0 开源协议发布。2. 免责声明：目录内容基于公开来源（GitHub、GitLab、Codeberg）与社区评价按现状提供，下载软件请始终核实官方链接。3. 联系方式：Discord (discord.com/invite/FEyMjn3mtA)、邮箱 baneronetwo@memeware.net 或 GitHub Issues。",
+  "termsModalText": "1. 开放目录（Global Alpha）：MeowLab（meowlab.fun，原 meowlab.fun 已 301 重定向）及 i10n 生态（翻译与开源 Zig 应用）均以 GPL-3.0 开源协议发布。2. 免责声明：目录内容基于公开来源（GitHub、GitLab、Codeberg）与社区评价按现状提供，下载软件请始终核实官方链接。3. 联系方式：Discord (discord.com/invite/FEyMjn3mtA)、邮箱 baneronetwo@memeware.net 或 GitHub Issues。",
   "navReport": "举报",
   "dangerBadgeLabel": "危险",
   "dangerTooltip": "点击查看已核实的风险原因与证据",
@@ -502,5 +502,6 @@
   "newsApiDesc": "我们正式向 Minecraft 启动器开发者与社区开放免费 REST API：<strong>meowlab.fun/api/servers</strong>！任何启动器现均可一键接入经过核验的服务器目录（28+ 实时在线服务器），支持按账号类型（<code>?mode=license</code> / <code>?mode=offline</code>）、语言、标签、版本与图标筛选 — 无需 API 密钥，零鉴权门槛。",
   "newsApiChip1": "🔌 GET /api/servers (CORS)",
   "newsApiChip2": "🛡️ 正版与离线筛选 (?mode=)",
-  "newsApiChip3": "🚀 适配 XMCL 与各类启动器"
+  "newsApiChip3": "🚀 适配 XMCL 与各类启动器",
+  "sortOnline": "实时在线人数"
 }
