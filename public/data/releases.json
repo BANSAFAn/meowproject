@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T22:33:24.921Z",
+  "updatedAt": "2026-12-20T01:27:42.944Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2942,7 +2942,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11249,
+      "count": 11250,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11425,
+      "count": 11426,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3007,7 +3007,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3930,
+      "count": 3931,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3042,7 +3042,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5898,
+      "count": 5897,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
