@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T11:26:17.299Z",
+  "updatedAt": "2026-12-20T11:51:43.086Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -132,6 +132,11 @@
       "banner": "/projects/yt-sanyaua/banner.jpg",
       "latestVideos": [
         {
+          "id": "wddkXXJg1A0",
+          "title": "КУПИВ ЩЕ ОДИН КЛАСНИЙ БІЗНЕС! ПРОТЕ ЗНОВУ СТАВ БОРЖНИКОМ В ВЕРБА ОНЛАЙН!",
+          "published": "2026-12-20"
+        },
+        {
           "id": "PTycvRLkpvk",
           "title": "ПРИКУПИВ НОВИЙ БІЗНЕС В ВЕРБА ОНЛАЙН!",
           "published": "2026-12-14"
@@ -140,11 +145,6 @@
           "id": "1ZHMMZi6sww",
           "title": "КУПИВ КУПУ НОВИХ ТАЧОК В СІМЮ В ВЕРБА ОНЛАЙН!",
           "published": "2026-12-08"
-        },
-        {
-          "id": "eTeSp1GHilU",
-          "title": "ЗИМА ПРИЙШЛА В ВЕРБУ ОНЛАЙН! ОГЛЯД НОВОГО БАТЛ ПАССУ!",
-          "published": "2026-12-04"
         }
       ]
     },
