@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developers.reddit.com/schema/devvit.json",
+  "name": "meowlabsik",
+  "blocks": {
+    "entry": "src/main.ts"
+  },
+  "permissions": {
+    "http": {
+      "enable": true,
+      "domains": [
+        "meowlab.fun"
+      ]
+    },
+    "redis": true,
+    "reddit": true
+  },
+  "dev": {
+    "subreddit": "meowlabsik_dev"
+  }
+}

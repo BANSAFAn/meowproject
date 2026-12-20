@@ -1,0 +1,21 @@
+{
+  "name": "meowlabsik",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "devvit login",
+    "upload": "devvit upload",
+    "install:sub": "devvit install Meowlabs",
+    "logs": "devvit logs Meowlabs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@devvit/public-api": "0.15.8"
+  },
+  "devDependencies": {
+    "devvit": "0.15.8",
+    "typescript": "^5.8.0"
+  },
+  "license": "BSD-3-Clause"
+}
