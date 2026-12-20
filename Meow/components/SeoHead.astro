@@ -42,9 +42,9 @@ const {
 const currentLangMeta = LANGUAGES[lang];
 const allLangList = Object.values(LANGUAGES);
 const toHreflang = (code: string) => (code === 'mo' ? 'ro-MD' : code === 'zh' ? 'zh-Hans' : code);
-const isUntranslatedFallback = Boolean(selectedProject && !selectedProject.availableLangs.includes(lang));
+const isUntranslatedFallback = Boolean(selectedProject && lang !== 'uk' && lang !== 'en');
 const hreflangLangs = selectedProject
-  ? allLangList.filter((l) => selectedProject.availableLangs.includes(l.code))
+  ? allLangList.filter((l) => l.code === 'uk' || l.code === 'en')
   : allLangList;
 
 function localizedPathFor(targetLang: LangCode): string {
@@ -107,7 +107,7 @@ const mainEntityList = !selectedProject
       itemListElement: projects.slice(0, 40).map((p, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
-        url: `${siteOrigin}${lang === 'uk' ? '' : `/${lang}`}/project/${p.slug}/`,
+        url: `${siteOrigin}${lang === 'uk' ? '' : '/en'}/project/${p.slug}/`,
         name: p.name,
       })),
     }
@@ -163,14 +163,14 @@ const jsonLdSchema = {
     {
       '@type': 'WebSite',
       '@id': `${siteOrigin}/#website`,
-      name: 'MeowLab — MeowProject',
+      name: 'MeowLab',
       alternateName: ['MeowLab', 'meowlab', 'meowlab.fun', 'meowl', 'meowlabs', 'baneronetwo', 'MeowProject'],
-      url: `${siteOrigin}/`,
-      inLanguage: toHreflang(lang),
+      url: `${siteOrigin}${lang === 'uk' ? '/' : `/${lang}/`}`,
+      inLanguage: allLangList.map((l) => toHreflang(l.code)),
       description: pageDescription,
       potentialAction: {
         '@type': 'SearchAction',
-        target: `${siteOrigin}/?q={search_term_string}`,
+        target: `${siteOrigin}${lang === 'uk' ? '/' : `/${lang}/`}?q={search_term_string}`,
         'query-input': 'required name=search_term_string',
       },
       publisher: {
@@ -223,7 +223,7 @@ const jsonLdSchema = {
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <link rel="alternate" type="application/rss+xml" title="MeowLab RSS" href="/rss.xml" />
 
-<link rel="alternate" hreflang="x-default" href={`${siteOrigin}${localizedPathFor('uk')}`} />
+<link rel="alternate" hreflang="x-default" href={`${siteOrigin}${localizedPathFor('en')}`} />
 {
   hreflangLangs.map((l) => (
     <link

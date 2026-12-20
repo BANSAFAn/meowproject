@@ -40,6 +40,12 @@ Disallow: /
 User-agent: Reflectionbot
 Disallow: /
 
+User-agent: ElevenlabsCrawler
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
 User-agent: *
 Allow: /
 Disallow: /api/

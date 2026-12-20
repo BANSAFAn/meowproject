@@ -817,8 +817,8 @@ function getStatsStub(env) {
 
 const CANONICAL_HOST = 'meowlab.fun';
 const REDIRECT_HOSTS = new Set(['meowlab.pp.ua', 'www.meowlab.pp.ua', 'www.meowlab.fun']);
-const BLOCKED_BOT_RE = /(AhrefsBot|KeenableBot|SemrushBot|MJ12bot|Bytespider|PetalBot|GPTBot|CCBot|ClaudeBot|DataForSeoBot|Reflectio|YandexBot|YandexImages|YandexAccessibilityBot|YandexMobileBot|sitewatch\/)/i;
-const SEARCH_CRAWLER_RE = /(Googlebot|Bingbot|Applebot|DuckDuckBot|Slurp|facebookexternalhit|Twitterbot|Discordbot|TelegramBot|WhatsApp|archive\.org_bot|LinkedInBot)/i;
+const BLOCKED_BOT_RE = /(AhrefsBot|KeenableBot|SemrushBot|MJ12bot|Bytespider|PetalBot|GPTBot|CCBot|ClaudeBot|DataForSeoBot|Reflectio|ElevenlabsCrawler|meta-externalagent|YandexBot|YandexImages|YandexAccessibilityBot|YandexMobileBot|sitewatch\/)/i;
+const SEARCH_CRAWLER_RE = /(Googlebot|Mediapartners-Google|Google-InspectionTool|Bingbot|Applebot|OAI-SearchBot|DuckDuckBot|Slurp|facebookexternalhit|Twitterbot|Discordbot|TelegramBot|WhatsApp|archive\.org_bot|LinkedInBot)/i;
 const SUPPORTED_SITE_LANGS = new Set(['uk', 'en', 'de', 'pl', 'be', 'kk', 'cs', 'ro', 'mo', 'hu', 'fr', 'es', 'tr', 'zh', 'ja']);
 const COUNTRY_TO_LANG = {
   UA: 'uk',
@@ -966,7 +966,7 @@ export default {
         status: 301,
         headers: {
           Location: `${url.pathname}/${url.search}`,
-          'Cache-Control': 'public, max-age=86400',
+          'Cache-Control': 'public, max-age=86400, s-maxage=604800',
         },
       });
     }
@@ -993,11 +993,17 @@ export default {
       }
     }
 
-    const isCacheable = (request.method === 'GET' || request.method === 'HEAD') && !url.searchParams.has('mlreview') && url.pathname !== '/';
+    const isCacheable = (request.method === 'GET' || request.method === 'HEAD') && !url.searchParams.has('mlreview');
     if (isCacheable && typeof caches !== 'undefined' && caches.default) {
       const cacheKey = new Request(url.toString(), { method: 'GET' });
       const cached = await caches.default.match(cacheKey);
       if (cached) {
+        if (url.pathname === '/') {
+          const h = new Headers(cached.headers);
+          h.set('Cache-Control', 'private, max-age=120');
+          h.set('Vary', 'Accept-Language, Cookie');
+          return new Response(request.method === 'HEAD' ? null : cached.body, { status: cached.status, headers: h });
+        }
         return request.method === 'HEAD'
           ? new Response(null, { status: cached.status, headers: cached.headers })
           : cached;
@@ -1012,12 +1018,18 @@ export default {
           headers.set('Cache-Control', 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400');
         } else if (isDataOrScript) {
           headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
-        } else if (!headers.has('Cache-Control')) {
+        } else {
           headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
         }
         const toCache = new Response(assetRes.body, { status: assetRes.status, headers });
         if (request.method === 'GET') {
           ctx.waitUntil(caches.default.put(cacheKey, toCache.clone()));
+        }
+        if (url.pathname === '/') {
+          const clientHeaders = new Headers(headers);
+          clientHeaders.set('Cache-Control', 'private, max-age=120');
+          clientHeaders.set('Vary', 'Accept-Language, Cookie');
+          return new Response(request.method === 'HEAD' ? null : toCache.body, { status: toCache.status, headers: clientHeaders });
         }
         return toCache;
       }

@@ -11,7 +11,7 @@ export const GET: APIRoute = ({ site, url }) => {
 
   const makeAlternates = (pathSuffix: string, allowedLangs: string[]) =>
     [
-      `<xhtml:link rel="alternate" hreflang="x-default" href="${origin}${pathSuffix}" />`,
+      `<xhtml:link rel="alternate" hreflang="x-default" href="${origin}/en${pathSuffix}" />`,
       ...allowedLangs.map((l) => {
         const href = l === 'uk' ? `${origin}${pathSuffix}` : `${origin}/${l}${pathSuffix}`;
         const hreflang = l === 'mo' ? 'ro-MD' : l === 'zh' ? 'zh-Hans' : l;
