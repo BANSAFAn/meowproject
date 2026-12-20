@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T01:27:42.944Z",
+  "updatedAt": "2026-12-20T06:51:19.597Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -466,13 +466,22 @@
     "xmcl": {
       "repo": "Voxelum/x-minecraft-launcher",
       "source": "github",
-      "tag": "v0.77.2",
-      "name": "v0.77.2",
-      "publishedAt": "2026-12-14",
-      "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.77.2",
+      "tag": "v0.77.3",
+      "name": "v0.77.3",
+      "publishedAt": "2026-12-20",
+      "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.77.3",
       "prerelease": false,
-      "changelog": "## 0.77.2\n### 🐛 Bug Fixes & Patches\n\n- **modpack**: avoid crypto.randomUUID in non-secure renderer context (#1932) (b1b62848b53e0403eac38474d73a837e9aa9c576)\n\n## Downloads\n\n- Windows (x64): zip\n- Linux (x64): AppImage deb tar.xz rpm\n- Linux (arm64): AppImage deb tar.xz rpm\n- Mac (x64): dmg\n- Mac (arm64): dmg\n\n### DeskGap Windows x64 — UNSIGNED PREVIEW\n\nDownload the DeskGap EXE for **manual installation only**.\nThis preview is not Authenticode-signed. Production DeskGap signing and automatic updates are not enabled; the launcher intentionally rejects unsigned EXEs as automatic updates.\nElectron/APPX signing and publishing are unchanged. This preview is not evidence of a completed signed DeskGap update workflow.",
+      "changelog": "## 0.77.3\n### 🐛 Bug Fixes & Patches\n\n- **launch**: support configurable JVM option merging across Java profiles and instances (#1937) (ce689745a3f0484382289c09bc997afa9c580918)\n- **linux**: prepare the Minecraft display and isolate Flatpak library paths (#1940) (06ad13160ef0def0466585deb882804b9bbfd8ee)\n- **build**: align Vite 8.2.6 with compatible Rolldown and WASM dependencies (#1939) (9692aa27f2b1f104a22d3d1e10de237fb2e1b24a)\n- **runtime**: preserve the resource database on SQLite startup contention (#1947) (6cbb53c50404ab005f7b96cef008180cfeaba078)\n- **runtime**: give offline skins distinct Authlib cache keys (#1945) (1a87dd433de8d4ce0ab59d93bc73e6ef42c7fbd0)\n- **multiplayer**: clean up Minecraft bridges, recover LAN binds and bound room reconnects (#1943) (58149d33782aa0d59dbadac8d51fd00a2f7f64c4)\n- **mods**: compare update dates and recover missing Modrinth hash results (#1936) (d9482e84604d61b29c3127f66c37761dc29aa790)\n### 🏗️ Refactors\n\n- **launch**: optionally index ZIP resource packs for Forge and NeoForge (#1931) (59762b91b9730c6a1d7770935f720e820f527adc)\n- **theme**: browse and apply community themes and share ZIP archives (#1942) (22218cf9b292b7c80d8d1e7a708634ac8098390d)\n- **big-picture**: improve the library, controller navigation and Together integration (#1938) (ebc91d695e0c46f00c6955de88cc5711c4efdbe9)\n- filter installed mods by version lock (#1935) (099ecbc9",
       "history": [
+        {
+          "tag": "v0.77.3",
+          "name": "v0.77.3",
+          "publishedAt": "2026-12-20",
+          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.77.3",
+          "prerelease": false,
+          "changelog": "## 0.77.3\n### 🐛 Bug Fixes & Patches\n\n- **launch**: support configurable JVM option merging across Java profiles and instances (#1937) (ce689745a3f0484382289c09bc997afa9c580918)\n- **linux**: prepare the Minecraft display and isolate Flatpak library paths (#1940) (06ad13160ef0def0466585deb882804b9bbfd8ee)\n- **build**: align Vite 8.2.6 with compatible Rolldown and WASM dependencies (#1939) (9692aa27f2b1f104a22d3d1e10de237fb2e1b24a)\n- **runtime**: preserve the resource database on SQLite startup contention (#1947) (6cbb53c50404ab005f7b96cef008180cfeaba078)\n- **runtime**: give offline skins distinct Authlib cache keys (#1945) (1a87dd433de8d4ce0ab59d93bc73e6ef42c7fbd0)\n- **multiplayer**: clean up Minecraft bridges, recover LAN binds and bound room reconnects (#1943) (58149d33782aa0d59dbadac8d51fd00a2f7f64c4)\n- **mods**: compare update dates and recover missing Modrinth hash results (#1936) (d9482e84604d61b29c3127f66c37761dc29aa790)\n### 🏗️ Refactors\n\n- **launch**: optionally index ZIP resource packs for Forge and NeoForge (#1931) (59762b91b9730c6a1d7770935f720e820f527adc)\n- **theme**: browse and apply community themes and share ZIP archives (#1942) (22218cf9b292b7c80d8d1e7a708634ac8098390d)\n- **big-picture**: improve the library, controller navigation and Together integration (#1938) (ebc91d695e0c46f00c6955de88cc5711c4efdbe9)\n- filter installed mods by version lock (#1935) (099ecbc9",
+          "source": "github"
+        },
         {
           "tag": "v0.77.2",
           "name": "v0.77.2",
@@ -516,15 +525,6 @@
           "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.75.0",
           "prerelease": false,
           "changelog": "## 0.75.0\n### 🚀 Features\n\n- **ui**: show global JVM and prepend command in Java settings with per-version override dialog (3ee9ac0edc5067e9d997a57967559039615c0000)\n- restore global prependCommand and vmOptions with cascading overrides (76839699b05c9bc79eb7eda8f1e71b81852ecdc7)\n- **agent-control**: expose mods_diagnose MCP tool using shared @xmcl/instance logic (aa2e3fb6b167eb9bd8f3141b6d65aaf320797206)\n- add an embedded MCP server for XMCL (#1883) (088743c9433c42197f8f1a70436fff5f54e4fb74)\n### 🐛 Bug Fixes & Patches\n\n- **agent-control**: wait for watched mod state to settle before mods_diagnose (f95b991d1f95748b247481ac901a23181a745363)\n- **backup**: canonicalize symlinked system ancestors for restore and screenshot safety (a4f4005b418919896dd1ad32333afe3b21bfe474)\n- preserve installed mod removals in pending updates (16ea8d16531c99ac3c11792bd7e6e50dbcd1ab80)\n- **backup**: open staged restore files writable for Windows fsync (#1880) (3dfd9841ef8f45088a93aac65a25cc18774e8483)\n- migrate legacy JVM options to the selected Java profile (603f346e6fe03996b68b3e1df2b76d53fa2dcdac)\n- refresh HTTP proxy routes and discover Mojang runtimes (255ec7389cb8504ff0fa23aa2faf86a64f20742f)\n### 🏗️ Refactors\n\n- share remote mod dependency collection and deduplication via @xmcl/instance (4cb07f5f7b135a52e629ee6e912143f569d38243)\n- move shared loader version and mod compatibility utilities to @xm",
-          "source": "github"
-        },
-        {
-          "tag": "v0.74.0",
-          "name": "v0.74.0",
-          "publishedAt": "2026-11-28",
-          "url": "https://github.com/Voxelum/x-minecraft-launcher/releases/tag/v0.74.0",
-          "prerelease": false,
-          "changelog": "## 0.74.0\n### 🚀 Features\n\n- add per-mod update and version shortcuts (#1874) (2df0edd58f5aa018a0be90593dbf1cbb8405e582)\n- add AI translation for shader pack language files (#1871) (808d8141c70e18226e7eb503e2179c864f79c718)\n- add automatic build repair (#1873) (259cb566cec5c84ac401954ec7967281de28ee7b)\n- folder customization auto group (#1850) (829c3f26c8ef635908921088812e1ef95ca76f86)\n- add java profiles and java installer (archive) (#1859) (52ac42bf6b89350e46c1a93956f695e0c2e40fc1)\n### 🐛 Bug Fixes & Patches\n\n- **backup**: handle Windows drive roots and archive flushing (d29c6998bef5233efb60b5343ef33745b75bdb30)\n- **ui**: remember split pane sizes (#1863) (ebe22a0a77fe4337da7e0d0fad4d8dc7f0ba2d0e)\n- fix dedicated gpu detection on linux (#1864) (2ae3fa503fff15ad8d5f36f83c3a5eb9361dc1dd)\n- **unzip**: prepare a corrected npm package (#1867) (a9a175a35d04e7a41fd19c594040805230066be2)\n- fall back to original CurseForge search card images (#1868) (d019d1bf1a5997f6937b206336fd01a57077c7ff)\n- fix video player configuration error 153 on youtube embedds (#1865) (2dfe67b289772bb9214b49d019cc43a5f9a035f0)\n- respect system settings for date display (#1858) (14b1ac11e52377ee0ab34f5485d1e2758495b34f)\n- **i18n**: improve Polish translations and fix font character issues (#1855) (07af86bb0760016d087142e35fcce7ea5e679ea4)\n- **instance**: display playtime in hours and minutes (#1854) (5f7b3d0b6",
           "source": "github"
         }
       ]
@@ -2947,7 +2947,7 @@
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4707,
+      "count": 4708,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11426,
+      "count": 11427,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3027,7 +3027,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2615,
+      "count": 2616,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3052,12 +3052,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6017,
+      "count": 6018,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12908,
+      "count": 12910,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3087,7 +3087,7 @@
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
     "ae2": {
-      "count": 1855,
+      "count": 1856,
       "platform": "github",
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
@@ -3132,7 +3132,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4681,
+      "count": 4682,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3152,7 +3152,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3242,
+      "count": 3244,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
@@ -3202,7 +3202,7 @@
       "url": "https://github.com/sakura-ryoko/litematica"
     },
     "lithium": {
-      "count": 2206,
+      "count": 2207,
       "platform": "github",
       "url": "https://github.com/caffeinemc/lithium-fabric"
     },
