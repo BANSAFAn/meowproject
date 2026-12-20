@@ -1860,7 +1860,7 @@
 
           let staticData = null;
           try {
-            const resStatic = await fetch('/data/reviews.json?v=' + Date.now());
+            const resStatic = await fetch('/data/reviews.json?v=' + Math.floor(Date.now() / 300000));
             if (resStatic.ok) {
               staticData = await resStatic.json();
             }
@@ -2884,7 +2884,7 @@
           const liveNodes = document.querySelectorAll('[data-yt-live]');
           if (subsNodes.length === 0 && liveNodes.length === 0) return;
           try {
-            const res = await fetch('/data/youtubers.json?t=' + Date.now(), { cache: 'no-store' });
+            const res = await fetch('/data/youtubers.json?t=' + Math.floor(Date.now() / 300000));
             if (!res.ok) return;
             const data = await res.json();
             const channels = data && data.channels ? data.channels : {};

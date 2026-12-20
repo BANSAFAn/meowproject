@@ -43,7 +43,13 @@
       "/hu/*",
       "/fr/*",
       "/es/*",
-      "/tr/*"
+      "/tr/*",
+      "/zh/*",
+      "/ja/*",
+      "/guides/*",
+      "/tools/*",
+      "/about/*",
+      "/privacy/*"
     ]
   },
   "vars": {
