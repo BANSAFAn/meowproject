@@ -110,9 +110,38 @@
             item.addEventListener('click', () => {
               try {
                 const chosen = item.getAttribute('data-lang-choice');
-                if (chosen) localStorage.setItem('meow_lang_manual', chosen);
+                if (chosen) {
+                  localStorage.setItem('meow_lang_manual', chosen);
+                  localStorage.setItem('meowlab_lang', chosen);
+                  document.cookie = `ml_lang=${encodeURIComponent(chosen)}; Path=/; Max-Age=31536000; SameSite=Lax`;
+                }
               } catch (_) {}
             });
+          });
+        }
+
+        const moreWrap = document.getElementById('header-more-wrap');
+        const moreTrigger = document.getElementById('header-more-trigger');
+        const moreMenu = document.getElementById('header-more-menu');
+        if (moreTrigger && moreMenu && !moreTrigger.dataset.bound) {
+          moreTrigger.dataset.bound = '1';
+          const closeMore = () => {
+            moreWrap?.classList.remove('is-open');
+            moreTrigger.setAttribute('aria-expanded', 'false');
+            moreMenu.setAttribute('aria-hidden', 'true');
+          };
+          moreTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = !moreWrap?.classList.contains('is-open');
+            moreWrap?.classList.toggle('is-open', open);
+            moreTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            moreMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+          });
+          moreMenu.querySelectorAll('button, a').forEach((el) => {
+            el.addEventListener('click', closeMore);
+          });
+          document.addEventListener('click', (e) => {
+            if (moreWrap && !moreWrap.contains(e.target)) closeMore();
           });
         }
 

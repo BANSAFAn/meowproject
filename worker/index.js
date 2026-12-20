@@ -800,6 +800,48 @@ function getStatsStub(env) {
 const CANONICAL_HOST = 'meowlab.fun';
 const REDIRECT_HOSTS = new Set(['meowlab.pp.ua', 'www.meowlab.pp.ua', 'www.meowlab.fun']);
 const BLOCKED_BOT_RE = /(AhrefsBot|KeenableBot|SemrushBot|MJ12bot|Bytespider|PetalBot|GPTBot|CCBot|ClaudeBot|DataForSeoBot|Reflectio|YandexBot|YandexImages|YandexAccessibilityBot|YandexMobileBot|sitewatch\/)/i;
+const SEARCH_CRAWLER_RE = /(Googlebot|Bingbot|Applebot|DuckDuckBot|Slurp|facebookexternalhit|Twitterbot|Discordbot|TelegramBot|WhatsApp|archive\.org_bot|LinkedInBot)/i;
+const SUPPORTED_SITE_LANGS = new Set(['uk', 'en', 'de', 'pl', 'be', 'kk', 'cs', 'ro', 'mo', 'hu', 'fr', 'es', 'tr', 'zh', 'ja']);
+const COUNTRY_TO_LANG = {
+  UA: 'uk',
+  DE: 'de', AT: 'de', CH: 'de',
+  PL: 'pl',
+  BY: 'be',
+  KZ: 'kk',
+  CZ: 'cs',
+  RO: 'ro',
+  MD: 'mo',
+  HU: 'hu',
+  FR: 'fr', BE: 'fr',
+  ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', UY: 'es', EC: 'es',
+  TR: 'tr',
+  CN: 'zh', TW: 'zh', HK: 'zh', SG: 'zh',
+  JP: 'ja',
+};
+
+function detectPreferredLang(request) {
+  const accept = (request.headers.get('Accept-Language') || '').trim();
+  if (accept) {
+    const parts = accept
+      .split(',')
+      .map((item) => {
+        const [rawTag, ...params] = item.trim().split(';');
+        const qParam = params.find((p) => p.trim().startsWith('q='));
+        const q = qParam ? parseFloat(qParam.trim().slice(2)) : 1;
+        return { tag: (rawTag || '').toLowerCase(), q: Number.isFinite(q) ? q : 0 };
+      })
+      .sort((a, b) => b.q - a.q);
+    for (const { tag } of parts) {
+      if (!tag || tag === '*') continue;
+      const base = tag.split('-')[0];
+      if (tag === 'ro-md') return 'mo';
+      if (SUPPORTED_SITE_LANGS.has(base)) return base;
+    }
+  }
+  const country = String(request.cf?.country || '').toUpperCase();
+  if (country && COUNTRY_TO_LANG[country]) return COUNTRY_TO_LANG[country];
+  return 'en';
+}
 
 export default {
   async fetch(request, env, ctx) {
@@ -911,7 +953,29 @@ export default {
       });
     }
 
-    const isCacheable = (request.method === 'GET' || request.method === 'HEAD') && !url.searchParams.has('mlreview');
+    if (
+      request.method === 'GET' &&
+      url.pathname === '/' &&
+      !url.searchParams.has('mlreview') &&
+      !SEARCH_CRAWLER_RE.test(ua)
+    ) {
+      const savedLang = (getCookie(request, 'ml_lang') || '').toLowerCase();
+      if (!savedLang) {
+        const preferred = detectPreferredLang(request);
+        if (preferred && preferred !== 'uk' && SUPPORTED_SITE_LANGS.has(preferred)) {
+          return new Response(null, {
+            status: 302,
+            headers: {
+              Location: `/${preferred}/${url.search}`,
+              'Cache-Control': 'private, no-store',
+              Vary: 'Accept-Language, Cookie',
+            },
+          });
+        }
+      }
+    }
+
+    const isCacheable = (request.method === 'GET' || request.method === 'HEAD') && !url.searchParams.has('mlreview') && url.pathname !== '/';
     if (isCacheable && typeof caches !== 'undefined' && caches.default) {
       const cacheKey = new Request(url.toString(), { method: 'GET' });
       const cached = await caches.default.match(cacheKey);
@@ -924,7 +988,7 @@ export default {
       const assetRes = await env.ASSETS.fetch(request);
       if (assetRes.ok) {
         const headers = new Headers(assetRes.headers);
-        const isImmutable = url.pathname.startsWith('/_astro/') || url.pathname.startsWith('/icons/') || /\.(jpg|jpeg|png|webp|svg|woff2)$/i.test(url.pathname);
+        const isImmutable = url.pathname.startsWith('/_astro/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/fonts/') || /\.(jpg|jpeg|png|webp|svg|woff2|woff|otf)$/i.test(url.pathname);
         const isDataOrScript = url.pathname.startsWith('/data/') || url.pathname.startsWith('/scripts/') || url.pathname.startsWith('/i18n/');
         if (isImmutable) {
           headers.set('Cache-Control', 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400');
