@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T17:38:52.398Z",
+  "updatedAt": "2026-12-20T20:45:26.230Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2564,13 +2564,22 @@
     "simple-voice-chat": {
       "repo": "modrinth:simple-voice-chat",
       "source": "modrinth",
-      "tag": "fabric-2.6.28+26.4.1",
+      "tag": "neoforge-2.6.28+26.4.1",
       "name": "Simple Voice Chat 2.6.28+26.4.1",
-      "publishedAt": "2026-12-17",
-      "url": "https://modrinth.com/mod/simple-voice-chat/version/yAnufIxa",
+      "publishedAt": "2026-12-20",
+      "url": "https://modrinth.com/mod/simple-voice-chat/version/hE04JCgJ",
       "prerelease": true,
       "changelog": "- Added support for 26.4.1",
       "history": [
+        {
+          "tag": "neoforge-2.6.28+26.4.1",
+          "name": "Simple Voice Chat 2.6.28+26.4.1",
+          "publishedAt": "2026-12-20",
+          "url": "https://modrinth.com/mod/simple-voice-chat/version/hE04JCgJ",
+          "prerelease": true,
+          "changelog": "- Added support for 26.4.1",
+          "source": "modrinth"
+        },
         {
           "tag": "fabric-2.6.28+26.4.1",
           "name": "Simple Voice Chat 2.6.28+26.4.1",
@@ -2614,15 +2623,6 @@
           "url": "https://modrinth.com/mod/simple-voice-chat/version/D1HSyonS",
           "prerelease": true,
           "changelog": "- Added support for 26.4",
-          "source": "modrinth"
-        },
-        {
-          "tag": "quilt-2.6.28+26.3",
-          "name": "Simple Voice Chat 2.6.28+26.3",
-          "publishedAt": "2026-12-12",
-          "url": "https://modrinth.com/mod/simple-voice-chat/version/rCy67DpM",
-          "prerelease": true,
-          "changelog": "- Fixed ViaFabric compatibility",
           "source": "modrinth"
         }
       ]
@@ -2942,7 +2942,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11263,
+      "count": 11264,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11437,
+      "count": 11438,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3027,7 +3027,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2616,
+      "count": 2617,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3057,7 +3057,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12911,
+      "count": 12912,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3067,7 +3067,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1666,
+      "count": 1667,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -3197,7 +3197,7 @@
       "url": "https://github.com/LambdAurora/LambDynamicLights"
     },
     "litematica": {
-      "count": 893,
+      "count": 892,
       "platform": "github",
       "url": "https://github.com/sakura-ryoko/litematica"
     },
