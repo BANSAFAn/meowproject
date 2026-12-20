@@ -1,0 +1,23 @@
+{
+  "slug": "pepehost",
+  "name": "PepeHost",
+  "shortName": "PepeHost",
+  "category": "website",
+  "icon": "/favicon.svg",
+  "country": "GLOBAL",
+  "developer": "Community",
+  "license": "Open Source",
+  "platforms": [
+    "Windows"
+  ],
+  "website": "",
+  "sourceLinks": [],
+  "issueThreadNumber": 360,
+  "issueSearchTerm": "PepeHost",
+  "tags": [
+    "website",
+    "Windows",
+    "GLOBAL"
+  ],
+  "screenshots": []
+}
