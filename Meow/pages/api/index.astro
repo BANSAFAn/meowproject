@@ -7,6 +7,7 @@ const offlineCount = servers.filter((s) => offlineRe.test(`${(s.tags || []).join
 const licensedCount = servers.length - offlineCount;
 const verifiedCount = PROJECTS.filter((p) => p.verified).length;
 const dangerCount = PROJECTS.filter((p) => p.dangerReport).length;
+const totalProjects = PROJECTS.length;
 ---
 
 <!doctype html>
@@ -14,128 +15,202 @@ const dangerCount = PROJECTS.filter((p) => p.dangerReport).length;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MeowLab Open API — Документація та пісочниця для лаунчерів Minecraft</title>
+    <title>MeowLab Open API — Developer Documentation for Minecraft Launchers &amp; Websites</title>
     <meta
       name="description"
-      content="Безкоштовний публічний CORS REST API MeowLab для Minecraft-лаунчерів та ботів: каталог живих серверів (/api/servers) і реєстр безпеки (/api/safety). Без ключів і авторизації."
+      content="Free public CORS REST API documentation for Minecraft launchers, websites, and Discord bots: live servers (/api/servers), safety registry (/api/safety), SVG badges, and code examples in JS/TS, Python, Java, C#, Rust, Go, and cURL."
     />
     <link rel="canonical" href="https://meowlab.fun/api/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
       :root {
-        --bg: #111110;
-        --surface: #181816;
-        --surface-2: #20201d;
-        --ink: #f2eedc;
-        --muted: #a8a496;
+        --bg: #10100f;
+        --surface: #171715;
+        --surface-2: #1f1f1c;
+        --code-bg: #0c0c0b;
+        --ink: #f3efe0;
+        --muted: #a7a395;
         --accent: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.14);
         --green: #22c55e;
         --red: #ef4444;
         --blue: #38bdf8;
-        --border: rgba(242, 238, 220, 0.14);
+        --border: rgba(243, 239, 224, 0.12);
+        --border-strong: rgba(243, 239, 224, 0.24);
         --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
       * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
         margin: 0;
         font-family: var(--sans);
         background: var(--bg);
         color: var(--ink);
-        line-height: 1.55;
+        line-height: 1.58;
         background-image:
-          linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-        background-size: 28px 28px;
+          radial-gradient(circle at 14% 0%, rgba(245, 158, 11, 0.08), transparent 40%),
+          linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+        background-size: 100% 100%, 28px 28px, 28px 28px;
       }
       a { color: var(--accent); text-decoration: none; }
       a:hover { text-decoration: underline; }
-      .wrap { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
       .topbar {
-        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-        padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+        display: flex; align-items: center; justify-content: space-between; gap: 0.85rem;
+        padding-bottom: 1rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
       }
       .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 900; font-size: 1.05rem; color: var(--ink); }
       .brand:hover { text-decoration: none; }
-      .nav-links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+      .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
       .btn {
-        display: inline-flex; align-items: center; gap: 0.4rem;
-        padding: 0.45rem 0.85rem; border-radius: 8px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+        height: 36px; padding: 0 0.85rem; border-radius: 9px;
         border: 1px solid var(--border); background: var(--surface);
-        color: var(--ink); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+        color: var(--ink); font-size: 0.82rem; font-weight: 700; cursor: pointer;
         transition: border-color 0.15s, background 0.15s;
       }
       .btn:hover { border-color: var(--accent); background: var(--surface-2); text-decoration: none; }
       .btn-primary { background: var(--accent); color: #111; border-color: var(--accent); }
       .btn-primary:hover { filter: brightness(1.08); background: var(--accent); color: #111; }
-      .hero {
-        margin-top: 2rem; padding: 1.75rem; border-radius: 14px;
+      .btn-sm { height: 30px; padding: 0 0.65rem; font-size: 0.74rem; }
+      .lang-select {
+        height: 36px; padding: 0 0.65rem; border-radius: 9px;
+        border: 1px solid var(--border); background: var(--surface-2);
+        color: var(--ink); font-family: var(--mono); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      }
+      .docs-layout {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+        align-items: start;
+      }
+      .sidebar {
+        position: sticky; top: 1rem;
+        padding: 1rem; border-radius: 14px;
         background: var(--surface); border: 1px solid var(--border);
       }
-      .kicker { font-family: var(--mono); font-size: 0.75rem; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; }
-      h1 { margin: 0.4rem 0 0.6rem; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.15; }
-      .subtitle { color: var(--muted); max-width: 760px; margin: 0 0 1.25rem; font-size: 0.96rem; }
-      .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
-      .kpi {
-        padding: 0.85rem 1rem; border-radius: 10px;
-        background: var(--surface-2); border: 1px solid var(--border);
+      .side-title {
+        font-family: var(--mono); font-size: 0.7rem; font-weight: 800;
+        color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+        margin: 0 0 0.65rem;
       }
-      .kpi-val { font-family: var(--mono); font-size: 1.35rem; font-weight: 900; color: var(--ink); }
-      .kpi-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 0.15rem; }
-      .section { margin-top: 2.25rem; }
-      .section h2 { font-size: 1.25rem; margin: 0 0 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
-      .endpoint-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
-      .card {
-        padding: 1.25rem; border-radius: 12px; background: var(--surface);
+      .side-nav { display: flex; flex-direction: column; gap: 0.28rem; }
+      .side-link {
+        display: flex; align-items: center; gap: 0.5rem;
+        padding: 0.45rem 0.65rem; border-radius: 8px;
+        color: var(--muted); font-size: 0.83rem; font-weight: 700;
+        transition: background 0.15s, color 0.15s;
+      }
+      .side-link:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+      .side-meta {
+        margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--border);
+        font-family: var(--mono); font-size: 0.72rem; color: var(--muted); display: grid; gap: 0.35rem;
+      }
+      .side-pill {
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        color: #4ade80; font-weight: 800;
+      }
+      .hero {
+        padding: 1.55rem 1.65rem; border-radius: 16px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
         border: 1px solid var(--border);
       }
-      .ep-head { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 0.65rem; }
-      .method {
-        font-family: var(--mono); font-size: 0.74rem; font-weight: 900;
-        padding: 0.18rem 0.5rem; border-radius: 6px;
-        background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35);
+      .kicker { font-family: var(--mono); font-size: 0.72rem; font-weight: 800; color: var(--accent); letter-spacing: 0.09em; }
+      h1 { margin: 0.35rem 0 0.55rem; font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.15; }
+      .subtitle { color: var(--muted); max-width: 740px; margin: 0 0 1.2rem; font-size: 0.94rem; }
+      .base-url-box {
+        display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;
+        padding: 0.6rem 0.85rem; border-radius: 10px;
+        background: var(--code-bg); border: 1px solid var(--border);
+        margin-bottom: 1.2rem; font-family: var(--mono); font-size: 0.82rem;
       }
-      .ep-path { font-family: var(--mono); font-size: 0.92rem; font-weight: 800; color: var(--ink); }
-      .params { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.82rem; }
+      .base-url-box .lbl { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+      .base-url-box .val { color: #93c5fd; flex: 1; min-width: 180px; }
+      .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.65rem; }
+      .kpi {
+        padding: 0.8rem 0.95rem; border-radius: 10px;
+        background: var(--surface-2); border: 1px solid var(--border);
+      }
+      .kpi-val { font-family: var(--mono); font-size: 1.3rem; font-weight: 900; color: var(--ink); }
+      .kpi-lbl { font-size: 0.74rem; color: var(--muted); margin-top: 0.12rem; }
+      .section { margin-top: 1.75rem; scroll-margin-top: 1rem; }
+      .section-head { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.75rem; }
+      .section-head h2 { margin: 0; font-size: 1.2rem; }
+      .section-desc { margin: 0 0 1rem; color: var(--muted); font-size: 0.88rem; }
+      .card {
+        padding: 1.25rem; border-radius: 14px; background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1rem; }
+      .ep-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.55rem; }
+      .method {
+        font-family: var(--mono); font-size: 0.72rem; font-weight: 900;
+        padding: 0.18rem 0.5rem; border-radius: 6px;
+        background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35);
+      }
+      .ep-path { font-family: var(--mono); font-size: 0.9rem; font-weight: 800; color: var(--ink); }
+      .params { width: 100%; border-collapse: collapse; margin-top: 0.7rem; font-size: 0.81rem; }
       .params th, .params td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-      .params th { color: var(--muted); font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; }
+      .params th { color: var(--muted); font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; }
       code {
         font-family: var(--mono); font-size: 0.82em; padding: 0.12rem 0.35rem;
         border-radius: 5px; background: rgba(255,255,255,0.08); color: #fde68a;
       }
-      .playground {
-        padding: 1.25rem; border-radius: 12px; background: var(--surface);
-        border: 1px solid var(--border);
+      .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
+      .step-card {
+        padding: 1rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
       }
-      .pg-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; margin-bottom: 0.9rem; }
-      .field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 130px; }
-      .field label { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+      .step-num {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 24px; height: 24px; border-radius: 7px; margin-bottom: 0.5rem;
+        background: var(--accent-soft); border: 1px solid rgba(245, 158, 11, 0.45);
+        color: var(--accent); font-family: var(--mono); font-size: 0.75rem; font-weight: 900;
+      }
+      .step-card h3 { margin: 0 0 0.35rem; font-size: 0.92rem; }
+      .step-card p { margin: 0; font-size: 0.81rem; color: var(--muted); }
+      .code-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+        flex-wrap: wrap; margin-bottom: 0.65rem;
+      }
+      .tabs { display: flex; gap: 0.38rem; flex-wrap: wrap; }
+      .tab {
+        padding: 0.35rem 0.72rem; border-radius: 8px; border: 1px solid var(--border);
+        background: var(--surface-2); color: var(--muted); font-family: var(--mono);
+        font-size: 0.76rem; font-weight: 700; cursor: pointer;
+        transition: all 0.15s;
+      }
+      .tab:hover { color: var(--ink); border-color: var(--border-strong); }
+      .tab.is-active { background: var(--accent-soft); color: var(--accent); border-color: rgba(245, 158, 11, 0.5); }
+      pre {
+        margin: 0; padding: 1rem; border-radius: 10px;
+        background: var(--code-bg); border: 1px solid var(--border);
+        overflow: auto; max-height: 440px; font-family: var(--mono); font-size: 0.78rem;
+        color: #e5e7eb; line-height: 1.55;
+      }
+      .pg-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; margin-bottom: 0.85rem; }
+      .field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 130px; flex: 1 1 130px; }
+      .field label { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
       .field select, .field input {
         height: 36px; padding: 0 0.65rem; border-radius: 8px;
         border: 1px solid var(--border); background: var(--surface-2);
-        color: var(--ink); font-size: 0.84rem; font-family: var(--mono);
+        color: var(--ink); font-size: 0.82rem; font-family: var(--mono);
       }
       .url-bar {
         display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.8rem;
-        border-radius: 8px; background: #0c0c0b; border: 1px solid var(--border);
-        font-family: var(--mono); font-size: 0.82rem; overflow-x: auto; margin-bottom: 0.75rem;
+        border-radius: 9px; background: var(--code-bg); border: 1px solid var(--border);
+        font-family: var(--mono); font-size: 0.8rem; overflow-x: auto; margin-bottom: 0.7rem;
       }
       .url-bar span { flex: 1; white-space: nowrap; color: #93c5fd; }
-      .pg-meta { display: flex; gap: 0.75rem; flex-wrap: wrap; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); margin-bottom: 0.6rem; }
+      .pg-meta { display: flex; gap: 0.85rem; flex-wrap: wrap; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-bottom: 0.6rem; }
       .pg-meta b { color: var(--green); }
-      pre {
-        margin: 0; padding: 1rem; border-radius: 10px;
-        background: #0c0c0b; border: 1px solid var(--border);
-        overflow: auto; max-height: 420px; font-family: var(--mono); font-size: 0.78rem;
-        color: #e5e7eb; line-height: 1.5;
+      .badge-demo { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+      @media (max-width: 860px) {
+        .docs-layout { grid-template-columns: 1fr; }
+        .sidebar { position: static; }
       }
-      .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
-      .tab {
-        padding: 0.35rem 0.75rem; border-radius: 8px; border: 1px solid var(--border);
-        background: var(--surface-2); color: var(--muted); font-family: var(--mono);
-        font-size: 0.78rem; font-weight: 700; cursor: pointer;
-      }
-      .tab.is-active { background: rgba(245, 158, 11, 0.18); color: var(--accent); border-color: rgba(245, 158, 11, 0.45); }
     </style>
   </head>
   <body>
@@ -143,164 +218,804 @@ const dangerCount = PROJECTS.filter((p) => p.dangerReport).length;
       <header class="topbar">
         <a href="/" class="brand">
           <img src="/favicon.svg" alt="MeowLab" width="28" height="28" />
-          <span>MeowLab Open API</span>
+          <span>MeowLab API Docs</span>
         </a>
         <nav class="nav-links">
-          <a href="/" class="btn">← Каталог</a>
-          <a href="/api/servers" target="_blank" rel="noopener" class="btn">/api/servers</a>
-          <a href="/api/safety" target="_blank" rel="noopener" class="btn">/api/safety</a>
+          <a href="/" class="btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span data-i18n="navCatalog">Каталог</span>
+          </a>
+          <a href="/tools/" class="btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span data-i18n="navTools">Інструменти</span>
+          </a>
           <a href="https://github.com/BANSAFAn/meowproject" target="_blank" rel="noopener" class="btn">GitHub</a>
+          <select id="api-lang" class="lang-select" aria-label="Language">
+            <option value="uk">UA — Українська</option>
+            <option value="en">EN — English</option>
+            <option value="de">DE — Deutsch</option>
+            <option value="pl">PL — Polski</option>
+            <option value="be">BE — Беларуская</option>
+            <option value="kk">KK — Қазақша</option>
+            <option value="cs">CS — Čeština</option>
+            <option value="ro">RO — Română</option>
+            <option value="mo">MO — Moldovenească</option>
+            <option value="hu">HU — Magyar</option>
+            <option value="fr">FR — Français</option>
+            <option value="es">ES — Español</option>
+            <option value="tr">TR — Türkçe</option>
+            <option value="zh">ZH — 简体中文</option>
+            <option value="ja">JA — 日本語</option>
+          </select>
         </nav>
       </header>
 
-      <section class="hero">
-        <div class="kicker">OPEN REST API // ZERO AUTH // CORS ENABLED</div>
-        <h1>Публічний API MeowLab для лаунчерів Minecraft та ботів</h1>
-        <p class="subtitle">
-          Вбудовуй живий каталог перевірених серверів та базу безпеки лаунчерів/модів у свій Minecraft-лаунчер, Discord-бот або сайт.
-          Працює з Cloudflare Edge, підтримує CORS (<code>*</code>), не потребує API-ключів та авторизації.
-        </p>
-        <div class="kpi-grid">
-          <div class="kpi">
-            <div class="kpi-val">{servers.length}</div>
-            <div class="kpi-lbl">Серверів у /api/servers ({licensedCount} ліц. · {offlineCount} пір.)</div>
+      <div class="docs-layout">
+        <aside class="sidebar">
+          <div class="side-title" data-i18n="sideTitle">Документація</div>
+          <nav class="side-nav">
+            <a href="#overview" class="side-link" data-i18n="sideOverview">Огляд та базовий URL</a>
+            <a href="#integration" class="side-link" data-i18n="sideIntegration">Для лаунчерів і сайтів</a>
+            <a href="#endpoints" class="side-link" data-i18n="sideEndpoints">Ендпоінти REST API</a>
+            <a href="#examples" class="side-link" data-i18n="sideExamples">Приклади коду (7 мов)</a>
+            <a href="#playground" class="side-link" data-i18n="sidePlayground">Жива пісочниця</a>
+            <a href="#badges" class="side-link" data-i18n="sideBadges">SVG-бейджі для сайтів</a>
+          </nav>
+          <div class="side-meta">
+            <span class="side-pill">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="4"/></svg>
+              <span>CORS: * · Zero Auth</span>
+            </span>
+            <span>Cache: CDN Edge (5m)</span>
+            <span>Format: JSON (UTF-8)</span>
           </div>
-          <div class="kpi">
-            <div class="kpi-val">{PROJECTS.length}</div>
-            <div class="kpi-lbl">Проєктів у /api/safety ({verifiedCount} verified · {dangerCount} danger)</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-val">0 ₴</div>
-            <div class="kpi-lbl">Безкоштовно, без токенів і лімітів</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-val">15 мов</div>
-            <div class="kpi-lbl">Параметр <code>?lang=uk|en|de|pl|zh|ja...</code></div>
-          </div>
-        </div>
-      </section>
+        </aside>
 
-      <section class="section">
-        <h2>1. Ендпоінти</h2>
-        <div class="endpoint-grid">
-          <div class="card">
-            <div class="ep-head">
-              <span class="method">GET</span>
-              <span class="ep-path">https://meowlab.fun/api/servers</span>
-            </div>
-            <p style="margin:0;font-size:0.86rem;color:var(--muted);">
-              Повертає список перевірених Minecraft-серверів із IP, портом, іконкою (WebP), версіями, тегами, рейтингом, країною та режимом доступу.
+        <main>
+          <section id="overview" class="hero">
+            <div class="kicker" data-i18n="kicker">OPEN REST API // ZERO AUTH // CORS ENABLED</div>
+            <h1 data-i18n="heroTitle">Документація MeowLab Open API для лаунчерів і сайтів</h1>
+            <p class="subtitle" data-i18n="heroSub">
+              Вбудовуй каталог перевірених Minecraft-серверів із фільтрацією ліцензія/піратка та реєстр безпеки лаунчерів і модів у свій лаунчер (XMCL, Prism, кастомний), вебсайт або Discord-бот. Повністю безкоштовно та без API-ключів.
             </p>
-            <table class="params">
-              <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
-              <tbody>
-                <tr><td><code>mode</code></td><td><code>license</code> (лише ліцензія) або <code>offline</code> (без ліцензії)</td></tr>
-                <tr><td><code>lang</code></td><td>Мова опису: <code>uk</code>, <code>en</code>, <code>de</code>, <code>pl</code>, <code>zh</code>, <code>ja</code>...</td></tr>
-                <tr><td><code>compact</code></td><td><code>1</code> — прибирає вкладений об'єкт <code>locales</code> (менший трафік)</td></tr>
-                <tr><td><code>tag</code></td><td>Фільтр за тегом, напр. <code>SkyBlock</code>, <code>PvP</code>, <code>Anarchy</code></td></tr>
-                <tr><td><code>country</code></td><td>ISO-код країни, напр. <code>US</code>, <code>DE</code>, <code>PL</code>, <code>UA</code></td></tr>
-                <tr><td><code>q</code></td><td>Пошук за назвою, IP або тегом</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="card">
-            <div class="ep-head">
-              <span class="method">GET</span>
-              <span class="ep-path">https://meowlab.fun/api/safety</span>
+            <div class="base-url-box">
+              <span class="lbl">BASE URL</span>
+              <span class="val">https://meowlab.fun/api</span>
+              <button type="button" class="btn btn-sm" id="copy-base-btn" data-i18n="copyBtn">Копіювати</button>
             </div>
-            <p style="margin:0;font-size:0.86rem;color:var(--muted);">
-              Публічний реєстр безпеки MeowLab для перевірки статусу лаунчерів, модів, клієнтів, шейдерів і сайтів (<code>verified</code> / <code>dangerous</code> / <code>unverified</code>).
+            <div class="kpi-grid">
+              <div class="kpi">
+                <div class="kpi-val">{servers.length}</div>
+                <div class="kpi-lbl" data-i18n="kpiServers">Живих серверів</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-val">{licensedCount} / {offlineCount}</div>
+                <div class="kpi-lbl" data-i18n="kpiModes">Ліцензія / Піратка</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-val">{totalProjects}</div>
+                <div class="kpi-lbl" data-i18n="kpiTotal">Усього проєктів</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-val">{verifiedCount} / {dangerCount}</div>
+                <div class="kpi-lbl" data-i18n="kpiSafety">Верифіковані / Небезпечні</div>
+              </div>
+            </div>
+          </section>
+
+          <section id="integration" class="section">
+            <div class="section-head">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <h2 data-i18n="intTitle">Гайд інтеграції для лаунчерів та вебсайтів</h2>
+            </div>
+            <p class="section-desc" data-i18n="intDesc">
+              4 кроки, щоб додати каталог серверів із підтримкою 15 мов та автоматичним фільтром акаунту у твій лаунчер або сайт:
             </p>
-            <table class="params">
-              <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
-              <tbody>
-                <tr><td><code>status</code></td><td><code>verified</code>, <code>dangerous</code> або <code>unverified</code></td></tr>
-                <tr><td><code>category</code></td><td><code>launcher</code>, <code>mod</code>, <code>client</code>, <code>shader</code>, <code>server</code>...</td></tr>
-                <tr><td><code>slug</code></td><td>Точний slug проєкту, напр. <code>prismlauncher</code>, <code>tlauncher</code></td></tr>
-                <tr><td><code>q</code></td><td>Пошук за назвою або slug</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-num">1</div>
+                <h3 data-i18n="step1Title">Обери режим акаунту</h3>
+                <p data-i18n="step1Desc">Передавай <code>?mode=license</code> для Microsoft-акаунтів або <code>?mode=offline</code> для офлайн-профілів.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">2</div>
+                <h3 data-i18n="step2Title">Підстав мову користувача</h3>
+                <p data-i18n="step2Desc">Додай <code>&amp;lang=uk</code> (або будь-яку з 15 мов: <code>en, de, pl, es, fr, zh, ja...</code>) + <code>&amp;compact=1</code> для меншого розміру JSON.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">3</div>
+                <h3 data-i18n="step3Title">Підключай гравця в 1 клік</h3>
+                <p data-i18n="step3Desc">Використовуй поля <code>ip</code>, <code>host</code>, <code>port</code>, <code>icon</code> та <code>platforms</code> для створення екземпляра або прямого входу.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">4</div>
+                <h3 data-i18n="step4Title">Перевіряй безпеку проєктів</h3>
+                <p data-i18n="step4Desc">Запитуй <code>/api/safety?status=dangerous</code>, щоб попереджати користувачів про шкідливі лаунчери або моди.</p>
+              </div>
+            </div>
+          </section>
 
-      <section class="section">
-        <h2>2. Жива пісочниця (Live API Tester)</h2>
-        <div class="playground">
-          <div class="pg-controls">
-            <div class="field">
-              <label>ENDPOINT</label>
-              <select id="pg-ep">
-                <option value="servers">/api/servers</option>
-                <option value="safety">/api/safety</option>
-              </select>
+          <section id="endpoints" class="section">
+            <div class="section-head">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <h2 data-i18n="epTitle">Ендпоінти REST API</h2>
             </div>
-            <div class="field" id="f-mode">
-              <label>mode</label>
-              <select id="pg-mode">
-                <option value="">(усі)</option>
-                <option value="license">license</option>
-                <option value="offline">offline</option>
-              </select>
-            </div>
-            <div class="field" id="f-lang">
-              <label>lang</label>
-              <select id="pg-lang">
-                <option value="uk">uk</option>
-                <option value="en">en</option>
-                <option value="de">de</option>
-                <option value="pl">pl</option>
-                <option value="zh">zh</option>
-                <option value="ja">ja</option>
-              </select>
-            </div>
-            <div class="field" id="f-status" style="display:none;">
-              <label>status</label>
-              <select id="pg-status">
-                <option value="">(усі)</option>
-                <option value="verified">verified</option>
-                <option value="dangerous">dangerous</option>
-                <option value="unverified">unverified</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>q (пошук)</label>
-              <input id="pg-q" type="text" placeholder="hypixel, skyblock..." />
-            </div>
-            <button type="button" id="pg-run" class="btn btn-primary">▶ Виконати запит</button>
-          </div>
+            <div class="grid-2">
+              <div class="card">
+                <div class="ep-head">
+                  <span class="method">GET</span>
+                  <span class="ep-path">/api/servers</span>
+                </div>
+                <p style="margin:0;color:var(--muted);font-size:0.84rem;" data-i18n="epServersDesc">
+                  Повертає список перевірених серверів Minecraft з IP, режимом входу, версіями, тегами, іконками та локалізованими описами.
+                </p>
+                <table class="params">
+                  <thead>
+                    <tr><th data-i18n="thParam">Параметр</th><th data-i18n="thValues">Значення / Приклад</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>mode</code></td><td><code>license</code> · <code>offline</code></td></tr>
+                    <tr><td><code>lang</code></td><td><code>uk</code>, <code>en</code>, <code>de</code>, <code>pl</code>, <code>fr</code>, <code>es</code>, <code>tr</code>, <code>zh</code>, <code>ja</code>...</td></tr>
+                    <tr><td><code>compact</code></td><td><code>1</code> — <span data-i18n="paramCompact">прибирає зайві локалі</span></td></tr>
+                    <tr><td><code>country</code></td><td><code>UA</code>, <code>US</code>, <code>PL</code>, <code>DE</code></td></tr>
+                    <tr><td><code>tag</code> / <code>q</code></td><td><code>skyblock</code>, <code>anarchy</code>, <code>hypixel</code></td></tr>
+                    <tr><td><code>verified</code></td><td><code>1</code> — <span data-i18n="paramVerified">лише верифіковані</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
 
-          <div class="url-bar">
-            <span id="pg-url">https://meowlab.fun/api/servers?lang=uk&amp;compact=1</span>
-            <button type="button" id="pg-copy" class="btn" style="padding:0.25rem 0.6rem;font-size:0.75rem;">Копіювати</button>
-          </div>
+              <div class="card">
+                <div class="ep-head">
+                  <span class="method">GET</span>
+                  <span class="ep-path">/api/safety</span>
+                </div>
+                <p style="margin:0;color:var(--muted);font-size:0.84rem;" data-i18n="epSafetyDesc">
+                  Реєстр безпеки усіх проєктів MeowLab: вердикт, відкритість коду, ліцензія, причини попереджень та посилання на докази.
+                </p>
+                <table class="params">
+                  <thead>
+                    <tr><th data-i18n="thParam">Параметр</th><th data-i18n="thValues">Значення / Приклад</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>status</code></td><td><code>verified</code> · <code>unverified</code> · <code>dangerous</code></td></tr>
+                    <tr><td><code>category</code></td><td><code>launcher</code>, <code>mod</code>, <code>client</code>, <code>server</code></td></tr>
+                    <tr><td><code>slug</code></td><td><code>tlauncher</code>, <code>xmcl</code>, <code>prismlauncher</code></td></tr>
+                    <tr><td><code>q</code></td><td><span data-i18n="paramSearch">пошук за назвою або slug</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
 
-          <div class="pg-meta" id="pg-meta">Натисни «Виконати запит», щоб отримати живий JSON прямо з API.</div>
-          <pre id="pg-out">// Результат запиту з'явиться тут...</pre>
-        </div>
-      </section>
+          <section id="examples" class="section">
+            <div class="section-head">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <h2 data-i18n="exTitle">Приклади інтеграції на різних мовах програмування</h2>
+            </div>
+            <p class="section-desc" data-i18n="exDesc">
+              Готові сніпети для сайтів, Minecraft-лаунчерів (Electron / Java / C# / Rust) та ботів:
+            </p>
+            <div class="card">
+              <div class="code-header">
+                <div class="tabs" role="tablist">
+                  <button type="button" class="tab is-active" data-code="js">JavaScript / TS</button>
+                  <button type="button" class="tab" data-code="py">Python</button>
+                  <button type="button" class="tab" data-code="java">Java</button>
+                  <button type="button" class="tab" data-code="cs">C# (.NET)</button>
+                  <button type="button" class="tab" data-code="rust">Rust</button>
+                  <button type="button" class="tab" data-code="go">Go</button>
+                  <button type="button" class="tab" data-code="curl">cURL</button>
+                </div>
+                <button type="button" class="btn btn-sm" id="copy-code-btn" data-i18n="copyBtn">Копіювати</button>
+              </div>
+              <pre id="code-box"></pre>
+            </div>
+          </section>
 
-      <section class="section">
-        <h2>3. Приклади інтеграції в лаунчери</h2>
-        <div class="card">
-          <div class="tabs" id="code-tabs">
-            <button type="button" class="tab is-active" data-lang="js">JS / TypeScript (Electron / XMCL)</button>
-            <button type="button" class="tab" data-lang="java">Java</button>
-            <button type="button" class="tab" data-lang="cs">C# (.NET)</button>
-            <button type="button" class="tab" data-lang="rust">Rust</button>
-            <button type="button" class="tab" data-lang="curl">cURL</button>
-          </div>
-          <pre id="code-sample"></pre>
-        </div>
-      </section>
+          <section id="playground" class="section">
+            <div class="section-head">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <h2 data-i18n="pgTitle">Жива API-пісочниця</h2>
+            </div>
+            <div class="card">
+              <div class="pg-controls">
+                <div class="field">
+                  <label for="pg-ep" data-i18n="pgEp">Ендпоінт</label>
+                  <select id="pg-ep">
+                    <option value="/api/servers">/api/servers</option>
+                    <option value="/api/safety">/api/safety</option>
+                  </select>
+                </div>
+                <div class="field" id="pg-mode-wrap">
+                  <label for="pg-mode">mode</label>
+                  <select id="pg-mode">
+                    <option value="">all</option>
+                    <option value="license">license</option>
+                    <option value="offline">offline</option>
+                  </select>
+                </div>
+                <div class="field" id="pg-status-wrap" style="display:none;">
+                  <label for="pg-status">status</label>
+                  <select id="pg-status">
+                    <option value="">all</option>
+                    <option value="dangerous">dangerous</option>
+                    <option value="verified">verified</option>
+                    <option value="unverified">unverified</option>
+                  </select>
+                </div>
+                <div class="field" id="pg-lang-wrap">
+                  <label for="pg-lang">lang</label>
+                  <select id="pg-lang">
+                    <option value="uk">uk</option>
+                    <option value="en">en</option>
+                    <option value="de">de</option>
+                    <option value="pl">pl</option>
+                    <option value="fr">fr</option>
+                    <option value="es">es</option>
+                    <option value="tr">tr</option>
+                    <option value="zh">zh</option>
+                    <option value="ja">ja</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pg-q">q</label>
+                  <input id="pg-q" type="text" placeholder="hypixel / tlauncher..." />
+                </div>
+                <button type="button" id="pg-run" class="btn btn-primary" data-i18n="pgRun">Виконати запит</button>
+              </div>
+              <div class="url-bar">
+                <span id="pg-url">https://meowlab.fun/api/servers?lang=uk&amp;compact=1</span>
+                <button type="button" id="pg-copy" class="btn btn-sm" data-i18n="copyBtn">Копіювати</button>
+              </div>
+              <div class="pg-meta" id="pg-meta"></div>
+              <pre id="pg-out">...</pre>
+            </div>
+          </section>
+
+          <section id="badges" class="section">
+            <div class="section-head">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <h2 data-i18n="badgeTitle">Вбудовані SVG-бейджі для сайтів і README</h2>
+            </div>
+            <div class="card">
+              <p class="section-desc" style="margin-bottom:0.85rem;" data-i18n="badgeDesc">
+                Показуй живий рейтинг свого проєкту з MeowLab у GitHub README або на сайті одним тегом:
+              </p>
+              <div class="badge-demo">
+                <img src="/badge/xmcl.svg" alt="XMCL MeowLab badge" height="24" />
+                <img src="/badge/prismlauncher.svg" alt="Prism Launcher MeowLab badge" height="24" />
+                <img src="/badge/hypixel.svg" alt="Hypixel MeowLab badge" height="24" />
+              </div>
+              <pre id="badge-snippet">[![MeowLab](https://meowlab.fun/badge/xmcl.svg)](https://meowlab.fun/project/xmcl/)</pre>
+            </div>
+          </section>
+        </main>
+      </div>
     </div>
 
     <script is:inline>
+      const API_I18N = {
+        uk: {
+          navCatalog: 'Каталог', navTools: 'Інструменти', sideTitle: 'Документація',
+          sideOverview: 'Огляд та базовий URL', sideIntegration: 'Для лаунчерів і сайтів', sideEndpoints: 'Ендпоінти REST API',
+          sideExamples: 'Приклади коду (7 мов)', sidePlayground: 'Жива пісочниця', sideBadges: 'SVG-бейджі для сайтів',
+          kicker: 'OPEN REST API // ZERO AUTH // CORS ENABLED',
+          heroTitle: 'Документація MeowLab Open API для лаунчерів і сайтів',
+          heroSub: 'Вбудовуй каталог перевірених Minecraft-серверів із фільтрацією ліцензія/піратка та реєстр безпеки лаунчерів і модів у свій лаунчер (XMCL, Prism, кастомний), вебсайт або Discord-бот. Повністю безкоштовно та без API-ключів.',
+          copyBtn: 'Копіювати', copied: 'Скопійовано!',
+          kpiServers: 'Живих серверів', kpiModes: 'Ліцензія / Піратка', kpiTotal: 'Усього проєктів', kpiSafety: 'Верифіковані / Небезпечні',
+          intTitle: 'Гайд інтеграції для лаунчерів та вебсайтів',
+          intDesc: '4 кроки, щоб додати каталог серверів із підтримкою 15 мов та автоматичним фільтром акаунту у твій лаунчер або сайт:',
+          step1Title: 'Обери режим акаунту', step1Desc: 'Передавай ?mode=license для Microsoft-акаунтів або ?mode=offline для офлайн-профілів.',
+          step2Title: 'Підстав мову користувача', step2Desc: 'Додай &lang=uk (або будь-яку з 15 мов: en, de, pl, es, fr, zh, ja...) + &compact=1 для легшого JSON.',
+          step3Title: 'Підключай гравця в 1 клік', step3Desc: 'Використовуй поля ip, host, port, icon та platforms для створення екземпляра або прямого входу.',
+          step4Title: 'Перевіряй безпеку проєктів', step4Desc: 'Запитуй /api/safety?status=dangerous, щоб попереджати користувачів про шкідливі лаунчери або моди.',
+          epTitle: 'Ендпоінти REST API',
+          epServersDesc: 'Повертає список перевірених серверів Minecraft з IP, режимом входу, версіями, тегами, іконками та локалізованими описами.',
+          epSafetyDesc: 'Реєстр безпеки усіх проєктів MeowLab: вердикт, відкритість коду, ліцензія, причини попереджень та посилання на докази.',
+          thParam: 'Параметр', thValues: 'Значення / Приклад', paramCompact: 'прибирає зайві локалі', paramVerified: 'лише верифіковані', paramSearch: 'пошук за назвою або slug',
+          exTitle: 'Приклади інтеграції на різних мовах програмування',
+          exDesc: 'Готові сніпети для сайтів, Minecraft-лаунчерів (Electron / Java / C# / Rust) та ботів:',
+          pgTitle: 'Жива API-пісочниця', pgEp: 'Ендпоінт', pgRun: 'Виконати запит',
+          badgeTitle: 'Вбудовані SVG-бейджі для сайтів і README',
+          badgeDesc: 'Показуй живий рейтинг свого проєкту з MeowLab у GitHub README або на сайті одним тегом:',
+        },
+        en: {
+          navCatalog: 'Catalog', navTools: 'Tools', sideTitle: 'Documentation',
+          sideOverview: 'Overview & Base URL', sideIntegration: 'Launchers & Websites', sideEndpoints: 'REST Endpoints',
+          sideExamples: 'Code Examples (7 Langs)', sidePlayground: 'Live Playground', sideBadges: 'SVG Badges',
+          kicker: 'OPEN REST API // ZERO AUTH // CORS ENABLED',
+          heroTitle: 'MeowLab Open API Docs for Launchers & Websites',
+          heroSub: 'Embed 128+ verified Minecraft servers (licensed & cracked filters) and the open safety registry directly into your Minecraft launcher, website, or Discord bot. 100% free with zero API keys.',
+          copyBtn: 'Copy', copied: 'Copied!',
+          kpiServers: 'Live Servers', kpiModes: 'Licensed / Cracked', kpiTotal: 'Total Projects', kpiSafety: 'Verified / Dangerous',
+          intTitle: 'Integration Guide for Launchers & Websites',
+          intDesc: '4 simple steps to integrate a 15-language Minecraft server list and safety checks into your launcher or site:',
+          step1Title: 'Pick Account Mode', step1Desc: 'Pass ?mode=license for Microsoft accounts or ?mode=offline for cracked/offline profiles.',
+          step2Title: 'Match User Language', step2Desc: 'Pass &lang=en (any of 15 supported languages) plus &compact=1 for a lightweight payload.',
+          step3Title: 'One-Click Join', step3Desc: 'Use ip, host, port, icon, and platforms fields to display cards or auto-create launcher instances.',
+          step4Title: 'Safety Verification', step4Desc: 'Query /api/safety?status=dangerous to warn users about unsafe launchers or mods.',
+          epTitle: 'REST API Endpoints',
+          epServersDesc: 'Returns verified Minecraft servers with IP, access mode, versions, tags, icons, and localized taglines.',
+          epSafetyDesc: 'Safety registry for all MeowLab projects: verdict, open-source flag, license, warning reasons, and evidence links.',
+          thParam: 'Parameter', thValues: 'Values / Example', paramCompact: 'strips unused locales', paramVerified: 'verified only', paramSearch: 'search by name or slug',
+          exTitle: 'Code Examples in 7 Programming Languages',
+          exDesc: 'Copy-paste examples for websites, Minecraft launchers (Electron / Java / C# / Rust), and bots:',
+          pgTitle: 'Live API Playground', pgEp: 'Endpoint', pgRun: 'Send Request',
+          badgeTitle: 'Embeddable SVG Badges for Websites & READMEs',
+          badgeDesc: 'Display your live MeowLab rating on GitHub or your website with a single SVG tag:',
+        },
+        de: {
+          navCatalog: 'Katalog', navTools: 'Tools', sideTitle: 'Dokumentation',
+          sideOverview: 'Übersicht & Basis-URL', sideIntegration: 'Für Launcher & Websites', sideEndpoints: 'REST-Endpunkte',
+          sideExamples: 'Codebeispiele (7 Sprachen)', sidePlayground: 'Live-Playground', sideBadges: 'SVG-Badges',
+          kicker: 'OPEN REST API // KEIN KEY // CORS AKTIV',
+          heroTitle: 'MeowLab Open API-Dokumentation für Launcher & Websites',
+          heroSub: 'Integriere 128+ geprüfte Minecraft-Server und das Sicherheitsregister kostenlos und ohne API-Key in deinen Launcher, deine Website oder deinen Discord-Bot.',
+          copyBtn: 'Kopieren', copied: 'Kopiert!',
+          kpiServers: 'Live-Server', kpiModes: 'Lizenz / Cracked', kpiTotal: 'Projekte gesamt', kpiSafety: 'Verifiziert / Gefährlich',
+          intTitle: 'Integrationsleitfaden für Launcher & Websites',
+          intDesc: 'In 4 Schritten zum 15-sprachigen Server-Katalog mit Konto-Filter:',
+          step1Title: 'Kontomodus wählen', step1Desc: 'Nutze ?mode=license für Microsoft-Konten oder ?mode=offline für Cracked-Profile.',
+          step2Title: 'Benutzersprache setzen', step2Desc: 'Füge &lang=de (15 Sprachen) und &compact=1 für kompaktes JSON hinzu.',
+          step3Title: '1-Klick-Beitritt', step3Desc: 'Nutze ip, host, port, icon und platforms für Serverkarten oder Launcher-Instanzen.',
+          step4Title: 'Sicherheitsprüfung', step4Desc: 'Frage /api/safety?status=dangerous ab, um vor unsicheren Launchern zu warnen.',
+          epTitle: 'REST-API-Endpunkte',
+          epServersDesc: 'Liefert geprüfte Minecraft-Server mit IP, Zugangsmodus, Versionen, Tags, Icons und Übersetzungen.',
+          epSafetyDesc: 'Sicherheitsregister aller MeowLab-Projekte mit Urteil, Lizenz, Warnungen und Beweisen.',
+          thParam: 'Parameter', thValues: 'Werte / Beispiel', paramCompact: 'entfernt andere Sprachen', paramVerified: 'nur verifizierte', paramSearch: 'Suche nach Name/Slug',
+          exTitle: 'Codebeispiele in 7 Programmiersprachen',
+          exDesc: 'Fertige Snippets für Websites, Minecraft-Launcher (Electron / Java / C# / Rust) und Bots:',
+          pgTitle: 'Live API-Playground', pgEp: 'Endpunkt', pgRun: 'Anfrage senden',
+          badgeTitle: 'SVG-Badges für Websites & READMEs',
+          badgeDesc: 'Zeige dein Live-Rating von MeowLab direkt im GitHub-README oder auf deiner Website:',
+        },
+        pl: {
+          navCatalog: 'Katalog', navTools: 'Narzędzia', sideTitle: 'Dokumentacja',
+          sideOverview: 'Przegląd i Base URL', sideIntegration: 'Dla launcherów i stron', sideEndpoints: 'Endpointy REST API',
+          sideExamples: 'Przykłady kodu (7 języków)', sidePlayground: 'Piaskownica na żywo', sideBadges: 'Odznaki SVG',
+          kicker: 'OPEN REST API // BEZ KLUCZY // CORS',
+          heroTitle: 'Dokumentacja MeowLab Open API dla launcherów i stron',
+          heroSub: 'Zintegruj 128+ zweryfikowanych serwerów Minecraft oraz rejestr bezpieczeństwa ze swoim launcherem, stroną internetową lub botem Discord — całkowicie za darmo i bez autoryzacji.',
+          copyBtn: 'Kopiuj', copied: 'Skopiowano!',
+          kpiServers: 'Serwery live', kpiModes: 'Premium / Non-Premium', kpiTotal: 'Wszystkie projekty', kpiSafety: 'Zweryfikowane / Niebezpieczne',
+          intTitle: 'Przewodnik integracji dla launcherów i stron',
+          intDesc: '4 kroki do dodania katalogu serwerów w 15 językach:',
+          step1Title: 'Wybierz tryb konta', step1Desc: 'Użyj ?mode=license dla kont Microsoft lub ?mode=offline dla profili non-premium.',
+          step2Title: 'Dopasuj język użytkownika', step2Desc: 'Dodaj &lang=pl (jedna z 15 wersji językowych) oraz &compact=1 dla mniejszego JSON.',
+          step3Title: 'Dołączanie 1 kliknięciem', step3Desc: 'Użyj pól ip, host, port, icon i platforms do kart serwerów i instancji.',
+          step4Title: 'Sprawdzanie bezpieczeństwa', step4Desc: 'Odpytuj /api/safety?status=dangerous, aby ostrzegać przed niebezpiecznymi launcherami.',
+          epTitle: 'Endpointy REST API',
+          epServersDesc: 'Zwraca zweryfikowane serwery Minecraft z IP, trybem dostępu, wersjami, tagami i opisami.',
+          epSafetyDesc: 'Rejestr bezpieczeństwa wszystkich projektów MeowLab z werdyktem, licencją i dowodami.',
+          thParam: 'Parametr', thValues: 'Wartości / Przykład', paramCompact: 'usuwa zbędne języki', paramVerified: 'tylko zweryfikowane', paramSearch: 'szukaj po nazwie/slug',
+          exTitle: 'Przykłady kodu w 7 językach programowania',
+          exDesc: 'Gotowe przykłady dla stron WWW, launcherów Minecraft (Electron / Java / C# / Rust) i botów:',
+          pgTitle: 'Piaskownica API na żywo', pgEp: 'Endpoint', pgRun: 'Wyślij zapytanie',
+          badgeTitle: 'Odznaki SVG na strony i do README',
+          badgeDesc: 'Pokaż aktualną ocenę projektu z MeowLab na GitHubie lub stronie:',
+        },
+        be: {
+          navCatalog: 'Каталог', navTools: 'Інструменты', sideTitle: 'Дакументацыя',
+          sideOverview: 'Агляд і базавы URL', sideIntegration: 'Для лаўнчараў і сайтаў', sideEndpoints: 'Эндпоінты REST API',
+          sideExamples: 'Прыклады коду (7 моў)', sidePlayground: 'Жывая пясочніца', sideBadges: 'SVG-бэйджы',
+          kicker: 'OPEN REST API // ZERO AUTH // CORS',
+          heroTitle: 'Дакументацыя MeowLab Open API для лаўнчараў і сайтаў',
+          heroSub: 'Інтэгруй каталог 128+ правераных сервераў Minecraft і рэестр бяспекі ў свой лаўнчар, сайт або Discord-бота без ключоў і рэгістрацыі.',
+          copyBtn: 'Капіяваць', copied: 'Скапіявана!',
+          kpiServers: 'Жывых сервераў', kpiModes: 'Ліцэнзія / Піратка', kpiTotal: 'Усяго праектаў', kpiSafety: 'Верыфікаваныя / Небяспечныя',
+          intTitle: 'Гайд інтэграцыі для лаўнчараў і сайтаў',
+          intDesc: '4 крокі для падключэння каталога сервераў на 15 мовах:',
+          step1Title: 'Абяры рэжым акаўнта', step1Desc: 'Перадавай ?mode=license для Microsoft або ?mode=offline для афлайн-профіляў.',
+          step2Title: 'Падстаў мову карыстальніка', step2Desc: 'Дадай &lang=be (або любую з 15 моў) + &compact=1 для кампактнага JSON.',
+          step3Title: 'Падключэнне ў 1 клік', step3Desc: 'Выкарыстоўвай палі ip, host, port, icon і platforms у картках і лаўнчары.',
+          step4Title: 'Праверка бяспекі', step4Desc: 'Запытвай /api/safety?status=dangerous для папярэджання пра шкодныя праграмы.',
+          epTitle: 'Эндпоінты REST API',
+          epServersDesc: 'Вяртае правераныя серверы Minecraft з IP, рэжымам уваходу, версіямі, тэгамі і апісаннямі.',
+          epSafetyDesc: 'Рэестр бяспекі праектаў MeowLab з вердыктам, ліцэнзіяй і доказамі.',
+          thParam: 'Параметр', thValues: 'Значэнні / Прыклад', paramCompact: 'прыбірае лішнія мовы', paramVerified: 'толькі правераныя', paramSearch: 'пошук па назве/slug',
+          exTitle: 'Прыклады коду на 7 мовах праграмавання',
+          exDesc: 'Гатовыя прыклады для сайтаў, лаўнчараў Minecraft і ботаў:',
+          pgTitle: 'Жывая API-пясочніца', pgEp: 'Эндпоінт', pgRun: 'Выканаць запыт',
+          badgeTitle: 'SVG-бэйджы для сайтаў і README',
+          badgeDesc: 'Паказвай жывы рэйтынг праекта з MeowLab у GitHub README або на сайце:',
+        },
+        kk: {
+          navCatalog: 'Каталог', navTools: 'Құралдар', sideTitle: 'Құжаттама',
+          sideOverview: 'Шолу және Base URL', sideIntegration: 'Лаунчерлер мен сайттарға', sideEndpoints: 'REST API эндпоинттері',
+          sideExamples: 'Код мысалдары (7 тіл)', sidePlayground: 'Тікелей сынақ', sideBadges: 'SVG белгілері',
+          kicker: 'OPEN REST API // ZERO AUTH // CORS',
+          heroTitle: 'Лаунчерлер мен сайттарға арналған MeowLab Open API',
+          heroSub: '128+ тексерілген Minecraft сервері мен қауіпсіздік тізілімін лаунчерге, вебсайтқа немесе Discord ботына API кілтінсіз қосыңыз.',
+          copyBtn: 'Көшіру', copied: 'Көшірілді!',
+          kpiServers: 'Тікелей серверлер', kpiModes: 'Лицензия / Оффлайн', kpiTotal: 'Барлық жобалар', kpiSafety: 'Тексерілген / Қауіпті',
+          intTitle: 'Лаунчерлер мен сайттарға біріктіру нұсқаулығы',
+          intDesc: '15 тілдік сервер каталогын қосудың 4 қадамы:',
+          step1Title: 'Аккаунт режимі', step1Desc: 'Microsoft үшін ?mode=license немесе оффлайн үшін ?mode=offline беріңіз.',
+          step2Title: 'Пайдаланушы тілі', step2Desc: '&lang=kk (15 тілдің бірі) және жеңіл JSON үшін &compact=1 қосыңыз.',
+          step3Title: '1 рет басу арқылы кіру', step3Desc: 'ip, host, port, icon және platforms өрістерін пайдаланыңыз.',
+          step4Title: 'Қауіпсіздік тексеруі', step4Desc: 'Қауіпті бағдарламалар туралы ескерту үшін /api/safety?status=dangerous сұратыңыз.',
+          epTitle: 'REST API эндпоинттері',
+          epServersDesc: 'IP, кіру режимі, нұсқалары, тегтері және иконкалары бар тексерілген серверлер тізімі.',
+          epSafetyDesc: 'MeowLab жобаларының қауіпсіздік тізілімі, шешімі және дәлелдері.',
+          thParam: 'Параметр', thValues: 'Мәндер / Мысал', paramCompact: 'артық тілдерді алып тастайды', paramVerified: 'тек тексерілгендер', paramSearch: 'атау/slug іздеу',
+          exTitle: '7 бағдарламалау тіліндегі мысалдар',
+          exDesc: 'Сайттар, Minecraft лаунчерлері және боттар үшін дайын код:',
+          pgTitle: 'Тікелей API сынағы', pgEp: 'Эндпоинт', pgRun: 'Сұрау жіберу',
+          badgeTitle: 'Сайттар мен README үшін SVG белгілері',
+          badgeDesc: 'Жоба рейтингін GitHub README немесе сайтта бір тегпен көрсетіңіз:',
+        },
+        cs: {
+          navCatalog: 'Katalog', navTools: 'Nástroje', sideTitle: 'Dokumentace',
+          sideOverview: 'Přehled a Base URL', sideIntegration: 'Pro launchery a weby', sideEndpoints: 'REST Endpointy',
+          sideExamples: 'Ukázky kódu (7 jazyků)', sidePlayground: 'Živé hřiště', sideBadges: 'SVG odznaky',
+          kicker: 'OPEN REST API // BEZ KLÍČE // CORS',
+          heroTitle: 'MeowLab Open API dokumentace pro launchery a weby',
+          heroSub: 'Vlož 128+ ověřených Minecraft serverů a registr bezpečnosti do svého launcheru, webu nebo Discord bota zdarma a bez API klíčů.',
+          copyBtn: 'Kopírovat', copied: 'Zkopírováno!',
+          kpiServers: 'Živé servery', kpiModes: 'Originál / Warez', kpiTotal: 'Celkem projektů', kpiSafety: 'Ověřené / Nebezpečné',
+          intTitle: 'Průvodce integrací pro launchery a weby',
+          intDesc: '4 kroky pro přidání katalogu serverů v 15 jazycích:',
+          step1Title: 'Vyber režim účtu', step1Desc: 'Použij ?mode=license pro Microsoft účty nebo ?mode=offline pro warez.',
+          step2Title: 'Nastav jazyk', step2Desc: 'Přidej &lang=cs (15 jazyků) a &compact=1 pro menší JSON.',
+          step3Title: 'Připojení 1 kliknutím', step3Desc: 'Použij pole ip, host, port, icon a platforms pro karty a instance.',
+          step4Title: 'Kontrola bezpečnosti', step4Desc: 'Volej /api/safety?status=dangerous pro varování před škodlivým softwarem.',
+          epTitle: 'REST API Endpointy',
+          epServersDesc: 'Vrací ověřené Minecraft servery s IP, režimem, verzemi, tagy a popisy.',
+          epSafetyDesc: 'Registr bezpečnosti všech projektů MeowLab s verdiktem, licencí a důkazy.',
+          thParam: 'Parametr', thValues: 'Hodnoty / Příklad', paramCompact: 'odstraní ostatní jazyky', paramVerified: 'pouze ověřené', paramSearch: 'hledání dle názvu/slug',
+          exTitle: 'Ukázky kódu v 7 programovacích jazycích',
+          exDesc: 'Hotové ukázky pro weby, Minecraft launchery a boty:',
+          pgTitle: 'Živé API hřiště', pgEp: 'Endpoint', pgRun: 'Odeslat dotaz',
+          badgeTitle: 'SVG odznaky pro weby a README',
+          badgeDesc: 'Zobraz živé hodnocení projektu z MeowLab na GitHubu nebo webu:',
+        },
+        ro: {
+          navCatalog: 'Catalog', navTools: 'Unelte', sideTitle: 'Documentație',
+          sideOverview: 'Prezentare & Base URL', sideIntegration: 'Launchere & Site-uri', sideEndpoints: 'Endpoint-uri REST',
+          sideExamples: 'Exemple cod (7 limbaje)', sidePlayground: 'Playground Live', sideBadges: 'Insigne SVG',
+          kicker: 'OPEN REST API // FĂRĂ CHEIE // CORS',
+          heroTitle: 'Documentație MeowLab Open API pentru launchere și site-uri',
+          heroSub: 'Integrează 128+ servere Minecraft verificate și registrul de siguranță în launcherul, site-ul sau botul tău Discord, gratuit și fără chei API.',
+          copyBtn: 'Copiază', copied: 'Copiat!',
+          kpiServers: 'Servere live', kpiModes: 'Licență / Offline', kpiTotal: 'Total proiecte', kpiSafety: 'Verificate / Periculoase',
+          intTitle: 'Ghid de integrare pentru launchere și site-uri',
+          intDesc: '4 pași simpli pentru a adăuga catalogul de servere în 15 limbi:',
+          step1Title: 'Alege modul contului', step1Desc: 'Folosește ?mode=license pentru conturi Microsoft sau ?mode=offline pentru cracked.',
+          step2Title: 'Potrivește limba', step2Desc: 'Adaugă &lang=ro (15 limbi) și &compact=1 pentru JSON compact.',
+          step3Title: 'Conectare cu 1 clic', step3Desc: 'Folosește câmpurile ip, host, port, icon și platforms.',
+          step4Title: 'Verificare siguranță', step4Desc: 'Interoghează /api/safety?status=dangerous pentru a avertiza utilizatorii.',
+          epTitle: 'Endpoint-uri REST API',
+          epServersDesc: 'Returnează servere Minecraft verificate cu IP, mod acces, versiuni, etichete și descrieri.',
+          epSafetyDesc: 'Registrul de siguranță MeowLab cu verdict, licență și dovezi.',
+          thParam: 'Parametru', thValues: 'Valori / Exemplu', paramCompact: 'elimină alte limbi', paramVerified: 'doar verificate', paramSearch: 'căutare nume/slug',
+          exTitle: 'Exemple de cod în 7 limbaje de programare',
+          exDesc: 'Exemple gata de folosit pentru site-uri, launchere Minecraft și boți:',
+          pgTitle: 'Playground API Live', pgEp: 'Endpoint', pgRun: 'Trimite cerere',
+          badgeTitle: 'Insigne SVG pentru site-uri și README',
+          badgeDesc: 'Afișează ratingul live MeowLab pe GitHub sau pe site-ul tău:',
+        },
+        mo: {
+          navCatalog: 'Catalog', navTools: 'Unelte', sideTitle: 'Documentație',
+          sideOverview: 'Prezentare & Base URL', sideIntegration: 'Launchere & Site-uri', sideEndpoints: 'Endpoint-uri REST',
+          sideExamples: 'Exemple cod (7 limbaje)', sidePlayground: 'Playground Live', sideBadges: 'Insigne SVG',
+          kicker: 'OPEN REST API // FĂRĂ CHEIE // CORS',
+          heroTitle: 'Documentație MeowLab Open API pentru launchere și site-uri',
+          heroSub: 'Integrează 128+ servere Minecraft verificate și registrul de siguranță în launcherul, site-ul sau botul tău Discord, gratuit și fără chei API.',
+          copyBtn: 'Copiază', copied: 'Copiat!',
+          kpiServers: 'Servere live', kpiModes: 'Licență / Offline', kpiTotal: 'Total proiecte', kpiSafety: 'Verificate / Periculoase',
+          intTitle: 'Ghid de integrare pentru launchere și site-uri',
+          intDesc: '4 pași simpli pentru a adăuga catalogul de servere în 15 limbi:',
+          step1Title: 'Alege modul contului', step1Desc: 'Folosește ?mode=license pentru conturi Microsoft sau ?mode=offline pentru cracked.',
+          step2Title: 'Potrivește limba', step2Desc: 'Adaugă &lang=mo (15 limbi) și &compact=1 pentru JSON compact.',
+          step3Title: 'Conectare cu 1 clic', step3Desc: 'Folosește câmpurile ip, host, port, icon și platforms.',
+          step4Title: 'Verificare siguranță', step4Desc: 'Interoghează /api/safety?status=dangerous pentru a avertiza utilizatorii.',
+          epTitle: 'Endpoint-uri REST API',
+          epServersDesc: 'Returnează servere Minecraft verificate cu IP, mod acces, versiuni, etichete și descrieri.',
+          epSafetyDesc: 'Registrul de siguranță MeowLab cu verdict, licență și dovezi.',
+          thParam: 'Parametru', thValues: 'Valori / Exemplu', paramCompact: 'elimină alte limbi', paramVerified: 'doar verificate', paramSearch: 'căutare nume/slug',
+          exTitle: 'Exemple de cod în 7 limbaje de programare',
+          exDesc: 'Exemple gata de folosit pentru site-uri, launchere Minecraft și boți:',
+          pgTitle: 'Playground API Live', pgEp: 'Endpoint', pgRun: 'Trimite cerere',
+          badgeTitle: 'Insigne SVG pentru site-uri și README',
+          badgeDesc: 'Afișează ratingul live MeowLab pe GitHub sau pe site-ul tău:',
+        },
+        hu: {
+          navCatalog: 'Katalógus', navTools: 'Eszközök', sideTitle: 'Dokumentáció',
+          sideOverview: 'Áttekintés & Base URL', sideIntegration: 'Launcherek & Weboldalak', sideEndpoints: 'REST Végpontok',
+          sideExamples: 'Kódpéldák (7 nyelv)', sidePlayground: 'Élő játszótér', sideBadges: 'SVG jelvények',
+          kicker: 'OPEN REST API // KULCS NÉLKÜL // CORS',
+          heroTitle: 'MeowLab Open API dokumentáció launcherekhez és weboldalakhoz',
+          heroSub: 'Integrálj 128+ ellenőrzött Minecraft szervert és a biztonsági nyilvántartást a launcheredbe, weboldaladba vagy Discord botodba ingyen, API-kulcs nélkül.',
+          copyBtn: 'Másolás', copied: 'Másolva!',
+          kpiServers: 'Élő szerverek', kpiModes: 'Eredeti / Cracked', kpiTotal: 'Összes projekt', kpiSafety: 'Ellenőrzött / Veszélyes',
+          intTitle: 'Integrációs útmutató launcherekhez és weboldalakhoz',
+          intDesc: '4 egyszerű lépés a 15 nyelvű szerverkatalógus beépítéséhez:',
+          step1Title: 'Fiókmód kiválasztása', step1Desc: 'Használd a ?mode=license (Microsoft) vagy ?mode=offline paramétert.',
+          step2Title: 'Felhasználó nyelve', step2Desc: 'Add meg a &lang=hu (15 nyelv) és &compact=1 paramétereket.',
+          step3Title: '1 kattintásos csatlakozás', step3Desc: 'Használd az ip, host, port, icon és platforms mezőket.',
+          step4Title: 'Biztonsági ellenőrzés', step4Desc: 'Kérdezd le a /api/safety?status=dangerous végpontot a veszélyes szoftverekhez.',
+          epTitle: 'REST API Végpontok',
+          epServersDesc: 'Ellenőrzött Minecraft szerverek IP-vel, móddal, verziókkal, címkékkel és leírásokkal.',
+          epSafetyDesc: 'MeowLab biztonsági adatbázis ítélettel, licenccel és bizonyítékokkal.',
+          thParam: 'Paraméter', thValues: 'Értékek / Példa', paramCompact: 'többi nyelv elhagyása', paramVerified: 'csak ellenőrzött', paramSearch: 'keresés név/slug alapján',
+          exTitle: 'Kódpéldák 7 programozási nyelven',
+          exDesc: 'Kész példák weboldalakhoz, Minecraft launcherekhez és botokhoz:',
+          pgTitle: 'Élő API Játszótér', pgEp: 'Végpont', pgRun: 'Kérés küldése',
+          badgeTitle: 'SVG jelvények weboldalakhoz és README-hez',
+          badgeDesc: 'Jelenítsd meg a MeowLab értékelést GitHubon vagy a weboldaladon:',
+        },
+        fr: {
+          navCatalog: 'Catalogue', navTools: 'Outils', sideTitle: 'Documentation',
+          sideOverview: 'Aperçu & URL de base', sideIntegration: 'Launchers & Sites web', sideEndpoints: 'Endpoints REST',
+          sideExamples: 'Exemples de code (7 langages)', sidePlayground: 'Bac à sable live', sideBadges: 'Badges SVG',
+          kicker: 'OPEN REST API // SANS CLÉ // CORS ACTIF',
+          heroTitle: 'Documentation MeowLab Open API pour launchers & sites web',
+          heroSub: 'Intégrez 128+ serveurs Minecraft vérifiés et le registre de sécurité dans votre launcher, site web ou bot Discord — 100 % gratuit et sans clé API.',
+          copyBtn: 'Copier', copied: 'Copié !',
+          kpiServers: 'Serveurs live', kpiModes: 'Premium / Cracké', kpiTotal: 'Projets totaux', kpiSafety: 'Vérifiés / Dangereux',
+          intTitle: 'Guide d’intégration pour launchers & sites web',
+          intDesc: '4 étapes pour intégrer le catalogue de serveurs en 15 langues :',
+          step1Title: 'Choisir le mode de compte', step1Desc: 'Utilisez ?mode=license pour Microsoft ou ?mode=offline pour les comptes crackés.',
+          step2Title: 'Adapter la langue', step2Desc: 'Ajoutez &lang=fr (15 langues disponibles) et &compact=1 pour un JSON léger.',
+          step3Title: 'Connexion en 1 clic', step3Desc: 'Exploitez ip, host, port, icon et platforms pour afficher ou lancer.',
+          step4Title: 'Vérification sécurité', step4Desc: 'Appelez /api/safety?status=dangerous pour avertir vos utilisateurs.',
+          epTitle: 'Endpoints REST API',
+          epServersDesc: 'Renvoie les serveurs Minecraft vérifiés avec IP, mode, versions, tags, icônes et descriptions.',
+          epSafetyDesc: 'Registre de sécurité MeowLab : verdict, licence, avertissements et preuves.',
+          thParam: 'Paramètre', thValues: 'Valeurs / Exemple', paramCompact: 'retire les autres langues', paramVerified: 'vérifiés uniquement', paramSearch: 'recherche par nom/slug',
+          exTitle: 'Exemples de code en 7 langages',
+          exDesc: 'Extraits prêts à l’emploi pour sites web, launchers Minecraft et bots :',
+          pgTitle: 'Bac à sable API en direct', pgEp: 'Endpoint', pgRun: 'Lancer la requête',
+          badgeTitle: 'Badges SVG pour sites web & README',
+          badgeDesc: 'Affichez votre note MeowLab en direct sur GitHub ou votre site :',
+        },
+        es: {
+          navCatalog: 'Catálogo', navTools: 'Herramientas', sideTitle: 'Documentación',
+          sideOverview: 'Resumen y URL base', sideIntegration: 'Launchers y Sitios web', sideEndpoints: 'Endpoints REST',
+          sideExamples: 'Ejemplos de código (7 lenguajes)', sidePlayground: 'Playground en vivo', sideBadges: 'Insignias SVG',
+          kicker: 'OPEN REST API // SIN CLAVE // CORS ACTIVO',
+          heroTitle: 'Documentación MeowLab Open API para launchers y sitios web',
+          heroSub: 'Integra 128+ servidores de Minecraft verificados y el registro de seguridad en tu launcher, sitio web o bot de Discord gratis y sin claves API.',
+          copyBtn: 'Copiar', copied: '¡Copiado!',
+          kpiServers: 'Servidores activos', kpiModes: 'Premium / No-Premium', kpiTotal: 'Proyectos totales', kpiSafety: 'Verificados / Peligrosos',
+          intTitle: 'Guía de integración para launchers y sitios web',
+          intDesc: '4 pasos para integrar un catálogo de servidores en 15 idiomas:',
+          step1Title: 'Elige el modo de cuenta', step1Desc: 'Usa ?mode=license para cuentas Microsoft o ?mode=offline para no-premium.',
+          step2Title: 'Idioma del usuario', step2Desc: 'Añade &lang=es (15 idiomas) y &compact=1 para un JSON más ligero.',
+          step3Title: 'Conexión en 1 clic', step3Desc: 'Usa ip, host, port, icon y platforms para tarjetas o instancias.',
+          step4Title: 'Verificación de seguridad', step4Desc: 'Consulta /api/safety?status=dangerous para advertir sobre software peligroso.',
+          epTitle: 'Endpoints REST API',
+          epServersDesc: 'Devuelve servidores verificados con IP, modo de acceso, versiones, etiquetas e iconos.',
+          epSafetyDesc: 'Registro de seguridad de MeowLab con veredicto, licencia y pruebas.',
+          thParam: 'Parámetro', thValues: 'Valores / Ejemplo', paramCompact: 'omite otros idiomas', paramVerified: 'solo verificados', paramSearch: 'buscar por nombre/slug',
+          exTitle: 'Ejemplos de código en 7 lenguajes',
+          exDesc: 'Snippets listos para sitios web, launchers de Minecraft y bots:',
+          pgTitle: 'Playground API en vivo', pgEp: 'Endpoint', pgRun: 'Enviar petición',
+          badgeTitle: 'Insignias SVG para webs y README',
+          badgeDesc: 'Muestra la puntuación en vivo de MeowLab en GitHub o tu web:',
+        },
+        tr: {
+          navCatalog: 'Katalog', navTools: 'Araçlar', sideTitle: 'Dokümantasyon',
+          sideOverview: 'Genel Bakış & Base URL', sideIntegration: 'Başlatıcılar & Web Siteleri', sideEndpoints: 'REST Uç Noktaları',
+          sideExamples: 'Kod Örnekleri (7 Dil)', sidePlayground: 'Canlı Deneme', sideBadges: 'SVG Rozetleri',
+          kicker: 'OPEN REST API // ANAHTARSIZ // CORS',
+          heroTitle: 'Başlatıcılar ve Web Siteleri için MeowLab Open API',
+          heroSub: '128+ doğrulanmış Minecraft sunucusunu ve güvenlik kaydını API anahtarı olmadan başlatıcınıza, web sitenize veya Discord botunuza ekleyin.',
+          copyBtn: 'Kopyala', copied: 'Kopyalandı!',
+          kpiServers: 'Canlı Sunucu', kpiModes: 'Orijinal / Offline', kpiTotal: 'Toplam Proje', kpiSafety: 'Doğrulanmış / Tehlikeli',
+          intTitle: 'Başlatıcılar ve Web Siteleri için Entegrasyon Rehberi',
+          intDesc: '15 dilli sunucu kataloğunu eklemek için 4 adım:',
+          step1Title: 'Hesap Modunu Seç', step1Desc: 'Microsoft hesapları için ?mode=license, korsan/offline için ?mode=offline kullanın.',
+          step2Title: 'Kullanıcı Dilini Ayarla', step2Desc: '&lang=tr (15 dil) ve daha küçük JSON için &compact=1 ekleyin.',
+          step3Title: 'Tek Tıkla Katıl', step3Desc: 'ip, host, port, icon ve platforms alanlarını kullanın.',
+          step4Title: 'Güvenlik Kontrolü', step4Desc: 'Tehlikeli yazılımlar için /api/safety?status=dangerous sorgulayın.',
+          epTitle: 'REST API Uç Noktaları',
+          epServersDesc: 'IP, erişim modu, sürümler, etiketler ve açıklamalarla doğrulanmış Minecraft sunucuları.',
+          epSafetyDesc: 'Tüm MeowLab projeleri için güvenlik kararı, lisans ve kanıt bağlantıları.',
+          thParam: 'Parametre', thValues: 'Değerler / Örnek', paramCompact: 'diğer dilleri gizler', paramVerified: 'yalnızca doğrulanmış', paramSearch: 'ad veya slug ile ara',
+          exTitle: '7 Programlama Dilinde Kod Örnekleri',
+          exDesc: 'Web siteleri, Minecraft başlatıcıları ve botlar için hazır örnekler:',
+          pgTitle: 'Canlı API Deneme Alanı', pgEp: 'Uç Nokta', pgRun: 'İstek Gönder',
+          badgeTitle: 'Web Siteleri ve README için SVG Rozetleri',
+          badgeDesc: 'Canlı MeowLab puanını GitHub veya sitende tek etiketle göster:',
+        },
+        zh: {
+          navCatalog: '目录', navTools: '工具箱', sideTitle: '开发文档',
+          sideOverview: '概览与基础地址', sideIntegration: '启动器与网站接入', sideEndpoints: 'REST API 接口',
+          sideExamples: '代码示例（7 种语言）', sidePlayground: '在线调试台', sideBadges: 'SVG 徽章',
+          kicker: 'OPEN REST API // 免密钥 // 支持 CORS',
+          heroTitle: 'MeowLab Open API 开发者文档（启动器与网站）',
+          heroSub: '无需 API Key、完全免费，将 128+ 已验证 Minecraft 服务器（支持正版/离线过滤）与开源安全档案库直接接入你的启动器、网站或机器人。',
+          copyBtn: '复制', copied: '已复制！',
+          kpiServers: '在线服务器', kpiModes: '正版 / 离线', kpiTotal: '项目总数', kpiSafety: '已验证 / 危险',
+          intTitle: '启动器与网站接入指南',
+          intDesc: '4 步即可接入支持 15 种语言的 Minecraft 服务器目录：',
+          step1Title: '选择账号模式', step1Desc: '正版账号传 ?mode=license，离线账号传 ?mode=offline。',
+          step2Title: '匹配用户语言', step2Desc: '附加 &lang=zh（支持 15 种语言）与 &compact=1 获取精简 JSON。',
+          step3Title: '一键加入服务器', step3Desc: '使用 ip、host、port、icon 与 platforms 字段展示卡片或启动游戏。',
+          step4Title: '安全风险校验', step4Desc: '请求 /api/safety?status=dangerous 提醒用户避开危险启动器或模组。',
+          epTitle: 'REST API 接口列表',
+          epServersDesc: '返回包含 IP、验证模式、版本、标签、图标与多语言简介的服务器列表。',
+          epSafetyDesc: '返回所有 MeowLab 项目的安全结论、开源协议、风险说明与证据链接。',
+          thParam: '参数', thValues: '取值 / 示例', paramCompact: '仅保留当前语言', paramVerified: '仅返回已验证项目', paramSearch: '按名称或 slug 搜索',
+          exTitle: '7 种编程语言接入示例',
+          exDesc: '适用于网站、Minecraft 启动器（Electron / Java / C# / Rust）与机器人：',
+          pgTitle: 'API 在线调试台', pgEp: '接口', pgRun: '发送请求',
+          badgeTitle: '可嵌入的 SVG 评分徽章',
+          badgeDesc: '一行代码在 GitHub README 或网站展示 MeowLab 实时评分：',
+        },
+        ja: {
+          navCatalog: 'カタログ', navTools: 'ツール', sideTitle: 'ドキュメント',
+          sideOverview: '概要・ベースURL', sideIntegration: 'ランチャー＆サイト連携', sideEndpoints: 'REST API エンドポイント',
+          sideExamples: 'コード例（7言語）', sidePlayground: 'ライブプレイグラウンド', sideBadges: 'SVGバッジ',
+          kicker: 'OPEN REST API // 認証不要 // CORS対応',
+          heroTitle: 'ランチャー＆サイト向け MeowLab Open API ドキュメント',
+          heroSub: '128+の検証済みMinecraftサーバー（正規版/オフライン対応）と安全性データベースを、APIキー不要・無料でランチャー、Webサイト、Botに統合できます。',
+          copyBtn: 'コピー', copied: 'コピーしました！',
+          kpiServers: 'サーバー数', kpiModes: '正規版 / オフライン', kpiTotal: '総プロジェクト数', kpiSafety: '検証済み / 危険',
+          intTitle: 'ランチャー＆Webサイト統合ガイド',
+          intDesc: '15言語対応サーバーカタログを導入する4ステップ：',
+          step1Title: 'アカウント方式を選択', step1Desc: 'Microsoft正規版は ?mode=license、オフラインは ?mode=offline を指定。',
+          step2Title: 'ユーザー言語を指定', step2Desc: '&lang=ja（全15言語対応）と &compact=1 を付けると軽量JSONになります。',
+          step3Title: 'ワンクリック参加', step3Desc: 'ip / host / port / icon / platforms を使ってサーバー一覧や起動を実装。',
+          step4Title: '安全性チェック', step4Desc: '/api/safety?status=dangerous で危険なランチャーやMODを警告できます。',
+          epTitle: 'REST API エンドポイント',
+          epServersDesc: 'IP・参加方式・バージョン・タグ・アイコン・多言語説明付きサーバー一覧を返します。',
+          epSafetyDesc: 'MeowLab全プロジェクトの安全判定・ライセンス・警告理由・根拠リンクを返します。',
+          thParam: 'パラメータ', thValues: '値 / 例', paramCompact: '他言語データを省略', paramVerified: '検証済みのみ', paramSearch: '名前またはslug検索',
+          exTitle: '7つのプログラミング言語での実装例',
+          exDesc: 'Webサイト、Minecraftランチャー（Electron / Java / C# / Rust）、Bot向けスニペット：',
+          pgTitle: 'ライブ API プレイグラウンド', pgEp: 'エンドポイント', pgRun: 'リクエスト実行',
+          badgeTitle: 'サイト・README用 SVGバッジ',
+          badgeDesc: 'GitHub READMEやWebサイトにMeowLabのリアルタイム評価を表示：',
+        },
+      };
+
+      const CODE_SAMPLES = {
+        js: `const lang = navigator.language.slice(0, 2) || 'en';
+const mode = userAccount.isMicrosoft ? 'license' : 'offline';
+
+const res = await fetch(\`https://meowlab.fun/api/servers?mode=\${mode}&lang=\${lang}&compact=1\`);
+const { servers } = await res.json();
+
+for (const s of servers.slice(0, 5)) {
+  console.log(\`\${s.name} (\${s.ip}) — \${s.tagline}\`);
+}
+
+const safety = await fetch('https://meowlab.fun/api/safety?slug=tlauncher').then((r) => r.json());
+console.log(safety.projects[0]?.status);`,
+        py: `import requests
+
+def fetch_servers(mode: str = "license", lang: str = "en"):
+    url = "https://meowlab.fun/api/servers"
+    params = {"mode": mode, "lang": lang, "compact": 1}
+    data = requests.get(url, params=params, timeout=10).json()
+    return data.get("servers", [])
+
+for srv in fetch_servers("license", "uk")[:5]:
+    print(f"{srv['name']} -> {srv['ip']} ({srv['tagline']})")`,
+        java: `import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+HttpClient client = HttpClient.newHttpClient();
+HttpRequest req = HttpRequest.newBuilder()
+    .uri(URI.create("https://meowlab.fun/api/servers?mode=license&lang=en&compact=1"))
+    .GET()
+    .build();
+
+HttpResponse<String> res = client.send(req, HttpResponse.BodyHandlers.ofString());
+System.out.println(res.body());`,
+        cs: `using System.Net.Http;
+using System.Text.Json;
+
+using var http = new HttpClient();
+var url = "https://meowlab.fun/api/servers?mode=license&lang=en&compact=1";
+var json = await http.GetStringAsync(url);
+using var doc = JsonDocument.Parse(json);
+
+foreach (var s in doc.RootElement.GetProperty("servers").EnumerateArray().Take(5))
+{
+    Console.WriteLine($"{s.GetProperty("name")} — {s.GetProperty("ip")}");
+}`,
+        rust: `#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let url = "https://meowlab.fun/api/servers?mode=license&lang=en&compact=1";
+    let body: serde_json::Value = reqwest::get(url).await?.json().await?;
+    if let Some(servers) = body["servers"].as_array() {
+        for s in servers.iter().take(5) {
+            println!("{} ({})", s["name"], s["ip"]);
+        }
+    }
+    Ok(())
+}`,
+        go: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "net/http"
+)
+
+func main() {
+    resp, _ := http.Get("https://meowlab.fun/api/servers?mode=license&lang=en&compact=1")
+    defer resp.Body.Close()
+    var payload struct {
+        Servers []struct {
+            Name string \`json:"name"\`
+            IP   string \`json:"ip"\`
+        } \`json:"servers"\`
+    }
+    _ = json.NewDecoder(resp.Body).Decode(&payload)
+    for _, s := range payload.Servers[:5] {
+        fmt.Printf("%s — %s\\n", s.Name, s.IP)
+    }
+}`,
+        curl: `# Fetch licensed servers localized in English (compact JSON)
+curl -s "https://meowlab.fun/api/servers?mode=license&lang=en&compact=1"
+
+# Fetch cracked/offline servers in Ukrainian
+curl -s "https://meowlab.fun/api/servers?mode=offline&lang=uk&compact=1"
+
+# Check safety status of dangerous projects
+curl -s "https://meowlab.fun/api/safety?status=dangerous"`,
+      };
+
+      const apiLangEl = document.getElementById('api-lang');
+      function detectLang() {
+        const saved = localStorage.getItem('meowlab_api_lang') || localStorage.getItem('meowlab_lang');
+        if (saved && API_I18N[saved]) return saved;
+        const nav = String(navigator.language || 'uk').toLowerCase().slice(0, 2);
+        return API_I18N[nav] ? nav : 'uk';
+      }
+      function applyLang(code) {
+        const dict = API_I18N[code] || API_I18N.en;
+        document.documentElement.lang = code;
+        apiLangEl.value = code;
+        localStorage.setItem('meowlab_api_lang', code);
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && dict[key]) el.textContent = dict[key];
+        });
+      }
+      apiLangEl.addEventListener('change', () => applyLang(apiLangEl.value));
+      applyLang(detectLang());
+
+      function flashCopy(btn, text) {
+        const dict = API_I18N[apiLangEl.value] || API_I18N.en;
+        navigator.clipboard?.writeText(text);
+        const prev = btn.textContent;
+        btn.textContent = dict.copied;
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      }
+
+      document.getElementById('copy-base-btn').addEventListener('click', (e) => {
+        flashCopy(e.currentTarget, 'https://meowlab.fun/api');
+      });
+
+      let activeCodeKey = 'js';
+      const codeBox = document.getElementById('code-box');
+      function renderCode(key) {
+        activeCodeKey = key;
+        codeBox.textContent = CODE_SAMPLES[key] || CODE_SAMPLES.js;
+        document.querySelectorAll('.tab[data-code]').forEach((t) => {
+          t.classList.toggle('is-active', t.getAttribute('data-code') === key);
+        });
+      }
+      document.querySelectorAll('.tab[data-code]').forEach((t) => {
+        t.addEventListener('click', () => renderCode(t.getAttribute('data-code')));
+      });
+      document.getElementById('copy-code-btn').addEventListener('click', (e) => {
+        flashCopy(e.currentTarget, CODE_SAMPLES[activeCodeKey] || '');
+      });
+      renderCode('js');
+
       const epEl = document.getElementById('pg-ep');
       const modeEl = document.getElementById('pg-mode');
-      const langEl = document.getElementById('pg-lang');
       const statusEl = document.getElementById('pg-status');
+      const langEl = document.getElementById('pg-lang');
       const qEl = document.getElementById('pg-q');
       const urlEl = document.getElementById('pg-url');
       const metaEl = document.getElementById('pg-meta');
@@ -308,12 +1023,8 @@ const dangerCount = PROJECTS.filter((p) => p.dangerReport).length;
 
       function buildUrl() {
         const ep = epEl.value;
-        document.getElementById('f-mode').style.display = ep === 'servers' ? '' : 'none';
-        document.getElementById('f-lang').style.display = ep === 'servers' ? '' : 'none';
-        document.getElementById('f-status').style.display = ep === 'safety' ? '' : 'none';
-
         const p = new URLSearchParams();
-        if (ep === 'servers') {
+        if (ep === '/api/servers') {
           if (modeEl.value) p.set('mode', modeEl.value);
           if (langEl.value) p.set('lang', langEl.value);
           p.set('compact', '1');
@@ -322,72 +1033,47 @@ const dangerCount = PROJECTS.filter((p) => p.dangerReport).length;
         }
         if (qEl.value.trim()) p.set('q', qEl.value.trim());
         const qs = p.toString();
-        const path = ep === 'servers' ? '/api/servers' : '/api/safety';
-        const full = `${location.origin}${path}${qs ? '?' + qs : ''}`;
-        urlEl.textContent = full;
-        return full;
+        return `${location.origin}${ep}${qs ? '?' + qs : ''}`;
       }
 
-      [epEl, modeEl, langEl, statusEl, qEl].forEach((el) => el.addEventListener('input', buildUrl));
-      buildUrl();
+      function syncPgFields() {
+        const isSrv = epEl.value === '/api/servers';
+        document.getElementById('pg-mode-wrap').style.display = isSrv ? '' : 'none';
+        document.getElementById('pg-lang-wrap').style.display = isSrv ? '' : 'none';
+        document.getElementById('pg-status-wrap').style.display = isSrv ? 'none' : '';
+        urlEl.textContent = buildUrl().replace(location.origin, 'https://meowlab.fun');
+      }
 
-      document.getElementById('pg-copy').addEventListener('click', () => {
-        navigator.clipboard?.writeText(urlEl.textContent || '');
-      });
-
-      document.getElementById('pg-run').addEventListener('click', async () => {
+      async function runPlayground() {
         const target = buildUrl();
-        metaEl.textContent = 'Виконую запит...';
+        urlEl.textContent = target.replace(location.origin, 'https://meowlab.fun');
+        outEl.textContent = 'Loading...';
         const t0 = performance.now();
         try {
           const res = await fetch(target);
           const ms = Math.round(performance.now() - t0);
-          const data = await res.json();
-          const listKey = Array.isArray(data.servers) ? 'servers' : 'projects';
-          const preview = { ...data, [listKey]: (data[listKey] || []).slice(0, 5) };
-          metaEl.innerHTML = `HTTP <b>${res.status}</b> · <b>${ms} ms</b> · Знайдено: <b>${data.total ?? 0}</b> (показано перші 5 записів)`;
+          const json = await res.json();
+          const count = json.total ?? (json.servers?.length || json.projects?.length || 0);
+          metaEl.innerHTML = `<span>HTTP <b>${res.status}</b></span><span><b>${ms} ms</b></span><span>items: <b>${count}</b></span>`;
+          const preview = { ...json };
+          if (Array.isArray(preview.servers) && preview.servers.length > 3) {
+            preview.servers = preview.servers.slice(0, 3);
+          }
+          if (Array.isArray(preview.projects) && preview.projects.length > 3) {
+            preview.projects = preview.projects.slice(0, 3);
+          }
           outEl.textContent = JSON.stringify(preview, null, 2);
         } catch (err) {
-          metaEl.textContent = 'Помилка запиту: ' + String(err);
           outEl.textContent = String(err);
         }
-      });
-
-      const SNIPPETS = {
-        js: `// Fetch licensed or offline servers for your launcher
-const mode = isMicrosoftAccount ? 'license' : 'offline';
-const res = await fetch(\`https://meowlab.fun/api/servers?mode=\${mode}&lang=uk&compact=1\`);
-const { total, servers } = await res.json();
-console.log(\`Loaded \${total} servers:\`, servers[0].name, servers[0].ip);`,
-        java: `HttpClient client = HttpClient.newHttpClient();
-HttpRequest req = HttpRequest.newBuilder()
-    .uri(URI.create("https://meowlab.fun/api/servers?mode=license&lang=en&compact=1"))
-    .GET().build();
-HttpResponse<String> res = client.send(req, HttpResponse.BodyHandlers.ofString());
-System.out.println(res.body());`,
-        cs: `using var http = new HttpClient();
-var json = await http.GetStringAsync("https://meowlab.fun/api/servers?mode=license&lang=en&compact=1");
-Console.WriteLine(json);`,
-        rust: `let body = reqwest::get("https://meowlab.fun/api/servers?mode=license&lang=en&compact=1")
-    .await?
-    .text()
-    .await?;
-println!("{body}");`,
-        curl: `# Get all offline/cracked servers in Ukrainian
-curl -s "https://meowlab.fun/api/servers?mode=offline&lang=uk&compact=1" | jq '.total, .servers[0]'
-
-# Check safety status of a launcher
-curl -s "https://meowlab.fun/api/safety?slug=tlauncher" | jq '.projects[0]'`,
-      };
-
-      const codeEl = document.getElementById('code-sample');
-      const tabs = document.querySelectorAll('#code-tabs .tab');
-      function selectTab(lang) {
-        tabs.forEach((b) => b.classList.toggle('is-active', b.dataset.lang === lang));
-        codeEl.textContent = SNIPPETS[lang] || SNIPPETS.js;
       }
-      tabs.forEach((b) => b.addEventListener('click', () => selectTab(b.dataset.lang)));
-      selectTab('js');
+
+      [epEl, modeEl, statusEl, langEl].forEach((el) => el.addEventListener('change', syncPgFields));
+      qEl.addEventListener('input', syncPgFields);
+      document.getElementById('pg-run').addEventListener('click', runPlayground);
+      document.getElementById('pg-copy').addEventListener('click', (e) => flashCopy(e.currentTarget, urlEl.textContent || ''));
+      syncPgFields();
+      runPlayground();
     </script>
   </body>
 </html>

@@ -631,8 +631,178 @@
         const nav = String(navigator.language || 'uk').toLowerCase().slice(0, 2);
         return I18N[nav] ? nav : 'uk';
       }
+      const DYN_I18N = {
+        uk: {
+          checking: 'Перевіряю', submitBtn: '+ Додати на MeowLab', crashPh: 'Встав сюди текст crash-report або latest.log...',
+          shulkers: 'Шалкери (27 слотів)', stacks: 'Стеки', totalStacks: 'Усього стеків',
+          loadingProfile: 'Завантаження профілю...', playerNotFound: 'Гравця не знайдено', dlSkin: 'Завантажити скін (.png)',
+          jTitle: 'Невідповідна версія Java', jDesc: (n) => `Потрібна <b>${n}</b>. Обери її в налаштуваннях лаунчера.`,
+          oomTitle: 'Недостатньо ОЗП (OutOfMemoryError)', oomDesc: 'Збільш виділену RAM у лаунчері (4–8 GB, не більше 70% RAM ПК).',
+          depTitle: 'Бракує обов’язкової залежності мода', depDesc: 'Встанови потрібну бібліотеку або сумісну версію мода.',
+          mixTitle: 'Конфлікт Mixin між модами', mixDesc: 'Виявлено конфлікт або несумісну версію мода.',
+          gpuTitle: 'Збій відеодрайвера / OpenGL', gpuDesc: 'Онови драйвер NVIDIA / AMD / Intel з офіційного сайту.',
+          okTitle: 'Типових критичних патернів не виявлено', okDesc: 'Перевір рядки <code>Caused by:</code> у кінці логу.',
+        },
+        en: {
+          checking: 'Checking', submitBtn: '+ Submit to MeowLab', crashPh: 'Paste crash-report or latest.log content here...',
+          shulkers: 'Shulkers (27 slots)', stacks: 'Stacks', totalStacks: 'Total stacks',
+          loadingProfile: 'Loading profile...', playerNotFound: 'Player not found', dlSkin: 'Download Skin (.png)',
+          jTitle: 'Java Version Mismatch', jDesc: (n) => `Requires <b>${n}</b>. Select it in your launcher Java settings.`,
+          oomTitle: 'Out of Memory (OutOfMemoryError)', oomDesc: 'Increase allocated RAM in your launcher (4–8 GB, max 70% of system RAM).',
+          depTitle: 'Missing Mod Dependency', depDesc: 'Install the required library mod or matching version.',
+          mixTitle: 'Mixin Mod Conflict', mixDesc: 'Incompatible mod version or mod conflict detected.',
+          gpuTitle: 'GPU Driver / OpenGL Crash', gpuDesc: 'Update your NVIDIA / AMD / Intel graphics driver from the official site.',
+          okTitle: 'No common crash signature matched', okDesc: 'Inspect the last <code>Caused by:</code> lines at the bottom of the log.',
+        },
+        de: {
+          checking: 'Prüfe', submitBtn: '+ Bei MeowLab einreichen', crashPh: 'Crash-Report oder latest.log hier einfügen...',
+          shulkers: 'Shulker (27 Slots)', stacks: 'Stacks', totalStacks: 'Stacks gesamt',
+          loadingProfile: 'Profil wird geladen...', playerNotFound: 'Spieler nicht gefunden', dlSkin: 'Skin herunterladen (.png)',
+          jTitle: 'Falsche Java-Version', jDesc: (n) => `Erfordert <b>${n}</b>. Wähle sie in den Launcher-Einstellungen.`,
+          oomTitle: 'Zu wenig RAM (OutOfMemoryError)', oomDesc: 'Erhöhe den zugewiesenen RAM im Launcher (4–8 GB).',
+          depTitle: 'Fehlende Mod-Abhängigkeit', depDesc: 'Installiere die benötigte Bibliotheks-Mod.',
+          mixTitle: 'Mixin-Mod-Konflikt', mixDesc: 'Inkompatible Mod-Version oder Konflikt erkannt.',
+          gpuTitle: 'Grafiktreiber- / OpenGL-Absturz', gpuDesc: 'Aktualisiere deinen NVIDIA / AMD / Intel-Treiber.',
+          okTitle: 'Kein typisches Absturzmuster gefunden', okDesc: 'Prüfe die letzten <code>Caused by:</code>-Zeilen im Log.',
+        },
+        pl: {
+          checking: 'Sprawdzanie', submitBtn: '+ Dodaj do MeowLab', crashPh: 'Wklej tutaj treść crash-report lub latest.log...',
+          shulkers: 'Shulkery (27 slotów)', stacks: 'Stacki', totalStacks: 'Łącznie stacków',
+          loadingProfile: 'Ładowanie profilu...', playerNotFound: 'Nie znaleziono gracza', dlSkin: 'Pobierz skin (.png)',
+          jTitle: 'Niezgodna wersja Java', jDesc: (n) => `Wymagana <b>${n}</b>. Zmień ją w ustawieniach launchera.`,
+          oomTitle: 'Brak pamięci RAM (OutOfMemoryError)', oomDesc: 'Zwiększ ilość RAM w launcherze (4–8 GB).',
+          depTitle: 'Brak wymaganej zależności moda', depDesc: 'Zainstaluj wymaganą bibliotekę lub pasującą wersję.',
+          mixTitle: 'Konflikt Mixin między modami', mixDesc: 'Wykryto niezgodną wersję moda lub konflikt.',
+          gpuTitle: 'Błąd sterownika GPU / OpenGL', gpuDesc: 'Zaktualizuj sterowniki NVIDIA / AMD / Intel.',
+          okTitle: 'Nie wykryto typowego wzorca awarii', okDesc: 'Sprawdź ostatnie linie <code>Caused by:</code> w logu.',
+        },
+        be: {
+          checking: 'Правяраю', submitBtn: '+ Дадаць на MeowLab', crashPh: 'Устаў сюды тэкст crash-report або latest.log...',
+          shulkers: 'Шалкеры (27 слотаў)', stacks: 'Стэкі', totalStacks: 'Усяго стэкаў',
+          loadingProfile: 'Загрузка профілю...', playerNotFound: 'Гулец не знойдзены', dlSkin: 'Спампаваць скін (.png)',
+          jTitle: 'Неадпаведная версія Java', jDesc: (n) => `Патрэбна <b>${n}</b>. Абяры яе ў наладах лаўнчара.`,
+          oomTitle: 'Недастаткова АЗП (OutOfMemoryError)', oomDesc: 'Павяліч выдзеленую RAM у лаўнчары (4–8 GB).',
+          depTitle: 'Бракуе залежнасці мода', depDesc: 'Усталюй патрэбную бібліятэку або сумяшчальную версію.',
+          mixTitle: 'Канфлікт Mixin паміж модамі', mixDesc: 'Выяўлены канфлікт або несумяшчальная версія мода.',
+          gpuTitle: 'Збой відэадрайвера / OpenGL', gpuDesc: 'Абнаві драйвер NVIDIA / AMD / Intel.',
+          okTitle: 'Тыповых крытычных памылак не знойдзена', okDesc: 'Правер радкі <code>Caused by:</code> у канцы лога.',
+        },
+        kk: {
+          checking: 'Тексерілуде', submitBtn: '+ MeowLab-қа қосу', crashPh: 'crash-report немесе latest.log мәтінін осында қойыңыз...',
+          shulkers: 'Шалкерлер (27 ұяшық)', stacks: 'Стектер', totalStacks: 'Барлық стек',
+          loadingProfile: 'Профиль жүктелуде...', playerNotFound: 'Ойыншы табылмады', dlSkin: 'Скинді жүктеу (.png)',
+          jTitle: 'Java нұсқасы сәйкес емес', jDesc: (n) => `<b>${n}</b> қажет. Лаунчер баптауынан таңдаңыз.`,
+          oomTitle: 'Жад жетіспейді (OutOfMemoryError)', oomDesc: 'Лаунчерде RAM көлемін арттырыңыз (4–8 GB).',
+          depTitle: 'Мод тәуелділігі жетіспейді', depDesc: 'Қажетті кітапхана модын орнатыңыз.',
+          mixTitle: 'Модтар арасындағы Mixin қақтығысы', mixDesc: 'Сәйкес емес мод нұсқасы анықталды.',
+          gpuTitle: 'Бейнедрайвер / OpenGL қатесі', gpuDesc: 'NVIDIA / AMD / Intel драйверін жаңартыңыз.',
+          okTitle: 'Белгілі қате үлгісі табылмады', okDesc: 'Лог соңындағы <code>Caused by:</code> жолдарын тексеріңіз.',
+        },
+        cs: {
+          checking: 'Kontroluji', submitBtn: '+ Přidat na MeowLab', crashPh: 'Vlož obsah crash-report nebo latest.log...',
+          shulkers: 'Shulkery (27 slotů)', stacks: 'Stacky', totalStacks: 'Celkem stacků',
+          loadingProfile: 'Načítání profilu...', playerNotFound: 'Hráč nenalezen', dlSkin: 'Stáhnout skin (.png)',
+          jTitle: 'Nesprávná verze Java', jDesc: (n) => `Vyžaduje <b>${n}</b>. Vyber ji v nastavení launcheru.`,
+          oomTitle: 'Nedostatek RAM (OutOfMemoryError)', oomDesc: 'Zvyš přidělenou RAM v launcheru (4–8 GB).',
+          depTitle: 'Chybějící závislost modu', depDesc: 'Nainstaluj požadovanou knihovnu nebo verzi.',
+          mixTitle: 'Konflikt Mixin mezi mody', mixDesc: 'Nekompatibilní verze modu nebo konflikt.',
+          gpuTitle: 'Chyba ovladače GPU / OpenGL', gpuDesc: 'Aktualizuj ovladač NVIDIA / AMD / Intel.',
+          okTitle: 'Nebyl nalezen známý vzor pádu', okDesc: 'Zkontroluj řádky <code>Caused by:</code> na konci logu.',
+        },
+        ro: {
+          checking: 'Verificare', submitBtn: '+ Trimite la MeowLab', crashPh: 'Lipește conținutul crash-report sau latest.log...',
+          shulkers: 'Shulker-e (27 sloturi)', stacks: 'Stack-uri', totalStacks: 'Total stack-uri',
+          loadingProfile: 'Se încarcă profilul...', playerNotFound: 'Jucător negăsit', dlSkin: 'Descarcă Skin (.png)',
+          jTitle: 'Versiune Java incompatibilă', jDesc: (n) => `Necesită <b>${n}</b>. Selecteaz-o în setările launcherului.`,
+          oomTitle: 'Memorie insuficientă (OutOfMemoryError)', oomDesc: 'Mărește RAM-ul alocat în launcher (4–8 GB).',
+          depTitle: 'Lipsește o dependență de mod', depDesc: 'Instalează biblioteca necesară.',
+          mixTitle: 'Conflict Mixin între moduri', mixDesc: 'S-a detectat o versiune incompatibilă.',
+          gpuTitle: 'Eroare driver GPU / OpenGL', gpuDesc: 'Actualizează driverul NVIDIA / AMD / Intel.',
+          okTitle: 'Niciun tipar comun de eroare detectat', okDesc: 'Verifică liniile <code>Caused by:</code> la finalul log-ului.',
+        },
+        mo: {
+          checking: 'Verificare', submitBtn: '+ Trimite la MeowLab', crashPh: 'Lipește conținutul crash-report sau latest.log...',
+          shulkers: 'Shulker-e (27 sloturi)', stacks: 'Stack-uri', totalStacks: 'Total stack-uri',
+          loadingProfile: 'Se încarcă profilul...', playerNotFound: 'Jucător negăsit', dlSkin: 'Descarcă Skin (.png)',
+          jTitle: 'Versiune Java incompatibilă', jDesc: (n) => `Necesită <b>${n}</b>. Selecteaz-o în setările launcherului.`,
+          oomTitle: 'Memorie insuficientă (OutOfMemoryError)', oomDesc: 'Mărește RAM-ul alocat în launcher (4–8 GB).',
+          depTitle: 'Lipsește o dependență de mod', depDesc: 'Instalează biblioteca necesară.',
+          mixTitle: 'Conflict Mixin între moduri', mixDesc: 'S-a detectat o versiune incompatibilă.',
+          gpuTitle: 'Eroare driver GPU / OpenGL', gpuDesc: 'Actualizează driverul NVIDIA / AMD / Intel.',
+          okTitle: 'Niciun tipar comun de eroare detectat', okDesc: 'Verifică liniile <code>Caused by:</code> la finalul log-ului.',
+        },
+        hu: {
+          checking: 'Ellenőrzés', submitBtn: '+ Beküldés MeowLab-ra', crashPh: 'Illeszd be a crash-report vagy latest.log tartalmát...',
+          shulkers: 'Shulker (27 hely)', stacks: 'Stack', totalStacks: 'Összes stack',
+          loadingProfile: 'Profil betöltése...', playerNotFound: 'Játékos nem található', dlSkin: 'Skin letöltése (.png)',
+          jTitle: 'Nem megfelelő Java verzió', jDesc: (n) => `Szükséges: <b>${n}</b>. Állítsd be a launcherben.`,
+          oomTitle: 'Kevés memória (OutOfMemoryError)', oomDesc: 'Növeld a kiosztott RAM-ot a launcherben (4–8 GB).',
+          depTitle: 'Hiányzó mod függőség', depDesc: 'Telepítsd a szükséges könyvtár modot.',
+          mixTitle: 'Mixin mod ütközés', mixDesc: 'Inkompatibilis mod verzió vagy ütközés.',
+          gpuTitle: 'GPU illesztő / OpenGL hiba', gpuDesc: 'Frissítsd az NVIDIA / AMD / Intel drivert.',
+          okTitle: 'Nem találtunk ismert hiba mintát', okDesc: 'Nézd meg a log végén a <code>Caused by:</code> sorokat.',
+        },
+        fr: {
+          checking: 'Vérification', submitBtn: '+ Soumettre à MeowLab', crashPh: 'Colle le contenu de crash-report ou latest.log ici...',
+          shulkers: 'Shulkers (27 emplacements)', stacks: 'Stacks', totalStacks: 'Total stacks',
+          loadingProfile: 'Chargement du profil...', playerNotFound: 'Joueur introuvable', dlSkin: 'Télécharger le skin (.png)',
+          jTitle: 'Version Java incompatible', jDesc: (n) => `Requiert <b>${n}</b>. Sélectionne-la dans ton launcher.`,
+          oomTitle: 'Mémoire insuffisante (OutOfMemoryError)', oomDesc: 'Augmente la RAM allouée dans le launcher (4–8 Go).',
+          depTitle: 'Dépendance de mod manquante', depDesc: 'Installe la bibliothèque requise.',
+          mixTitle: 'Conflit Mixin entre mods', mixDesc: 'Version de mod incompatible ou conflit détecté.',
+          gpuTitle: 'Crash pilote GPU / OpenGL', gpuDesc: 'Mets à jour ton pilote NVIDIA / AMD / Intel.',
+          okTitle: 'Aucun motif de crash connu détecté', okDesc: 'Vérifie les lignes <code>Caused by:</code> en bas du log.',
+        },
+        es: {
+          checking: 'Comprobando', submitBtn: '+ Enviar a MeowLab', crashPh: 'Pega aquí el contenido de crash-report o latest.log...',
+          shulkers: 'Shulkers (27 espacios)', stacks: 'Stacks', totalStacks: 'Stacks totales',
+          loadingProfile: 'Cargando perfil...', playerNotFound: 'Jugador no encontrado', dlSkin: 'Descargar Skin (.png)',
+          jTitle: 'Versión de Java incompatible', jDesc: (n) => `Requiere <b>${n}</b>. Selecciónala en tu launcher.`,
+          oomTitle: 'Sin memoria RAM (OutOfMemoryError)', oomDesc: 'Aumenta la RAM asignada en tu launcher (4–8 GB).',
+          depTitle: 'Falta una dependencia de mod', depDesc: 'Instala la librería requerida.',
+          mixTitle: 'Conflicto Mixin entre mods', mixDesc: 'Se detectó un conflicto o versión incompatible.',
+          gpuTitle: 'Fallo de driver GPU / OpenGL', gpuDesc: 'Actualiza tu controlador NVIDIA / AMD / Intel.',
+          okTitle: 'No se detectó un patrón de fallo común', okDesc: 'Revisa las líneas <code>Caused by:</code> al final del log.',
+        },
+        tr: {
+          checking: 'Kontrol ediliyor', submitBtn: '+ MeowLab’a Gönder', crashPh: 'crash-report veya latest.log içeriğini buraya yapıştır...',
+          shulkers: 'Shulker (27 yuva)', stacks: 'Stack', totalStacks: 'Toplam stack',
+          loadingProfile: 'Profil yükleniyor...', playerNotFound: 'Oyuncu bulunamadı', dlSkin: 'Skin İndir (.png)',
+          jTitle: 'Java Sürümü Uyumsuz', jDesc: (n) => `<b>${n}</b> gerekiyor. Başlatıcı ayarlarından seçin.`,
+          oomTitle: 'Yetersiz Bellek (OutOfMemoryError)', oomDesc: 'Başlatıcıda ayrılan RAM miktarını artırın (4–8 GB).',
+          depTitle: 'Eksik Mod Bağımlılığı', depDesc: 'Gerekli kütüphane modunu yükleyin.',
+          mixTitle: 'Mixin Mod Çakışması', mixDesc: 'Uyumsuz mod sürümü veya çakışma tespit edildi.',
+          gpuTitle: 'GPU Sürücüsü / OpenGL Hatası', gpuDesc: 'NVIDIA / AMD / Intel sürücünüzü güncelleyin.',
+          okTitle: 'Yaygın bir çökme deseni bulunamadı', okDesc: 'Log sonundaki <code>Caused by:</code> satırlarını inceleyin.',
+        },
+        zh: {
+          checking: '正在检测', submitBtn: '+ 提交到 MeowLab', crashPh: '在此粘贴 crash-report 或 latest.log 内容...',
+          shulkers: '潜影盒（27格）', stacks: '组', totalStacks: '总组数',
+          loadingProfile: '正在加载玩家资料...', playerNotFound: '未找到该玩家', dlSkin: '下载皮肤 (.png)',
+          jTitle: 'Java 版本不匹配', jDesc: (n) => `需要 <b>${n}</b>，请在启动器设置中切换 Java 版本。`,
+          oomTitle: '内存不足 (OutOfMemoryError)', oomDesc: '请在启动器中增加分配的内存（4–8 GB）。',
+          depTitle: '缺少前置模组依赖', depDesc: '请安装所需的前置库模组或匹配版本。',
+          mixTitle: 'Mixin 模组冲突', depDesc: '检测到模组版本不兼容或冲突。',
+          gpuTitle: '显卡驱动 / OpenGL 崩溃', gpuDesc: '请前往官网更新 NVIDIA / AMD / Intel 显卡驱动。',
+          okTitle: '未匹配到常见崩溃特征', okDesc: '请检查日志末尾的 <code>Caused by:</code> 行。',
+        },
+        ja: {
+          checking: '確認中', submitBtn: '+ MeowLabに申請', crashPh: 'crash-report または latest.log の内容を貼り付け...',
+          shulkers: 'シュルカー (27枠)', stacks: 'スタック', totalStacks: '合計スタック',
+          loadingProfile: 'プロフィール読み込み中...', playerNotFound: 'プレイヤーが見つかりません', dlSkin: 'スキンを保存 (.png)',
+          jTitle: 'Javaバージョンの不一致', jDesc: (n) => `<b>${n}</b> が必要です。ランチャー設定から変更してください。`,
+          oomTitle: 'メモリ不足 (OutOfMemoryError)', oomDesc: 'ランチャーの割り当てRAMを増やしてください（4〜8 GB）。',
+          depTitle: '前提MODが不足しています', depDesc: '必要な前提ライブラリMODを導入してください。',
+          mixTitle: 'Mixin MODの競合', mixDesc: '互換性のないMODバージョンまたは競合が検出されました。',
+          gpuTitle: 'GPUドライバ / OpenGLクラッシュ', gpuDesc: 'NVIDIA / AMD / Intel のドライバを最新にしてください。',
+          okTitle: '一般的なクラッシュパターンは見つかりませんでした', okDesc: 'ログ末尾の <code>Caused by:</code> を確認してください。',
+        },
+      };
+      function dynT() { return DYN_I18N[langSelect.value] || DYN_I18N.en; }
+
       function applyLang(code) {
         const dict = I18N[code] || I18N.en;
+        const dyn = DYN_I18N[code] || DYN_I18N.en;
         document.documentElement.lang = code;
         langSelect.value = code;
         localStorage.setItem('meowlab_tools_lang', code);
@@ -640,6 +810,9 @@
           const key = el.getAttribute('data-i18n');
           if (key && dict[key]) el.textContent = dict[key];
         });
+        const ci = document.getElementById('crash-input');
+        if (ci) ci.placeholder = dyn.crashPh;
+        if (typeof updateStacks === 'function') updateStacks();
       }
       langSelect.addEventListener('change', () => applyLang(langSelect.value));
       applyLang(detectLang());
@@ -658,7 +831,7 @@
         const ip = (srvIpEl.value || '').trim();
         if (!ip) return;
         srvOutEl.style.display = 'block';
-        srvOutEl.innerHTML = '<span style="color:var(--muted);font-family:var(--mono);">Checking ' + ip.replace(/</g, '&lt;') + '...</span>';
+        srvOutEl.innerHTML = '<span style="color:var(--muted);font-family:var(--mono);">' + dynT().checking + ' ' + ip.replace(/</g, '&lt;') + '...</span>';
         const t0 = performance.now();
         try {
           const res = await fetch('https://api.mcstatus.io/v2/status/java/' + encodeURIComponent(ip));
@@ -683,7 +856,7 @@
                   <span style="font-family:var(--mono);font-size:0.75rem;color:var(--muted);">${d.host || ip}:${d.port || 25565} · ${ms} ms</span>
                 </div>
                 <div style="font-family:var(--mono);font-size:0.8rem;color:var(--ink);background:rgba(255,255,255,0.04);padding:0.55rem 0.75rem;border-radius:8px;margin-bottom:0.65rem;">${motd || '—'}</div>
-                <a href="${submitUrl}" target="_blank" rel="noopener" class="btn btn-green" style="height:30px;font-size:0.76rem;">+ Submit to MeowLab</a>
+                <a href="${submitUrl}" target="_blank" rel="noopener" class="btn btn-green" style="height:30px;font-size:0.76rem;">${dynT().submitBtn}</a>
               </div>
             </div>`;
         } catch (err) {
@@ -723,64 +896,40 @@
       function analyzeCrash() {
         const txt = crashInput.value || '';
         if (!txt.trim()) return;
-        const isUk = langSelect.value === 'uk';
+        const d = dynT();
         const findings = [];
         const classVer = txt.match(/class file version (\d+)\.0/i);
         if (/UnsupportedClassVersionError/i.test(txt) || classVer) {
           const map = { '61': 'Java 17', '65': 'Java 21', '66': 'Java 22', '52': 'Java 8' };
           const need = classVer && map[classVer[1]] ? map[classVer[1]] : 'Java 17 / 21';
-          findings.push({
-            sev: 'high',
-            title: isUk ? 'Невідповідна версія Java' : 'Java Version Mismatch',
-            desc: isUk
-              ? `Потрібна <b>${need}</b>. Обери її в налаштуваннях екземпляра лаунчера (XMCL / Prism).`
-              : `Requires <b>${need}</b>. Select it in your launcher instance Java settings (XMCL / Prism).`,
-          });
+          findings.push({ sev: 'high', title: d.jTitle, desc: d.jDesc(need) });
         }
         if (/OutOfMemoryError/i.test(txt)) {
-          findings.push({
-            sev: 'high',
-            title: isUk ? 'Недостатньо ОЗП (OutOfMemoryError)' : 'Out of Memory (OutOfMemoryError)',
-            desc: isUk
-              ? 'Збільш виділену RAM у лаунчері (4–8 GB для модпаків, але не більше 70% RAM ПК).'
-              : 'Increase allocated RAM in your launcher (4–8 GB for modpacks, max 70% of system RAM).',
-          });
+          findings.push({ sev: 'high', title: d.oomTitle, desc: d.oomDesc });
         }
         if (/ModResolutionException|Missing or unsupported mandatory dependencies|requires any version of/i.test(txt)) {
           const mods = [...txt.matchAll(/Mod ['"]([a-z0-9_-]+)['"]/gi)].map((m) => m[1]).slice(0, 6);
           findings.push({
             sev: 'high',
-            title: isUk ? 'Бракує обов’язкової залежності мода' : 'Missing Mod Dependency',
-            desc: (isUk ? 'Встанови потрібну бібліотеку або онови версію мода.' : 'Install the required library mod or matching version.')
-              + (mods.length ? ' <code>' + [...new Set(mods)].join('</code>, <code>') + '</code>' : ''),
+            title: d.depTitle,
+            desc: d.depDesc + (mods.length ? ' <code>' + [...new Set(mods)].join('</code>, <code>') + '</code>' : ''),
           });
         }
         if (/MixinApplyError|MixinTransformerError|InvalidMixinException/i.test(txt)) {
           const mix = [...txt.matchAll(/from mod ([a-z0-9_-]+)|([a-z0-9_-]+\.mixins\.json)/gi)].map((m) => m[1] || m[2]).slice(0, 6);
           findings.push({
             sev: 'high',
-            title: isUk ? 'Конфлікт Mixin між модами' : 'Mixin Mod Conflict',
-            desc: (isUk ? 'Конфлікт або несумісна версія мода.' : 'Incompatible mod version or mod conflict detected.')
-              + (mix.length ? ' <code>' + [...new Set(mix)].join('</code>, <code>') + '</code>' : ''),
+            title: d.mixTitle,
+            desc: d.mixDesc + (mix.length ? ' <code>' + [...new Set(mix)].join('</code>, <code>') + '</code>' : ''),
           });
         }
         if (/GLFW error 65542|atio6axx\.dll|nvoglv64\.dll|ig75icd64\.dll|Pixel format not accelerated/i.test(txt)) {
-          findings.push({
-            sev: 'high',
-            title: isUk ? 'Збій відеодрайвера / OpenGL' : 'GPU Driver / OpenGL Crash',
-            desc: isUk
-              ? 'Онови драйвер NVIDIA / AMD / Intel з офіційного сайту.'
-              : 'Update your NVIDIA / AMD / Intel graphics driver from the official vendor website.',
-          });
+          findings.push({ sev: 'high', title: d.gpuTitle, desc: d.gpuDesc });
         }
         const jars = [...txt.matchAll(/([a-zA-Z0-9._-]+\.jar)/g)].map((m) => m[1]).filter((j) => !/minecraft|lwjgl|guava|netty|log4j|gson/i.test(j));
         const uniqueJars = [...new Set(jars)].slice(0, 8);
         if (findings.length === 0) {
-          findings.push({
-            sev: 'ok',
-            title: isUk ? 'Типових критичних патернів не виявлено' : 'No common crash signature matched',
-            desc: isUk ? 'Перевір рядки <code>Caused by:</code> у кінці логу.' : 'Inspect the last <code>Caused by:</code> lines at the bottom of the log.',
-          });
+          findings.push({ sev: 'ok', title: d.okTitle, desc: d.okDesc });
         }
         crashOut.style.display = 'block';
         crashOut.innerHTML = findings.map((f) => `<div class="issue-card sev-${f.sev}"><strong>${f.title}</strong><div style="font-size:0.84rem;color:var(--muted);margin-top:0.25rem;">${f.desc}</div></div>`).join('')
@@ -874,7 +1023,8 @@
         const stacks = Math.floor(remAfterShulker / sz);
         const rem = remAfterShulker % sz;
         const totalStacks = (total / sz).toFixed(2).replace(/\.00$/, '');
-        stkOut.innerHTML = `<div>Shulkers (27 slots): <b style="color:var(--accent);">${shulkers}</b></div><div>Stacks: <b style="color:var(--green);">${stacks}</b> + <b>${rem}</b></div><div style="color:var(--muted);margin-top:0.25rem;">Total stacks: ${totalStacks}</div>`;
+        const d = dynT();
+        stkOut.innerHTML = `<div>${d.shulkers}: <b style="color:var(--accent);">${shulkers}</b></div><div>${d.stacks}: <b style="color:var(--green);">${stacks}</b> + <b>${rem}</b></div><div style="color:var(--muted);margin-top:0.25rem;">${d.totalStacks}: ${totalStacks}</div>`;
       }
       stkItems.addEventListener('input', updateStacks);
       stkSize.addEventListener('change', updateStacks);
@@ -886,21 +1036,22 @@
         const nick = (skinNick.value || '').trim();
         if (!nick) return;
         skinOut.style.display = 'flex';
-        skinOut.innerHTML = '<span style="color:var(--muted);font-family:var(--mono);">Loading profile...</span>';
+        const d = dynT();
+        skinOut.innerHTML = '<span style="color:var(--muted);font-family:var(--mono);">' + d.loadingProfile + '</span>';
         try {
           const res = await fetch('https://api.ashcon.app/mojang/v2/user/' + encodeURIComponent(nick));
-          if (!res.ok) throw new Error('Player not found (HTTP ' + res.status + ')');
-          const d = await res.json();
-          const uuid = d.uuid;
+          if (!res.ok) throw new Error(d.playerNotFound + ' (HTTP ' + res.status + ')');
+          const pData = await res.json();
+          const uuid = pData.uuid;
           const bodyUrl = 'https://mc-heads.net/body/' + encodeURIComponent(uuid) + '/150';
           const skinPng = 'https://mc-heads.net/download/' + encodeURIComponent(uuid);
           skinOut.innerHTML = `
-            <img src="${bodyUrl}" alt="${d.username}" height="180" />
+            <img src="${bodyUrl}" alt="${pData.username}" height="180" />
             <div style="display:flex;flex-direction:column;gap:0.45rem;">
-              <div style="font-size:1.1rem;font-weight:900;">${d.username}</div>
+              <div style="font-size:1.1rem;font-weight:900;">${pData.username}</div>
               <div style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);">UUID: <code>${uuid}</code></div>
               <div class="row" style="margin-top:0.25rem;">
-                <a href="${skinPng}" target="_blank" rel="noopener" class="btn btn-green" style="height:32px;font-size:0.78rem;">Download Skin (.png)</a>
+                <a href="${skinPng}" target="_blank" rel="noopener" class="btn btn-green" style="height:32px;font-size:0.78rem;">${d.dlSkin}</a>
               </div>
             </div>`;
         } catch (err) {

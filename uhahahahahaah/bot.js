@@ -36,6 +36,49 @@ async function assignPrModerator(prNumber) {
   } catch (_) {}
 }
 
+function hasStagedGitChanges() {
+  try {
+    execSync('git diff --cached --quiet');
+    return false;
+  } catch (_) {
+    return true;
+  }
+}
+
+async function createOrUpdatePullRequest({ branchName, title, body, labels = [] }) {
+  const [owner] = (GITHUB_REPOSITORY || '').split('/');
+  const existingPrs = await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls?state=open&head=${encodeURIComponent(`${owner}:${branchName}`)}`);
+  let prData = Array.isArray(existingPrs.data) && existingPrs.data.length > 0 ? existingPrs.data[0] : null;
+  let prRes = { ok: Boolean(prData), status: prData ? 200 : 0, data: prData };
+
+  if (!prData) {
+    prRes = await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, head: branchName, base: 'main', body }),
+    });
+    if (prRes.ok && prRes.data) prData = prRes.data;
+  } else {
+    await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls/${prData.number}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, body }),
+    });
+  }
+
+  if (prData?.number) {
+    await assignPrModerator(prData.number);
+    if (labels.length > 0) {
+      await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${prData.number}/labels`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ labels }),
+      });
+    }
+  }
+  return { ok: Boolean(prData), status: prRes.status, data: prData || prRes.data };
+}
+
 function configureBotGitAuthor() {
   execSync('git config user.name "meowblin"');
   execSync('git config user.email "meowblin@meowlab.fun"');
@@ -57,13 +100,18 @@ const LABEL_DEFINITIONS = {
   'launcher': { name: '🚀 launcher', color: 'd93f0b', description: 'Minecraft Game Launchers' },
   'modpack': { name: '📦 modpack', color: 'b60205', description: 'Modpacks and bundle distributions' },
   'mod': { name: '🧩 mod', color: '8250df', description: 'Mods and optimizations' },
+  'shader': { name: '✨ shader', color: 'a371f7', description: 'Minecraft Shaders' },
+  'resourcepack': { name: '🎨 resourcepack', color: 'f778ba', description: 'Minecraft Resource Packs' },
   'client': { name: '⚡ client', color: 'bf8700', description: 'Custom game clients' },
   'server': { name: '🌐 server', color: '0969da', description: 'Minecraft Multiplayer Servers' },
   'website': { name: '🔗 website', color: '1f883d', description: 'Web tools and directories' },
+  'youtuber': { name: '📺 youtuber', color: 'e11d48', description: 'Minecraft YouTube creators' },
   'project': { name: '⭐ project', color: 'e3b341', description: 'General Minecraft community projects' },
   'discussion': { name: '💬 discussion', color: '7057ff', description: 'Official community review thread' },
   'verified-submission': { name: '🛡️ verified-submission', color: '238636', description: 'Verified submission by MeowProject bot' },
   'automated-pr': { name: '🤖 automated-pr', color: '6e7781', description: 'Automated workflow processing' },
+  'edit-request': { name: '✏️ edit-request', color: 'f59e0b', description: 'Project edit or update proposal' },
+  'danger-report': { name: '🚨 danger-report', color: 'd93f0b', description: 'Security or danger warning report' },
   'i18n': { name: '🌍 i18n', color: '0075ca', description: 'Localization and translations' },
 };
 
@@ -1346,46 +1394,48 @@ async function handleProjectSubmission(issue, matchedPrefix) {
   try {
     configureBotGitAuthor();
     execSync(`git checkout -B ${branchName}`);
-    execSync(`git add Meow/projects/${slug}/ public/projects/${slug}/ public/data/youtubers.json wrangler.jsonc`);
-    execSync(`git commit -m "feat(catalog): propose ${category} ${name} from issue #${issue.number}"`);
-    execSync(`git push origin ${branchName} --force`);
-    appendSummary(`✅ Created & pushed branch: \`${branchName}\``);
+    const stagePaths = [`Meow/projects/${slug}/`];
+    if (fs.existsSync(publicDir) && fs.readdirSync(publicDir).length > 0) stagePaths.push(`public/projects/${slug}/`);
+    if (fs.existsSync('public/data/youtubers.json')) stagePaths.push('public/data/youtubers.json');
+    if (fs.existsSync('wrangler.jsonc')) stagePaths.push('wrangler.jsonc');
+    execSync(`git add ${stagePaths.join(' ')}`);
+    if (hasStagedGitChanges()) {
+      execSync(`git commit -m "feat(catalog): propose ${category} ${name} from issue #${issue.number}"`);
+      execSync(`git push origin ${branchName} --force`);
+      appendSummary(`✅ Created & pushed branch: \`${branchName}\``);
+    }
 
-    const prRes = await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        title: `feat(catalog): add ${category} ${name} (#${issue.number})`,
-        head: branchName,
-        base: 'main',
-        body: [
-          `### 🚀 New Project Proposal: ${name} (${category})`,
-          ``,
-          `Automated Pull Request generated by **MeowProject Bot** from issue #${issue.number}.`,
-          ``,
-          formatPrCredits(issue),
-          ``,
-          `#### 📋 Project Details:`,
-          `- **Name:** **${name}**`,
-          `- **Category:** \`${category}\``,
-          `- **Country:** ${country}`,
-          `- **Platforms:** ${platforms.join(', ')}`,
-          `- **Website:** ${website || 'N/A'}`,
-          ``,
-          `#### 🌐 Localization Status:`,
-          `| Language | Characters | Status |`,
-          `|:---|:---|:---|`,
-          ...langTableRows,
-          ``,
-          `#### 📁 Files Added:`,
-          `- \`Meow/projects/${slug}/project.json\``,
-          ...validLangs.map(l => `- \`Meow/projects/${slug}/locales/${l}.json\``),
-          ...(fs.existsSync(publicDir) ? [`- Assets in \`public/projects/${slug}/\``] : []),
-          ``,
-          `---`,
-          `Closes #${issue.number}`
-        ].join('\n')
-      })
+    const prRes = await createOrUpdatePullRequest({
+      branchName,
+      title: `feat(catalog): add ${category} ${name} (#${issue.number})`,
+      labels: [getCategoryLabelName(category), LABEL_DEFINITIONS['verified-submission'].name, LABEL_DEFINITIONS['automated-pr'].name],
+      body: [
+        `### 🚀 New Project Proposal: ${name} (${category})`,
+        ``,
+        `Automated Pull Request generated by **MeowProject Bot** from issue #${issue.number}.`,
+        ``,
+        formatPrCredits(issue),
+        ``,
+        `#### 📋 Project Details:`,
+        `- **Name:** **${name}**`,
+        `- **Category:** \`${category}\``,
+        `- **Country:** ${country}`,
+        `- **Platforms:** ${platforms.join(', ')}`,
+        `- **Website:** ${website || 'N/A'}`,
+        ``,
+        `#### 🌐 Localization Status:`,
+        `| Language | Characters | Status |`,
+        `|:---|:---|:---|`,
+        ...langTableRows,
+        ``,
+        `#### 📁 Files Added:`,
+        `- \`Meow/projects/${slug}/project.json\``,
+        ...validLangs.map(l => `- \`Meow/projects/${slug}/locales/${l}.json\``),
+        ...(fs.existsSync(publicDir) ? [`- Assets in \`public/projects/${slug}/\``] : []),
+        ``,
+        `---`,
+        `Closes #${issue.number}`
+      ].join('\n'),
     });
 
     if (!prRes.ok) {
@@ -1452,6 +1502,7 @@ async function handleIssues(eventPayload) {
 
   const action = eventPayload.action;
   const title = (issue.title || '').trim();
+  const body = issue.body || '';
   const lowerTitle = title.toLowerCase();
 
   appendSummary(`Processing issue #${issue.number} ("${title}") [action: ${action}]`);
@@ -1502,10 +1553,11 @@ async function handleIssues(eventPayload) {
       return;
     }
 
+    await ensureRepositoryLabels();
     await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${issue.number}/labels`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ labels: ['i18n', 'automated-pr'] })
+      body: JSON.stringify({ labels: [LABEL_DEFINITIONS['i18n'].name, LABEL_DEFINITIONS['automated-pr'].name] })
     });
 
     if (action === 'opened' || action === 'edited') {
@@ -1533,30 +1585,30 @@ async function handleIssues(eventPayload) {
       configureBotGitAuthor();
       execSync(`git checkout -B ${branchName}`);
       execSync(`git add Meow/projects/${slug}/locales/`);
+      if (!hasStagedGitChanges()) {
+        await postOrUpdateBotComment(issue.number, `### [MeowProject Bot] No Translation Changes Detected\n\nSubmitted translations for **${slug}** already match existing files.`);
+        execSync('git checkout main');
+        return;
+      }
       execSync(`git commit -m "i18n: add/update ${detectedCodes.join(', ')} translation for ${slug} (#${issue.number})"`);
       execSync(`git push origin ${branchName} --force`);
 
-      const prRes = await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: `i18n: ${slug} translations (${detectedCodes.join(', ')})`,
-          head: branchName,
-          base: 'main',
-          body: [
-            `Automated PR generated from translation submission issue #${issue.number}.`,
-            ``,
-            formatPrCredits(issue),
-            ``,
-            `Languages updated: \`${detectedCodes.join(', ')}\``,
-            `Closes #${issue.number}`,
-          ].join('\n')
-        })
+      const prRes = await createOrUpdatePullRequest({
+        branchName,
+        title: `i18n: ${slug} translations (${detectedCodes.join(', ')})`,
+        labels: [LABEL_DEFINITIONS['i18n'].name, LABEL_DEFINITIONS['automated-pr'].name],
+        body: [
+          `Automated PR generated from translation submission issue #${issue.number}.`,
+          ``,
+          formatPrCredits(issue),
+          ``,
+          `Languages updated: \`${detectedCodes.join(', ')}\``,
+          `Closes #${issue.number}`,
+        ].join('\n'),
       });
-      if (prRes.ok && prRes.data?.number) await assignPrModerator(prRes.data.number);
 
-      const prUrl = prRes.data ? prRes.data.html_url : `branch ${branchName}`;
-      await postOrUpdateBotComment(issue.number, `### [MeowProject Bot] Automated PR Created!\n\nThank you for contributing translations for **${slug}**! 🎉\n\n- **Target Languages:** \`${detectedCodes.join(', ')}\`\n- **Pull Request:** ${prUrl}\n\nOnce reviewed and merged, the site will automatically update!`);
+      const prUrl = prRes.data?.html_url || `branch \`${branchName}\``;
+      await postOrUpdateBotComment(issue.number, `### [MeowProject Bot] Automated PR Created!\n\nThank you for contributing translations for **${slug}**! 🎉\n\n- **Target Languages:** \`${detectedCodes.join(', ')}\`\n- **Pull Request:** ${prUrl}\n- **Moderator:** @${MODERATOR_LOGIN}\n\nOnce reviewed and merged, the site will automatically update!`);
 
       execSync('git checkout main');
     }
@@ -1573,10 +1625,11 @@ async function handleIssues(eventPayload) {
       return;
     }
 
+    await ensureRepositoryLabels();
     await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${issue.number}/labels`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ labels: ['update', 'automated-pr'] })
+      body: JSON.stringify({ labels: [LABEL_DEFINITIONS['edit-request'].name, LABEL_DEFINITIONS['automated-pr'].name] })
     });
 
     if (action === 'opened' || action === 'edited') {
@@ -1587,7 +1640,7 @@ async function handleIssues(eventPayload) {
       if (newName) meta.name = newName;
 
       const newCat = extractSection(body, 'Category');
-      if (newCat && ['launcher', 'modpack', 'mod', 'client', 'server', 'website', 'project'].includes(newCat.toLowerCase())) {
+      if (newCat && ['launcher', 'modpack', 'mod', 'shader', 'resourcepack', 'client', 'server', 'website', 'youtuber', 'project'].includes(newCat.toLowerCase())) {
         meta.category = newCat.toLowerCase();
       }
 
@@ -1691,30 +1744,63 @@ async function handleIssues(eventPayload) {
       const branchName = `update-${slug}-issue-${issue.number}`;
       configureBotGitAuthor();
       execSync(`git checkout -B ${branchName}`);
-      execSync(`git add Meow/projects/${slug}/ public/projects/${slug}/`);
+      const pathsToAdd = [`Meow/projects/${slug}/`];
+      if (fs.existsSync(publicDir) && fs.readdirSync(publicDir).length > 0) {
+        pathsToAdd.push(`public/projects/${slug}/`);
+      }
+      execSync(`git add ${pathsToAdd.join(' ')}`);
+
+      let hasStagedChanges = true;
+      try {
+        execSync('git diff --cached --quiet');
+        hasStagedChanges = false;
+      } catch (_) {
+        hasStagedChanges = true;
+      }
+
+      if (!hasStagedChanges) {
+        await postOrUpdateBotComment(issue.number, `### [MeowProject Bot] No File Changes Detected\n\nAll submitted fields for **${meta.name}** already match the current catalog data. Edit the issue body with new values to generate a Pull Request.`);
+        execSync('git checkout main');
+        return;
+      }
+
       execSync(`git commit -m "feat(catalog): propose updates for ${slug} (#${issue.number})"`);
       execSync(`git push origin ${branchName} --force`);
 
-      const prRes = await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: `feat(catalog): update project ${slug} (#${issue.number})`,
-          head: branchName,
-          base: 'main',
-          body: [
-            `Automated PR generated from project update proposal issue #${issue.number} for **${meta.name}**.`,
-            ``,
-            formatPrCredits(issue),
-            ``,
-            `Closes #${issue.number}`,
-          ].join('\n')
-        })
-      });
-      if (prRes.ok && prRes.data?.number) await assignPrModerator(prRes.data.number);
+      const [owner] = GITHUB_REPOSITORY.split('/');
+      const existingPrs = await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls?state=open&head=${encodeURIComponent(`${owner}:${branchName}`)}`);
+      let prData = Array.isArray(existingPrs.data) && existingPrs.data.length > 0 ? existingPrs.data[0] : null;
 
-      const prUrl = prRes.data ? prRes.data.html_url : `branch ${branchName}`;
-      await postOrUpdateBotComment(issue.number, `### [MeowProject Bot] Automated Update PR Created!\n\nThank you for submitting updates for **${meta.name}**!\n\n- **Pull Request:** ${prUrl}\n\nThe repository administrator will review the changes before merging!`);
+      if (!prData) {
+        const prRes = await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: `feat(catalog): update project ${slug} (#${issue.number})`,
+            head: branchName,
+            base: 'main',
+            body: [
+              `Automated PR generated from project update proposal issue #${issue.number} for **${meta.name}**.`,
+              ``,
+              formatPrCredits(issue),
+              ``,
+              `Closes #${issue.number}`,
+            ].join('\n')
+          })
+        });
+        if (prRes.ok && prRes.data) prData = prRes.data;
+      }
+      if (prData?.number) {
+        await assignPrModerator(prData.number);
+        await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${prData.number}/labels`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ labels: [LABEL_DEFINITIONS['edit-request'].name, LABEL_DEFINITIONS['automated-pr'].name] })
+        });
+      }
+
+      const prUrl = prData ? prData.html_url : `branch \`${branchName}\``;
+      await postOrUpdateBotComment(issue.number, `### [MeowProject Bot] Automated Update PR Created!\n\nThank you for submitting updates for **${meta.name}**!\n\n- **Pull Request:** ${prUrl}\n- **Moderator:** @${MODERATOR_LOGIN}\n\nThe repository administrator will review the changes before merging!`);
       execSync('git checkout main');
     }
     return;
@@ -1730,10 +1816,11 @@ async function handleIssues(eventPayload) {
       return;
     }
 
+    await ensureRepositoryLabels();
     await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${issue.number}/labels`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ labels: ['danger-report', 'security', 'automated-pr'] })
+      body: JSON.stringify({ labels: [LABEL_DEFINITIONS['danger-report'].name, LABEL_DEFINITIONS['automated-pr'].name] })
     });
 
     if (action === 'opened' || action === 'edited') {
@@ -1756,7 +1843,8 @@ async function handleIssues(eventPayload) {
         reason: evidenceMd,
         evidenceLinks,
         reportedAt: new Date().toISOString().slice(0, 10),
-        issueNumber: issue.number
+        issueNumber: issue.number,
+        reportedBy: issue.user?.login || 'community',
       };
 
       fs.writeFileSync(projectJsonPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
@@ -1765,52 +1853,53 @@ async function handleIssues(eventPayload) {
       configureBotGitAuthor();
       execSync(`git checkout -B ${branchName}`);
       execSync(`git add Meow/projects/${slug}/project.json`);
+      if (!hasStagedGitChanges()) {
+        await postOrUpdateBotComment(issue.number, `### [MeowProject Bot] No Report Changes Detected\n\nThe danger report for **${meta.name}** already matches the current file.`);
+        execSync('git checkout main');
+        return;
+      }
       execSync(`git commit -m "security(catalog): add danger report for ${slug} (#${issue.number})"`);
       execSync(`git push origin ${branchName} --force`);
 
-      const prRes = await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: `security(catalog): mark ${slug} as DANGEROUS (#${issue.number})`,
-          head: branchName,
-          base: 'main',
-          body: [
-            `Automated Security/Danger Report PR from Issue #${issue.number} for **${meta.name}**.`,
-            ``,
-            formatPrCredits(issue),
-            ``,
-            `**Reason Type:** ${reasonType}`,
-            `**Summary:** ${summary}`,
-            ``,
-            `Admin review is required before merging and displaying the DANGEROUS badge on the live site.`,
-            ``,
-            `Closes #${issue.number}`,
-          ].join('\n')
-        })
+      const prRes = await createOrUpdatePullRequest({
+        branchName,
+        title: `security(catalog): mark ${slug} as DANGEROUS (#${issue.number})`,
+        labels: [LABEL_DEFINITIONS['danger-report'].name, LABEL_DEFINITIONS['automated-pr'].name],
+        body: [
+          `Automated Security/Danger Report PR from Issue #${issue.number} for **${meta.name}**.`,
+          ``,
+          formatPrCredits(issue),
+          ``,
+          `**Reason Type:** ${reasonType}`,
+          `**Summary:** ${summary}`,
+          ``,
+          `Admin review is required before merging and displaying the DANGEROUS badge on the live site.`,
+          ``,
+          `Closes #${issue.number}`,
+        ].join('\n'),
       });
-      if (prRes.ok && prRes.data?.number) await assignPrModerator(prRes.data.number);
 
-      const prUrl = prRes.data ? prRes.data.html_url : `branch ${branchName}`;
-      await postOrUpdateBotComment(issue.number, `### [MeowProject Bot] Security Report PR Created\n\nYour report for **${meta.name}** has been packaged into a Pull Request for administrator verification:\n\n- **Pull Request:** ${prUrl}\n\nOnce verified and merged by the administrator, the **DANGEROUS / НЕБЕЗПЕЧНИЙ** badge and full explanation will appear on the catalog.`);
+      const prUrl = prRes.data?.html_url || `branch \`${branchName}\``;
+      await postOrUpdateBotComment(issue.number, `### [MeowProject Bot] Security Report PR Created\n\nYour report for **${meta.name}** has been packaged into a Pull Request for administrator verification:\n\n- **Pull Request:** ${prUrl}\n- **Moderator:** @${MODERATOR_LOGIN}\n\nOnce verified and merged by the administrator, the **DANGEROUS / НЕБЕЗПЕЧНИЙ** badge and full explanation will appear on the catalog.`);
       execSync('git checkout main');
     }
     return;
   }
 
-  const validPrefixes = ['launcher:', 'modpack:', 'mod:', 'client:', 'server:', 'website:', 'youtuber:', 'project:'];
+  const validPrefixes = ['launcher:', 'modpack:', 'mod:', 'shader:', 'resourcepack:', 'client:', 'server:', 'website:', 'youtuber:', 'project:'];
   const matchedPrefix = validPrefixes.find(p => lowerTitle.startsWith(p));
 
   if (!matchedPrefix) {
-    await postOrUpdateBotComment(issue.number, `### [MeowProject Bot] Title Format Verification Required\n\nPlease start the issue title with a valid project type prefix:\n- \`launcher: Name\`\n- \`modpack: Name\`\n- \`mod: Name\`\n- \`client: Name\`\n- \`server: Name\`\n- \`website: Name\`\n- \`youtuber: Name\`\n- \`project: Name\``);
+    await postOrUpdateBotComment(issue.number, `### [MeowProject Bot] Title Format Verification Required\n\nPlease start the issue title with a valid project type prefix:\n- \`launcher: Name\`\n- \`modpack: Name\`\n- \`mod: Name\`\n- \`shader: Name\`\n- \`resourcepack: Name\`\n- \`client: Name\`\n- \`server: Name\`\n- \`website: Name\`\n- \`youtuber: Name\`\n- \`project: Name\``);
     return;
   }
 
   const typeLabel = matchedPrefix.replace(':', '');
+  await ensureRepositoryLabels();
   await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${issue.number}/labels`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ labels: [typeLabel, 'verified-submission', 'automated-pr'] })
+    body: JSON.stringify({ labels: [getCategoryLabelName(typeLabel), LABEL_DEFINITIONS['verified-submission'].name, LABEL_DEFINITIONS['automated-pr'].name] })
   });
 
   if (action === 'opened' || action === 'edited') {

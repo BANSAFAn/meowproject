@@ -31,6 +31,15 @@ Disallow: /
 User-agent: sitewatch
 Disallow: /
 
+User-agent: Yandex
+Disallow: /
+
+User-agent: YandexBot
+Disallow: /
+
+User-agent: Reflectionbot
+Disallow: /
+
 User-agent: *
 Allow: /
 Disallow: /api/

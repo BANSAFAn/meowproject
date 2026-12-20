@@ -799,7 +799,7 @@ function getStatsStub(env) {
 
 const CANONICAL_HOST = 'meowlab.fun';
 const REDIRECT_HOSTS = new Set(['meowlab.pp.ua', 'www.meowlab.pp.ua', 'www.meowlab.fun']);
-const BLOCKED_BOT_RE = /(AhrefsBot|KeenableBot|SemrushBot|MJ12bot|Bytespider|PetalBot|GPTBot|CCBot|ClaudeBot|DataForSeoBot|Reflectio|sitewatch\/)/i;
+const BLOCKED_BOT_RE = /(AhrefsBot|KeenableBot|SemrushBot|MJ12bot|Bytespider|PetalBot|GPTBot|CCBot|ClaudeBot|DataForSeoBot|Reflectio|YandexBot|YandexImages|YandexAccessibilityBot|YandexMobileBot|sitewatch\/)/i;
 
 export default {
   async fetch(request, env, ctx) {
