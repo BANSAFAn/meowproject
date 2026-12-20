@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T06:51:19.597Z",
+  "updatedAt": "2026-12-20T13:00:10.022Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -1086,13 +1086,22 @@
     "ae2": {
       "repo": "AppliedEnergistics/Applied-Energistics-2",
       "source": "github",
-      "tag": "v26.1.15-beta",
-      "name": "26.1.15-beta for Minecraft 26.1.2",
-      "publishedAt": "2026-12-08",
-      "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.1.15-beta",
+      "tag": "v26.1.16-beta",
+      "name": "26.1.16-beta for Minecraft 26.1.2",
+      "publishedAt": "2026-12-20",
+      "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.1.16-beta",
       "prerelease": false,
-      "changelog": "## What's Changed\n* Backport: Fix matter cannon particle direction and trail length by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9103\n* Only update charger clients when it actually drew power (#9004) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9106\n* Backport: Fix Curios integration handing out stack copies instead of live stacks (#9107) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9108\n* Fix #9041: Reset ForgeEnergyAdapter buffer after root commit by @vtlinneverdie-max in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9120\n\n## New Contributors\n* @vtlinneverdie-max made their first contribution in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9120\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.1.14-beta...v26.1.15-beta",
+      "changelog": "## What's Changed\n* Backport: Use AE-style slot highlight (#9145) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9148\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.1.15-beta...v26.1.16-beta",
       "history": [
+        {
+          "tag": "v26.1.16-beta",
+          "name": "26.1.16-beta for Minecraft 26.1.2",
+          "publishedAt": "2026-12-20",
+          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.1.16-beta",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Backport: Use AE-style slot highlight (#9145) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9148\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.1.15-beta...v26.1.16-beta",
+          "source": "github"
+        },
         {
           "tag": "v26.4.1-alpha",
           "name": "26.4.1-alpha for Minecraft 26.4.1",
@@ -1136,15 +1145,6 @@
           "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.1.14-beta",
           "prerelease": false,
           "changelog": "## What's Changed\n* Fix invisible unit label in NumberEntryWidget by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9013\n* Fix cache for closest meteorite lookups by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9046\n* Use a minimal physics simulation for the compass needle by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9049\n* Fix storage cell LEDs when shader packs are enabled by rendering them as spider eyes by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9051\n* Use light_emission for emissive model faces by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9059\n* Allow the guide on a bookshelf by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9076\n* Fix energy providers being dropped when extracting tiny amounts by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9080\n* Skip unrelated key-space extraction probes in basic cells by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9081\n* Backport: Fix NetworkStatusScreen tooltip offset (#9020) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9086\n* Keep ingredient data components when encoding JEI crafting recipes by @shartte in https://github.com/AppliedEnergist",
-          "source": "github"
-        },
-        {
-          "tag": "neoforge/v19.2.20",
-          "name": "19.2.20 for Minecraft 1.21.1",
-          "publishedAt": "2026-11-18",
-          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/neoforge/v19.2.20",
-          "prerelease": false,
-          "changelog": "## What's Changed\n* Allow the guide on a bookshelf by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9077\n* Fix energy providers being dropped when extracting tiny amounts by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9079\n* Skip unrelated key-space extraction probes in basic cells by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9082\n* Fix the Transform Logic cache never being invalidated. (#9011) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9089\n* Backport: Automatic pattern restock (#8873) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9092\n* Fixes certain config commands not persisting (#9009) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9093\n* Fix flaky crafting gametests by waiting for the grid to be online (#9095) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9096\n* Backport: Preserve saved data of ManagedGridNodes that have not been created yet by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9101\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/neoforge/v19.2.19...neoforge/v19.2.20",
           "source": "github"
         }
       ]
@@ -2922,7 +2922,7 @@
       "url": "https://github.com/WER-CORE/CL-OpenSource"
     },
     "fluenlauncher": {
-      "count": 418,
+      "count": 417,
       "platform": "github",
       "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher"
     },
@@ -2937,12 +2937,12 @@
       "url": "https://github.com/TensaCraft/GileaLauncher"
     },
     "grubielauncher": {
-      "count": 17,
+      "count": 16,
       "platform": "github",
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11250,
+      "count": 11257,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11427,
+      "count": 11432,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3007,7 +3007,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3931,
+      "count": 3933,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3042,32 +3042,32 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5897,
+      "count": 5898,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2268,
+      "count": 2269,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6018,
+      "count": 6019,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12910,
+      "count": 12911,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2446,
+      "count": 2447,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1664,
+      "count": 1665,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
