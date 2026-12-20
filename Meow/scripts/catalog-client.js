@@ -1338,6 +1338,125 @@
           }
         }
 
+        let extendedServersLoaded = false;
+        let extendedServersLoading = false;
+
+        function escHtml(s) {
+          return String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        async function ensureExtendedServersLoaded() {
+          if (extendedServersLoaded || extendedServersLoading || singleProjectSlug) return;
+          if (activeCategory !== 'server') return;
+          const stack = document.querySelector('.projects-stack');
+          if (!stack) return;
+          extendedServersLoading = true;
+          try {
+            const res = await fetch('/api/servers?compact=1');
+            if (!res.ok) return;
+            const payload = await res.json();
+            const list = Array.isArray(payload.servers) ? payload.servers : [];
+            const existingSlugs = new Set(
+              Array.from(document.querySelectorAll('.project-dossier[data-category="server"]'))
+                .map((el) => (el.getAttribute('data-slug') || '').toLowerCase())
+                .filter(Boolean)
+            );
+            const frag = document.createDocumentFragment();
+            let baseIdx = document.querySelectorAll('.project-dossier').length;
+            const isUk = document.documentElement.lang === 'uk';
+            for (const s of list) {
+              const sl = String(s.slug || '').toLowerCase();
+              if (!sl || existingSlugs.has(sl)) continue;
+              existingSlugs.add(sl);
+              const art = document.createElement('article');
+              art.className = 'project-dossier paper-panel';
+              art.setAttribute('data-slug', sl);
+              art.setAttribute('data-category', 'server');
+              art.setAttribute('data-tags', (s.tags || []).join(',').toLowerCase());
+              art.setAttribute('data-project-name', s.name || sl);
+              art.setAttribute('data-project-index', String(baseIdx++));
+              art.setAttribute('data-added-at', '0');
+              art.setAttribute('data-project-score', String(s.rating || 0));
+              art.setAttribute('data-license', 'proprietary');
+              art.setAttribute('data-server-access', s.accessMode === 'offline' ? 'offline' : 'license');
+              art.setAttribute('data-opensource', 'false');
+              art.setAttribute('data-verified', s.verified ? 'true' : 'false');
+              art.setAttribute('data-danger', 'false');
+              art.setAttribute('data-sponsor', 'false');
+              art.setAttribute('data-login-modes', '');
+              if (s.onlineHint > 0) art.dataset.liveOnline = String(s.onlineHint);
+              art.setAttribute(
+                'data-search',
+                `server: ${s.name || ''} ${s.ip || ''} ${s.tagline || ''} ${s.country || ''} ${(s.tags || []).join(' ')}`.toLowerCase()
+              );
+              art.style.display = 'none';
+
+              const modeBadge = s.accessMode === 'offline'
+                ? (isUk ? 'Піратка' : 'Cracked')
+                : (isUk ? 'Ліцензія' : 'Licensed');
+              const modeColor = s.accessMode === 'offline' ? '#f59e0b' : '#22c55e';
+              const onlineBadge = s.onlineHint > 0
+                ? `<span class="meta-pill mono" style="color:#4ade80;border-color:rgba(34,197,94,0.35);">● ${Number(s.onlineHint).toLocaleString()} ${isUk ? 'онлайн' : 'online'}</span>`
+                : '';
+              const reviewHref = `https://github.com/BANSAFAn/meowproject/issues/new?title=${encodeURIComponent(`server: ${s.name}`)}&body=${encodeURIComponent(`### Server\n${s.name} (${s.ip})\n\n[rating](90)\n\n`)}`;
+              const tagsHtml = (s.tags || []).slice(0, 6).map((tg) => `<span class="tag-chip">#${escHtml(tg)}</span>`).join('');
+              const copyLabel = isUk ? 'Копіювати IP' : 'Copy IP';
+              const reviewLabel = isUk ? 'Відгук (GitHub Issue)' : 'Review (GitHub Issue)';
+
+              art.innerHTML = `
+                <div class="dossier-top-bar">
+                  <span>// SERVER</span>
+                  <div class="dossier-top-right">
+                    <span class="meta-pill mono" style="color:${modeColor};border-color:${modeColor}55;">${modeBadge}</span>
+                    ${onlineBadge}
+                  </div>
+                </div>
+                <div class="dossier-body" style="padding:1rem 1.15rem;">
+                  <div style="display:flex;align-items:flex-start;gap:0.9rem;flex-wrap:wrap;">
+                    <img src="${escHtml(s.icon || '/favicon.svg')}" alt="${escHtml(s.name)}" width="52" height="52" loading="lazy" decoding="async" style="border-radius:11px;object-fit:cover;background:#1d1d1a;border:1px solid var(--border);flex-shrink:0;" onerror="this.src='/favicon.svg'" />
+                    <div style="flex:1;min-width:220px;">
+                      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+                        <h3 class="dossier-title" style="margin:0;font-size:1.12rem;">${escHtml(s.name)}</h3>
+                        <span class="meta-pill mono" style="font-size:0.72rem;">${escHtml(s.country || 'GLOBAL')}</span>
+                        <span class="meta-pill mono" style="font-size:0.72rem;">${escHtml((s.platforms || ['Java Edition']).join(', '))}</span>
+                      </div>
+                      <p style="margin:0 0 0.65rem;color:var(--ink-muted);font-size:0.86rem;line-height:1.48;">${escHtml(s.tagline || s.description || '')}</p>
+                      <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+                        <code class="mono" style="padding:0.28rem 0.58rem;border-radius:7px;background:var(--paper-inset);border:1px solid var(--border);font-size:0.8rem;color:var(--accent);">${escHtml(s.ip)}</code>
+                        <button type="button" class="paper-btn ml-copy-ip-btn" data-copy-ip="${escHtml(s.ip)}" style="height:30px;padding:0 0.68rem;font-size:0.76rem;">${copyLabel}</button>
+                        <a href="${reviewHref}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;">${reviewLabel}</a>
+                      </div>
+                      ${tagsHtml ? `<div class="tag-list" style="display:flex;gap:0.35rem;flex-wrap:wrap;">${tagsHtml}</div>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `;
+              frag.appendChild(art);
+            }
+            stack.appendChild(frag);
+            stack.querySelectorAll('.ml-copy-ip-btn').forEach((btn) => {
+              if (btn.dataset.bound) return;
+              btn.dataset.bound = '1';
+              btn.addEventListener('click', () => {
+                const ipVal = btn.getAttribute('data-copy-ip') || '';
+                navigator.clipboard?.writeText(ipVal);
+                const prev = btn.textContent;
+                btn.textContent = isUk ? 'Скопійовано!' : 'Copied!';
+                setTimeout(() => { btn.textContent = prev; }, 1600);
+              });
+            });
+            extendedServersLoaded = true;
+            filterProjects(false);
+          } catch (_) {
+          } finally {
+            extendedServersLoading = false;
+          }
+        }
+
         tabButtons.forEach((btn) => {
           btn.addEventListener('click', (e) => {
             if (!window.location.pathname.includes('/project/') && cards.length > 1) {
@@ -1350,6 +1469,7 @@
               if (href) history.pushState(null, '', href);
               updateVisibleTagsForCategory(activeCategory);
               filterProjects();
+              if (activeCategory === 'server') ensureExtendedServersLoaded();
             }
           });
         });
@@ -1360,6 +1480,7 @@
           if (initialQ && searchInput) searchInput.value = initialQ;
         } catch (_) {}
         filterProjects();
+        if (activeCategory === 'server') ensureExtendedServersLoaded();
 
         const modal = document.getElementById('lightbox-modal');
         const modalImg = document.getElementById('lightbox-img');

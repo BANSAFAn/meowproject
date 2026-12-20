@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { LANGUAGES } from '../i18n/translations';
 import { PROJECTS, PREFIXES } from '../data/projects';
 import { COMPARE_PAIRS } from '../data/comparisons';
+import { GUIDES } from '../data/guides';
 
 export const GET: APIRoute = ({ site, url }) => {
   const origin = site?.origin || url.origin || 'https://meowlab.fun';
@@ -37,13 +38,14 @@ export const GET: APIRoute = ({ site, url }) => {
 
   PROJECTS.forEach((p) => {
     const suffix = `/project/${p.slug}/`;
-    const available = p.availableLangs?.length ? p.availableLangs : ['uk'];
-    urls.push({ loc: `${origin}${suffix}`, priority: '0.85', pathSuffix: suffix, allowedLangs: available });
-    available
-      .filter((l) => l !== 'uk')
-      .forEach((l) => {
-        urls.push({ loc: `${origin}/${l}${suffix}`, priority: '0.8', pathSuffix: suffix, allowedLangs: available });
-      });
+    const staticLangs = ['uk', 'en'];
+    urls.push({ loc: `${origin}${suffix}`, priority: '0.85', pathSuffix: suffix, allowedLangs: staticLangs });
+    urls.push({ loc: `${origin}/en${suffix}`, priority: '0.8', pathSuffix: suffix, allowedLangs: staticLangs });
+  });
+
+  urls.push({ loc: `${origin}/guides/`, priority: '0.9', pathSuffix: '/guides/' });
+  GUIDES.forEach((g) => {
+    urls.push({ loc: `${origin}/guides/${g.slug}/`, priority: '0.85', pathSuffix: `/guides/${g.slug}/` });
   });
 
   urls.push({ loc: `${origin}/compare/`, priority: '0.85', pathSuffix: '/compare/' });
