@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T10:50:00.612Z",
+  "updatedAt": "2026-12-20T11:11:10.121Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -385,6 +385,11 @@
       "banner": "/projects/yt-playzknoxy/banner.jpg",
       "latestVideos": [
         {
+          "id": "JOKwXmaq1WY",
+          "title": "YOU Adopted by ELEMENTAL SUPERHEROES in Minecraft!",
+          "published": "2026-12-20"
+        },
+        {
           "id": "iUERayOerc8",
           "title": "A CRAZY FAN GIRL Kidnapped JJ in Minecraft!",
           "published": "2026-12-19"
@@ -393,11 +398,6 @@
           "id": "wd4NIyPseYk",
           "title": "YOU TRAPPED With The GLITCH ON ONE CHUNK",
           "published": "2026-12-18"
-        },
-        {
-          "id": "8sUvP_ss0I8",
-          "title": "JJ is LOCKED On ONE CHUNK With CRAZY FAN GIRL",
-          "published": "2026-12-16"
         }
       ]
     }
