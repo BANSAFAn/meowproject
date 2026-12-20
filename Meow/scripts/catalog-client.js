@@ -3319,7 +3319,7 @@
           }
 
           const pathMatch = window.location.pathname.match(/\/project\/([a-z0-9_-]+)\/?$/i);
-          const activeSlug = (CFG && CFG.initialProjectSlug) || (pathMatch && pathMatch[1]) || '';
+          const activeSlug = (typeof initialProjectSlug !== 'undefined' && initialProjectSlug) || (pathMatch && pathMatch[1]) || '';
 
           if (activeSlug) {
             if (window.__meowActiveViewSlug && window.__meowActiveViewSlug !== activeSlug) {

@@ -659,10 +659,15 @@ async function handleServersApi(request, env, url) {
   const country = (url.searchParams.get('country') || '').trim().toUpperCase();
   const tag = (url.searchParams.get('tag') || '').trim().toLowerCase();
   const verifiedOnly = url.searchParams.get('verified') === '1' || url.searchParams.get('verified') === 'true';
+  const featuredOnly = url.searchParams.get('featured') === '1' || url.searchParams.get('featured') === 'true';
   const compact = url.searchParams.get('compact') === '1' || url.searchParams.get('compact') === 'true';
   const q = (url.searchParams.get('q') || '').trim().toLowerCase();
+  const limitRaw = Number(url.searchParams.get('limit') || 0);
+  const offsetRaw = Number(url.searchParams.get('offset') || 0);
+  const limit = Number.isFinite(limitRaw) && limitRaw > 0 ? Math.min(1500, Math.floor(limitRaw)) : 0;
+  const offset = Number.isFinite(offsetRaw) && offsetRaw > 0 ? Math.floor(offsetRaw) : 0;
 
-  if (!lang && !mode && !country && !tag && !verifiedOnly && !compact && !q) {
+  if (!lang && !mode && !country && !tag && !verifiedOnly && !featuredOnly && !compact && !q && !limit && !offset) {
     return new Response(request.method === 'HEAD' ? null : res.body, {
       status: 200,
       headers: {
@@ -685,6 +690,9 @@ async function handleServersApi(request, env, url) {
   if (verifiedOnly) {
     list = list.filter((s) => Boolean(s.verified));
   }
+  if (featuredOnly) {
+    list = list.filter((s) => Boolean(s.featured));
+  }
   if (tag) {
     list = list.filter((s) => Array.isArray(s.tags) && s.tags.some((t) => String(t).toLowerCase().includes(tag)));
   }
@@ -693,6 +701,11 @@ async function handleServersApi(request, env, url) {
       const hay = `${s.name} ${s.shortName} ${s.slug} ${s.ip} ${(s.tags || []).join(' ')}`.toLowerCase();
       return hay.includes(q);
     });
+  }
+
+  const matchedTotal = list.length;
+  if (offset > 0 || limit > 0) {
+    list = list.slice(offset, limit > 0 ? offset + limit : undefined);
   }
 
   if (lang || compact) {
@@ -709,14 +722,19 @@ async function handleServersApi(request, env, url) {
 
   const out = {
     ...data,
-    total: list.length,
+    total: matchedTotal,
+    returned: list.length,
     filters: {
       ...(lang ? { lang } : {}),
+      ...(mode ? { mode } : {}),
       ...(country ? { country } : {}),
       ...(tag ? { tag } : {}),
       ...(verifiedOnly ? { verified: true } : {}),
+      ...(featuredOnly ? { featured: true } : {}),
       ...(compact ? { compact: true } : {}),
       ...(q ? { q } : {}),
+      ...(limit ? { limit } : {}),
+      ...(offset ? { offset } : {}),
     },
     servers: list,
   };

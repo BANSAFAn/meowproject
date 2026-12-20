@@ -14,7 +14,10 @@
     <link rel="canonical" href="https://meowlab.fun/tools/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
-      @font-face { font-family: 'Blanknotes'; src: url('/fonts/BlanknotesRegular.otf') format('opentype'); font-weight: 400 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Literata'; src: url('/fonts/Literata-Latin-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Medium.woff2') format('woff2'); font-weight: 500 600; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
       @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
       @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Medium.otf') format('opentype'); font-weight: 500 600; font-style: normal; font-display: swap; }
       @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
@@ -33,8 +36,8 @@
         --border: rgba(243, 239, 224, 0.12);
         --border-strong: rgba(243, 239, 224, 0.22);
         --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        --sans: 'Blanknotes', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        --display: 'Blanknotes', system-ui, sans-serif;
+        --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --display: 'Literata', 'IBM Plex Sans', Georgia, serif;
       }
       html[lang="uk"] {
         --sans: 'e-Ukraine', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -76,12 +79,32 @@
       .btn-primary { background: var(--accent); color: #111; border-color: var(--accent); }
       .btn-primary:hover { filter: brightness(1.08); background: var(--accent); color: #111; }
       .btn-green { background: rgba(34, 197, 94, 0.15); color: #4ade80; border-color: rgba(34, 197, 94, 0.38); }
-      .lang-select {
-        height: 36px; padding: 0 0.65rem; border-radius: 9px;
+      .lang-dd { position: relative; }
+      .lang-trigger {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        height: 36px; padding: 0 0.78rem; border-radius: 9px;
         border: 1px solid var(--border); background: var(--surface-2);
-        color: var(--ink); font-family: var(--mono); font-size: 0.78rem; font-weight: 700;
-        cursor: pointer;
+        color: var(--ink); font-family: var(--mono); font-size: 0.78rem; font-weight: 800; cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
       }
+      .lang-trigger:hover, .lang-dd.is-open .lang-trigger { border-color: var(--accent); background: #262520; }
+      .lang-menu {
+        position: absolute; top: calc(100% + 7px); right: 0; width: 215px; max-height: 320px; overflow-y: auto;
+        padding: 0.38rem; border-radius: 13px; background: #171715;
+        border: 1px solid rgba(245, 158, 11, 0.36);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+        display: none; flex-direction: column; gap: 0.14rem; z-index: 9999;
+      }
+      .lang-dd.is-open .lang-menu { display: flex; }
+      .lang-opt {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+        width: 100%; padding: 0.48rem 0.65rem; border-radius: 8px; border: 0; background: transparent;
+        color: var(--ink); font-family: var(--sans); font-size: 0.8rem; font-weight: 700; text-align: left; cursor: pointer;
+        transition: background 0.12s, color 0.12s;
+      }
+      .lang-opt:hover { background: rgba(245, 158, 11, 0.14); color: var(--accent); }
+      .lang-opt.is-active { background: rgba(245, 158, 11, 0.18); color: var(--accent); }
+      .lang-opt-code { font-family: var(--mono); font-size: 0.72rem; opacity: 0.75; }
       .hero {
         margin-top: 1.5rem; padding: 1.5rem 1.6rem; border-radius: 16px;
         background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
@@ -207,23 +230,31 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 9l7-6 7 6"/><path d="M5 15l7 6 7-6"/></svg>
             <span data-i18n="navCompare">Порівняння</span>
           </a>
-          <select id="tools-lang" class="lang-select" aria-label="Language">
-            <option value="uk">UA — Українська</option>
-            <option value="en">EN — English</option>
-            <option value="de">DE — Deutsch</option>
-            <option value="pl">PL — Polski</option>
-            <option value="be">BE — Беларуская</option>
-            <option value="kk">KK — Қазақша</option>
-            <option value="cs">CS — Čeština</option>
-            <option value="ro">RO — Română</option>
-            <option value="mo">MO — Moldovenească</option>
-            <option value="hu">HU — Magyar</option>
-            <option value="fr">FR — Français</option>
-            <option value="es">ES — Español</option>
-            <option value="tr">TR — Türkçe</option>
-            <option value="zh">ZH — 简体中文</option>
-            <option value="ja">JA — 日本語</option>
-          </select>
+          <div class="lang-dd" id="tools-lang-dd">
+            <input type="hidden" id="tools-lang" value="uk" />
+            <button type="button" id="tools-lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span id="tools-lang-label">UA · Українська</span>
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="3,5 13,5 8,11"/></svg>
+            </button>
+            <div class="lang-menu" id="tools-lang-menu" role="listbox">
+              <button type="button" class="lang-opt" data-val="uk" data-lbl="UA · Українська"><span>Українська</span><span class="lang-opt-code">UA</span></button>
+              <button type="button" class="lang-opt" data-val="en" data-lbl="EN · English"><span>English</span><span class="lang-opt-code">EN</span></button>
+              <button type="button" class="lang-opt" data-val="de" data-lbl="DE · Deutsch"><span>Deutsch</span><span class="lang-opt-code">DE</span></button>
+              <button type="button" class="lang-opt" data-val="pl" data-lbl="PL · Polski"><span>Polski</span><span class="lang-opt-code">PL</span></button>
+              <button type="button" class="lang-opt" data-val="be" data-lbl="BE · Беларуская"><span>Беларуская</span><span class="lang-opt-code">BE</span></button>
+              <button type="button" class="lang-opt" data-val="kk" data-lbl="KK · Қазақша"><span>Қазақша</span><span class="lang-opt-code">KK</span></button>
+              <button type="button" class="lang-opt" data-val="cs" data-lbl="CS · Čeština"><span>Čeština</span><span class="lang-opt-code">CS</span></button>
+              <button type="button" class="lang-opt" data-val="ro" data-lbl="RO · Română"><span>Română</span><span class="lang-opt-code">RO</span></button>
+              <button type="button" class="lang-opt" data-val="mo" data-lbl="MO · Moldovenească"><span>Moldovenească</span><span class="lang-opt-code">MO</span></button>
+              <button type="button" class="lang-opt" data-val="hu" data-lbl="HU · Magyar"><span>Magyar</span><span class="lang-opt-code">HU</span></button>
+              <button type="button" class="lang-opt" data-val="fr" data-lbl="FR · Français"><span>Français</span><span class="lang-opt-code">FR</span></button>
+              <button type="button" class="lang-opt" data-val="es" data-lbl="ES · Español"><span>Español</span><span class="lang-opt-code">ES</span></button>
+              <button type="button" class="lang-opt" data-val="tr" data-lbl="TR · Türkçe"><span>Türkçe</span><span class="lang-opt-code">TR</span></button>
+              <button type="button" class="lang-opt" data-val="zh" data-lbl="ZH · 简体中文"><span>简体中文</span><span class="lang-opt-code">ZH</span></button>
+              <button type="button" class="lang-opt" data-val="ja" data-lbl="JA · 日本語"><span>日本語</span><span class="lang-opt-code">JA</span></button>
+            </div>
+          </div>
         </nav>
       </header>
 
@@ -636,11 +667,15 @@
       };
 
       const langSelect = document.getElementById('tools-lang');
+      const toolsLangDd = document.getElementById('tools-lang-dd');
+      const toolsLangTrigger = document.getElementById('tools-lang-trigger');
+      const toolsLangLabel = document.getElementById('tools-lang-label');
+      const toolsLangOpts = document.querySelectorAll('#tools-lang-menu .lang-opt');
       function detectLang() {
         const saved = localStorage.getItem('meowlab_tools_lang') || localStorage.getItem('meowlab_lang');
         if (saved && I18N[saved]) return saved;
-        const nav = String(navigator.language || 'uk').toLowerCase().slice(0, 2);
-        return I18N[nav] ? nav : 'uk';
+        const nav = String(navigator.language || 'en').toLowerCase().slice(0, 2);
+        return I18N[nav] ? nav : 'en';
       }
       const DYN_I18N = {
         uk: {
@@ -817,15 +852,41 @@
         document.documentElement.lang = code;
         langSelect.value = code;
         localStorage.setItem('meowlab_tools_lang', code);
+        localStorage.setItem('meowlab_lang', code);
+        toolsLangOpts.forEach((opt) => {
+          const active = opt.getAttribute('data-val') === code;
+          opt.classList.toggle('is-active', active);
+          if (active && toolsLangLabel) toolsLangLabel.textContent = opt.getAttribute('data-lbl') || code.toUpperCase();
+        });
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.getAttribute('data-i18n');
           if (key && dict[key]) el.textContent = dict[key];
         });
         const ci = document.getElementById('crash-input');
         if (ci) ci.placeholder = dyn.crashPh;
-        if (typeof updateStacks === 'function') updateStacks();
+        if (document.getElementById('stk-items') && typeof updateStacks === 'function') {
+          try { updateStacks(); } catch (_) {}
+        }
       }
-      langSelect.addEventListener('change', () => applyLang(langSelect.value));
+      toolsLangTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !toolsLangDd.classList.contains('is-open');
+        toolsLangDd.classList.toggle('is-open', open);
+        toolsLangTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      toolsLangOpts.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          applyLang(opt.getAttribute('data-val') || 'en');
+          toolsLangDd.classList.remove('is-open');
+          toolsLangTrigger.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!toolsLangDd.contains(e.target)) {
+          toolsLangDd.classList.remove('is-open');
+          toolsLangTrigger.setAttribute('aria-expanded', 'false');
+        }
+      });
       applyLang(detectLang());
 
       const tabs = document.querySelectorAll('.tool-tab');
@@ -1026,8 +1087,12 @@
       const stkSize = document.getElementById('stk-size');
       const stkOut = document.getElementById('stk-out');
       function updateStacks() {
-        const total = Math.max(0, Math.floor(Number(stkItems.value || 0)));
-        const sz = Number(stkSize.value || 64);
+        const itemsInput = document.getElementById('stk-items');
+        const sizeSelect = document.getElementById('stk-size');
+        const outBox = document.getElementById('stk-out');
+        if (!itemsInput || !sizeSelect || !outBox) return;
+        const total = Math.max(0, Math.floor(Number(itemsInput.value || 0)));
+        const sz = Number(sizeSelect.value || 64);
         const shulkerCap = sz * 27;
         const shulkers = Math.floor(total / shulkerCap);
         const remAfterShulker = total % shulkerCap;
@@ -1035,7 +1100,7 @@
         const rem = remAfterShulker % sz;
         const totalStacks = (total / sz).toFixed(2).replace(/\.00$/, '');
         const d = dynT();
-        stkOut.innerHTML = `<div>${d.shulkers}: <b style="color:var(--accent);">${shulkers}</b></div><div>${d.stacks}: <b style="color:var(--green);">${stacks}</b> + <b>${rem}</b></div><div style="color:var(--muted);margin-top:0.25rem;">${d.totalStacks}: ${totalStacks}</div>`;
+        outBox.innerHTML = `<div>${d.shulkers}: <b style="color:var(--accent);">${shulkers}</b></div><div>${d.stacks}: <b style="color:var(--green);">${stacks}</b> + <b>${rem}</b></div><div style="color:var(--muted);margin-top:0.25rem;">${d.totalStacks}: ${totalStacks}</div>`;
       }
       stkItems.addEventListener('input', updateStacks);
       stkSize.addEventListener('change', updateStacks);

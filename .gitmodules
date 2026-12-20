@@ -7,3 +7,6 @@
 [submodule "meowlab-lang-web"]
 	path = meowlab-lang-web
 	url = https://github.com/BanikikikikiAI/meowlab-lang-web.git
+[submodule "mewolab-server-api"]
+	path = mewolab-server-api
+	url = https://github.com/BANSAFAn/mewolab-server-api.git
