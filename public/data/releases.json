@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T03:22:07.780Z",
+  "updatedAt": "2026-12-21T11:00:10.612Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2942,7 +2942,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11265,
+      "count": 11267,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,7 +2957,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11441,
+      "count": 11448,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3042,7 +3042,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5899,
+      "count": 5900,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3052,12 +3052,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6019,
+      "count": 6020,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12912,
+      "count": 12913,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3067,7 +3067,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1667,
+      "count": 1668,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -3082,7 +3082,7 @@
       "url": "https://github.com/GeForceLegend/Minecraft-3D-Default"
     },
     "3dskinlayers": {
-      "count": 244,
+      "count": 245,
       "platform": "github",
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
@@ -3117,12 +3117,12 @@
       "url": "https://github.com/pop4959/Chunky"
     },
     "complementary-reimagined": {
-      "count": 380,
+      "count": 381,
       "platform": "github",
       "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined"
     },
     "complementary-unbound": {
-      "count": 380,
+      "count": 381,
       "platform": "github",
       "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined"
     },
@@ -3132,7 +3132,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4682,
+      "count": 4683,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3227,7 +3227,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1969,
+      "count": 1970,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
