@@ -225,9 +225,11 @@ async function postOrUpdateBotComment(issueNumber, markdownBody) {
 }
 
 function extractSection(text, title) {
-  const reg = new RegExp('(?:^|\\n)###\\s+' + title + '\\s*\\n([\\s\\S]*?)(?=\\n###\\s+|$)', 'i');
+  const reg = new RegExp('(?:^|\\n)###\\s+' + title + '[^\\n]*\\n([\\s\\S]*?)(?=\\n###\\s+|$)', 'i');
   const m = text.match(reg);
-  return m ? m[1].trim() : '';
+  if (!m) return '';
+  const val = m[1].trim();
+  return /^_no response_$/i.test(val) ? '' : val;
 }
 
 function decodeHtmlEntities(s) {
@@ -904,34 +906,6 @@ async function handlePushOrDispatch() {
     appendSummary(`⚠️ YouTubers refresh skipped: ${e.message}`);
   }
 
-  try {
-    const { data: openPrs } = await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls?state=open&per_page=50`);
-    if (Array.isArray(openPrs)) {
-      for (const pr of openPrs) {
-        if ([3, 4, 5].some(num => (pr.title || '').includes(`(#${num})`) || (pr.head?.ref || '').includes(`issue-${num}`))) {
-          appendSummary(`Closing duplicate PR #${pr.number} ("${pr.title}")...`);
-          await githubApi(`/repos/${GITHUB_REPOSITORY}/pulls/${pr.number}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ state: 'closed' })
-          });
-          try {
-            const { data: prComments } = await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${pr.number}/comments?per_page=100`);
-            if (Array.isArray(prComments)) {
-              for (const pc of prComments) {
-                if ((pc.user?.login || '').includes('github-actions') || (pc.user?.type === 'Bot')) {
-                  await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/comments/${pc.id}`, { method: 'DELETE' });
-                }
-              }
-            }
-          } catch (_) {}
-        }
-      }
-    }
-  } catch (e) {
-    appendSummary(`Note: cleanup PRs status: ${e.message}`);
-  }
-
   for (const issNum of [1, 2, 3, 4, 5]) {
     try {
       const { data: comments } = await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${issNum}/comments?per_page=100`);
@@ -1092,29 +1066,40 @@ async function handleProjectSubmission(issue, matchedPrefix) {
 
   const country = extractSection(body, 'Country') || 'GLOBAL';
   const platformsRaw = extractSection(body, 'Platforms');
+  const defaultPlatforms = category === 'website' ? ['Web'] : category === 'server' ? ['Java'] : category === 'youtuber' ? ['YouTube'] : ['Windows'];
   const platforms = platformsRaw
     ? platformsRaw.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean)
-    : ['Windows'];
+    : defaultPlatforms;
 
   const website = extractSection(body, 'Website');
 
-  const sourceSection = extractSection(body, 'Source code');
+  const sourcePlatformRaw = extractSection(body, 'Source Code Platform');
+  const isProprietary = /proprietary|closed/i.test(sourcePlatformRaw);
+  const sourceSection = extractSection(body, 'Source Code Repository') || extractSection(body, 'Source code');
   const sourceLinks = [];
-  for (const line of sourceSection.split('\n')) {
-    const clean = line.replace(/^[-*]\s*/, '').trim();
-    const m = clean.match(/^([a-z0-9_-]+)\s*:\s*(https?:\/\/\S+)/i);
-    if (m) {
-      sourceLinks.push({
-        host: m[1].toLowerCase(),
-        label: m[1].charAt(0).toUpperCase() + m[1].slice(1),
-        url: m[2]
-      });
-    } else if (/^https?:\/\//i.test(clean)) {
-      sourceLinks.push({
-        host: 'git',
-        label: 'Repository',
-        url: clean
-      });
+  if (!isProprietary) {
+    const inferredHost = (sourcePlatformRaw.split(/\s+/)[0] || '').toLowerCase();
+    for (const line of sourceSection.split('\n')) {
+      const clean = line.replace(/^[-*]\s*/, '').trim();
+      const m = clean.match(/^([a-z0-9_-]+)\s*:\s*(https?:\/\/\S+)/i);
+      if (m) {
+        sourceLinks.push({
+          host: m[1].toLowerCase(),
+          label: m[1].charAt(0).toUpperCase() + m[1].slice(1),
+          url: m[2]
+        });
+      } else if (/^https?:\/\//i.test(clean)) {
+        const host = ['github', 'gitlab', 'gitea', 'sourceforge', 'gitee', 'cnb'].includes(inferredHost)
+          ? inferredHost
+          : clean.includes('github.com') ? 'github'
+          : clean.includes('gitlab.com') ? 'gitlab'
+          : 'github';
+        sourceLinks.push({
+          host,
+          label: host.charAt(0).toUpperCase() + host.slice(1),
+          url: clean
+        });
+      }
     }
   }
 
@@ -1128,7 +1113,7 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     .map(s => s.replace(/^[-*]\s*/, '').trim())
     .filter(Boolean);
 
-  const descSection = extractSection(body, 'Description') || body;
+  const descSection = extractSection(body, 'Project Description') || extractSection(body, 'Description') || body;
   const langRegex = /(?:^|\n)####\s+([A-Za-z]{2})\s*\n([\s\S]*?)(?=\n####\s+[A-Za-z]{2}|$)/gi;
   
   const parsedDescriptions = {};
@@ -1319,8 +1304,8 @@ async function handleProjectSubmission(issue, matchedPrefix) {
     fs.writeFileSync(localeFile, JSON.stringify(localeContent, null, 2) + '\n', 'utf8');
   }
 
-  let detectedLicense = 'Open Source';
-  let detectedDeveloper = sourceLinks[0]?.label || 'Community';
+  let detectedLicense = (isProprietary || sourceLinks.length === 0) ? 'Proprietary' : 'Open Source';
+  let detectedDeveloper = sourceLinks[0]?.label || name;
 
   if (ghRepoLink) {
     const m = ghRepoLink.url.match(/github\.com\/([^\/]+)\/([^\/]+)/i);

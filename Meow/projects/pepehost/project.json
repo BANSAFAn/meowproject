@@ -1,0 +1,25 @@
+{
+  "slug": "pepehost",
+  "name": "PepeHost",
+  "shortName": "PepeHost",
+  "category": "website",
+  "icon": "/projects/pepehost/icon.png",
+  "country": "EU",
+  "developer": "PepeHost",
+  "license": "Proprietary",
+  "platforms": [
+    "Web"
+  ],
+  "website": "https://pepehost.eu/en/",
+  "sourceLinks": [],
+  "issueThreadNumber": 360,
+  "issueSearchTerm": "PepeHost",
+  "tags": [
+    "website",
+    "hosting",
+    "minecraft-hosting",
+    "pterodactyl",
+    "EU"
+  ],
+  "screenshots": []
+}

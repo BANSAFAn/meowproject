@@ -1,0 +1,11 @@
+{
+  "tagline": "Europejski hosting serwerów Minecraft z panelem Pterodactyl i 7-dniowym testem",
+  "description": "PepeHost to hosting serwerów Minecraft w Europie. Plany Basic działają w Falkenstein (Niemcy) i kosztują od 0,99 €/tydzień, a plany Premium działają na Ryzen 9 9950X w Warszawie. W panelu opartym na Pterodactylu można samemu dodać dodatkowe porty (np. pod voice chat albo mapę w przeglądarce), a na start jest 7-dniowy darmowy serwer testowy.",
+  "features": [
+    "Plany Basic w Falkenstein (Niemcy) od 0,99 €/tydzień",
+    "Plany Premium na procesorach Ryzen 9 9950X w Warszawie",
+    "Panel Pterodactyl z możliwością samodzielnego dodawania portów (voice chat, mapa)",
+    "7-dniowy darmowy serwer testowy na start"
+  ],
+  "screenshotCaptions": []
+}
