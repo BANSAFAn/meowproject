@@ -2,7 +2,7 @@ import { Devvit } from '@devvit/public-api';
 
 Devvit.configure({
   redditAPI: true,
-  http: true,
+  http: { domains: ['meowlab.fun'] },
   redis: true,
 });
 
