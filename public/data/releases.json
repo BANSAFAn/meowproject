@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T23:54:16.391Z",
+  "updatedAt": "2026-12-21T03:22:07.780Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2947,7 +2947,7 @@
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4708,
+      "count": 4709,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
