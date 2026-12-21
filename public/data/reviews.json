@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T18:22:28.176Z",
+  "updatedAt": "2026-12-21T19:06:05.353Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -896,6 +896,14 @@
     "ferritecore": {
       "issueNumber": 63,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/63",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "fjordlauncher": {
+      "issueNumber": 363,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/363",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
