@@ -192,9 +192,47 @@ async function submitPost(token, username, subreddit, post) {
   return data?.json?.data?.url || '';
 }
 
+const DEFAULT_DISCORD_CHANNEL_ID = '1584635779752271963';
+
+async function sendToDiscordWebhook(webhookUrl, post) {
+  const content = `**${post.title}**\n${post.text}`.slice(0, 1990);
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      username: 'MeowLab Catalog',
+      content,
+    }),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw new Error(`Discord webhook failed (${res.status}): ${body}`);
+  }
+}
+
+async function sendToDiscordChannel(botToken, channelId, post) {
+  const content = `**${post.title}**\n${post.text}`.slice(0, 1990);
+  const cleanToken = botToken.trim().replace(/^Bot\s+/i, '');
+  const res = await fetch(`https://discord.com/api/v10/channels/${encodeURIComponent(channelId)}/messages`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bot ${cleanToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ content }),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw new Error(`Discord bot message failed (${res.status}): ${body}`);
+  }
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run') || process.env.DRY_RUN === '1';
   const subreddit = (process.env.REDDIT_SUBREDDIT || DEFAULT_SUBREDDIT).trim().replace(/^r\//i, '');
+  const discordWebhook = (process.env.DISCORD_FEED_WEBHOOK_URL || '').trim();
+  const discordBotToken = (process.env.DISCORD_BOT_TOKEN || '').trim();
+  const discordChannelId = (process.env.DISCORD_FEED_CHANNEL_ID || DEFAULT_DISCORD_CHANNEL_ID).trim();
   const files = detectNewProjectFiles();
 
   if (files.length === 0) {
@@ -216,9 +254,24 @@ async function main() {
     return;
   }
 
+  if (discordWebhook || discordBotToken) {
+    for (let i = 0; i < posts.length; i++) {
+      const post = posts[i];
+      if (discordWebhook) {
+        await sendToDiscordWebhook(discordWebhook, post);
+      } else {
+        await sendToDiscordChannel(discordBotToken, discordChannelId, post);
+      }
+      console.log(`Posted "${post.slug}" to Discord channel ${discordChannelId} (for r/${subreddit} Devvit sync).`);
+      if (i < posts.length - 1) await sleep(1500);
+    }
+  }
+
   const { REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, REDDIT_USERNAME, REDDIT_PASSWORD } = process.env;
   if (!REDDIT_CLIENT_ID || !REDDIT_CLIENT_SECRET || !REDDIT_USERNAME || !REDDIT_PASSWORD) {
-    console.log(`Reddit secrets are not configured yet (target: r/${subreddit}). Skipping auto-post.`);
+    if (!discordWebhook && !discordBotToken) {
+      console.log(`Neither Discord feed credentials nor Reddit OAuth secrets are configured yet (target: r/${subreddit}). Skipping.`);
+    }
     return;
   }
 

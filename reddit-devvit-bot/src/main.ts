@@ -1,135 +1,142 @@
-import { Devvit } from '@devvit/public-api';
+import { Devvit, SettingScope } from '@devvit/public-api';
 
 Devvit.configure({
   redditAPI: true,
-  http: { domains: ['meowlab.fun'] },
+  http: { domains: ['discord.com'] },
   redis: true,
 });
 
-const RSS_URL = 'https://meowlab.fun/rss.xml';
-const POSTED_HASH_KEY = 'meowlab:posted_links';
+Devvit.addSettings([
+  {
+    type: 'string',
+    name: 'discordChannelId',
+    label: 'Discord Feed Channel ID',
+    helpText: 'ID of the Discord channel where MeowLab publishes new project announcements.',
+    defaultValue: '1584635779752271963',
+    scope: SettingScope.Installation,
+  },
+  {
+    type: 'string',
+    name: 'discordBotToken',
+    label: 'Discord Bot Token',
+    helpText: 'Bot token with View Channel & Read Message History permission on the feed channel.',
+    isSecret: true,
+    scope: SettingScope.Installation,
+  },
+]);
+
+const POSTED_HASH_KEY = 'meowlab:posted_discord_msgs';
 const JOB_ID_KEY = 'meowlab:scheduler_job_id';
 const MAX_POSTS_PER_SYNC = 3;
 
-interface RssItem {
+interface DiscordEmbed {
+  title?: string;
+  description?: string;
+  url?: string;
+  fields?: Array<{ name?: string; value?: string }>;
+}
+
+interface DiscordMessage {
+  id: string;
+  content?: string;
+  embeds?: DiscordEmbed[];
+  timestamp?: string;
+}
+
+interface ParsedPost {
+  id: string;
   title: string;
-  link: string;
-  description: string;
-  category: string;
+  text: string;
 }
 
-function decodeXmlEntities(input: string): string {
-  return input
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&#39;/g, "'")
-    .trim();
-}
-
-function extractTag(block: string, tag: string): string {
-  const re = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i');
-  const match = block.match(re);
-  return match ? decodeXmlEntities(match[1]) : '';
-}
-
-function parseRss(xml: string): RssItem[] {
-  const items: RssItem[] = [];
-  const itemRe = /<item\b[^>]*>([\s\S]*?)<\/item>/gi;
-  let m: RegExpExecArray | null;
-  while ((m = itemRe.exec(xml)) !== null) {
-    const block = m[1];
-    const title = extractTag(block, 'title');
-    const link = extractTag(block, 'link') || extractTag(block, 'guid');
-    const description = extractTag(block, 'description');
-    const category = extractTag(block, 'category');
-    if (title && link) {
-      items.push({ title, link, description, category });
+function parseDiscordMessage(msg: DiscordMessage): ParsedPost | null {
+  const embed = Array.isArray(msg.embeds) && msg.embeds.length > 0 ? msg.embeds[0] : null;
+  if (embed && embed.title) {
+    const title = embed.title.trim().slice(0, 295);
+    const parts: string[] = [];
+    if (embed.description) parts.push(embed.description.trim());
+    if (Array.isArray(embed.fields) && embed.fields.length > 0) {
+      parts.push('---');
+      for (const f of embed.fields) {
+        if (f.name && f.value) parts.push(`- **${f.name}:** ${f.value}`);
+      }
     }
+    if (embed.url) parts.push('', `🔗 **View on MeowLab:** ${embed.url}`);
+    return { id: msg.id, title, text: parts.join('\n').trim() };
   }
-  return items;
+
+  const raw = String(msg.content || '').trim();
+  if (!raw) return null;
+
+  const lines = raw.split(/\r?\n/);
+  const firstLine = lines[0].replace(/^#+\s*/, '').replace(/^\*\*|\*\*$/g, '').trim();
+  if (!firstLine) return null;
+
+  const title = firstLine.length > 295 ? firstLine.slice(0, 292).trimEnd() + '...' : firstLine;
+  const body = lines.slice(1).join('\n').trim() || firstLine;
+  return { id: msg.id, title, text: body };
 }
 
-async function fetchRssItems(): Promise<RssItem[]> {
-  const res = await fetch(RSS_URL, {
-    headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
+async function fetchDiscordMessages(channelId: string, botToken: string, limit = 10): Promise<DiscordMessage[]> {
+  const cleanChannel = channelId.trim();
+  const cleanToken = botToken.trim().replace(/^Bot\s+/i, '');
+  if (!cleanChannel || !cleanToken) {
+    throw new Error('Configure Discord Feed Channel ID and Discord Bot Token in App Settings first.');
+  }
+
+  const res = await fetch(`https://discord.com/api/v10/channels/${encodeURIComponent(cleanChannel)}/messages?limit=${limit}`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bot ${cleanToken}`,
+      Accept: 'application/json',
+    },
   });
+
   if (!res.ok) {
-    throw new Error(`Failed to fetch ${RSS_URL}: HTTP ${res.status}`);
+    throw new Error(`Discord API HTTP ${res.status}`);
   }
-  const xml = await res.text();
-  return parseRss(xml);
+
+  const data = await res.json();
+  return Array.isArray(data) ? (data as DiscordMessage[]) : [];
 }
 
-function formatRedditPost(item: RssItem): { title: string; text: string } {
-  const title = item.title.length > 295 ? item.title.slice(0, 292).trimEnd() + '...' : item.title;
-  const ukLink = item.link.replace('https://meowlab.fun/en/project/', 'https://meowlab.fun/project/');
-  const lines: string[] = [];
-  if (item.description) {
-    lines.push(item.description, '');
-  }
-  lines.push('---', '');
-  if (item.category) {
-    lines.push(`- **Category:** ${item.category}`);
-  }
-  lines.push(`- **View & Rate (0–100) on MeowLab:** ${item.link}`);
-  if (ukLink !== item.link) {
-    lines.push(`- **Українська версія:** ${ukLink}`);
-  }
-  lines.push('', '*Auto-posted from [MeowLab](https://meowlab.fun) — open Minecraft community directory.*');
-  return { title, text: lines.join('\n').trim() };
+async function getDiscordConfig(settings: Devvit.Context['settings']): Promise<{ channelId: string; botToken: string }> {
+  const channelId = String((await settings.get('discordChannelId')) || '1584635779752271963').trim();
+  const botToken = String((await settings.get('discordBotToken')) || '').trim();
+  return { channelId, botToken };
 }
 
-async function seedExistingItems(redis: Devvit.Context['redis']): Promise<number> {
-  const items = await fetchRssItems();
-  if (items.length === 0) return 0;
-  const existing = await redis.hGetAll(POSTED_HASH_KEY);
-  const toSeed: Record<string, string> = {};
-  const now = new Date().toISOString();
-  for (const item of items) {
-    if (!existing || !existing[item.link]) {
-      toSeed[item.link] = `seeded:${now}`;
-    }
-  }
-  const count = Object.keys(toSeed).length;
-  if (count > 0) {
-    await redis.hSet(POSTED_HASH_KEY, toSeed);
-  }
-  return count;
-}
-
-async function syncNewProjects(context: {
+async function syncNewMessages(context: {
   reddit: Devvit.Context['reddit'];
   redis: Devvit.Context['redis'];
+  settings: Devvit.Context['settings'];
 }): Promise<number> {
+  const { channelId, botToken } = await getDiscordConfig(context.settings);
+  if (!channelId || !botToken) return 0;
+
   const subreddit = await context.reddit.getCurrentSubreddit();
-  const items = await fetchRssItems();
-  if (items.length === 0) return 0;
+  const messages = await fetchDiscordMessages(channelId, botToken, 10);
+  if (messages.length === 0) return 0;
 
   const postedMap = (await context.redis.hGetAll(POSTED_HASH_KEY)) || {};
-  const isInitialized = Object.keys(postedMap).length > 0;
-  if (!isInitialized) {
-    await seedExistingItems(context.redis);
-    return 0;
-  }
-
-  const unseen = items.filter((item) => !postedMap[item.link]);
+  const unseen = messages.filter((m) => m.id && !postedMap[m.id]);
   if (unseen.length === 0) return 0;
 
   const batch = unseen.slice(0, MAX_POSTS_PER_SYNC).reverse();
   let postedCount = 0;
 
-  for (const item of batch) {
-    const { title, text } = formatRedditPost(item);
+  for (const msg of batch) {
+    const parsed = parseDiscordMessage(msg);
+    if (!parsed) {
+      await context.redis.hSet(POSTED_HASH_KEY, { [msg.id]: 'skipped' });
+      continue;
+    }
     await context.reddit.submitPost({
       subredditName: subreddit.name,
-      title,
-      text,
+      title: parsed.title,
+      text: parsed.text,
     });
-    await context.redis.hSet(POSTED_HASH_KEY, { [item.link]: new Date().toISOString() });
+    await context.redis.hSet(POSTED_HASH_KEY, { [msg.id]: new Date().toISOString() });
     postedCount += 1;
   }
 
@@ -148,20 +155,20 @@ async function ensureScheduledJob(context: {
     }
   }
   const jobId = await context.scheduler.runJob({
-    name: 'sync_meowlab_rss',
-    cron: '*/30 * * * *',
+    name: 'sync_meowlab_discord',
+    cron: '*/15 * * * *',
   });
   await context.redis.set(JOB_ID_KEY, jobId);
 }
 
 Devvit.addSchedulerJob({
-  name: 'sync_meowlab_rss',
+  name: 'sync_meowlab_discord',
   onRun: async (_event, context) => {
     try {
-      const count = await syncNewProjects(context);
-      console.log(`[MeowLab RSS] Synced: posted ${count} new project(s).`);
+      const count = await syncNewMessages(context);
+      console.log(`[MeowLab Discord->Reddit] Synced: posted ${count} new project(s).`);
     } catch (err) {
-      console.error('[MeowLab RSS] Sync failed:', err);
+      console.error('[MeowLab Discord->Reddit] Sync failed:', err);
     }
   },
 });
@@ -169,9 +176,8 @@ Devvit.addSchedulerJob({
 Devvit.addTrigger({
   events: ['AppInstall', 'AppUpgrade'],
   onEvent: async (_event, context) => {
-    const seeded = await seedExistingItems(context.redis);
     await ensureScheduledJob(context);
-    console.log(`[MeowLab RSS] Ready. Seeded ${seeded} existing item(s) and scheduled 30-min sync.`);
+    console.log('[MeowLab Discord->Reddit] Ready and scheduled every 15 minutes.');
   },
 });
 
@@ -181,15 +187,16 @@ Devvit.addMenuItem({
   forUserType: 'moderator',
   onPress: async (_event, context) => {
     try {
-      const count = await syncNewProjects(context);
+      const count = await syncNewMessages(context);
       context.ui.showToast(
         count > 0
           ? `Posted ${count} new MeowLab project(s) to r/${context.subredditName}!`
-          : 'No new MeowLab projects since last sync.'
+          : 'No new MeowLab messages found (or configure Discord settings).'
       );
     } catch (err) {
-      console.error('[MeowLab RSS] Manual sync failed:', err);
-      context.ui.showToast('MeowLab sync failed. Check devvit logs.');
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error('[MeowLab Discord->Reddit] Manual sync failed:', err);
+      context.ui.showToast(`Sync failed: ${msg.slice(0, 120)}`);
     }
   },
 });
@@ -200,24 +207,29 @@ Devvit.addMenuItem({
   forUserType: 'moderator',
   onPress: async (_event, context) => {
     try {
-      const subreddit = await context.reddit.getCurrentSubreddit();
-      const items = await fetchRssItems();
-      if (items.length === 0) {
-        context.ui.showToast('MeowLab RSS feed is empty.');
+      const { channelId, botToken } = await getDiscordConfig(context.settings);
+      if (!channelId || !botToken) {
+        context.ui.showToast('Set Discord Channel ID & Bot Token in Mod Tools -> Installed Apps -> meowlabsik.');
         return;
       }
-      const latest = items[0];
-      const { title, text } = formatRedditPost(latest);
+      const subreddit = await context.reddit.getCurrentSubreddit();
+      const messages = await fetchDiscordMessages(channelId, botToken, 5);
+      const latest = messages.map(parseDiscordMessage).find(Boolean);
+      if (!latest) {
+        context.ui.showToast('No messages found in the Discord feed channel.');
+        return;
+      }
       await context.reddit.submitPost({
         subredditName: subreddit.name,
-        title,
-        text,
+        title: latest.title,
+        text: latest.text,
       });
-      await context.redis.hSet(POSTED_HASH_KEY, { [latest.link]: new Date().toISOString() });
-      context.ui.showToast(`Posted "${latest.title}" to r/${subreddit.name}!`);
+      await context.redis.hSet(POSTED_HASH_KEY, { [latest.id]: new Date().toISOString() });
+      context.ui.showToast(`Posted "${latest.title.slice(0, 60)}" to r/${subreddit.name}!`);
     } catch (err) {
-      console.error('[MeowLab RSS] Post latest failed:', err);
-      context.ui.showToast('Failed to post latest project. Check devvit logs.');
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error('[MeowLab Discord->Reddit] Post latest failed:', err);
+      context.ui.showToast(`Failed: ${msg.slice(0, 120)}`);
     }
   },
 });
