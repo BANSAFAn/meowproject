@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:00:10.612Z",
+  "updatedAt": "2026-12-21T20:07:21.140Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2913,6 +2913,72 @@
           "source": "github"
         }
       ]
+    },
+    "fjordlauncher": {
+      "repo": "unmojang/FjordLauncher",
+      "source": "github",
+      "tag": "12.0.0.0",
+      "name": "Fjord Launcher 12.0.0.0",
+      "publishedAt": "2026-12-10",
+      "url": "https://github.com/unmojang/FjordLauncher/releases/tag/12.0.0.0",
+      "prerelease": false,
+      "changelog": "Merge changes from Prism Launcher 12.0.0.",
+      "history": [
+        {
+          "tag": "12.0.0.0",
+          "name": "Fjord Launcher 12.0.0.0",
+          "publishedAt": "2026-12-10",
+          "url": "https://github.com/unmojang/FjordLauncher/releases/tag/12.0.0.0",
+          "prerelease": false,
+          "changelog": "Merge changes from Prism Launcher 12.0.0.",
+          "source": "github"
+        },
+        {
+          "tag": "11.1.1.0",
+          "name": "Fjord Launcher 11.1.1.0",
+          "publishedAt": "2026-09-29",
+          "url": "https://github.com/unmojang/FjordLauncher/releases/tag/11.1.1.0",
+          "prerelease": false,
+          "changelog": "- Merge upstream Prism Launcher 11.1.0",
+          "source": "github"
+        },
+        {
+          "tag": "11.1.0.0",
+          "name": "Fjord Launcher 11.1.0.0",
+          "publishedAt": "2026-09-03",
+          "url": "https://github.com/unmojang/FjordLauncher/releases/tag/11.1.0.0",
+          "prerelease": false,
+          "changelog": "- Merge upstream Prism Launcher 11.1.0",
+          "source": "github"
+        },
+        {
+          "tag": "11.0.3.0",
+          "name": "Fjord Launcher 11.0.3.0",
+          "publishedAt": "2026-07-11",
+          "url": "https://github.com/unmojang/FjordLauncher/releases/tag/11.0.3.0",
+          "prerelease": false,
+          "changelog": "## What's Changed\n* Add Loki, improve Yggdrasil experience by @catfromplan9 in https://github.com/unmojang/FjordLauncher/pull/112\n* Support HD Skins by @catfromplan9 in https://github.com/unmojang/FjordLauncher/pull/118\n* Merge Prism Launcher 11.0.3\n\n**Full Changelog**: https://github.com/unmojang/FjordLauncher/compare/11.0.2.0...11.0.3.0",
+          "source": "github"
+        },
+        {
+          "tag": "11.0.2.0",
+          "name": "Fjord Launcher 11.0.2.0",
+          "publishedAt": "2026-04-13",
+          "url": "https://github.com/unmojang/FjordLauncher/releases/tag/11.0.2.0",
+          "prerelease": false,
+          "changelog": "Update to upstream 11.0.2",
+          "source": "github"
+        },
+        {
+          "tag": "11.0.0.0",
+          "name": "Fjord Launcher 11.0.0.0",
+          "publishedAt": "2026-04-10",
+          "url": "https://github.com/unmojang/FjordLauncher/releases/tag/11.0.0.0",
+          "prerelease": false,
+          "changelog": "Merge changes from Prism Launcher 11.0.0.",
+          "source": "github"
+        }
+      ]
     }
   },
   "stars": {
@@ -2927,7 +2993,7 @@
       "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher"
     },
     "gdlauncher": {
-      "count": 248,
+      "count": 249,
       "platform": "github",
       "url": "https://github.com/gorilla-devs/GDLauncher-Carbon"
     },
@@ -2942,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11267,
+      "count": 11269,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -2957,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11448,
+      "count": 11454,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -2972,7 +3038,7 @@
       "url": "https://github.com/xR4YM0ND/Aged"
     },
     "atm9": {
-      "count": 254,
+      "count": 255,
       "platform": "github",
       "url": "https://github.com/AllTheMods/ATM-9"
     },
@@ -3042,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5900,
+      "count": 5899,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3052,12 +3118,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6020,
+      "count": 6021,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12913,
+      "count": 12911,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3067,7 +3133,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1668,
+      "count": 1669,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -3132,7 +3198,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4683,
+      "count": 4685,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3275,6 +3341,11 @@
       "count": 139,
       "platform": "github",
       "url": "https://github.com/isXander/Zoomify"
+    },
+    "fjordlauncher": {
+      "count": 428,
+      "platform": "github",
+      "url": "https://github.com/unmojang/FjordLauncher"
     }
   }
 }
