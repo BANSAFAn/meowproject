@@ -1,0 +1,11 @@
+{
+  "tagline": "Відкритий форк Prism Launcher із вбудованою підтримкою альтернативних серверів авторизації",
+  "description": "Fjord Launcher — це відкритий (GPL-3.0) форк Prism Launcher від команди unmojang, який додає повноцінну підтримку альтернативних серверів авторизації (Ely.by, LittleSkin, Drasl та власні сервери authlib-injector) на додачу до акаунтів Microsoft та офлайн-режиму. Лаунчер зберігає всі можливості Prism Launcher: ізольовані екземпляри, пряме завантаження модів і збірок із Modrinth та CurseForge, автоналаштування Fabric, Forge, NeoForge і Quilt, а також нативні збірки для Windows, macOS та Linux.",
+  "features": [
+    "Вбудована підтримка альтернативних серверів авторизації (authlib-injector, Ely.by, LittleSkin, Drasl)",
+    "Підтримка Microsoft, офлайн та кількох кастомних акаунтів одночасно",
+    "Повний функціонал Prism Launcher: ізольовані екземпляри, Modrinth і CurseForge",
+    "Відкритий код (GPL-3.0) і кросплатформні збірки для Windows, macOS та Linux"
+  ],
+  "screenshotCaptions": []
+}

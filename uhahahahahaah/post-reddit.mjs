@@ -101,14 +101,10 @@ function buildPost(file) {
   const isOpenSource = Array.isArray(meta.sourceLinks) && meta.sourceLinks.length > 0;
   const officialUrl = meta.website || (isOpenSource ? meta.sourceLinks[0].url : '') || meta.youtubeUrl || '';
   const enUrl = `https://meowlab.fun/en/project/${slug}/`;
-  const ukUrl = `https://meowlab.fun/project/${slug}/`;
 
   const lines = [];
-  if (en.tagline) lines.push(`**${en.tagline}**`, '');
-  if (en.description) lines.push(en.description, '');
-  if (uk.tagline && uk.tagline !== en.tagline) {
-    lines.push(`> 🇺🇦 *${uk.tagline}*`, '');
-  }
+  if (primary.tagline) lines.push(`**${primary.tagline}**`, '');
+  if (primary.description) lines.push(primary.description, '');
 
   lines.push('---', '');
   lines.push(`- **Category:** ${catLabel}`);
@@ -130,7 +126,6 @@ function buildPost(file) {
 
   lines.push('', '---', '');
   lines.push(`🔗 **View & Rate (0–100) on MeowLab:** ${enUrl}`);
-  lines.push(`🇺🇦 **Українська версія:** ${ukUrl}`);
   if (officialUrl) lines.push(`🌐 **Official Link:** ${officialUrl}`);
 
   if (Array.isArray(meta.tags) && meta.tags.length > 0) {

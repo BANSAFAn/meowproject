@@ -1,0 +1,48 @@
+{
+  "slug": "fjordlauncher",
+  "category": "launcher",
+  "name": "Fjord Launcher",
+  "shortName": "Fjord",
+  "icon": "/projects/fjordlauncher/icon.svg",
+  "website": "https://github.com/unmojang/FjordLauncher",
+  "country": "global",
+  "isOpenSource": true,
+  "license": "GPL-3.0",
+  "forkOf": {
+    "name": "Prism Launcher",
+    "slug": "prismlauncher",
+    "url": "https://github.com/PrismLauncher/PrismLauncher"
+  },
+  "developer": "unmojang",
+  "verified": true,
+  "issueSearchTerm": "Fjord Launcher",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "sourceLinks": [
+    {
+      "host": "github",
+      "label": "GitHub",
+      "url": "https://github.com/unmojang/FjordLauncher"
+    }
+  ],
+  "tags": [
+    "Minecraft Launcher",
+    "Open Source",
+    "Prism Fork",
+    "Custom Auth",
+    "Ely.by",
+    "authlib-injector",
+    "Cross-Platform",
+    "GPL-3.0"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0,
+  "loginModes": [
+    "license",
+    "license_offline",
+    "multi_account"
+  ]
+}

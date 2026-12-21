@@ -21,7 +21,7 @@ Devvit.addSettings([
     label: 'Discord Bot Token',
     helpText: 'Bot token with View Channel & Read Message History permission on the feed channel.',
     isSecret: true,
-    scope: SettingScope.Installation,
+    scope: SettingScope.App,
   },
 ]);
 

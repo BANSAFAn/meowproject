@@ -1,0 +1,11 @@
+{
+  "tagline": "Open-source Prism Launcher fork with built-in support for alternative authentication servers",
+  "description": "Fjord Launcher is an open-source (GPL-3.0) fork of Prism Launcher maintained by unmojang that adds first-class support for alternative authentication servers such as Ely.by, LittleSkin, Drasl, and custom authlib-injector endpoints alongside Microsoft and offline accounts. It preserves all core Prism Launcher features including isolated instances, direct Modrinth and CurseForge downloads, automatic modloader setup (Fabric, Forge, NeoForge, Quilt), and cross-platform builds for Windows, macOS, and Linux.",
+  "features": [
+    "Built-in support for alternative auth servers (authlib-injector, Ely.by, LittleSkin, Drasl)",
+    "Supports Microsoft, offline, and multiple custom accounts in one client",
+    "Full Prism Launcher feature set: isolated instances, Modrinth & CurseForge integration",
+    "Open-source GPL-3.0 cross-platform builds for Windows, macOS, and Linux"
+  ],
+  "screenshotCaptions": []
+}
