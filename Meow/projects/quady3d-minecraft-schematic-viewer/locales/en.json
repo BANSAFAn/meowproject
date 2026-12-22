@@ -1,0 +1,6 @@
+{
+  "tagline": "Quady3D Minecraft Schematic Viewer",
+  "description": "Quady3D Minecraft Schematic Viewer is a browser-based Three.js viewer for inspecting Minecraft builds before placing them in a world. Open .schem or .litematic files, examine layers, materials, and dimensions in an interactive 3D viewport, and export a Java structure when ready. No desktop install is required. Unofficial fan tool; not affiliated with Mojang or Microsoft.",
+  "features": [],
+  "screenshotCaptions": []
+}
