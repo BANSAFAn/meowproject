@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T02:07:43.551Z",
+  "updatedAt": "2026-12-22T08:50:27.451Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,12 +3008,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11271,
+      "count": 11275,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4709,
+      "count": 4710,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11455,
+      "count": 11454,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3934,
+      "count": 3933,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2617,
+      "count": 2618,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3118,12 +3118,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6021,
+      "count": 6022,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12912,
+      "count": 12914,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3178,7 +3178,7 @@
       "url": "https://github.com/Johni0702/bobby"
     },
     "chunky": {
-      "count": 764,
+      "count": 765,
       "platform": "github",
       "url": "https://github.com/pop4959/Chunky"
     },
@@ -3268,7 +3268,7 @@
       "url": "https://github.com/sakura-ryoko/litematica"
     },
     "lithium": {
-      "count": 2207,
+      "count": 2206,
       "platform": "github",
       "url": "https://github.com/caffeinemc/lithium-fabric"
     },
@@ -3293,7 +3293,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1970,
+      "count": 1969,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
@@ -3308,7 +3308,7 @@
       "url": "https://github.com/gri573/rethinking-voxels"
     },
     "simple-voice-chat": {
-      "count": 757,
+      "count": 758,
       "platform": "github",
       "url": "https://github.com/henkelmax/simple-voice-chat"
     },
