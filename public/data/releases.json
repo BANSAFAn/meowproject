@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T16:24:21.477Z",
+  "updatedAt": "2026-12-22T21:38:17.844Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -136,13 +136,22 @@
     "grubielauncher": {
       "repo": "MOJI6416/grubielauncher",
       "source": "github",
-      "tag": "2.3.4",
-      "name": "2.3.4",
-      "publishedAt": "2026-12-18",
-      "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.4",
+      "tag": "2.3.5",
+      "name": "2.3.5",
+      "publishedAt": "2026-12-22",
+      "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.5",
       "prerelease": false,
-      "changelog": "## Grubie Launcher 2.3.4\n\nCompact notifications, smoother screen loading, sharper crash analysis and steadier starts on modest PCs.\n\n### Highlights\n- Improved notifications: a short title and one line of text, the rest opens under “Details”, and repeats show a counter instead of piling up.\n- Improved screen loading: each screen shows one placeholder shaped like its content, without blinking, and dialogs no longer open twice.\n- Improved crash analysis: the launcher recognizes many more causes, such as lack of memory, a graphics driver crash or a mod for another loader, and raises fewer false alarms.\n- Improved “AI crash analysis”: it reads the error itself and its causes, not just the end of the log, so its answers are more accurate.\n- Improved launching on PCs with little memory: the default memory never exceeds what the PC allows, “Java optimization” no longer takes it all at once, and the warning offers a launch that fits.\n- “Holiday decorations” now start on December 15, so the New Year snow is already falling.\n\n### Fixed\n- The game no longer hangs before it starts when the account’s sign-in server is slow to answer, and ReIndev with FoxLoader no longer hangs on its first start.\n- Sign-in and downloads no longer fail within a second on slow connections without IPv6, and an answer cut off midway is requested again instead of being reported as rejected.\n- The notification that",
+      "changelog": "## Grubie Launcher 2.3.5\n\nLive 3D skins with a photo studio, Grubie the mascot, sounds for the whole launcher, and reworked chats and calls.\n\n### Highlights\n- Added live 3D skins: in the wardrobe they dance, do tricks and hold items, with 48 new moves, armor, scenes and your own poses.\n- Added “Photo studio” and “Paint the skin”: take a photo or an animation of your skin with friends, and draw right on the model.\n- Added Grubie, the stone golem mascot: he lives on empty screens, carries blocks during installs and stars in 20 chat stickers. He can be hidden in settings.\n- Added sounds for the whole launcher, from buttons to launches, installs and calls: a Minecraft or Grubie set and a separate switch for each group.\n- Improved chats, groups and calls: @ mentions, message search and editing, drafts, player blocking, and call hotkeys that also work over the game.\n- Added “Skins” and “Themes” to the profile: they show what you and other players have published.\n- Improved the picture editor, dragging and the connection check: flips, any angle and backgrounds, a visible drop spot in every list, and a live map of the servers.\n\n### Fixed\n- Closing the launcher during a game on Windows no longer closes the game without asking.\n- A modpack no longer loses its configs when its install is minimized, and leaving the “Modpack” tab no longer spoils an update.\n- “Delete orphaned libraries” no ",
       "history": [
+        {
+          "tag": "2.3.5",
+          "name": "2.3.5",
+          "publishedAt": "2026-12-22",
+          "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.5",
+          "prerelease": false,
+          "changelog": "## Grubie Launcher 2.3.5\n\nLive 3D skins with a photo studio, Grubie the mascot, sounds for the whole launcher, and reworked chats and calls.\n\n### Highlights\n- Added live 3D skins: in the wardrobe they dance, do tricks and hold items, with 48 new moves, armor, scenes and your own poses.\n- Added “Photo studio” and “Paint the skin”: take a photo or an animation of your skin with friends, and draw right on the model.\n- Added Grubie, the stone golem mascot: he lives on empty screens, carries blocks during installs and stars in 20 chat stickers. He can be hidden in settings.\n- Added sounds for the whole launcher, from buttons to launches, installs and calls: a Minecraft or Grubie set and a separate switch for each group.\n- Improved chats, groups and calls: @ mentions, message search and editing, drafts, player blocking, and call hotkeys that also work over the game.\n- Added “Skins” and “Themes” to the profile: they show what you and other players have published.\n- Improved the picture editor, dragging and the connection check: flips, any angle and backgrounds, a visible drop spot in every list, and a live map of the servers.\n\n### Fixed\n- Closing the launcher during a game on Windows no longer closes the game without asking.\n- A modpack no longer loses its configs when its install is minimized, and leaving the “Modpack” tab no longer spoils an update.\n- “Delete orphaned libraries” no ",
+          "source": "github"
+        },
         {
           "tag": "2.3.4",
           "name": "2.3.4",
@@ -186,15 +195,6 @@
           "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.3.0",
           "prerelease": false,
           "changelog": "## Grubie Launcher 2.3.0\n\nThe biggest update yet: direct play with friends, a companion mod in the game, mod translation and much more.\n\n### Highlights\n- Added direct connections in Play together with the Grubie server as a backup, and opening your own server to friends with host controls right in the launcher.\n- Added Microsoft friends in People, joining friends on their servers, a screenshot feed and toasts over the game.\n- Added the Grubie Companion mod: invites, messages, voice chat and a friends panel right in the game. New instances get it automatically.\n- Added translation of mods and modpacks into Russian and Ukrainian, including guide books, quests and data packs.\n- Added Culprit search: it splits your mods in half until it finds the one that breaks the game.\n- Added update channels, mod relations, the modpack a mod came from and a mod catalog you can browse outside an instance.\n- Added moving instances over from nine other launchers, including Prism, CurseForge and Modrinth App, and export with the folders and worlds you choose or as a Modrinth .mrpack.\n- Added game settings shared between instances: keys, video and sound settings follow you to every instance.\n- Added optional files and a look at the contents before installing a modpack, plus modpack updates from an archive or a link.\n- Added a catalog of maps and data packs in the Worlds tab, advancement progress, a ",
-          "source": "github"
-        },
-        {
-          "tag": "2.2.6",
-          "name": "2.2.6",
-          "publishedAt": "2026-11-12",
-          "url": "https://github.com/MOJI6416/grubielauncher/releases/tag/2.2.6",
-          "prerelease": false,
-          "changelog": "## Grubie Launcher 2.2.6\n\nTheme pictures placed the way you want, coloured panels, resource metrics for instances and easier drag and drop in the Mod Manager.\n\n### Highlights\n- Added Placement for the theme picture: Fill, with the visible part chosen by dragging the preview, Whole, with a blurred copy along the edges, or Stretch.\n- Added Panel colours to the theme editor: the sidebar and the top bar can have their own colour, and the text on them adjusts automatically.\n- Added Resources to an instance’s Statistics tab: game memory, process RAM, loading time and stutters for every launch, what changed between launches and memory advice.\n- Added a hint on the Shaders tab of the Mod Manager when the instance has no Iris or Oculus, with a button to install it.\n- Improved drag and drop in the Mod Manager library: the list scrolls when a mod reaches its edge, and all your groups appear at the bottom as drop targets.\n- Improved theme cards: each one now shows a small copy of the launcher in the theme’s colours and picture.\n\n### Fixed\n- The window buttons on Windows now follow the theme instead of staying dark in the Light theme.\n- My server on NeoForge 26.1 now starts on Linux and macOS.\n- Publishing an instance whose icon is a web link no longer stops at the logo upload.",
           "source": "github"
         }
       ]
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11275,
+      "count": 11276,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,12 +3023,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11455,
+      "count": 11457,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1747,
+      "count": 1748,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2619,
+      "count": 2620,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5900,
+      "count": 5899,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3198,12 +3198,12 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4686,
+      "count": 4687,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
     "distant-horizons": {
-      "count": 426,
+      "count": 427,
       "platform": "gitlab",
       "url": "https://gitlab.com/distant-horizons-team/distant-horizons"
     },
@@ -3218,7 +3218,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3245,
+      "count": 3246,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
