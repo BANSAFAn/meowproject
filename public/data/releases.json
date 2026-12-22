@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T08:50:27.451Z",
+  "updatedAt": "2026-12-22T16:24:21.477Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -70,13 +70,22 @@
     "gilealauncher": {
       "repo": "TensaCraft/GileaLauncher",
       "source": "github",
-      "tag": "v0.1.8",
-      "name": "GileaLauncher 0.1.8",
-      "publishedAt": "2026-12-19",
-      "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.8",
+      "tag": "v0.1.9",
+      "name": "GileaLauncher 0.1.9",
+      "publishedAt": "2026-12-22",
+      "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.9",
       "prerelease": false,
-      "changelog": "# v0.1.8\n\nChanges since `v0.1.7`.\n\n## New Features\n\n- **Core:** A game's crash alert can be reported and names its build\n- **Reports:** A problem report can carry a build's crash report, logs and mod list\n- **Reports:** A problem report about a build names it in its title",
+      "changelog": "# v0.1.9\n\nChanges since `v0.1.8`.\n\n## New Features\n\n- **Launch:** Skin cache files of only zeros are removed before a launch\n- **Builds:** A build's caches can be cleared to the recycle bin from its menu\n\n## Fixes\n\n- **Builds:** Cache clearing keeps to player data under any name and answers its own dialog\n- **Builds:** A cache folder without files is not offered for clearing",
       "history": [
+        {
+          "tag": "v0.1.9",
+          "name": "GileaLauncher 0.1.9",
+          "publishedAt": "2026-12-22",
+          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.9",
+          "prerelease": false,
+          "changelog": "# v0.1.9\n\nChanges since `v0.1.8`.\n\n## New Features\n\n- **Launch:** Skin cache files of only zeros are removed before a launch\n- **Builds:** A build's caches can be cleared to the recycle bin from its menu\n\n## Fixes\n\n- **Builds:** Cache clearing keeps to player data under any name and answers its own dialog\n- **Builds:** A cache folder without files is not offered for clearing",
+          "source": "github"
+        },
         {
           "tag": "v0.1.8",
           "name": "GileaLauncher 0.1.8",
@@ -120,15 +129,6 @@
           "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.4",
           "prerelease": false,
           "changelog": "# v0.1.4\n\nChanges since `v0.1.3`.\n\n## New Features\n\n- **Content:** A module's game lists and switches its own mods and shader pack in the launcher\n- **Horizon:** Horizon builds get content mods and switchable packs from a source named just Horizon",
-          "source": "github"
-        },
-        {
-          "tag": "v0.1.3",
-          "name": "GileaLauncher 0.1.3",
-          "publishedAt": "2026-11-07",
-          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.3",
-          "prerelease": false,
-          "changelog": "# v0.1.3\n\nChanges since `v0.1.2`.\n\n## New Features\n\n- **Horizon:** A nightly is checked by its own build's signature, and Windows on ARM gets its build\n- **Content:** A module's game lists and takes its own shader packs\n- **Content:** An engine build shows the tabs a source made for it serves, never a loader offer\n- **Horizon:** Horizon builds get shader packs and resource packs from Horizon's registry",
           "source": "github"
         }
       ]
@@ -1806,13 +1806,22 @@
     "fabric-api": {
       "repo": "FabricMC/fabric-api",
       "source": "github",
-      "tag": "0.170.0+26.4.1",
-      "name": "[26.4.1] Fabric API 0.170.0+26.4.1",
-      "publishedAt": "2026-12-18",
-      "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.170.0%2B26.4.1",
+      "tag": "0.170.1+26.4.1",
+      "name": "[26.4.1] Fabric API 0.170.1+26.4.1",
+      "publishedAt": "2026-12-22",
+      "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.170.1%2B26.4.1",
       "prerelease": false,
-      "changelog": "- Bump version (modmuss50)\n- fix: tag alias datagen writing to the wrong directory (#5747) (Michael Hillcox)\n- Update contact links in fabric.mod.json (#5744) (Jab125)\n- Update loom and Build related tweaks (#5741) (modmuss)\n- Chunk large unrolled event invokers and make event creation cheaper (#5722) (Finn Rades)\n- 26.4.1 (modmuss50)",
+      "changelog": "- Bump version (modmuss50)\n- Add regex filtering for client gametests `--filter` (#5754) (modmuss)\n- Remove \"brigadier\" from being seen as vanilla namespace (#5752) (Patbox)\n- Fix crash when resizing the window in-world during Vulkan client game tests (#5748) (modmuss)",
       "history": [
+        {
+          "tag": "0.170.1+26.4.1",
+          "name": "[26.4.1] Fabric API 0.170.1+26.4.1",
+          "publishedAt": "2026-12-22",
+          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.170.1%2B26.4.1",
+          "prerelease": false,
+          "changelog": "- Bump version (modmuss50)\n- Add regex filtering for client gametests `--filter` (#5754) (modmuss)\n- Remove \"brigadier\" from being seen as vanilla namespace (#5752) (Patbox)\n- Fix crash when resizing the window in-world during Vulkan client game tests (#5748) (modmuss)",
+          "source": "github"
+        },
         {
           "tag": "0.170.0+26.4.1",
           "name": "[26.4.1] Fabric API 0.170.0+26.4.1",
@@ -1856,15 +1865,6 @@
           "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.169.4%2B26.3",
           "prerelease": false,
           "changelog": "- Bump version (modmuss50)\n- skip PathfindingContextMixin lookup when LandPathTypeRegistry is empty (#5740) (Henry)\n- Do not use displayname for debug strings (#5732) (Drex)\n- Fix ClassCastException when accessing COMMAND_SOURCE_STACK on a player (#5727) (#5735) (modmuss, Drex)",
-          "source": "github"
-        },
-        {
-          "tag": "0.169.4+26.4.1",
-          "name": "[26.4.1-rc-1] Fabric API 0.169.4+26.4.1",
-          "publishedAt": "2026-12-13",
-          "url": "https://github.com/FabricMC/fabric-api/releases/tag/0.169.4%2B26.4.1",
-          "prerelease": true,
-          "changelog": "- Bump version (modmuss50)\n- skip PathfindingContextMixin lookup when LandPathTypeRegistry is empty (#5740) (Henry)\n- Validate custom suggestions early (#5739) (Patbox)\n- Add missing flurry music disc to c music disc tag (#5736) (TelepathicGrunt)\n- Do not use displayname for debug strings (#5732) (Drex)",
           "source": "github"
         }
       ]
@@ -3023,12 +3023,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11454,
+      "count": 11455,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1746,
+      "count": 1747,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3933,
+      "count": 3932,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2618,
+      "count": 2619,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12914,
+      "count": 12916,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3153,7 +3153,7 @@
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
     "ae2": {
-      "count": 1858,
+      "count": 1859,
       "platform": "github",
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
@@ -3198,12 +3198,12 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4685,
+      "count": 4686,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
     "distant-horizons": {
-      "count": 425,
+      "count": 426,
       "platform": "gitlab",
       "url": "https://gitlab.com/distant-horizons-team/distant-horizons"
     },
@@ -3218,7 +3218,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3244,
+      "count": 3245,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
