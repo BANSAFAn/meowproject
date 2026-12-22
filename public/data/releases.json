@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T20:07:21.140Z",
+  "updatedAt": "2026-12-22T02:07:43.551Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -818,12 +818,12 @@
     "modrinth": {
       "repo": "modrinth/code",
       "source": "github",
-      "tag": "v0.25.0",
-      "name": "Modrinth App 0.25.0",
-      "publishedAt": "2026-12-18",
-      "url": "https://github.com/modrinth/code/releases/tag/v0.25.0",
+      "tag": "v0.25.1",
+      "name": "Modrinth App 0.25.1",
+      "publishedAt": "2026-12-21",
+      "url": "https://github.com/modrinth/code/releases/tag/v0.25.1",
       "prerelease": false,
-      "changelog": "## Added\n\n- Added separate tabs for each content type on the Content tab: Mods, Resource packs, Data packs and Shaders.\n- Vanilla instances only show the Resource packs and Data packs tabs.\n- Search, filters and sorting only apply to the open tab.\n- Sorts and filters save separately for each tab.\n- \"Update all\" updates every tab.\n- Added custom groups to the Content tab, so you can sort your content into your own sections.\n- Select some content and click \"Group\" to make a group from it.\n- Drag one or more selected items between groups.\n- Rename, reorder, collapse or delete groups from their header.\n- Groups work for every content type except resource packs, we plan to do some exciting things in the new year for resource packs, stay tuned!\n- Added a \"Group by\" menu to the Content tab toolbar, with None, Custom groups and Environment options.\n- Your choice is remembered for each instance and content type.\n- Added Ctrl/Cmd-click to quickly select a row on the Content tab.\n- Added a Troubleshooting tab to instance settings.\n- \"Copy content list\" uploads a list of your installed content to paste.modrinth.com and copies the link to your clipboard.\n- The \"Copy content list\" dropdown can also copy the list as project names, file names or project links.\n- \"Export debug info\" saves a zip with the instance's logs, crash reports, configs and content list, with account details, IPs, usernam"
+      "changelog": "## Changed\n\n- Updated translations.\n- Updated analytics.\n- **Modrinth Hosting:** Improved support for downloading cancelled server files.\n- **Modrinth Hosting:** Increased the amount of time servers are listed after cancelling from 30 days to 8 weeks.\n- **Modrinth Hosting:** Improved unzipping large files.\n\n## Fixed\n\n- Instance settings will once again close when an instance is deleted."
     },
     "skyblocker-modpack": {
       "repo": "SkyblockerMod/Skyblocker-modpack",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11269,
+      "count": 11271,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11454,
+      "count": 11455,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3933,
+      "count": 3934,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3108,12 +3108,12 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5899,
+      "count": 5900,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2270,
+      "count": 2271,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12911,
+      "count": 12912,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3208,7 +3208,7 @@
       "url": "https://gitlab.com/distant-horizons-team/distant-horizons"
     },
     "embeddium": {
-      "count": 281,
+      "count": 282,
       "platform": "github",
       "url": "https://github.com/FiniteReality/embeddium"
     },
@@ -3283,7 +3283,7 @@
       "url": "https://github.com/mateuskreuch/minecraft-miniature-shader"
     },
     "modernfix": {
-      "count": 262,
+      "count": 263,
       "platform": "github",
       "url": "https://github.com/embeddedt/ModernFix"
     },
@@ -3308,7 +3308,7 @@
       "url": "https://github.com/gri573/rethinking-voxels"
     },
     "simple-voice-chat": {
-      "count": 756,
+      "count": 757,
       "platform": "github",
       "url": "https://github.com/henkelmax/simple-voice-chat"
     },
@@ -3328,7 +3328,7 @@
       "url": "https://github.com/Eldeston/Super-Duper-Vanilla"
     },
     "waystones": {
-      "count": 420,
+      "count": 419,
       "platform": "github",
       "url": "https://github.com/TwelveIterations/Waystones"
     },
