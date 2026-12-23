@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T10:33:38.958Z",
+  "updatedAt": "2026-12-23T10:41:38.537Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -1981,6 +1981,14 @@
     "quady3d-minecraft-schematic-viewer": {
       "issueNumber": 371,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/371",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "quady3d-minecraft-texture-pack-maker": {
+      "issueNumber": 372,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/372",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
