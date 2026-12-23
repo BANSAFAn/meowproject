@@ -51,5 +51,14 @@
   "loginModes": [
     "license",
     "multi_account"
-  ]
+  ],
+  "dangerReport": {
+    "summary": "test",
+    "reasonType": "Malware / Virus / Stealer",
+    "reason": "wqeqzwe",
+    "evidenceLinks": [],
+    "reportedAt": "2026-12-23",
+    "issueNumber": 375,
+    "reportedBy": "BANSAFAn"
+  }
 }
