@@ -1,0 +1,26 @@
+{
+  "slug": "quady3d-minecraft-schematic-viewer",
+  "name": "Quady3D Minecraft Schematic Viewer",
+  "shortName": "Quady3D Minecraft Schematic Viewer",
+  "category": "website",
+  "icon": "/projects/quady3d-minecraft-schematic-viewer/icon.png",
+  "country": "Global",
+  "developer": "Quady3D Minecraft Schematic Viewer",
+  "license": "Proprietary",
+  "platforms": [
+    "Web"
+  ],
+  "website": "https://quady3d.com/tools/minecraft-schematic-viewer",
+  "sourceLinks": [],
+  "issueThreadNumber": 365,
+  "issueSearchTerm": "Quady3D Minecraft Schematic Viewer",
+  "tags": [
+    "website",
+    "Web",
+    "Global"
+  ],
+  "screenshots": [
+    "/projects/quady3d-minecraft-schematic-viewer/screen-1.png",
+    "/projects/quady3d-minecraft-schematic-viewer/screen-2.png"
+  ]
+}
