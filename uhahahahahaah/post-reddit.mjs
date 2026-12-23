@@ -32,17 +32,25 @@ function readJsonSafe(filePath) {
   }
 }
 
+let externalEnCache = null;
 function loadLocale(slug, lang) {
-  return (
-    readJsonSafe(path.join('Meow', 'projects', slug, 'locales', `${lang}.json`)) ||
-    readJsonSafe(path.join('meowlab-lang-web', 'projects', slug, `${lang}.json`)) ||
-    null
-  );
+  const local = readJsonSafe(path.join('Meow', 'projects', slug, 'locales', `${lang}.json`));
+  if (local && (local.tagline || local.description)) return local;
+  if (lang === 'en') {
+    if (externalEnCache === null) {
+      externalEnCache = readJsonSafe(path.join('meowlab-lang-web', 'projects', 'en.json')) || {};
+    }
+    if (externalEnCache[slug]) return externalEnCache[slug];
+  }
+  return readJsonSafe(path.join('meowlab-lang-web', 'projects', slug, `${lang}.json`)) || null;
 }
 
 function detectNewProjectFiles() {
   const manualSlug = (process.env.MANUAL_SLUG || '').trim();
   if (manualSlug) {
+    if (manualSlug.toLowerCase() === 'next' || manualSlug.toLowerCase() === 'auto') {
+      return ['__AUTO_NEXT__'];
+    }
     const slugs = manualSlug.split(',').map((s) => s.trim()).filter(Boolean);
     const found = [];
     for (const s of slugs) {
@@ -121,6 +129,9 @@ function buildPost(file) {
     lines.push(`- **Platforms:** ${meta.platforms.join(', ')}`);
   }
   if (meta.verified) lines.push('- **Safety:** Verified on MeowLab');
+  if (meta.dangerReport) {
+    lines.push(`- **Safety Warning:** ⚠️ Flagged as **DANGEROUS** on MeowLab${meta.dangerReport.reason ? ` (${meta.dangerReport.reason})` : ''}`);
+  }
 
   if (Array.isArray(primary.features) && primary.features.length > 0) {
     lines.push('', '**Highlights:**');
@@ -202,6 +213,98 @@ async function submitPost(token, username, subreddit, post) {
 
 const DEFAULT_DISCORD_CHANNEL_ID = '1584635779752271963';
 
+function extractSlugFromContent(text) {
+  const raw = String(text || '');
+  const m = raw.match(/meowlab\.fun\/(?:[a-z]{2}\/)?project\/([a-z0-9_-]+)/i);
+  if (m && m[1]) return m[1].toLowerCase();
+  return null;
+}
+
+function normalizeTitleKey(title) {
+  return String(title || '')
+    .toLowerCase()
+    .replace(/^#+\s*/, '')
+    .replace(/^\*\*|\*\*$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function fetchAlreadyPostedFromDiscord(botToken, channelId) {
+  const postedSlugs = new Set();
+  const postedTitles = new Set();
+  if (!botToken || !channelId) return { postedSlugs, postedTitles };
+
+  try {
+    const cleanToken = botToken.trim().replace(/^Bot\s+/i, '');
+    let before = '';
+    for (let page = 0; page < 3; page++) {
+      const qs = before ? `limit=100&before=${encodeURIComponent(before)}` : 'limit=100';
+      const res = await fetch(`https://discord.com/api/v10/channels/${encodeURIComponent(channelId)}/messages?${qs}`, {
+        headers: { Authorization: `Bot ${cleanToken}`, Accept: 'application/json' },
+      });
+      if (!res.ok) break;
+      const msgs = await res.json();
+      if (!Array.isArray(msgs) || msgs.length === 0) break;
+
+      for (const m of msgs) {
+        const content = String(m.content || '');
+        const embedText = Array.isArray(m.embeds)
+          ? m.embeds.map((e) => `${e.title || ''}\n${e.url || ''}\n${e.description || ''}`).join('\n')
+          : '';
+        const combined = `${content}\n${embedText}`;
+        const slug = extractSlugFromContent(combined);
+        if (slug) postedSlugs.add(slug);
+
+        const firstLine = (content.split(/\r?\n/)[0] || (m.embeds?.[0]?.title || '')).trim();
+        const tk = normalizeTitleKey(firstLine);
+        if (tk) postedTitles.add(tk);
+      }
+
+      if (msgs.length < 100) break;
+      before = msgs[msgs.length - 1].id;
+    }
+  } catch (err) {
+    console.warn('Could not fetch Discord history for deduplication:', err?.message || err);
+  }
+
+  return { postedSlugs, postedTitles };
+}
+
+function getAllCatalogProjectFilesOrdered() {
+  const addedDates = readJsonSafe(path.join('Meow', 'data', 'added-dates.json')) || {};
+  const projectsDir = path.join('Meow', 'projects');
+  if (!fs.existsSync(projectsDir)) return [];
+
+  const entries = fs
+    .readdirSync(projectsDir)
+    .map((slug) => {
+      const file = path.posix.join('Meow/projects', slug, 'project.json');
+      if (!fs.existsSync(file)) return null;
+      return {
+        slug: slug.toLowerCase(),
+        file,
+        addedAt: Number(addedDates[slug] || 0),
+      };
+    })
+    .filter(Boolean);
+
+  entries.sort((a, b) => b.addedAt - a.addedAt || a.slug.localeCompare(b.slug));
+  return entries;
+}
+
+function pickNextUnpostedProjectFile(postedSlugs, postedTitles, usedSlugs) {
+  const all = getAllCatalogProjectFilesOrdered();
+  for (const item of all) {
+    if (postedSlugs.has(item.slug) || usedSlugs.has(item.slug)) continue;
+    const candidate = buildPost(item.file);
+    if (!candidate) continue;
+    if (postedTitles.has(normalizeTitleKey(candidate.title))) continue;
+    usedSlugs.add(item.slug);
+    return candidate;
+  }
+  return null;
+}
+
 async function sendToDiscordWebhook(webhookUrl, post) {
   const content = `**${post.title}**\n${post.text}`.slice(0, 1990);
   const res = await fetch(webhookUrl, {
@@ -249,7 +352,45 @@ async function main() {
   }
 
   const batch = files.slice(0, MAX_POSTS_PER_RUN);
-  const posts = batch.map(buildPost).filter(Boolean);
+  const { postedSlugs, postedTitles } = await fetchAlreadyPostedFromDiscord(discordBotToken, discordChannelId);
+  const usedSlugs = new Set();
+  const posts = [];
+
+  for (const file of batch) {
+    if (file === '__AUTO_NEXT__') {
+      const nextPost = pickNextUnpostedProjectFile(postedSlugs, postedTitles, usedSlugs);
+      if (nextPost) {
+        console.log(`Auto-selected next unposted project: "${nextPost.slug}"`);
+        posts.push(nextPost);
+      }
+      continue;
+    }
+
+    const post = buildPost(file);
+    if (!post) continue;
+
+    const slugKey = post.slug.toLowerCase();
+    const titleKey = normalizeTitleKey(post.title);
+    if (postedSlugs.has(slugKey) || postedTitles.has(titleKey) || usedSlugs.has(slugKey)) {
+      console.log(`Skipping "${post.slug}" (already published) -> picking another unposted project from MeowLab...`);
+      const fallback = pickNextUnpostedProjectFile(postedSlugs, postedTitles, usedSlugs);
+      if (fallback) {
+        console.log(`Selected replacement project: "${fallback.slug}"`);
+        posts.push(fallback);
+      } else {
+        console.log('No unposted replacement projects left in catalog.');
+      }
+      continue;
+    }
+
+    usedSlugs.add(slugKey);
+    posts.push(post);
+  }
+
+  if (posts.length === 0) {
+    console.log('All candidate projects are already published and no unposted replacements remain.');
+    return;
+  }
 
   if (dryRun) {
     console.log(`[DRY RUN] Target subreddit: r/${subreddit} (${posts.length} post(s))`);
@@ -262,13 +403,13 @@ async function main() {
     return;
   }
 
-  if (discordWebhook || discordBotToken) {
+  if (discordBotToken || discordWebhook) {
     for (let i = 0; i < posts.length; i++) {
       const post = posts[i];
-      if (discordWebhook) {
-        await sendToDiscordWebhook(discordWebhook, post);
-      } else {
+      if (discordBotToken) {
         await sendToDiscordChannel(discordBotToken, discordChannelId, post);
+      } else {
+        await sendToDiscordWebhook(discordWebhook, post);
       }
       console.log(`Posted "${post.slug}" to Discord channel ${discordChannelId} (for r/${subreddit} Devvit sync).`);
       if (i < posts.length - 1) await sleep(1500);

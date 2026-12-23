@@ -5,14 +5,14 @@
   "category": "client",
   "icon": "/favicon.svg",
   "country": "USA",
-  "developer": "Community",
-  "license": "Prioprietary",
+  "developer": "SwansonX LLC",
+  "license": "Proprietary",
   "platforms": [
     "Windows",
     "macOS",
     "Linux"
   ],
-  "website": "https://oreplugins.com",
+  "website": "https://oreplugins.com/app",
   "sourceLinks": [],
   "issueThreadNumber": 353,
   "issueSearchTerm": "Ore Client",

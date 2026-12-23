@@ -640,6 +640,7 @@ async function handlePushOrDispatch() {
   appendSummary(`Catalog projects to check: \`${slugs.join(', ')}\``);
 
   let modifiedMeta = false;
+  let updatedThreadBodies = 0;
   const canonicalIssueNumbers = new Set();
 
   for (const slug of slugs) {
@@ -662,17 +663,63 @@ async function handlePushOrDispatch() {
 
     let targetIssueNumber = existing ? existing.number : null;
 
+    let ukDesc = '';
+    let enDesc = '';
+    const ukPath = path.join(projectsDir, slug, 'locales', 'uk.json');
+    const enPath = path.join(projectsDir, slug, 'locales', 'en.json');
+    if (fs.existsSync(ukPath)) {
+      try { ukDesc = readJsonFile(ukPath).description || ''; } catch (_) {}
+    }
+    if (fs.existsSync(enPath)) {
+      try { enDesc = readJsonFile(enPath).description || ''; } catch (_) {}
+    }
+
+    const expectedIssueBody = [
+      `### ${meta.category.toUpperCase()}: ${meta.name}`,
+      ``,
+      `Official discussion and community review thread for **${meta.name}**.`,
+      ``,
+      `- **Website:** ${meta.website || 'N/A'}`,
+      `- **Developer:** ${meta.developer || 'Community'}`,
+      `- **Country:** ${meta.country}`,
+      `- **License:** ${meta.license}`,
+      `- **Platforms:** ${(meta.platforms || []).join(', ')}`,
+      ``,
+      `---`,
+      `#### Description (UK)`,
+      ukDesc || 'N/A',
+      ``,
+      `#### Description (EN)`,
+      enDesc || 'N/A',
+      ``,
+      `---`,
+      `### How to leave a review / rating`,
+      `Write your feedback in a comment below! Adding \`[rating](0-100)\` at the end (e.g. \`[rating](95)\`) is completely optional and will be automatically displayed on the MeowProject directory card.`,
+    ].join('\n');
+
     if (existing) {
       canonicalIssueNumbers.add(existing.number);
       appendSummary(`ℹ️ Official discussion issue already exists: #${existing.number} ([${existing.title}](${existing.html_url}))`);
-      if (existing.state === 'closed') {
-        appendSummary(`Reopening catalog discussion issue #${existing.number} for **${meta.name}**...`);
+      const isBotThread = (existing.body || '').includes('Official discussion and community review thread for');
+      const bodyNeedsSync = isBotThread && (existing.body || '').trim() !== expectedIssueBody.trim() && updatedThreadBodies < 15;
+      if (existing.state === 'closed' || bodyNeedsSync) {
+        const patchPayload = {};
+        if (existing.state === 'closed') {
+          appendSummary(`Reopening catalog discussion issue #${existing.number} for **${meta.name}**...`);
+          patchPayload.state = 'open';
+        }
+        if (bodyNeedsSync) {
+          appendSummary(`🔄 Syncing metadata & description on review thread #${existing.number} for **${meta.name}**...`);
+          patchPayload.body = expectedIssueBody;
+          updatedThreadBodies++;
+        }
         await githubApi(`/repos/${GITHUB_REPOSITORY}/issues/${existing.number}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ state: 'open' })
+          body: JSON.stringify(patchPayload)
         });
-        existing.state = 'open';
+        if (patchPayload.state) existing.state = 'open';
+        if (patchPayload.body) existing.body = expectedIssueBody;
       }
       for (const dup of duplicates) {
         if (dup.state === 'open') {
@@ -689,38 +736,7 @@ async function handlePushOrDispatch() {
       }
     } else {
       appendSummary(`Creating official discussion issue for **${meta.name}**...`);
-      let ukDesc = '';
-      let enDesc = '';
-      const ukPath = path.join(projectsDir, slug, 'locales', 'uk.json');
-      const enPath = path.join(projectsDir, slug, 'locales', 'en.json');
-      if (fs.existsSync(ukPath)) {
-        try { ukDesc = readJsonFile(ukPath).description || ''; } catch (_) {}
-      }
-      if (fs.existsSync(enPath)) {
-        try { enDesc = readJsonFile(enPath).description || ''; } catch (_) {}
-      }
-
-      const issueBody = [
-        `### ${meta.category.toUpperCase()}: ${meta.name}`,
-        ``,
-        `Official discussion and community review thread for **${meta.name}**.`,
-        ``,
-        `- **Website:** ${meta.website || 'N/A'}`,
-        `- **Country:** ${meta.country}`,
-        `- **License:** ${meta.license}`,
-        `- **Platforms:** ${(meta.platforms || []).join(', ')}`,
-        ``,
-        `---`,
-        `#### Description (UK)`,
-        ukDesc || 'N/A',
-        ``,
-        `#### Description (EN)`,
-        enDesc || 'N/A',
-        ``,
-        `---`,
-        `### How to leave a review / rating`,
-        `Write your feedback in a comment below! Adding \`[rating](0-100)\` at the end (e.g. \`[rating](95)\`) is completely optional and will be automatically displayed on the MeowProject directory card.`,
-      ].join('\n');
+      const issueBody = expectedIssueBody;
 
       let createRes = await githubApi(`/repos/${GITHUB_REPOSITORY}/issues`, {
         method: 'POST',
@@ -1600,7 +1616,7 @@ async function handleIssues(eventPayload) {
     return;
   }
 
-  const updateMatch = lowerTitle.match(/^(?:\[update:\s*([a-z0-9_-]+)\]|update:\s*([a-z0-9_-]+))/i);
+  const updateMatch = lowerTitle.match(/^(?:\[(?:update|edit):\s*([a-z0-9_-]+)\]|(?:update|edit):\s*([a-z0-9_-]+))/i);
   if (updateMatch) {
     const slug = (updateMatch[1] || updateMatch[2]).toLowerCase().trim();
     const projectDir = path.resolve('Meow/projects', slug);
@@ -1617,12 +1633,15 @@ async function handleIssues(eventPayload) {
       body: JSON.stringify({ labels: [LABEL_DEFINITIONS['edit-request'].name, LABEL_DEFINITIONS['automated-pr'].name] })
     });
 
-    if (action === 'opened' || action === 'edited') {
+    if (action === 'opened' || action === 'edited' || action === 'reopened') {
       const projectJsonPath = path.join(projectDir, 'project.json');
       const meta = readJsonFile(projectJsonPath);
 
       const newName = extractSection(body, 'Project Name');
       if (newName) meta.name = newName;
+
+      const newDeveloper = extractSection(body, 'Developer');
+      if (newDeveloper) meta.developer = newDeveloper;
 
       const newCat = extractSection(body, 'Category');
       if (newCat && ['launcher', 'modpack', 'mod', 'shader', 'resourcepack', 'client', 'server', 'website', 'youtuber', 'project'].includes(newCat.toLowerCase())) {
@@ -1887,7 +1906,7 @@ async function handleIssues(eventPayload) {
     body: JSON.stringify({ labels: [getCategoryLabelName(typeLabel), LABEL_DEFINITIONS['verified-submission'].name, LABEL_DEFINITIONS['automated-pr'].name] })
   });
 
-  if (action === 'opened' || action === 'edited') {
+  if (action === 'opened' || action === 'edited' || action === 'reopened') {
     await handleProjectSubmission(issue, matchedPrefix);
   }
 }

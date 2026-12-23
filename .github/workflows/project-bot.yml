@@ -8,7 +8,7 @@ on:
     branches:
       - main
   issues:
-    types: [opened, edited]
+    types: [opened, edited, reopened]
   issue_comment:
     types: [created, edited, deleted]
   discussion:

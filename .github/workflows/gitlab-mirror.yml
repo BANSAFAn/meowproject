@@ -29,7 +29,7 @@ jobs:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
         run: |
           if [ -z "$GITLAB_TOKEN" ]; then
-            echo "GITLAB_TOKEN secret is not set. Skipping GitLab mirror."
+            echo "::warning::GITLAB_TOKEN secret is not set. Skipping GitLab mirror."
             exit 0
           fi
           git push --force "https://oauth2:${GITLAB_TOKEN}@gitlab.com/banernotfake/meowproject.git" HEAD:main
@@ -39,15 +39,22 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
         run: |
           if [ -z "$GITLAB_TOKEN" ]; then
-            echo "GITLAB_TOKEN secret is not set. Skipping GitLab issues sync."
+            echo "::warning::GITLAB_TOKEN secret is not set. Skipping GitLab issues sync."
             exit 0
           fi
           node - <<'EOF'
+          const fs = require('node:fs');
           (async () => {
             const glProject = encodeURIComponent('banernotfake/meowproject');
             const ghRepo = process.env.GITHUB_REPOSITORY;
+            const eventName = process.env.GITHUB_EVENT_NAME || '';
+            const eventPath = process.env.GITHUB_EVENT_PATH || '';
+            const MAX_CREATES_PER_RUN = 30;
+
             const ghHeaders = {
               Accept: 'application/vnd.github.v3+json',
               Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
@@ -60,7 +67,7 @@ jobs:
 
             async function fetchAllGhIssues() {
               const out = [];
-              for (let page = 1; page <= 5; page++) {
+              for (let page = 1; page <= 20; page++) {
                 const res = await fetch(`https://api.github.com/repos/${ghRepo}/issues?state=all&per_page=100&page=${page}`, { headers: ghHeaders });
                 if (!res.ok) throw new Error(`GitHub API ${res.status}: ${await res.text()}`);
                 const data = await res.json();
@@ -73,11 +80,11 @@ jobs:
 
             async function fetchAllGlIssues() {
               const out = [];
-              for (let page = 1; page <= 5; page++) {
+              for (let page = 1; page <= 30; page++) {
                 const res = await fetch(`https://gitlab.com/api/v4/projects/${glProject}/issues?state=all&per_page=100&page=${page}`, { headers: glHeaders });
                 if (res.status === 401 || res.status === 403) {
-                  console.error('ERROR: GITLAB_TOKEN lacks "api" scope to read/write GitLab issues. Update GITLAB_TOKEN in GitLab with "api" scope.');
-                  return null;
+                  console.error('::error::GITLAB_TOKEN is expired or lacks "api" scope to read/write GitLab issues. Update GITLAB_TOKEN in GitHub Secrets.');
+                  process.exit(1);
                 }
                 if (!res.ok) throw new Error(`GitLab API ${res.status}: ${await res.text()}`);
                 const data = await res.json();
@@ -88,27 +95,30 @@ jobs:
               return out;
             }
 
-            const ghIssues = await fetchAllGhIssues();
-            const glIssues = await fetchAllGlIssues();
-            console.log(`Fetched ${ghIssues.length} GitHub issues.`);
-            if (!glIssues) process.exit(0);
-            console.log(`Fetched ${glIssues.length} GitLab issues.`);
-
-            const glByGhNum = new Map();
-            const glByTitle = new Map();
-            for (const gi of glIssues) {
-              const m = (gi.description || '').match(/Synced from GitHub Issue #(\d+)/);
-              if (m) glByGhNum.set(Number(m[1]), gi);
-              glByTitle.set((gi.title || '').trim().toLowerCase(), gi);
+            async function findSingleGlIssue(gh) {
+              const q1 = encodeURIComponent(`Synced from GitHub Issue #${gh.number}`);
+              const r1 = await fetch(`https://gitlab.com/api/v4/projects/${glProject}/issues?state=all&search=${q1}&in=description&per_page=20`, { headers: glHeaders });
+              if (r1.status === 401 || r1.status === 403) {
+                console.error('::error::GITLAB_TOKEN is expired or lacks "api" scope. Update GITLAB_TOKEN in GitHub Secrets.');
+                process.exit(1);
+              }
+              if (r1.ok) {
+                const list = await r1.json();
+                const hit = Array.isArray(list) ? list.find((gi) => (gi.description || '').includes(`Synced from GitHub Issue #${gh.number}:`)) : null;
+                if (hit) return hit;
+              }
+              const q2 = encodeURIComponent(gh.title || '');
+              const r2 = await fetch(`https://gitlab.com/api/v4/projects/${glProject}/issues?state=all&search=${q2}&in=title&per_page=20`, { headers: glHeaders });
+              if (r2.ok) {
+                const list = await r2.json();
+                const norm = (gh.title || '').trim().toLowerCase();
+                const hit = Array.isArray(list) ? list.find((gi) => (gi.title || '').trim().toLowerCase() === norm) : null;
+                if (hit) return hit;
+              }
+              return null;
             }
 
-            let created = 0;
-            let updated = 0;
-            let closed = 0;
-            let reopened = 0;
-
-            for (const gh of ghIssues.reverse()) {
-              const existing = glByGhNum.get(gh.number) || glByTitle.get((gh.title || '').trim().toLowerCase());
+            async function syncOne(gh, existing) {
               const labels = (gh.labels || []).map((l) => l.name).filter(Boolean).join(',');
               const desc = `${gh.body || ''}\n\n---\n*Synced from GitHub Issue #${gh.number}: ${gh.html_url}*`;
 
@@ -119,45 +129,75 @@ jobs:
                   body: JSON.stringify({ title: gh.title, description: desc, labels })
                 });
                 if (res.status === 401 || res.status === 403) {
-                  console.error('ERROR: GITLAB_TOKEN needs "api" scope to create GitLab issues.');
-                  process.exit(0);
+                  console.error('::error::GITLAB_TOKEN needs "api" scope to create GitLab issues.');
+                  process.exit(1);
                 }
                 if (!res.ok) {
                   console.error(`Failed to create GitLab issue for GH #${gh.number}: ${res.status} ${await res.text()}`);
-                  continue;
+                  return 'error';
                 }
                 const createdIssue = await res.json();
-                created++;
                 if (gh.state === 'closed' && createdIssue?.iid) {
-                  const cRes = await fetch(`https://gitlab.com/api/v4/projects/${glProject}/issues/${createdIssue.iid}`, {
+                  await fetch(`https://gitlab.com/api/v4/projects/${glProject}/issues/${createdIssue.iid}`, {
                     method: 'PUT',
                     headers: glHeaders,
                     body: JSON.stringify({ state_event: 'close' })
                   });
-                  if (cRes.ok) closed++;
                 }
-              } else {
-                const needsClose = gh.state === 'closed' && existing.state === 'opened';
-                const needsReopen = gh.state === 'open' && existing.state === 'closed';
-                const needsContentUpdate = existing.title !== gh.title || (existing.description || '').trim() !== desc.trim();
-                if (needsClose || needsReopen || needsContentUpdate) {
-                  const payload = { title: gh.title, description: desc, labels };
-                  if (needsClose) payload.state_event = 'close';
-                  if (needsReopen) payload.state_event = 'reopen';
-                  const res = await fetch(`https://gitlab.com/api/v4/projects/${glProject}/issues/${existing.iid}`, {
-                    method: 'PUT',
-                    headers: glHeaders,
-                    body: JSON.stringify(payload)
-                  });
-                  if (res.ok) {
-                    if (needsClose) closed++;
-                    else if (needsReopen) reopened++;
-                    else updated++;
-                  } else {
-                    console.error(`Failed to update GitLab issue #${existing.iid}: ${res.status} ${await res.text()}`);
-                  }
-                }
+                return 'created';
               }
+
+              const needsClose = gh.state === 'closed' && existing.state === 'opened';
+              const needsReopen = gh.state === 'open' && existing.state === 'closed';
+              const needsContentUpdate = existing.title !== gh.title || (existing.description || '').trim() !== desc.trim();
+              if (!needsClose && !needsReopen && !needsContentUpdate) return 'unchanged';
+
+              const payload = { title: gh.title, description: desc, labels };
+              if (needsClose) payload.state_event = 'close';
+              if (needsReopen) payload.state_event = 'reopen';
+              const res = await fetch(`https://gitlab.com/api/v4/projects/${glProject}/issues/${existing.iid}`, {
+                method: 'PUT',
+                headers: glHeaders,
+                body: JSON.stringify(payload)
+              });
+              if (!res.ok) {
+                console.error(`Failed to update GitLab issue #${existing.iid}: ${res.status} ${await res.text()}`);
+                return 'error';
+              }
+              return needsClose ? 'closed' : needsReopen ? 'reopened' : 'updated';
+            }
+
+            if (eventName === 'issues' && eventPath && fs.existsSync(eventPath)) {
+              const payload = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
+              if (payload.issue && !payload.issue.pull_request) {
+                const existing = await findSingleGlIssue(payload.issue);
+                const status = await syncOne(payload.issue, existing);
+                console.log(`GitLab single-issue sync for GH #${payload.issue.number}: ${status}`);
+                return;
+              }
+            }
+
+            const ghIssues = await fetchAllGhIssues();
+            const glIssues = await fetchAllGlIssues();
+            console.log(`Fetched ${ghIssues.length} GitHub issues and ${glIssues.length} GitLab issues.`);
+
+            const glByGhNum = new Map();
+            const glByTitle = new Map();
+            for (const gi of glIssues) {
+              const m = (gi.description || '').match(/Synced from GitHub Issue #(\d+)/);
+              if (m) glByGhNum.set(Number(m[1]), gi);
+              glByTitle.set((gi.title || '').trim().toLowerCase(), gi);
+            }
+
+            let created = 0, updated = 0, closed = 0, reopened = 0;
+            for (const gh of ghIssues) {
+              const existing = glByGhNum.get(gh.number) || glByTitle.get((gh.title || '').trim().toLowerCase());
+              if (!existing && created >= MAX_CREATES_PER_RUN) continue;
+              const status = await syncOne(gh, existing);
+              if (status === 'created') created++;
+              else if (status === 'updated') updated++;
+              else if (status === 'closed') closed++;
+              else if (status === 'reopened') reopened++;
             }
             console.log(`GitLab Issues sync complete: ${created} created, ${updated} updated, ${closed} closed, ${reopened} reopened.`);
           })().catch((err) => {

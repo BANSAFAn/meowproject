@@ -29,7 +29,7 @@ jobs:
           CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
         run: |
           if [ -z "$CODEBERG_TOKEN" ]; then
-            echo "CODEBERG_TOKEN secret is not set. Skipping Codeberg mirror."
+            echo "::warning::CODEBERG_TOKEN secret is not set. Skipping Codeberg mirror."
             exit 0
           fi
           git push --force "https://Baneronetwo:${CODEBERG_TOKEN}@codeberg.org/Baneronetwo/meowlab.git" HEAD:main
@@ -39,15 +39,22 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
         run: |
           if [ -z "$CODEBERG_TOKEN" ]; then
-            echo "CODEBERG_TOKEN secret is not set. Skipping Codeberg issues sync."
+            echo "::warning::CODEBERG_TOKEN secret is not set. Skipping Codeberg issues sync."
             exit 0
           fi
           node - <<'EOF'
+          const fs = require('node:fs');
           (async () => {
             const cbRepo = 'Baneronetwo/meowlab';
             const ghRepo = process.env.GITHUB_REPOSITORY;
+            const eventName = process.env.GITHUB_EVENT_NAME || '';
+            const eventPath = process.env.GITHUB_EVENT_PATH || '';
+            const MAX_CREATES_PER_RUN = 30;
+
             const ghHeaders = {
               Accept: 'application/vnd.github.v3+json',
               Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
@@ -60,7 +67,7 @@ jobs:
 
             async function fetchAllGhIssues() {
               const out = [];
-              for (let page = 1; page <= 5; page++) {
+              for (let page = 1; page <= 20; page++) {
                 const res = await fetch(`https://api.github.com/repos/${ghRepo}/issues?state=all&per_page=100&page=${page}`, { headers: ghHeaders });
                 if (!res.ok) throw new Error(`GitHub API ${res.status}: ${await res.text()}`);
                 const data = await res.json();
@@ -73,11 +80,11 @@ jobs:
 
             async function fetchAllCbIssues() {
               const out = [];
-              for (let page = 1; page <= 5; page++) {
+              for (let page = 1; page <= 40; page++) {
                 const res = await fetch(`https://codeberg.org/api/v1/repos/${cbRepo}/issues?state=all&limit=50&page=${page}`, { headers: cbHeaders });
                 if (res.status === 401 || res.status === 403) {
-                  console.error('ERROR: CODEBERG_TOKEN lacks write:issue scope to read/write Codeberg issues.');
-                  return null;
+                  console.error('::error::CODEBERG_TOKEN is expired or lacks write:issue scope. Update CODEBERG_TOKEN in GitHub Secrets.');
+                  process.exit(1);
                 }
                 if (!res.ok) throw new Error(`Codeberg API ${res.status}: ${await res.text()}`);
                 const data = await res.json();
@@ -88,27 +95,30 @@ jobs:
               return out;
             }
 
-            const ghIssues = await fetchAllGhIssues();
-            const cbIssues = await fetchAllCbIssues();
-            console.log(`Fetched ${ghIssues.length} GitHub issues.`);
-            if (!cbIssues) process.exit(0);
-            console.log(`Fetched ${cbIssues.length} Codeberg issues.`);
-
-            const cbByGhNum = new Map();
-            const cbByTitle = new Map();
-            for (const ci of cbIssues) {
-              const m = (ci.body || '').match(/Synced from GitHub Issue #(\d+)/);
-              if (m) cbByGhNum.set(Number(m[1]), ci);
-              cbByTitle.set((ci.title || '').trim().toLowerCase(), ci);
+            async function findSingleCbIssue(gh) {
+              const q1 = encodeURIComponent(`Synced from GitHub Issue #${gh.number}`);
+              const r1 = await fetch(`https://codeberg.org/api/v1/repos/${cbRepo}/issues?state=all&q=${q1}&limit=20`, { headers: cbHeaders });
+              if (r1.status === 401 || r1.status === 403) {
+                console.error('::error::CODEBERG_TOKEN is expired or lacks write:issue scope. Update CODEBERG_TOKEN in GitHub Secrets.');
+                process.exit(1);
+              }
+              if (r1.ok) {
+                const list = await r1.json();
+                const hit = Array.isArray(list) ? list.find((ci) => (ci.body || '').includes(`Synced from GitHub Issue #${gh.number}:`)) : null;
+                if (hit) return hit;
+              }
+              const q2 = encodeURIComponent(gh.title || '');
+              const r2 = await fetch(`https://codeberg.org/api/v1/repos/${cbRepo}/issues?state=all&q=${q2}&limit=20`, { headers: cbHeaders });
+              if (r2.ok) {
+                const list = await r2.json();
+                const norm = (gh.title || '').trim().toLowerCase();
+                const hit = Array.isArray(list) ? list.find((ci) => (ci.title || '').trim().toLowerCase() === norm) : null;
+                if (hit) return hit;
+              }
+              return null;
             }
 
-            let created = 0;
-            let updated = 0;
-            let closed = 0;
-            let reopened = 0;
-
-            for (const gh of ghIssues.reverse()) {
-              const existing = cbByGhNum.get(gh.number) || cbByTitle.get((gh.title || '').trim().toLowerCase());
+            async function syncOne(gh, existing) {
               const body = `${gh.body || ''}\n\n---\n*Synced from GitHub Issue #${gh.number}: ${gh.html_url}*`;
 
               if (!existing) {
@@ -118,45 +128,75 @@ jobs:
                   body: JSON.stringify({ title: gh.title, body })
                 });
                 if (res.status === 401 || res.status === 403) {
-                  console.error('ERROR: CODEBERG_TOKEN needs write:issue scope to create Codeberg issues.');
-                  process.exit(0);
+                  console.error('::error::CODEBERG_TOKEN needs write:issue scope to create Codeberg issues.');
+                  process.exit(1);
                 }
                 if (!res.ok) {
                   console.error(`Failed to create Codeberg issue for GH #${gh.number}: ${res.status} ${await res.text()}`);
-                  continue;
+                  return 'error';
                 }
                 const createdIssue = await res.json();
-                created++;
                 if (gh.state === 'closed' && createdIssue?.number) {
-                  const cRes = await fetch(`https://codeberg.org/api/v1/repos/${cbRepo}/issues/${createdIssue.number}`, {
+                  await fetch(`https://codeberg.org/api/v1/repos/${cbRepo}/issues/${createdIssue.number}`, {
                     method: 'PATCH',
                     headers: cbHeaders,
                     body: JSON.stringify({ state: 'closed' })
                   });
-                  if (cRes.ok) closed++;
                 }
-              } else {
-                const needsClose = gh.state === 'closed' && existing.state === 'open';
-                const needsReopen = gh.state === 'open' && existing.state === 'closed';
-                const needsContentUpdate = existing.title !== gh.title || (existing.body || '').trim() !== body.trim();
-                if (needsClose || needsReopen || needsContentUpdate) {
-                  const payload = { title: gh.title, body };
-                  if (needsClose) payload.state = 'closed';
-                  if (needsReopen) payload.state = 'open';
-                  const res = await fetch(`https://codeberg.org/api/v1/repos/${cbRepo}/issues/${existing.number}`, {
-                    method: 'PATCH',
-                    headers: cbHeaders,
-                    body: JSON.stringify(payload)
-                  });
-                  if (res.ok) {
-                    if (needsClose) closed++;
-                    else if (needsReopen) reopened++;
-                    else updated++;
-                  } else {
-                    console.error(`Failed to update Codeberg issue #${existing.number}: ${res.status} ${await res.text()}`);
-                  }
-                }
+                return 'created';
               }
+
+              const needsClose = gh.state === 'closed' && existing.state === 'open';
+              const needsReopen = gh.state === 'open' && existing.state === 'closed';
+              const needsContentUpdate = existing.title !== gh.title || (existing.body || '').trim() !== body.trim();
+              if (!needsClose && !needsReopen && !needsContentUpdate) return 'unchanged';
+
+              const payload = { title: gh.title, body };
+              if (needsClose) payload.state = 'closed';
+              if (needsReopen) payload.state = 'open';
+              const res = await fetch(`https://codeberg.org/api/v1/repos/${cbRepo}/issues/${existing.number}`, {
+                method: 'PATCH',
+                headers: cbHeaders,
+                body: JSON.stringify(payload)
+              });
+              if (!res.ok) {
+                console.error(`Failed to update Codeberg issue #${existing.number}: ${res.status} ${await res.text()}`);
+                return 'error';
+              }
+              return needsClose ? 'closed' : needsReopen ? 'reopened' : 'updated';
+            }
+
+            if (eventName === 'issues' && eventPath && fs.existsSync(eventPath)) {
+              const payload = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
+              if (payload.issue && !payload.issue.pull_request) {
+                const existing = await findSingleCbIssue(payload.issue);
+                const status = await syncOne(payload.issue, existing);
+                console.log(`Codeberg single-issue sync for GH #${payload.issue.number}: ${status}`);
+                return;
+              }
+            }
+
+            const ghIssues = await fetchAllGhIssues();
+            const cbIssues = await fetchAllCbIssues();
+            console.log(`Fetched ${ghIssues.length} GitHub issues and ${cbIssues.length} Codeberg issues.`);
+
+            const cbByGhNum = new Map();
+            const cbByTitle = new Map();
+            for (const ci of cbIssues) {
+              const m = (ci.body || '').match(/Synced from GitHub Issue #(\d+)/);
+              if (m) cbByGhNum.set(Number(m[1]), ci);
+              cbByTitle.set((ci.title || '').trim().toLowerCase(), ci);
+            }
+
+            let created = 0, updated = 0, closed = 0, reopened = 0;
+            for (const gh of ghIssues) {
+              const existing = cbByGhNum.get(gh.number) || cbByTitle.get((gh.title || '').trim().toLowerCase());
+              if (!existing && created >= MAX_CREATES_PER_RUN) continue;
+              const status = await syncOne(gh, existing);
+              if (status === 'created') created++;
+              else if (status === 'updated') updated++;
+              else if (status === 'closed') closed++;
+              else if (status === 'reopened') reopened++;
             }
             console.log(`Codeberg Issues sync complete: ${created} created, ${updated} updated, ${closed} closed, ${reopened} reopened.`);
           })().catch((err) => {
