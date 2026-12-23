@@ -43,11 +43,16 @@ function loadLocale(slug, lang) {
 function detectNewProjectFiles() {
   const manualSlug = (process.env.MANUAL_SLUG || '').trim();
   if (manualSlug) {
-    const file = path.posix.join('Meow/projects', manualSlug, 'project.json');
-    if (!fs.existsSync(file)) {
-      throw new Error(`Project file not found for slug "${manualSlug}": ${file}`);
+    const slugs = manualSlug.split(',').map((s) => s.trim()).filter(Boolean);
+    const found = [];
+    for (const s of slugs) {
+      const file = path.posix.join('Meow/projects', s, 'project.json');
+      if (!fs.existsSync(file)) {
+        throw new Error(`Project file not found for slug "${s}": ${file}`);
+      }
+      found.push(file);
     }
-    return [file];
+    return found;
   }
 
   const before = (process.env.GITHUB_BEFORE || '').trim();
@@ -124,9 +129,17 @@ function buildPost(file) {
     }
   }
 
+  const officialLabel = officialUrl.includes('github.com')
+    ? 'GitHub Repository'
+    : officialUrl.includes('modrinth.com')
+    ? 'Modrinth Page'
+    : officialUrl.includes('curseforge.com')
+    ? 'CurseForge Page'
+    : 'Official Website';
+
   lines.push('', '---', '');
-  lines.push(`🔗 **View & Rate (0–100) on MeowLab:** ${enUrl}`);
-  if (officialUrl) lines.push(`🌐 **Official Link:** ${officialUrl}`);
+  lines.push(`🔗 **[Open ${name} on MeowLab (Rate 0–100)](${enUrl})**`);
+  if (officialUrl) lines.push(`🌐 **[${officialLabel}](${officialUrl})**`);
 
   if (Array.isArray(meta.tags) && meta.tags.length > 0) {
     lines.push('', `*Tags: ${meta.tags.slice(0, 8).map((t) => `#${String(t).replace(/\s+/g, '')}`).join(' ')}*`);

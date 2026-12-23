@@ -1,0 +1,242 @@
+{
+  "ui": {
+    "pageTitle": "Ghiduri și articole Minecraft — Securitate, FPS, Servere, Crash-loguri | MeowLab",
+    "pageDesc": "Ghidurile editoriale MeowLab pentru jucătorii și administratorii de Minecraft: alegerea unui lansator sigur, optimizare FPS (Sodium, Iris), flag-uri JVM pentru servere, analiza crash-logurilor și securitatea cibernetică a modurilor.",
+    "brandTitle": "MeowLab Guides",
+    "navCatalog": "Catalog",
+    "navTools": "Instrumente",
+    "navCompare": "Comparații",
+    "navApi": "Open API",
+    "navAllGuides": "Toate ghidurile",
+    "heroKicker": "EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE",
+    "heroTitle": "Ghiduri și analize editoriale MeowLab",
+    "heroSub": "Îndrumare practice despre securitatea lansatoarelor și a modurilor, creșterea FPS-ului, configurarea serverelor Paper/Purpur, diagnosticarea crash-logurilor și alegerea serverelor multiplayer.",
+    "minRead": "min de citit",
+    "readGuide": "Citește ghidul",
+    "moreGuides": "Citește și"
+  },
+  "guides": {
+    "safe-minecraft-launchers-2026": {
+      "category": "Securitate și lansatoare",
+      "title": "Cum să alegi un lansator Minecraft sigur în 2026: Prism Launcher vs XMCL vs SKlauncher",
+      "summary": "O analiză detaliată a securității lansatoarelor populare de Minecraft: de ce sunt periculoși clienții proprietari închiși precum TLauncher, cum funcționează verificarea codului deschis și cum să muți în siguranță lumile și modurile.",
+      "sections": [
+        {
+          "heading": "De ce alegerea lansatorului influențează direct securitatea PC-ului și a contului",
+          "paragraphs": [
+            "Un lansator Minecraft rulează cu drepturile utilizatorului de sistem, descarcă biblioteci Java executabile, gestionează token-urile de autentificare Microsoft și are acces complet la fișierele din folderul jocului. Dacă un lansator are cod sursă închis și încarcă module proprii de pe servere la distanță, un jucător obișnuit nu poate verifica ce se întâmplă exact în fundal.",
+            "Tocmai de aceea comunitatea internațională și moderatorii marilor subreddit-uri și directoare de securitate recomandă să alegi lansatoare cu cod sursă deschis (Open Source — GPL-3.0 sau MIT), ale căror build-uri sunt compilate transparent prin GitHub Actions, fără module ascunse de publicitate sau telemetrie."
+          ]
+        },
+        {
+          "heading": "Principalele criterii de verificare a unui lansator în registrul MeowLab",
+          "paragraphs": [
+            "Înainte de a acorda unui proiect statutul Verified în catalogul MeowLab, echipa verifică mai mulți parametri tehnici pe care fiecare jucător îi poate controla pe cont propriu:"
+          ],
+          "bullets": [
+            "Cod sursă deschis pe GitHub, GitLab sau Codeberg, cu istoric public de commit-uri și o licență clară (GPL-3.0, MIT, Apache-2.0).",
+            "Descărcarea directă a fișierelor de joc de pe serverele oficiale Mojang, Modrinth și CurseForge, fără înlocuirea bibliotecilor prin oglinzi terțe.",
+            "Izolarea instanțelor (instances): fiecare colecție de moduri are propriul folder, setările Java și configurația proprie, astfel încât modurile să nu intre în conflict.",
+            "Lipsa reclamelor agresive, a modificării listei de servere și a instalării ascunse de software terț."
+          ]
+        },
+        {
+          "heading": "Comparație între cele mai bune alternative sigure",
+          "paragraphs": [
+            "Prism Launcher (GPL-3.0) — un lansator nativ ușor, scris în C++/Qt, care consumă foarte puțină memorie RAM, suportă descărcarea simultană a modurilor de pe Modrinth și CurseForge, gestionarea automată a versiunilor Java și exportul instant al pachetelor în format .mrpack.",
+            "X Minecraft Launcher (XMCL, MIT) — un lansator modern multiplatformă cu un manager de resurse puternic, deduplicare a fișierelor (economisește gigabytes pe SSD), explorare integrată pentru moduri și shadere, plus suport pentru joc P2P cu prietenii.",
+            "HMCL (GPL-3.0) — un lansator open-source în Java testat în timp, cu suport pentru numeroase localizări, profiluri flexibile de lansare și funcționare pe Windows, macOS și Linux."
+          ]
+        },
+        {
+          "heading": "Cum să muți în siguranță lumile și setările din vechiul lansator",
+          "paragraphs": [
+            "Pentru a nu pierde progresul la trecerea pe un lansator sigur, este suficient să copiezi folderele saves (lumile tale), resourcepacks, shaderpacks și fișierul servers.dat în noua instanță din Prism Launcher sau XMCL. Nu transfera fișiere vechi executabile .exe sau fișiere .jar necunoscute din surse dubioase — este mai bine să reinstalezi modurile direct de pe Modrinth prin căutarea integrată a lansatorului."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Catalogul lansatoarelor verificate",
+        "Comparație Prism vs TLauncher",
+        "Registrul de securitate Open API"
+      ]
+    },
+    "minecraft-fps-optimization-guide": {
+      "category": "Optimizare și moduri",
+      "title": "FPS maxim în Minecraft: ghid complet pentru Sodium, Lithium, FerriteCore, Iris și Distant Horizons",
+      "summary": "De ce clasicul OptiFine nu mai oferă performanța maximă în versiunile moderne de Minecraft și ce set de moduri open-source crește FPS-ul de 3–5 ori fără a pierde calitatea imaginii.",
+      "sections": [
+        {
+          "heading": "De ce Fabric / NeoForge + Sodium depășesc OptiFine",
+          "paragraphs": [
+            "Mulți ani OptiFine a fost standardul de optimizare, dar are cod închis și modifică profund sistemul intern de randare al jocului, ceea ce provoacă adesea conflicte cu alte moduri și actualizări lente pentru versiunile noi de Minecraft.",
+            "Alternativa modernă este o combinație modulară de moduri open-source pe bază de Fabric sau NeoForge. Fiecare mod răspunde de propria zonă a motorului (randarea chunk-urilor, logica mobilor, consumul de memorie RAM, iluminarea), astfel încât nu se încurcă reciproc și oferă un frame-time mult mai stabil, fără micro-înghețuri."
+          ]
+        },
+        {
+          "heading": "Baza esențială de moduri pentru FPS ridicat",
+          "paragraphs": [
+            "Acest pachet este potrivit atât pentru laptopuri slabe cu grafică integrată, cât și pentru PC-uri de gaming puternice cu monitoare de 144–240 Hz:"
+          ],
+          "bullets": [
+            "Sodium — rescrie complet motorul de randare a chunk-urilor din Minecraft pe OpenGL modern, crescând FPS-ul de 2–4 ori și eliminând blocajele la generarea lumii.",
+            "Lithium — optimizează fizica, inteligența artificială a mobilor, tick-urile blocurilor și generarea chunk-urilor fără nicio schimbare în mecanicile vanilla ale jocului.",
+            "FerriteCore — reduce consumul de memorie RAM cu 40–55%, aspect critic pentru modpack-urile cu peste 100 de moduri.",
+            "ImmediatelyFast — accelerează randarea entităților, cuferele, tăblițele, textul și interfața.",
+            "Entity Culling — nu irosește resursele plăcii video pentru desenarea mobilor și a entităților-bloc pe care jucătorul nu le vede fizic din spatele pereților."
+          ]
+        },
+        {
+          "heading": "Shadere și distanță de randare fără scăderi de FPS",
+          "paragraphs": [
+            "Pentru shadere împreună cu Sodium, folosește Iris Shaders: este complet compatibil cu pachetele moderne (Complementary Unbound, BSL, MakeUp Ultra Fast, Solas) și menține o rată ridicată de cadre.",
+            "Dacă vrei să vezi munții și biomurile la o distanță de 64–256 chunk-uri fără a încărca procesorul, adaugă Distant Horizons. Modul folosește un sistem LOD (Level of Detail), simplificând geometria chunk-urilor îndepărtate astfel încât să arate realist cu un consum minim de memorie RAM."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Catalogul modurilor de optimizare",
+        "Catalogul de shadere",
+        "Comparație Sodium vs OptiFine"
+      ]
+    },
+    "minecraft-server-jvm-flags": {
+      "category": "Administrare servere",
+      "title": "Configurarea flag-urilor JVM pentru un server Minecraft: Aikar’s G1GC vs Generational ZGC (Java 21+)",
+      "summary": "Cum să elimini lag-ul și scăderile de TPS pe propriul server Paper sau Purpur prin alocarea corectă a memoriei RAM și flag-uri optimizate pentru garbage collector.",
+      "sections": [
+        {
+          "heading": "De ce prea mult RAM poate agrava lag-ul serverului",
+          "paragraphs": [
+            "Una dintre cele mai frecvente greșeli ale administratorilor de servere Minecraft este alocarea a 20–32 GB de memorie RAM pentru un mic SMP cu 15 jucători. În Java, o cantitate mare de memorie fără o configurare corectă a Garbage Collector-ului duce la pauze lungi de tip «Stop-The-World» de 1–3 secunde, timp în care toți jucătorii simt lag sever și o scădere bruscă a TPS-ului.",
+            "Regula de aur: alocă serverului exact atâta memorie cât îi este necesară (pentru Paper/Purpur cu 10–30 de jucători sunt suficienți de obicei 6–10 GB), setează întotdeauna valori identice pentru -Xms și -Xmx și lasă cel puțin 2 GB de memorie RAM pentru sistemul de operare."
+          ]
+        },
+        {
+          "heading": "Când să alegi Aikar’s G1GC și când Generational ZGC",
+          "paragraphs": [
+            "Pe serverele moderne de Minecraft 1.20.5+ și 1.21+ care rulează pe Java 21, administratorii au două opțiuni verificate:"
+          ],
+          "bullets": [
+            "Aikar’s Flags (G1GC) — cel mai stabil standard pentru majoritatea serverelor cu 4–16 GB RAM. Reglează generațiile tinere de memorie astfel încât obiectele de scurtă durată din Minecraft să fie curățate instantaneu, fără a opri firul principal de execuție.",
+            "Generational ZGC (-XX:+UseZGC -XX:+ZGenerational) — pauze ultra-scurte sub 1 milisecundă pe Java 21+. Ideal pentru servere cu 12+ GB RAM și procesoare multi-core, unde fluența perfectă a TPS-ului este esențială."
+          ]
+        },
+        {
+          "heading": "Generarea rapidă a scripturilor gata de utilizare start.bat și start.sh",
+          "paragraphs": [
+            "Pentru a nu greși sintaxa flag-urilor, folosește generatorul nostru gratuit din secțiunea MeowLab Tools: alege cantitatea de RAM, nucleul (purpur.jar / paper.jar), profilul GC și sistemul de operare — și descarcă fișierul de pornire gata pregătit cu un singur clic."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Generator de flag-uri JVM (/tools/)",
+        "Catalogul celor 1 235 de servere live",
+        "Open API pentru servere"
+      ]
+    },
+    "fix-minecraft-crash-logs": {
+      "category": "Depanare",
+      "title": "Cum să descifrezi singur un crash-log Minecraft (latest.log și crash-report)",
+      "summary": "Ghid practic al celor mai frecvente erori la pornirea Minecraft cu moduri: versiune Java incompatibilă, OutOfMemoryError, conflicte Mixin, biblioteci lipsă și erori OpenGL.",
+      "sections": [
+        {
+          "heading": "Unde găsești fișierul de crash și la ce linii să te uiți mai întâi",
+          "paragraphs": [
+            "După închiderea neașteptată a jocului, lansatorul salvează raportul în folderul crash-reports/crash-YYYY-MM-DD.txt, iar jurnalul complet al pornirii în logs/latest.log. Nu trebuie să citești mii de linii: cauza principală se află aproape întotdeauna în blocul «Description:» de la începutul raportului sau imediat după ultima linie «Caused by:» din stack trace."
+          ]
+        },
+        {
+          "heading": "Cele mai frecvente 5 erori și cum să le rezolvi imediat",
+          "paragraphs": [
+            "Peste 85% dintre toate crash-urile modpack-urilor se reduc la cinci scenarii tipice:"
+          ],
+          "bullets": [
+            "UnsupportedClassVersionError (class file version 65.0 / 61.0) — versiune Java greșită. Versiunea 65.0 necesită Java 21 (Minecraft 1.20.5+), 61.0 necesită Java 17 (Minecraft 1.18–1.20.4), iar 52.0 — Java 8 (1.12.2 și mai vechi).",
+            "OutOfMemoryError: Java heap space — jocul a rămas fără memoria RAM alocată. Mărește memoria din setările instanței (4–6 GB pentru colecții ușoare, 6–8 GB pentru modpack-uri grele), dar nu aloca mai mult de 70% din memoria RAM a calculatorului.",
+            "ModResolutionException / Missing mandatory dependencies — ai instalat un mod fără biblioteca sa obligatorie (de exemplu, Fabric API, Cloth Config, Architectury, GeckoLib). Instalează dependența pentru aceeași versiune a jocului.",
+            "MixinApplyError / MixinTransformerError — două moduri încearcă să modifice aceeași parte din codul Minecraft sau unul dintre moduri este compilat pentru altă subversiune (de exemplu, 1.21.1 în loc de 1.21.4).",
+            "GLFW error 65542 / Pixel format not accelerated — driver video învechit sau corupt. Actualizează driverele NVIDIA, AMD sau Intel direct de pe site-ul oficial al producătorului."
+          ]
+        },
+        {
+          "heading": "Analiză automată a logurilor direct în browser",
+          "paragraphs": [
+            "Poți pur și simplu să tragi fișierul latest.log sau crash-report în analizorul nostru local de pe pagina /tools/. Întreaga analiză se execută în browserul tău fără a trimite fișiere pe servere terțe, evidențiind instantaneu modul problematic și cauza exactă a erorii."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Deschide analizorul de crash-loguri (/tools/)",
+        "Catalogul modpack-urilor verificate"
+      ]
+    },
+    "minecraft-mod-security-guide": {
+      "category": "Securitate cibernetică",
+      "title": "Securitatea modurilor și plugin-urilor Minecraft: cum să te protejezi de stealere și să verifici fișierele .jar",
+      "summary": "De ce un mod .jar este un program complet pe PC-ul tău, cum distribuie atacatorii moduri malițioase sub forma unor cheat-uri sau optimizatoare și cum să verifici fișierele înainte de lansare.",
+      "sections": [
+        {
+          "heading": "De ce orice fișier .jar necesită aceeași prudență ca un .exe",
+          "paragraphs": [
+            "Modurile și plugin-urile Minecraft sunt scrise în Java și rulează fără sandbox direct în sistemul tău. Un fișier .jar malițios poate citi token-urile de sesiune Minecraft, Discord, cookie-urile din browser sau poate descărca troieni suplimentari. Cel mai adesea, fișierele infectate se răspândesc prin descrieri dubioase de pe YouTube și servere private de Discord sub masca unor «FPS boost», «cheat-uri private» sau «plugin-uri plătite scurse»."
+          ]
+        },
+        {
+          "heading": "Reguli pentru descărcarea sigură a modurilor",
+          "paragraphs": [
+            "Respectarea câtorva obiceiuri simple elimină aproape complet riscul de infectare:"
+          ],
+          "bullets": [
+            "Descarcă modurile exclusiv de pe Modrinth, CurseForge sau din secțiunea oficială GitHub Releases a autorului proiectului.",
+            "Verifică data creării proiectului, numărul de descărcări, existența codului sursă deschis și reputația autorului pe MeowLab.",
+            "Nu rula niciodată «versiuni de test» ale unor moduri trimise de necunoscuți în mesaje private pe Discord înainte de a intra pe un SMP.",
+            "Evită site-urile agregatoare cu butoane insistente de descărcare — acestea reîmpachetează frecvent versiuni vechi ale modurilor sau ascund instalatoare publicitare."
+          ]
+        },
+        {
+          "heading": "Cum funcționează registrul de avertismente MeowLab Safety Registry",
+          "paragraphs": [
+            "Fiecare proiect periculos sau compromis din catalogul MeowLab este marcat cu statutul roșu DANGEROUS, însoțit de o explicație clară a riscurilor și linkuri către analizele publice ale comunității. Dezvoltatorii de lansatoare și boți Discord pot verifica automat proiectele prin endpoint-ul nostru deschis /api/safety."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Registrul de securitate (/api/)",
+        "Raportează o amenințare",
+        "Catalogul modurilor verificate"
+      ]
+    },
+    "licensed-vs-cracked-servers": {
+      "category": "Servere și multiplayer",
+      "title": "Licență sau cracked în Minecraft: cum să alegi un server, să îți protejezi contul și să joci cu prietenii",
+      "summary": "Care este diferența tehnică dintre serverele Minecraft cu licență (online-mode=true) și cele offline-mode, cum funcționează cross-play-ul Java + Bedrock și cum să găsești serverul ideal printre 1 235 de opțiuni.",
+      "sections": [
+        {
+          "heading": "Ce înseamnă online-mode pe un server Minecraft",
+          "paragraphs": [
+            "Când un server funcționează în modul cu licență (online-mode=true), la fiecare conectare verifică UUID-ul tău unic și semnătura sesiunii direct prin serverele de autentificare Microsoft/Mojang. Aceasta înseamnă că nimeni nu poate intra cu numele tău, skin-urile se afișează automat, iar protecția împotriva boților și a trișorilor este mult mai puternică.",
+            "Serverele offline (cracked, online-mode=false) nu contactează Mojang, așa că jucătorii pot intra cu orice nume. Pentru protecția conturilor, aceste proiecte folosesc plugin-uri de autentificare (/register și /login), prin urmare este esențial să alegi o parolă unică separată pentru fiecare server și să nu introduci niciodată parola de la e-mail sau Microsoft."
+          ]
+        },
+        {
+          "heading": "Cross-play între Java Edition și Bedrock (telefoane și console)",
+          "paragraphs": [
+            "Multe servere moderne din catalogul MeowLab suportă tehnologiile GeyserMC și Floodgate, care permit jucătorilor de pe Android, iOS, Xbox, PlayStation și Nintendo Switch să joace pe același server împreună cu jucătorii de pe PC (Java Edition). Caută eticheta Cross-Play sau platforma Bedrock Edition în filtrele catalogului."
+          ]
+        },
+        {
+          "heading": "Cum să găsești rapid un server potrivit stilului tău de joc pe MeowLab",
+          "paragraphs": [
+            "În secțiunea «Servere» a catalogului MeowLab sunt adunate 1 235 de servere online reale, cu filtru «Necesită licență / Cracked», sortare după numărul de jucători live și etichete de moduri de joc (Survival, SkyBlock, Anarchy, Lifesteal, PvP, Earth, Prison). Iar dezvoltatorii de lansatoare pot integra întreaga listă direct prin API-ul deschis meowlab.fun/api/servers."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Catalogul celor 1 235 de servere",
+        "Verifică starea oricărui IP (/tools/)",
+        "MeowLab Open API"
+      ]
+    }
+  }
+}

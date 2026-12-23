@@ -1,0 +1,11 @@
+---
+import { NON_UK_GUIDE_LANGS } from '../../../data/guides-i18n';
+import GuidesIndexPage from '../../../components/GuidesIndexPage.astro';
+
+export function getStaticPaths() {
+  return NON_UK_GUIDE_LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+---
+<GuidesIndexPage lang={lang!} />

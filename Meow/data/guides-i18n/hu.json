@@ -1,0 +1,242 @@
+{
+  "ui": {
+    "pageTitle": "Minecraft útmutatók és cikkek — Biztonság, FPS, Szerverek, Összeomlási naplók | MeowLab",
+    "pageDesc": "A MeowLab szakmai útmutatói Minecraft-játékosoknak és szerveradminisztrátoroknak: biztonságos launcher választása, FPS-optimalizálás (Sodium, Iris), JVM-zászlók szerverekhez, összeomlási naplók elemzése és modok kiberbiztonsága.",
+    "brandTitle": "MeowLab Guides",
+    "navCatalog": "Katalógus",
+    "navTools": "Eszközök",
+    "navCompare": "Összehasonlítás",
+    "navApi": "Open API",
+    "navAllGuides": "Összes útmutató",
+    "heroKicker": "EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE",
+    "heroTitle": "A MeowLab szakmai útmutatói és elemzései",
+    "heroSub": "Gyakorlati útmutatók a launcherek és modok biztonságáról, az FPS növeléséről, a Paper/Purpur szerverek beállításáról, az összeomlási naplók diagnosztizálásáról és a többjátékos szerverek kiválasztásáról.",
+    "minRead": "perc olvasás",
+    "readGuide": "Útmutató olvasása",
+    "moreGuides": "Olvasd el ezt is"
+  },
+  "guides": {
+    "safe-minecraft-launchers-2026": {
+      "category": "Biztonság és launcherek",
+      "title": "Hogyan válassz biztonságos Minecraft-launchert 2026-ban: Prism Launcher vs XMCL vs SKlauncher",
+      "summary": "A népszerű Minecraft-launcherek biztonságának részletes elemzése: miért veszélyesek a zárt, tulajdonosi kliensek, mint a TLauncher, hogyan működik a nyílt forráskód ellenőrzése, és hogyan költöztesd át biztonságosan a világokat és modokat.",
+      "sections": [
+        {
+          "heading": "Miért befolyásolja közvetlenül a launcher választása a PC és a fiók biztonságát",
+          "paragraphs": [
+            "A Minecraft-launcher a rendszer felhasználói jogosultságaival fut, végrehajtható Java-könyvtárakat tölt le, kezeli a Microsoft-hitelesítési tokeneket, és teljes hozzáféréssel rendelkezik a játék mappájában található fájlokhoz. Ha egy launcher zárt forráskódú, és saját modulokat tölt be távoli szerverekről, az átlagos játékos nem tudja ellenőrizni, mi történik pontosan a háttérben.",
+            "Ezért a nemzetközi közösség, valamint a nagyobb subredditek és biztonsági katalógusok moderátorai azt javasolják, hogy részesítsük előnyben a nyílt forráskódú (Open Source — GPL-3.0 vagy MIT) launchereket, amelyek buildjei átláthatóan, GitHub Actions segítségével készülnek, rejtett reklám- vagy telemetriamodulok nélkül."
+          ]
+        },
+        {
+          "heading": "A launcher-ellenőrzés fő szempontjai a MeowLab nyilvántartásában",
+          "paragraphs": [
+            "Mielőtt egy projekt megkapná a Verified státuszt a MeowLab katalógusában, a csapat egyszerre több olyan technikai paramétert is megvizsgál, amelyet minden játékos saját maga is ellenőrizhet:"
+          ],
+          "bullets": [
+            "Nyílt forráskód a GitHub, GitLab vagy Codeberg felületén, nyilvános commit-előzményekkel és egyértelmű licenccel (GPL-3.0, MIT, Apache-2.0).",
+            "A játékfájlok közvetlen letöltése a Mojang, Modrinth és CurseForge hivatalos szervereiről, a könyvtárak külső tükrökkel való kicserélése nélkül.",
+            "Példányok (instances) elkülönítése: minden modcsomag saját mappával, Java-beállításokkal és konfigurációval rendelkezik, így a modok nem ütköznek egymással.",
+            "Agresszív reklámok, szerverlista-módosítások és külső szoftverek rejtett telepítésének hiánya."
+          ]
+        },
+        {
+          "heading": "A legjobb biztonságos alternatívák összehasonlítása",
+          "paragraphs": [
+            "Prism Launcher (GPL-3.0) — könnyű, natív C++/Qt alapú launcher, amely minimális RAM-ot fogyaszt, támogatja a modok egyidejű letöltését a Modrinth és CurseForge oldalakról, az automatikus Java-verziókezelést és a modcsomagok azonnali exportálását .mrpack formátumban.",
+            "X Minecraft Launcher (XMCL, MIT) — modern, többplatformos launcher hatékony erőforrás-kezelővel, fájldeduplikációval (gigabájtokat takarít meg az SSD-n), beépített mod- és shaderböngészővel, valamint barátokkal való P2P-játék támogatásával.",
+            "HMCL (GPL-3.0) — évek óta bizonyított, nyílt forráskódú Java-alapú launcher számos nyelv támogatásával, rugalmas indítási profilokkal, valamint Windows, macOS és Linux kompatibilitással."
+          ]
+        },
+        {
+          "heading": "Hogyan vidd át biztonságosan a világokat és beállításokat a régi launcherből",
+          "paragraphs": [
+            "Hogy ne veszítsd el az előrehaladásodat a biztonságos launcherrel való váltáskor, elég átmásolni a saves mappát (a világokat), a resourcepacks és shaderpacks mappákat, valamint a servers.dat fájlt a Prism Launcher vagy az XMCL új példányába. Ne vigyél át régi futtatható .exe vagy gyanús forrásból származó ismeretlen .jar fájlokat — inkább telepítsd újra a modokat közvetlenül a Modrinth oldaláról a launcher beépített keresőjén keresztül."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Ellenőrzött launcherek katalógusa",
+        "Prism vs TLauncher összehasonlítás",
+        "Open API biztonsági nyilvántartás"
+      ]
+    },
+    "minecraft-fps-optimization-guide": {
+      "category": "Optimalizálás és modok",
+      "title": "Maximális FPS a Minecraftban: teljes útmutató a Sodium, Lithium, FerriteCore, Iris és Distant Horizons használatához",
+      "summary": "Miért nem nyújt már maximális teljesítményt a klasszikus OptiFine a modern Minecraft-verziókon, és melyik open-source modkészlet emeli meg az FPS-t 3–5-szörösére képminőség-romlás nélkül.",
+      "sections": [
+        {
+          "heading": "Miért előzi meg a Fabric / NeoForge + Sodium az OptiFine-t",
+          "paragraphs": [
+            "Hosszú éveken át az OptiFine volt az optimalizálás szabványa, azonban zárt forráskódú, és mélyen módosítja a játék belső renderelőjét, ami gyakran ütközésekhez vezet más modokkal, valamint lassú frissítést eredményez az új Minecraft-verziók megjelenésekor.",
+            "A modern alternatíva a Fabric vagy NeoForge alapú nyílt forráskódú modok moduláris együttese. Minden mod a játékmotor egy adott területéért felel (chunk-renderelés, mob-logika, RAM-használat, megvilágítás), így nem zavarják egymást, és sokkal stabilabb frame-time-ot biztosítanak mikroakadások nélkül."
+          ]
+        },
+        {
+          "heading": "Kötelező mod-alap a magas FPS-hez",
+          "paragraphs": [
+            "Ez a készlet egyaránt alkalmas gyengébb, integrált grafikával rendelkező laptopokhoz és erős, 144–240 Hz-es monitorral szerelt gamer PC-khez:"
+          ],
+          "bullets": [
+            "Sodium — teljesen újraírja a Minecraft chunk-renderelőjét modern OpenGL alapokra, 2–4-szeresére növelve az FPS-t és megszüntetve a világgenerálás közbeni akadásokat.",
+            "Lithium — optimalizálja a fizikát, a mobok mesterséges intelligenciáját, a blokktickeket és a chunk-generálást a vanilla játékmechanikák megváltoztatása nélkül.",
+            "FerriteCore — 40–55%-kal csökkenti a rendszermemória (RAM) használatát, ami kritikus fontosságú a 100+ modot tartalmazó csomagoknál.",
+            "ImmediatelyFast — felgyorsítja az entitások, ládák, táblák, szövegek és a felhasználói felület renderelését.",
+            "Entity Culling — nem pazarolja a videókártya erőforrásait olyan mobok és blokkentitások kirajzolására, amelyeket a játékos fizikailag nem lát a falak mögött."
+          ]
+        },
+        {
+          "heading": "Shaderek és látótávolság FPS-esés nélkül",
+          "paragraphs": [
+            "Shaderek használatához a Sodium mellett válaszd az Iris Shaders modot: teljes mértékben kompatibilis a modern csomagokkal (Complementary Unbound, BSL, MakeUp Ultra Fast, Solas), miközben megőrzi a magas képkockaszámot.",
+            "Ha szeretnéd 64–256 chunk távolságból látni a hegyeket és biomokat a processzor túlterhelése nélkül, add hozzá a Distant Horizons modot. Ez egy LOD (Level of Detail) rendszert használ, amely úgy egyszerűsíti a távoli chunkok geometriáját, hogy azok valósághűnek tűnjenek minimális RAM-fogyasztás mellett."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Optimalizáló modok katalógusa",
+        "Shaderek katalógusa",
+        "Sodium vs OptiFine összehasonlítás"
+      ]
+    },
+    "minecraft-server-jvm-flags": {
+      "category": "Szerveradminisztráció",
+      "title": "JVM-zászlók beállítása Minecraft-szerverhez: Aikar's G1GC vs Generational ZGC (Java 21+)",
+      "summary": "Hogyan szüntesd meg a laggot és a TPS-esést saját Paper vagy Purpur szervereden a RAM megfelelő elosztásával és optimalizált szemétgyűjtő-zászlókkal.",
+      "sections": [
+        {
+          "heading": "Miért ronthatja a túl sok RAM valójában a szerver laggját",
+          "paragraphs": [
+            "A Minecraft-szervertulajdonosok egyik leggyakoribb hibája, hogy 20–32 GB RAM-ot osztanak ki egy kisebb, 15 fős SMP szervernek. A Javában a nagy memóriaterület megfelelően hangolt szemétgyűjtő (Garbage Collector) nélkül hosszú, 1–3 másodperces „Stop-The-World” szünetekhez vezet, amelyek alatt minden játékos erős laggot és TPS-esést tapasztal.",
+            "Aranyszabály: pontosan annyi memóriát rendelj a szerverhez, amennyire szüksége van (10–30 játékos esetén Paper/Purpur alatt általában elég 6–10 GB), mindig állítsd azonos értékre a -Xms és -Xmx paramétereket, és hagyj legalább 2 GB RAM-ot magának az operációs rendszernek."
+          ]
+        },
+        {
+          "heading": "Mikor válaszd az Aikar's G1GC-t, és mikor a Generational ZGC-t",
+          "paragraphs": [
+            "A Java 21-en futó modern Minecraft 1.20.5+ és 1.21+ szervereken az adminisztrátoroknak két bevált lehetőségük van:"
+          ],
+          "bullets": [
+            "Aikar's Flags (G1GC) — a legstabilabb szabvány a legtöbb 4–16 GB RAM-mal rendelkező szerverhez. Úgy hangolja a fiatal memóriagenerációkat, hogy a rövid életű Minecraft-objektumok azonnal megtisztuljanak a fő szál megállítása nélkül.",
+            "Generational ZGC (-XX:+UseZGC -XX:+ZGenerational) — rendkívül alacsony, 1 ezredmásodpercnél is rövidebb szünetek Java 21+ környezetben. Ideális 12+ GB RAM-mal és többmagos processzorral rendelkező szerverekhez, ahol a tökéletes TPS-simaság a legfontosabb."
+          ]
+        },
+        {
+          "heading": "Kész start.bat és start.sh szkriptek gyors generálása",
+          "paragraphs": [
+            "Hogy ne hibázz a zászlók szintaxisában, használd ingyenes generátorunkat a MeowLab Tools részlegben: válaszd ki a RAM méretét, a magot (purpur.jar / paper.jar), a GC-profilt és az operációs rendszert — majd töltsd le a kész indítófájlt egyetlen kattintással."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "JVM-zászló generátor (/tools/)",
+        "1 235 élő szerver katalógusa",
+        "Open API szerverekhez"
+      ]
+    },
+    "fix-minecraft-crash-logs": {
+      "category": "Hibaelhárítás",
+      "title": "Hogyan fejtsd meg önállóan a Minecraft összeomlási naplóját (latest.log és crash-report)",
+      "summary": "Gyakorlati kézikönyv a modolt Minecraft leggyakoribb indítási hibáihoz: nem megfelelő Java-verzió, OutOfMemoryError, Mixin-ütközések, hiányzó könyvtárak és OpenGL-hibák.",
+      "sections": [
+        {
+          "heading": "Hol találod az összeomlási fájlt, és mely sorokat nézd meg először",
+          "paragraphs": [
+            "A játék váratlan leállása után a launcher elment egy jelentést a crash-reports/crash-YYYY-MM-DD.txt fájlba, a teljes indítási folyamatot pedig a logs/latest.log fájlba. Nem szükséges több ezer sort végigolvasni: a fő ok szinte mindig a jelentés elején lévő „Description:” blokkban vagy a stacktrace utolsó „Caused by:” sora után található."
+          ]
+        },
+        {
+          "heading": "Az 5 leggyakoribb hiba és azonnali megoldásuk",
+          "paragraphs": [
+            "A modpack-összeomlások több mint 85%-a öt tipikus forgatókönyvre vezethető vissza:"
+          ],
+          "bullets": [
+            "UnsupportedClassVersionError (class file version 65.0 / 61.0) — hibás Java-verzió. A 65.0-s verzió Java 21-et igényel (Minecraft 1.20.5+), a 61.0 Java 17-et (Minecraft 1.18–1.20.4), az 52.0 pedig Java 8-at (1.12.2 és régebbi verziók).",
+            "OutOfMemoryError: Java heap space — a játéknak elfogyott a kiosztott RAM-ja. Növeld a memóriát a példány beállításaiban (4–6 GB könnyű csomagokhoz, 6–8 GB nehéz modpackekhez), de ne ossz ki a számítógép RAM-jának 70%-ánál többet.",
+            "ModResolutionException / Missing mandatory dependencies — egy modot a kötelező könyvtára nélkül telepítettél (például Fabric API, Cloth Config, Architectury, GeckoLib). Telepítsd a függőség ugyanarra a játékverzióra készült változatát.",
+            "MixinApplyError / MixinTransformerError — két mod ugyanazt a Minecraft-kódrészletet próbálja módosítani, vagy az egyik mod egy másik alverzióra készült (például 1.21.1 az 1.21.4 helyett).",
+            "GLFW error 65542 / Pixel format not accelerated — elavult vagy sérült videókártya-illesztőprogram. Frissítsd az NVIDIA, AMD vagy Intel drivereket közvetlenül a gyártó hivatalos weboldaláról."
+          ]
+        },
+        {
+          "heading": "Naplók automatikus elemzése közvetlenül a böngészőben",
+          "paragraphs": [
+            "Egyszerűen húzd be a latest.log vagy crash-report fájlodat a /tools/ oldalon található helyi elemzőnkbe. A teljes feldolgozás a böngésződben történik anélkül, hogy fájlokat küldene külső szerverekre, és azonnal kiemeli a problémás modot, valamint a hiba pontos okát."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Összeomlási napló elemző megnyitása (/tools/)",
+        "Ellenőrzött modpackek katalógusa"
+      ]
+    },
+    "minecraft-mod-security-guide": {
+      "category": "Kiberbiztonság",
+      "title": "Minecraft modok és pluginok biztonsága: hogyan védekezz a stealer vírusok ellen és ellenőrizd a .jar fájlokat",
+      "summary": "Miért számít egy .jar mod teljes értékű programnak a gépeden, hogyan terjesztenek a támadók kártékony modokat csalások vagy optimalizálók álcája alatt, és hogyan ellenőrizd a fájlokat indítás előtt.",
+      "sections": [
+        {
+          "heading": "Miért igényel minden .jar fájl ugyanolyan óvatosságot, mint egy .exe",
+          "paragraphs": [
+            "A Minecraft modok és pluginok Java nyelven íródnak, és sandbox nélkül, közvetlenül a rendszereden futnak. Egy kártékony .jar képes kiolvasni a Minecraft és Discord munkamenet-tokeneket, a böngésző sütijeit, vagy további trójai programokat letölteni. A fertőzött fájlok leggyakrabban gyanús YouTube-leírásokon és privát Discord-szervereken keresztül terjednek „FPS boost”, „privát cheat” vagy „kiszivárgott fizetős plugin” álcája alatt."
+          ]
+        },
+        {
+          "heading": "A biztonságos modletöltés szabályai",
+          "paragraphs": [
+            "Néhány egyszerű szokás betartása szinte teljesen kiküszöböli a fertőzés kockázatát:"
+          ],
+          "bullets": [
+            "Kizárólag a Modrinth, a CurseForge vagy a projekt szerzőjének hivatalos GitHub Releases oldaláról tölts le modokat.",
+            "Ellenőrizd a projekt létrehozásának dátumát, a letöltések számát, a nyílt forráskód meglétét és a szerző hírnevét a MeowLab felületén.",
+            "Soha ne indíts el olyan „tesztverziós” modokat, amelyeket idegenek küldenek privát Discord-üzenetben SMP-játék előtt.",
+            "Kerüld az agresszív letöltőgombokkal teli gyűjtőoldalakat — ezek gyakran régi modverziókat csomagolnak újra, vagy reklámtelepítőket rejtenek el."
+          ]
+        },
+        {
+          "heading": "Hogyan működik a MeowLab Safety Registry figyelmeztető rendszere",
+          "paragraphs": [
+            "A MeowLab katalógusában minden veszélyes vagy kompromittálódott projekt piros DANGEROUS jelölést kap, a kockázatok egyértelmű magyarázatával és a közösség nyilvános elemzéseire mutató hivatkozásokkal. A launcherek és Discord-botok fejlesztői automatikusan ellenőrizhetik a projekteket a nyílt /api/safety végpontunkon keresztül."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Biztonsági nyilvántartás (/api/)",
+        "Fenyegetés jelentése",
+        "Ellenőrzött modok katalógusa"
+      ]
+    },
+    "licensed-vs-cracked-servers": {
+      "category": "Szerverek és többjátékos mód",
+      "title": "Eredeti vagy tört Minecraft: hogyan válassz szervert, védd meg a fiókodat és játssz barátokkal",
+      "summary": "Mi a technikai különbség az eredeti (online-mode=true) és a tört (offline-mode) Minecraft-szerverek között, hogyan működik a Java + Bedrock cross-play, és hogyan találd meg az ideális szervert az 1 235 lehetőség közül.",
+      "sections": [
+        {
+          "heading": "Mit jelent az online-mode egy Minecraft-szerveren",
+          "paragraphs": [
+            "Amikor egy szerver eredeti módban (online-mode=true) fut, minden belépéskor közvetlenül a Microsoft/Mojang hitelesítési szerverein keresztül ellenőrzi az egyedi UUID-dat és a munkamenet-aláírásodat. Ez azt jelenti, hogy senki sem tud belépni a neveddel, a skinek automatikusan megjelennek, és a botok, valamint csalók elleni védelem is jóval erősebb.",
+            "Az offline (tört, online-mode=false) szerverek nem lépnek kapcsolatba a Mojanggal, így bárki beléphet rájuk tetszőleges névvel. A fiókok védelme érdekében az ilyen projektek hitelesítő pluginokat (/register és /login) használnak, ezért rendkívül fontos, hogy minden szerverhez külön egyedi jelszót találj ki, és soha ne add meg az e-mail-fiókod vagy a Microsoft-fiókod jelszavát."
+          ]
+        },
+        {
+          "heading": "Cross-play a Java Edition és a Bedrock között (telefonok és konzolok)",
+          "paragraphs": [
+            "A MeowLab katalógusában szereplő számos modern szerver támogatja a GeyserMC és a Floodgate technológiákat, amelyek lehetővé teszik, hogy az Android, iOS, Xbox, PlayStation és Nintendo Switch játékosok egyetlen szerveren játszhassanak együtt a PC-s (Java Edition) játékosokkal. Keresd a Cross-Play címkét vagy a Bedrock Edition platformot a katalógus szűrőiben."
+          ]
+        },
+        {
+          "heading": "Hogyan találj gyorsan a játékstílusodhoz illő szervert a MeowLabon",
+          "paragraphs": [
+            "A MeowLab katalógusának „Szerverek” részlegében 1 235 valós online szerver található „Eredeti fiók szükséges / Tört” szűrővel, élő játékosszám szerinti rendezéssel és játékmód-címkékkel (Survival, SkyBlock, Anarchy, Lifesteal, PvP, Earth, Prison). A launcherfejlesztők pedig a teljes listát közvetlenül elérhetik a meowlab.fun/api/servers nyílt API-n keresztül."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "1 235 szerver katalógusa",
+        "Bármely IP állapotának ellenőrzése (/tools/)",
+        "MeowLab Open API"
+      ]
+    }
+  }
+}

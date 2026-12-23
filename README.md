@@ -21,6 +21,13 @@
 [![Open API](https://img.shields.io/badge/Open_API-meowlab.fun%2Fapi-22c55e?style=for-the-badge)](https://meowlab.fun/api/)
 [![Discord](https://img.shields.io/badge/Community-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/FEyMjn3mtA)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-181717?style=for-the-badge)](./LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/BANSAFAn/meowproject?style=for-the-badge&logo=github&color=f59e0b&label=Star%20MeowLab)](https://github.com/BANSAFAn/meowproject/stargazers)
+
+> [!IMPORTANT]
+> ### ⭐ Support MeowLab — Give This Repository a Star!
+> **Every single star directly helps MeowLab climb GitHub Trending and Google search results**, bringing safe, verified Minecraft launchers, mods, and **1,235+ live servers** to more players worldwide!
+>
+> 👉 **Click the `⭐ Star` button in the top-right corner of this page** and share **[meowlab.fun](https://meowlab.fun)** with your friends, Discord servers, or launcher community — it takes 2 seconds and makes a huge difference!
 
 ```text
   ╱|、
@@ -29,11 +36,11 @@
  じしˍ,)ノ
 ```
 
-![MeowLab Global Alpha](./public/banner-alpha.jpg)
+![MeowLab Global Alpha](./public/banner-mega-update.jpg)
 
 ## Overview
 
-**MeowLab** ([meowlab.fun](https://meowlab.fun)) is an open-source, community-driven catalog and safety registry for the **Minecraft** ecosystem. It tracks **270+ projects** across **10 categories** — including launchers, mods, modpacks, shaders, resource packs, PvP/QoL clients, **128+ live-monitored servers**, websites, and creators — with transparent verification, source-code links, and zero forced logins.
+**MeowLab** ([meowlab.fun](https://meowlab.fun)) is an open-source, community-driven catalog and safety registry for the **Minecraft** ecosystem. It tracks **275+ curated projects** across **10 categories** — including launchers, mods, modpacks, shaders, resource packs, PvP/QoL clients, **1,235+ live-monitored servers** ([mewolab-server-api](https://github.com/BANSAFAn/mewolab-server-api) with SDKs for npm, pnpm, Docker, NuGet, Maven, Python, Go, Rust), websites, and creators — with transparent verification, source-code links, and zero forced logins.
 
 All web translations live in a dedicated submodule repository: **[BanikikikikiAI/meowlab-lang-web](https://github.com/BanikikikikiAI/meowlab-lang-web)** (15 languages).
 

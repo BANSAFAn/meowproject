@@ -1,0 +1,242 @@
+{
+  "ui": {
+    "pageTitle": "Minecraft ガイド・解説記事 — セキュリティ・FPS・サーバー・クラッシュログ | MeowLab",
+    "pageDesc": "Minecraft プレイヤーおよびサーバー管理者向けの MeowLab 公式ガイド：安全なランチャー選び、FPS 最適化（Sodium、Iris）、サーバー JVM フラグ、クラッシュログ解析、MOD セキュリティ対策。",
+    "brandTitle": "MeowLab Guides",
+    "navCatalog": "カタログ",
+    "navTools": "ツール",
+    "navCompare": "比較",
+    "navApi": "Open API",
+    "navAllGuides": "すべてのガイド",
+    "heroKicker": "EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE",
+    "heroTitle": "MeowLab 公式ガイド・技術解説",
+    "heroSub": "ランチャーと MOD の安全性、FPS 向上、Paper/Purpur サーバーの最適化、クラッシュログの診断、マルチプレイサーバー選びまで網羅した実践マニュアル。",
+    "minRead": "分読了",
+    "readGuide": "ガイドを読む →",
+    "moreGuides": "あわせて読みたい"
+  },
+  "guides": {
+    "safe-minecraft-launchers-2026": {
+      "category": "セキュリティ・ランチャー",
+      "title": "2026年版 安全な Minecraft ランチャーの選び方：Prism Launcher vs XMCL vs SKlauncher",
+      "summary": "主要 Minecraft ランチャーの安全性を徹底解説：TLauncher のようなクローズドソース製クライアントの危険性、オープンソース検証の仕組み、ワールドや MOD の安全な移行方法。",
+      "sections": [
+        {
+          "heading": "ランチャー選びが PC とアカウントの安全性に直結する理由",
+          "paragraphs": [
+            "Minecraft ランチャーは OS のユーザー権限で動作し、実行可能な Java ライブラリを読み込み、Microsoft の認証トークンを管理し、ゲームフォルダ内のファイルにフルアクセスできます。ソースコードが非公開でリモートサーバーから独自モジュールを読み込むランチャーの場合、一般プレイヤーは裏で何が起きているか確認する術がありません。",
+            "そのため、世界中のコミュニティや大手掲示板・セキュリティカタログのモデレーターは、GitHub Actions などでビルド過程が透明に再現され、隠れた広告やテレメトリを含まないオープンソース（GPL-3.0 や MIT ライセンス）のランチャーを選ぶよう推奨しています。"
+          ]
+        },
+        {
+          "heading": "MeowLab カタログにおけるランチャー審査の主な基準",
+          "paragraphs": [
+            "MeowLab カタログでプロジェクトに Verified ステータスを付与する前に、チームではプレイヤー自身でも確認できる複数の技術項目を検証しています："
+          ],
+          "bullets": [
+            "GitHub、GitLab、または Codeberg でソースコードとコミット履歴が公開されており、明確なライセンス（GPL-3.0、MIT、Apache-2.0）が明記されていること。",
+            "第三者ミラーでライブラリをすり替えることなく、Mojang、Modrinth、CurseForge の公式サーバーから直接ゲームファイルをダウンロードすること。",
+            "インスタンス（instances）の分離：MODパックごとに専用のフォルダ、Java 設定、構成を持ち、MOD 同士が干渉しないこと。",
+            "悪質な広告、サーバーリストの改ざん、不要な外部ソフトウェアのサイレントインストールが一切ないこと。"
+          ]
+        },
+        {
+          "heading": "おすすめの安全な代替ランチャー比較",
+          "paragraphs": [
+            "Prism Launcher (GPL-3.0) —— C++/Qt 製の軽量ネイティブランチャー。RAM 消費が最小限で、Modrinth と CurseForge からの同時ダウンロード、Java バージョンの自動管理、.mrpack 形式での簡単なエクスポートに対応しています。",
+            "X Minecraft Launcher (XMCL, MIT) —— 強力なリソース管理とファイル重複排除機能（SSD 容量を数 GB 節約）を備えた最新のクロスプラットフォームランチャー。MOD やシェーダーの閲覧機能や、フレンドとの P2P マルチプレイにも対応しています。",
+            "HMCL (GPL-3.0) —— 長年の実績を持つ Java 製オープンソースランチャー。豊富な言語ローカライズ、柔軟な起動プロファイルを備え、Windows・macOS・Linux で動作します。"
+          ]
+        },
+        {
+          "heading": "古いランチャーからワールドや設定を安全に移行する方法",
+          "paragraphs": [
+            "安全なランチャーへ乗り換える際、進行データを失わないようにするには、saves（ワールドデータ）、resourcepacks、shaderpacks フォルダと servers.dat ファイルを Prism Launcher または XMCL の新しいインスタンスへコピーするだけで十分です。出所の怪しい古い .exe や不明な .jar ファイルは移行せず、ランチャー内蔵検索を使って Modrinth から直接 MOD を再インストールしてください。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "検証済みランチャーカタログ",
+        "Prism vs TLauncher 比較",
+        "セキュリティレジストリ Open API"
+      ]
+    },
+    "minecraft-fps-optimization-guide": {
+      "category": "最適化・MOD",
+      "title": "Minecraft の FPS を最大化：Sodium・Lithium・FerriteCore・Iris・Distant Horizons 完全ガイド",
+      "summary": "定番だった OptiFine が最新バージョンの Minecraft で最高性能を出せなくなった理由と、画質を落とさず FPS を 3〜5 倍に引き上げるオープンソース MOD 構成を解説します。",
+      "sections": [
+        {
+          "heading": "Fabric / NeoForge + Sodium が OptiFine を上回る理由",
+          "paragraphs": [
+            "長年にわたり OptiFine は最適化の定番でしたが、クローズドソースでありゲーム内部のレンダリング処理を深く書き換えるため、他 MOD との競合や新バージョンへの対応遅れが頻発しています。",
+            "現在の主流は、Fabric または NeoForge をベースにしたモジュール式のオープンソース最適化 MOD 群です。各 MOD がエンジンの特定領域（チャンク描画、Mob ロジック、RAM 消費、ライティング）を分担するため競合が起きにくく、マイクロスタッターのない安定したフレームタイムを実現します。"
+          ]
+        },
+        {
+          "heading": "高 FPS 化に必須のベース MOD セット",
+          "paragraphs": [
+            "この構成は内蔵グラフィックスの軽量ノート PC から 144–240 Hz モニター搭載のゲーミング PC まで幅広く効果を発揮します："
+          ],
+          "bullets": [
+            "Sodium —— Minecraft のチャンクレンダラーを最新の OpenGL で完全に書き換え、FPS を 2〜4 倍に向上させ、ワールド生成時のカクつきを解消します。",
+            "Lithium —— バニラのゲーム仕様を一切変えることなく、物理演算、Mob の AI、ブロック Tick、チャンク生成を最適化します。",
+            "FerriteCore —— メモリ（RAM）消費量を 40〜55% 削減します。100 個以上の MOD を含む環境では特に効果的です。",
+            "ImmediatelyFast —— エンティティ、チェスト、看板、テキスト、UI 要素の描画を高速化します。",
+            "Entity Culling —— 壁の向こう側など、プレイヤーの視界に入っていない Mob やブロックエンティティの描画処理を省き、GPU 負荷を軽減します。"
+          ]
+        },
+        {
+          "heading": "FPS を落とさずにシェーダーと超遠距離描画を楽しむ",
+          "paragraphs": [
+            "Sodium 環境でシェーダーを使う場合は Iris Shaders を導入しましょう。Complementary Unbound、BSL、MakeUp Ultra Fast、Solas といった最新のシェーダーパックに完全対応しつつ、高いフレームレートを維持できます。",
+            "CPU に過度な負荷をかけず 64〜256 チャンク先の山脈やバイオームを見渡したい場合は、Distant Horizons を追加してください。LOD（Level of Detail）技術により遠景チャンクのポリゴンを簡略化し、最小限の RAM 消費で自然な遠景を描画します。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "最適化 MOD カタログ",
+        "シェーダーカタログ",
+        "Sodium vs OptiFine 比較"
+      ]
+    },
+    "minecraft-server-jvm-flags": {
+      "category": "サーバー管理",
+      "title": "Minecraft サーバーの JVM フラグ設定：Aikar's G1GC vs Generational ZGC (Java 21+)",
+      "summary": "適切なメモリ割り当てと最適化されたガベージコレクタ（GC）フラグを用いて、Paper / Purpur サーバーのラグや TPS 低下を解消する方法を解説します。",
+      "sections": [
+        {
+          "heading": "RAM を割り当てすぎると逆にサーバーが重くなる理由",
+          "paragraphs": [
+            "Minecraft サーバー運営者が陥りがちなミスの一つが、15人程度の小規模 SMP に対して 20–32 GB もの RAM を割り当ててしまうことです。Java ではガベージコレクタ（Garbage Collector）を適切に設定せずに大容量メモリを割り当てると、1〜3 秒に及ぶ「Stop-The-World」停止が発生し、全プレイヤーが激しいラグと TPS 低下を体感することになります。",
+            "鉄則として、サーバーには必要十分なメモリのみを割り当て（10〜30人規模の Paper/Purpur なら通常 6〜10 GB で十分）、-Xms と -Xmx には常に同じ値を指定し、OS 用に最低 2 GB の RAM を残しておきましょう。"
+          ]
+        },
+        {
+          "heading": "Aikar's G1GC と Generational ZGC の使い分け",
+          "paragraphs": [
+            "Java 21 で稼働する最新の Minecraft 1.20.5+ および 1.21+ サーバーでは、実績のある 2 つの選択肢があります："
+          ],
+          "bullets": [
+            "Aikar's Flags (G1GC) —— 4〜16 GB RAM の大半のサーバーで最も安定した定番設定です。ヤング世代領域を調整し、Minecraft で大量に生成される短命オブジェクトをメインスレッドを止めずに素早く回収します。",
+            "Generational ZGC (-XX:+UseZGC -XX:+ZGenerational) —— Java 21+ で 1 ミリ秒未満の超低遅延ポーズを実現します。12 GB 以上の RAM とマルチコア CPU を搭載し、徹底的に滑らかな TPS を追求するサーバーに最適です。"
+          ]
+        },
+        {
+          "heading": "start.bat と start.sh スクリプトの即時生成",
+          "paragraphs": [
+            "フラグの記述ミスを防ぐには、MeowLab Tools セクションの無料ジェネレーターをご活用ください。RAM 容量、サーバーコア（purpur.jar / paper.jar）、GC プロファイル、OS を選ぶだけで、そのまま使える起動スクリプトをワンクリックでダウンロードできます。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "JVM フラグジェネレーター (/tools/)",
+        "稼働中サーバー 1,235 件のカタログ",
+        "サーバー向け Open API"
+      ]
+    },
+    "fix-minecraft-crash-logs": {
+      "category": "トラブルシューティング",
+      "title": "Minecraft クラッシュログ（latest.log / crash-report）の自力解読ガイド",
+      "summary": "MOD 環境で頻発する起動エラーの実践リファレンス：Java バージョンの不一致、OutOfMemoryError、Mixin 競合、前提ライブラリ不足、OpenGL エラーの対処法。",
+      "sections": [
+        {
+          "heading": "クラッシュログの保存場所と最初に見るべき行",
+          "paragraphs": [
+            "ゲームが異常終了すると、ランチャーは crash-reports/crash-YYYY-MM-DD.txt にレポートを、logs/latest.log に起動の全記録を保存します。何千行も読む必要はありません。原因の核心は、ほとんどの場合レポート冒頭の「Description:」欄、またはスタックトレース最後の「Caused by:」直後に書かれています。"
+          ]
+        },
+        {
+          "heading": "頻出する 5 つのエラーと即効性のある解決策",
+          "paragraphs": [
+            "MODパックのクラッシュの 85% 以上は、次の 5 パターンに集約されます："
+          ],
+          "bullets": [
+            "UnsupportedClassVersionError (class file version 65.0 / 61.0) —— Java のバージョン不一致です。65.0 は Java 21（Minecraft 1.20.5+）、61.0 は Java 17（Minecraft 1.18–1.20.4）、52.0 は Java 8（1.12.2 以前）が必要です。",
+            "OutOfMemoryError: Java heap space —— 割り当てられた RAM が不足しています。インスタンス設定からメモリを増やしてください（軽量構成なら 4–6 GB、重量級 MODパックなら 6–8 GB。ただし PC 搭載 RAM の 70% を超えないようにします）。",
+            "ModResolutionException / Missing mandatory dependencies —— 必須の前提ライブラリ（Fabric API、Cloth Config、Architectury、GeckoLib など）が不足しています。同じゲームバージョン向けの依存 MOD を導入してください。",
+            "MixinApplyError / MixinTransformerError —— 2 つの MOD が Minecraft の同じコード箇所を改変しようとして競合しているか、別のマイナーバージョン向け（例：1.21.4 環境に 1.21.1 用）の MOD が混在しています。",
+            "GLFW error 65542 / Pixel format not accelerated —— グラフィックドライバが古いか破損しています。NVIDIA、AMD、Intel の公式サイトから最新ドライバを直接ダウンロードして更新してください。"
+          ]
+        },
+        {
+          "heading": "ブラウザ上で完結する自動ログ解析",
+          "paragraphs": [
+            "latest.log や crash-report を /tools/ ページのローカル解析ツールへドラッグ＆ドロップすることもできます。解析はすべてブラウザ内で完結し、外部サーバーへファイルが送信されることはないため、問題のある MOD と正確なクラッシュ原因を安全かつ瞬時に特定できます。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "クラッシュログ解析ツールを開く (/tools/)",
+        "検証済み MODパックカタログ"
+      ]
+    },
+    "minecraft-mod-security-guide": {
+      "category": "サイバーセキュリティ",
+      "title": "Minecraft MOD・プラグインのセキュリティガイド：情報窃取マルウェアを防ぎ .jar を検証する",
+      "summary": ".jar 形式の MOD が PC 上で通常のプログラムと同等の権限を持つ理由、チートや最適化ツールを装ったマルウェアの拡散手口、実行前の安全確認手順を解説します。",
+      "sections": [
+        {
+          "heading": "あらゆる .jar ファイルに .exe と同等の警戒が必要な理由",
+          "paragraphs": [
+            "Minecraft の MOD やプラグインは Java で書かれており、サンドボックスによる隔離なしにシステム上で直接実行されます。悪意ある .jar は Minecraft のセッショントークン、Discord トークン、ブラウザの Cookie を盗み出したり、追加のトロイの木馬をダウンロードしたりできます。こうした感染ファイルは主に、怪しい YouTube の概要欄や非公開 Discord サーバーを通じて「FPS boost」「非公開チート」「流出した有料プラグイン」などの名目で配布されています。"
+          ]
+        },
+        {
+          "heading": "MOD を安全にダウンロードするための鉄則",
+          "paragraphs": [
+            "以下の基本的な習慣を守るだけで、感染リスクをほぼ完全に排除できます："
+          ],
+          "bullets": [
+            "MOD は必ず Modrinth、CurseForge、または作者公式の GitHub Releases からのみダウンロードする。",
+            "プロジェクトの作成日、ダウンロード数、オープンソース公開の有無、および MeowLab 上での作者の評判を確認する。",
+            "SMP への参加前などに、見知らぬ相手から Discord の DM で送られてきた「テスト版」MOD を絶対に起動しない。",
+            "紛らわしいダウンロードボタンが並ぶ非公式のまとめ・転載サイトを避ける（古いバージョンの再梱包やアドウェア入りインストーラーが仕込まれていることが多いため）。"
+          ]
+        },
+        {
+          "heading": "MeowLab Safety Registry の警告データベースの仕組み",
+          "paragraphs": [
+            "MeowLab カタログ内で危険または侵害が確認されたプロジェクトには、リスクの具体的な解説とコミュニティによる公開調査リンクを添えて赤い DANGEROUS ステータスが付与されます。ランチャーや Discord Bot の開発者は、公開エンドポイント /api/safety を通じてプロジェクトの安全性を自動チェックできます。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "セキュリティレジストリ (/api/)",
+        "脅威を報告する",
+        "検証済み MOD カタログ"
+      ]
+    },
+    "licensed-vs-cracked-servers": {
+      "category": "サーバー・マルチプレイ",
+      "title": "Minecraft 正規版サーバー vs 非正規（割れ）サーバー：選び方・アカウント保護・クロスプレイ",
+      "summary": "正規認証サーバー（online-mode=true）とオフラインサーバー（offline-mode）の技術的な違い、Java + Bedrock クロスプレイの仕組み、1,235 件のサーバーから理想の環境を見つける方法を解説します。",
+      "sections": [
+        {
+          "heading": "Minecraft サーバーにおける online-mode の意味",
+          "paragraphs": [
+            "サーバーが正規認証モード（online-mode=true）で動作している場合、ログインのたびに Microsoft/Mojang の認証サーバーを通じて固有の UUID とセッション署名が検証されます。これにより他人があなたのプレイヤー名でなりすましログインすることは不可能になり、スキンも自動反映され、Bot やチーターに対する防御力も格段に高まります。",
+            "オフラインサーバー（いわゆる非正規/割れサーバー、online-mode=false）は Mojang への認証を行わないため、任意のプレイヤー名で入室できます。アカウント保護のために認証プラグイン（/register や /login）が導入されていますが、サーバーごとに固有のパスワードを設定し、メールや Microsoft アカウントのパスワードは絶対に入力しないでください。"
+          ]
+        },
+        {
+          "heading": "Java Edition と Bedrock（スマホ・家庭用ゲーム機）のクロスプレイ",
+          "paragraphs": [
+            "MeowLab カタログに掲載されている最新サーバーの多くは GeyserMC と Floodgate を導入しており、Android、iOS、Xbox、PlayStation、Nintendo Switch のプレイヤーが PC（Java Edition）のプレイヤーと同じサーバーで一緒に遊べます。カタログのフィルターで Cross-Play タグや Bedrock Edition プラットフォームを指定して探してみてください。"
+          ]
+        },
+        {
+          "heading": "MeowLab でプレイスタイルに合ったサーバーを素早く見つける",
+          "paragraphs": [
+            "MeowLab の「サーバー」カテゴリには 1,235 件の稼働中サーバーが登録されており、「正規版必須 / 非正規可」の絞り込み、リアルタイム接続人数順の並び替え、ゲームモードタグ（Survival、SkyBlock、Anarchy、Lifesteal、PvP、Earth、Prison）での検索が可能です。ランチャー開発者は公開 API meowlab.fun/api/servers から全サーバーリストを直接取得することもできます。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "1,235 件のサーバーカタログ",
+        "任意の IP の稼働状況を確認 (/tools/)",
+        "MeowLab Open API"
+      ]
+    }
+  }
+}

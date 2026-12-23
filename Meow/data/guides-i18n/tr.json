@@ -1,0 +1,242 @@
+{
+  "ui": {
+    "pageTitle": "Minecraft Rehberleri ve Makaleleri — Güvenlik, FPS, Sunucular, Çökme Kayıtları | MeowLab",
+    "pageDesc": "Minecraft oyuncuları ve sunucu yöneticileri için MeowLab editoryal rehberleri: güvenli launcher seçimi, FPS optimizasyonu (Sodium, Iris), sunucular için JVM bayrakları, çökme kaydı analizi ve mod siber güvenliği.",
+    "brandTitle": "MeowLab Guides",
+    "navCatalog": "Katalog",
+    "navTools": "Araçlar",
+    "navCompare": "Karşılaştır",
+    "navApi": "Open API",
+    "navAllGuides": "Tüm rehberler",
+    "heroKicker": "EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE",
+    "heroTitle": "MeowLab editoryal rehberleri ve incelemeleri",
+    "heroSub": "Launcher ve mod güvenliği, FPS artırma, Paper/Purpur sunucu yapılandırması, çökme kayıtlarını teşhis etme ve çok oyunculu sunucu seçimi üzerine pratik kılavuzlar.",
+    "minRead": "dk okuma",
+    "readGuide": "Rehberi oku",
+    "moreGuides": "Bunları da oku"
+  },
+  "guides": {
+    "safe-minecraft-launchers-2026": {
+      "category": "Güvenlik ve launcher'lar",
+      "title": "2026'da güvenli Minecraft launcher'ı nasıl seçilir: Prism Launcher vs XMCL vs SKlauncher",
+      "summary": "Popüler Minecraft launcher'larının güvenlik analizi: TLauncher gibi kapalı kaynaklı özel istemcilerin riskleri, açık kaynak doğrulamasının nasıl çalıştığı ve dünyalar ile modların güvenli şekilde nasıl taşınacağı.",
+      "sections": [
+        {
+          "heading": "Launcher seçimi PC ve hesap güvenliğini neden doğrudan etkiler",
+          "paragraphs": [
+            "Bir Minecraft launcher'ı sistem kullanıcı yetkileriyle çalışır, çalıştırılabilir Java kütüphanelerini indirir, Microsoft kimlik doğrulama belirteçlerini yönetir ve oyun klasöründeki dosyalara tam erişime sahiptir. Bir launcher kapalı kaynak koduna sahipse ve uzak sunuculardan kendi modüllerini yüklüyorsa, sıradan bir oyuncu arka planda tam olarak neler olup bittiğini kontrol edemez.",
+            "Bu nedenle uluslararası topluluk ile büyük subreddit ve güvenlik dizini moderatörleri, derlemeleri GitHub Actions üzerinden şeffaf biçimde oluşturulan, gizli reklam veya telemetri modülleri içermeyen açık kaynaklı (Open Source — GPL-3.0 veya MIT) launcher'ların tercih edilmesini önermektedir."
+          ]
+        },
+        {
+          "heading": "MeowLab kaydında launcher doğrulama kriterleri",
+          "paragraphs": [
+            "MeowLab kataloğunda bir projeye Verified statüsü verilmeden önce ekip, her oyuncunun kendi başına da kontrol edebileceği birkaç teknik parametreyi inceler:"
+          ],
+          "bullets": [
+            "GitHub, GitLab veya Codeberg üzerinde herkese açık commit geçmişine ve net bir lisansa (GPL-3.0, MIT, Apache-2.0) sahip açık kaynak kod.",
+            "Kütüphanelerin üçüncü taraf yansılarla değiştirilmeden oyun dosyalarının doğrudan Mojang, Modrinth ve CurseForge resmi sunucularından indirilmesi.",
+            "Örnek (instance) yalıtımı: modların birbiriyle çakışmaması için her mod paketinin kendi klasörüne, Java ayarlarına ve yapılandırmasına sahip olması.",
+            "Agresif reklamların, sunucu listesi müdahalelerinin ve üçüncü taraf yazılımların gizli kurulumunun bulunmaması."
+          ]
+        },
+        {
+          "heading": "En iyi güvenli alternatiflerin karşılaştırması",
+          "paragraphs": [
+            "Prism Launcher (GPL-3.0) — minimum RAM tüketen, Modrinth ve CurseForge üzerinden eşzamanlı mod indirmeyi, otomatik Java sürüm yönetimini ve .mrpack biçiminde anında paket dışa aktarımını destekleyen hafif, yerel C++/Qt tabanlı launcher.",
+            "X Minecraft Launcher (XMCL, MIT) — güçlü bir kaynak yöneticisine, dosya tekilleştirme (SSD'de gigabaytlarca alan tasarrufu) özelliğine, yerleşik mod ve shader tarayıcısına ve arkadaşlarla P2P oyun desteğine sahip modern, çapraz platformlu launcher.",
+            "HMCL (GPL-3.0) — yıllardır kendini kanıtlamış, çoklu dil desteği, esnek başlatma profilleri ve Windows, macOS ile Linux üzerinde çalışma özelliği sunan Java tabanlı açık kaynaklı launcher."
+          ]
+        },
+        {
+          "heading": "Eski launcher'dan dünyalar ve ayarlar güvenli şekilde nasıl taşınır",
+          "paragraphs": [
+            "Güvenli bir launcher'a geçerken ilerlemenizi kaybetmemek için saves klasörünü (dünyalarınız), resourcepacks, shaderpacks klasörlerini ve servers.dat dosyasını Prism Launcher veya XMCL içindeki yeni bir örneğe kopyalamanız yeterlidir. Şüpheli kaynaklardan gelen eski .exe çalıştırılabilir dosyalarını veya bilinmeyen .jar dosyalarını taşımayın; modları launcher'ın yerleşik araması üzerinden doğrudan Modrinth'ten yeniden kurmak daha güvenlidir."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Doğrulanmış launcher'lar kataloğu",
+        "Prism vs TLauncher karşılaştırması",
+        "Open API güvenlik kaydı"
+      ]
+    },
+    "minecraft-fps-optimization-guide": {
+      "category": "Optimizasyon ve modlar",
+      "title": "Minecraft'ta maksimum FPS: Sodium, Lithium, FerriteCore, Iris ve Distant Horizons tam rehberi",
+      "summary": "Klasik OptiFine'ın modern Minecraft sürümlerinde neden artık en yüksek performansı vermediği ve hangi açık kaynaklı mod setinin görüntü kalitesinden ödün vermeden FPS'yi 3–5 kat artırdığı.",
+      "sections": [
+        {
+          "heading": "Fabric / NeoForge + Sodium neden OptiFine'dan daha hızlıdır",
+          "paragraphs": [
+            "Yıllarca OptiFine optimizasyon standardı olarak kabul edildi; ancak kapalı kaynak kodludur ve oyunun dahili işleyicisini derinden değiştirir. Bu durum sık sık diğer modlarla çakışmalara ve yeni Minecraft sürümleri için güncellemelerin gecikmesine yol açar.",
+            "Modern alternatif ise Fabric veya NeoForge tabanlı açık kaynaklı modların modüler birleşimidir. Her mod oyun motorunun belirli bir alanından sorumludur (chunk işleme, mob mantığı, RAM kullanımı, aydınlatma); bu sayede birbirleriyle çakışmazlar ve anlık takılmalar olmadan çok daha kararlı bir frame-time sunarlar."
+          ]
+        },
+        {
+          "heading": "Yüksek FPS için temel mod seti",
+          "paragraphs": [
+            "Bu mod seti hem dahili grafik birimine sahip düşük donanımlı dizüstü bilgisayarlar hem de 144–240 Hz monitörlü güçlü oyun bilgisayarları için uygundur:"
+          ],
+          "bullets": [
+            "Sodium — Minecraft'ın chunk işleyicisini modern OpenGL ile baştan yazar, FPS'yi 2–4 kat artırır ve dünya oluşturulurken yaşanan takılmaları ortadan kaldırır.",
+            "Lithium — vanilla oyun mekaniklerinde hiçbir değişiklik yapmadan fiziği, mob yapay zekasını, blok tick'lerini ve chunk üretimini optimize eder.",
+            "FerriteCore — RAM tüketimini %40–55 oranında azaltır; bu da 100'den fazla mod içeren paketler için kritik öneme sahiptir.",
+            "ImmediatelyFast — varlıkların, sandıkların, tabelaların, metinlerin ve arayüzün işlenmesini hızlandırır.",
+            "Entity Culling — oyuncunun duvarların arkasında fiziksel olarak göremediği mob'ları ve blok varlıkları çizmek için ekran kartı kaynaklarını boşa harcamaz."
+          ]
+        },
+        {
+          "heading": "FPS düşüşü olmadan shader'lar ve görüş mesafesi",
+          "paragraphs": [
+            "Sodium ile birlikte shader kullanmak için Iris Shaders'ı tercih edin: modern paketlerle (Complementary Unbound, BSL, MakeUp Ultra Fast, Solas) tamamen uyumludur ve yüksek kare hızını korur.",
+            "İşlemciyi yormadan 64–256 chunk mesafedeki dağları ve biyomları görmek istiyorsanız Distant Horizons modunu ekleyin. Mod, uzak chunk'ların geometrisini minimum RAM tüketimiyle gerçekçi görünecek şekilde basitleştiren bir LOD (Level of Detail) sistemi kullanır."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Optimizasyon modları kataloğu",
+        "Shader kataloğu",
+        "Sodium vs OptiFine karşılaştırması"
+      ]
+    },
+    "minecraft-server-jvm-flags": {
+      "category": "Sunucu yönetimi",
+      "title": "Minecraft sunucusu için JVM bayrakları: Aikar's G1GC vs Generational ZGC (Java 21+)",
+      "summary": "Doğru RAM dağıtımı ve optimize edilmiş çöp toplayıcı bayrakları ile kendi Paper veya Purpur sunucunuzdaki lag ve TPS düşüşlerini nasıl ortadan kaldırırsınız.",
+      "sections": [
+        {
+          "heading": "Çok fazla RAM vermek sunucu lag'ını neden daha da kötüleştirebilir",
+          "paragraphs": [
+            "Minecraft sunucu sahiplerinin en sık yaptığı hatalardan biri, 15 oyunculu küçük bir SMP sunucusuna 20–32 GB RAM ayırmaktır. Java'da çöp toplayıcı (Garbage Collector) düzgün ayarlanmadan büyük miktarda bellek ayrılması, 1–3 saniyelik uzun «Stop-The-World» duraklamalarına yol açar; bu sırada tüm oyuncular ciddi lag ve TPS düşüşü yaşar.",
+            "Altın kural: sunucuya tam olarak ihtiyacı kadar bellek ayırın (10–30 oyunculu Paper/Purpur için genellikle 6–10 GB yeterlidir), -Xms ve -Xmx değerlerini her zaman eşit belirleyin ve işletim sisteminin kendisi için en az 2 GB RAM boş bırakın."
+          ]
+        },
+        {
+          "heading": "Ne zaman Aikar's G1GC, ne zaman Generational ZGC seçilmeli",
+          "paragraphs": [
+            "Java 21 üzerinde çalışan modern Minecraft 1.20.5+ ve 1.21+ sunucularında yöneticilerin önünde iki kanıtlanmış seçenek vardır:"
+          ],
+          "bullets": [
+            "Aikar's Flags (G1GC) — 4–16 GB RAM'e sahip çoğu sunucu için en kararlı standarttır. Kısa ömürlü Minecraft nesnelerinin ana iş parçacığını durdurmadan anında temizlenmesi için genç bellek nesillerini ayarlar.",
+            "Generational ZGC (-XX:+UseZGC -XX:+ZGenerational) — Java 21+ üzerinde 1 milisaniyenin altında ultra düşük duraklama süreleri sunar. Kusursuz TPS akıcılığının kritik olduğu 12+ GB RAM'li ve çok çekirdekli işlemcili sunucular için idealdir."
+          ]
+        },
+        {
+          "heading": "Hazır start.bat ve start.sh betiklerinin hızlı oluşturulması",
+          "paragraphs": [
+            "Bayrak sözdiziminde hata yapmamak için MeowLab Tools bölümündeki ücretsiz oluşturucumuzu kullanın: RAM miktarını, çekirdeği (purpur.jar / paper.jar), GC profilini ve işletim sistemini seçip tek tıkla hazır başlatma dosyasını indirin."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "JVM bayrağı oluşturucu (/tools/)",
+        "1.235 aktif sunucu kataloğu",
+        "Sunucular için Open API"
+      ]
+    },
+    "fix-minecraft-crash-logs": {
+      "category": "Sorun giderme",
+      "title": "Minecraft çökme kaydı kendi başınıza nasıl okunur (latest.log ve crash-report)",
+      "summary": "Modlu Minecraft'ta en sık karşılaşılan başlatma hataları için pratik rehber: uyumsuz Java sürümü, OutOfMemoryError, Mixin çakışmaları, eksik kütüphaneler ve OpenGL hataları.",
+      "sections": [
+        {
+          "heading": "Çökme dosyası nerede bulunur ve ilk hangi satırlara bakılmalıdır",
+          "paragraphs": [
+            "Oyun beklenmedik şekilde kapandıktan sonra launcher, crash-reports/crash-YYYY-MM-DD.txt klasörüne bir rapor ve logs/latest.log dosyasına tam başlatma kaydını kaydeder. Binlerce satırı okumanıza gerek yoktur: temel neden neredeyse her zaman raporun başındaki «Description:» bloğunda veya yığın izlemesindeki (stacktrace) son «Caused by:» satırından hemen sonra yer alır."
+          ]
+        },
+        {
+          "heading": "En sık görülen 5 hata ve anında çözüm yolları",
+          "paragraphs": [
+            "Mod paketi çökmelerinin %85'inden fazlası beş tipik senaryoya dayanır:"
+          ],
+          "bullets": [
+            "UnsupportedClassVersionError (class file version 65.0 / 61.0) — yanlış Java sürümü. Sürüm 65.0 için Java 21 (Minecraft 1.20.5+), 61.0 için Java 17 (Minecraft 1.18–1.20.4) ve 52.0 için Java 8 (1.12.2 ve öncesi) gerekir.",
+            "OutOfMemoryError: Java heap space — oyunun ayrılan RAM'i tükenmiştir. Örnek ayarlarından belleği artırın (hafif paketler için 4–6 GB, ağır mod paketleri için 6–8 GB), ancak bilgisayarın toplam RAM'inin %70'inden fazlasını ayırmayın.",
+            "ModResolutionException / Missing mandatory dependencies — bir modu zorunlu kütüphanesi olmadan kurdunuz (örneğin Fabric API, Cloth Config, Architectury, GeckoLib). Bağımlılığın aynı oyun sürümüne uygun versiyonunu yükleyin.",
+            "MixinApplyError / MixinTransformerError — iki mod Minecraft kodunun aynı bölümünü değiştirmeye çalışıyor veya modlardan biri farklı bir alt sürüm için derlenmiş (örneğin 1.21.4 yerine 1.21.1).",
+            "GLFW error 65542 / Pixel format not accelerated — güncel olmayan veya bozulmuş ekran kartı sürücüsü. NVIDIA, AMD veya Intel sürücülerinizi doğrudan üreticinin resmi web sitesinden güncelleyin."
+          ]
+        },
+        {
+          "heading": "Doğrudan tarayıcıda otomatik kayıt analizi",
+          "paragraphs": [
+            "latest.log veya crash-report dosyanızı /tools/ sayfasındaki yerel analiz aracımıza sürükleyip bırakabilirsiniz. Tüm inceleme, dosyaları harici sunuculara göndermeden doğrudan tarayıcınızda gerçekleştirilir ve sorunlu modu ile çökmenin kesin nedenini anında vurgular."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Çökme kaydı analiz aracını aç (/tools/)",
+        "Doğrulanmış mod paketleri kataloğu"
+      ]
+    },
+    "minecraft-mod-security-guide": {
+      "category": "Siber güvenlik",
+      "title": "Minecraft mod ve eklenti güvenliği: stealer zararlılarından korunma ve .jar dosyalarını kontrol etme",
+      "summary": "Bir .jar modunun neden bilgisayarınızda tam yetkili bir program gibi çalıştığı, saldırganların hile veya FPS artırıcı kisvesiyle zararlı modları nasıl yaydığı ve dosyaları çalıştırmadan önce nasıl kontrol edeceğiniz.",
+      "sections": [
+        {
+          "heading": "Her .jar dosyası neden bir .exe kadar dikkat gerektirir",
+          "paragraphs": [
+            "Minecraft modları ve eklentileri Java ile yazılır ve herhangi bir korumalı alan (sandbox) olmadan doğrudan sisteminizde çalışır. Zararlı bir .jar dosyası Minecraft ve Discord oturum belirteçlerini, tarayıcı çerezlerini okuyabilir veya ek truva atları indirebilir. Virüslü dosyalar en sık şüpheli YouTube açıklamaları veya özel Discord sunucuları üzerinden «FPS boost», «özel hile» ya da «sızdırılmış ücretli eklenti» kisvesiyle yayılır."
+          ]
+        },
+        {
+          "heading": "Güvenli mod indirme kuralları",
+          "paragraphs": [
+            "Birkaç basit alışkanlığa uymak bulaşma riskini neredeyse tamamen ortadan kaldırır:"
+          ],
+          "bullets": [
+            "Modları yalnızca Modrinth, CurseForge veya proje yazarının resmi GitHub Releases sayfasından indirin.",
+            "Projenin oluşturulma tarihini, indirme sayısını, açık kaynak kodunun bulunup bulunmadığını ve yazarın MeowLab üzerindeki itibarını kontrol edin.",
+            "SMP sunucusunda oynamadan önce tanımadığınız kişilerin Discord özel mesajıyla gönderdiği «test sürümü» modları asla çalıştırmayın.",
+            "Rahatsız edici indirme butonlarıyla dolu toplayıcı sitelerden uzak durun — bunlar genellikle modların eski sürümlerini yeniden paketler veya reklam kurucuları ekler."
+          ]
+        },
+        {
+          "heading": "MeowLab Safety Registry uyarı sistemi nasıl çalışır",
+          "paragraphs": [
+            "MeowLab kataloğundaki her tehlikeli veya ele geçirilmiş proje, risklerin net bir açıklaması ve topluluğun herkese açık incelemelerine bağlantılarla birlikte kırmızı DANGEROUS durumuyla işaretlenir. Launcher ve Discord bot geliştiricileri, açık /api/safety uç noktamız üzerinden projeleri otomatik olarak kontrol edebilir."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Güvenlik kaydı (/api/)",
+        "Tehdit bildir",
+        "Doğrulanmış modlar kataloğu"
+      ]
+    },
+    "licensed-vs-cracked-servers": {
+      "category": "Sunucular ve çok oyunculu",
+      "title": "Orijinal (Premium) mi Korsan (Cracked) mı Minecraft: sunucu seçimi, hesap koruma ve arkadaşlarla oynama",
+      "summary": "Orijinal (online-mode=true) ve korsan (offline-mode) Minecraft sunucuları arasındaki teknik farklar, Java + Bedrock cross-play özelliğinin nasıl çalıştığı ve 1.235 seçenek arasından ideal sunucuyu nasıl bulacağınız.",
+      "sections": [
+        {
+          "heading": "Minecraft sunucusunda online-mode ne anlama gelir",
+          "paragraphs": [
+            "Bir sunucu orijinal modda (online-mode=true) çalıştığında, her girişte benzersiz UUID'nizi ve oturum imzanızı doğrudan Microsoft/Mojang kimlik doğrulama sunucuları üzerinden kontrol eder. Bu sayede kimse sizin kullanıcı adınızla giriş yapamaz, skin'ler otomatik görünür ve botlara ile hilecilere karşı koruma çok daha güçlü olur.",
+            "Çevrimdışı (korsan, online-mode=false) sunucular Mojang'a sorgu göndermez; bu yüzden herkes istediği kullanıcı adıyla bağlanabilir. Bu tür projeler hesapları korumak için kimlik doğrulama eklentileri (/register ve /login) kullanır; bu nedenle her sunucu için ayrı ve benzersiz bir şifre belirlemeniz, e-posta veya Microsoft şifrenizi asla girmemeniz son derece önemlidir."
+          ]
+        },
+        {
+          "heading": "Java Edition ve Bedrock arasında cross-play (telefonlar ve konsollar)",
+          "paragraphs": [
+            "MeowLab kataloğundaki pek çok modern sunucu GeyserMC ve Floodgate teknolojilerini destekler; bu sayede Android, iOS, Xbox, PlayStation ve Nintendo Switch oyuncuları PC (Java Edition) oyuncularıyla aynı sunucuda birlikte oynayabilir. Katalog filtrelerinde Cross-Play etiketini veya Bedrock Edition platformunu arayın."
+          ]
+        },
+        {
+          "heading": "MeowLab'da oyun tarzınıza uygun sunucuyu hızlıca nasıl bulursunuz",
+          "paragraphs": [
+            "MeowLab kataloğunun «Sunucular» bölümünde «Orijinal hesap gerekli / Korsan» filtresi, anlık aktif oyuncu sayısına göre sıralama ve oyun modu etiketleri (Survival, SkyBlock, Anarchy, Lifesteal, PvP, Earth, Prison) ile 1.235 gerçek çevrimiçi sunucu listelenir. Launcher geliştiricileri ise tüm listeyi doğrudan meowlab.fun/api/servers açık API'si üzerinden bağlayabilir."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "1.235 sunucu kataloğu",
+        "Herhangi bir IP'nin durumunu kontrol et (/tools/)",
+        "MeowLab Open API"
+      ]
+    }
+  }
+}

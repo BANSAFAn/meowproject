@@ -1,0 +1,43 @@
+{
+  "slug": "millida-launcher",
+  "category": "launcher",
+  "name": "Millida Launcher",
+  "shortName": "Millida",
+  "icon": "/projects/millida-launcher/icon.png",
+  "website": "https://millida.net/launcher",
+  "country": "RU",
+  "isOpenSource": false,
+  "license": "Proprietary",
+  "developer": "Millida",
+  "verified": false,
+  "issueSearchTerm": "Millida Launcher",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "Android"
+  ],
+  "sourceLinks": [],
+  "dangerReport": {
+    "reportedAt": "2026-12-23",
+    "reasonType": "malware",
+    "summary": "Небезпечний лаунчер із зафіксованими ризиками безпеки, підозрілою поведінкою в коді та російським слідом.",
+    "evidenceMarkdown": "### Попередження безпеки\n\nПроєкт **Millida Launcher** позначено як **НЕБЕЗПЕЧНИЙ** на основі технічного розбору коду та зафіксованих ризиків безпеки.\n\n- Відео-доказ (розбір коду): https://youtu.be/He-mSCzRgg4?si=FUvzbZZyEDUVwYTc\n\nРекомендуємо не встановлювати цей лаунчер і користуватися перевіреними open-source альтернативами (**Prism Launcher**, **XMCL**, **HMCL** або **Fjord Launcher**).",
+    "evidenceLinks": [
+      "https://youtu.be/He-mSCzRgg4?si=FUvzbZZyEDUVwYTc"
+    ],
+    "issueNumber": 0,
+    "reportedBy": "BANSAFAn"
+  },
+  "tags": [
+    "Minecraft Launcher",
+    "Danger",
+    "Security Warning",
+    "Russia"
+  ],
+  "screenshots": [],
+  "issueThreadNumber": 0,
+  "loginModes": [
+    "license_offline"
+  ]
+}

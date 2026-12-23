@@ -1,0 +1,10 @@
+{
+  "tagline": "DANGEROUS: Alternative Minecraft launcher flagged for code security risks and Russian ties",
+  "description": "Millida Launcher markets itself as a cross-platform Minecraft launcher for Windows, macOS, Linux, and Android, but technical code inspection revealed serious security concerns and ties to Russian infrastructure. The MeowLab Safety Registry flags it as dangerous and recommends verified open-source alternatives instead.",
+  "features": [
+    "Flagged as DANGEROUS in the MeowLab Safety Registry",
+    "Documented video code analysis and security evidence",
+    "Recommended safe alternatives: Prism Launcher, XMCL, HMCL, Fjord Launcher"
+  ],
+  "screenshotCaptions": []
+}

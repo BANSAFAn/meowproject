@@ -1,0 +1,462 @@
+---
+import baneronetwoMeta from '../../projects/yt-baneronetwo/project.json';
+
+const initialVideos = Array.isArray(baneronetwoMeta.latestVideos)
+  ? baneronetwoMeta.latestVideos.slice(0, 3)
+  : [];
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Модератори та автори сайту — BANSAFAn (@Baneronetwo) | MeowLab</title>
+    <meta
+      name="description"
+      content="Команда, автори та модератори відкритого каталогу MeowLab: засновник BANSAFAn (@Baneronetwo), його останні 3 відео на YouTube та майбутні модератори спільноти."
+    />
+    <link rel="canonical" href="https://meowlab.fun/team/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'e-UkraineHead'; src: url('/fonts/e-UkraineHead-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Literata'; src: url('/fonts/Literata-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-SemiBold.woff2') format('woff2'); font-weight: 600 800; font-style: normal; font-display: swap; }
+
+      :root {
+        --bg: #10100f;
+        --surface: #171715;
+        --surface-2: #1f1f1c;
+        --ink: #f3efe0;
+        --muted: #a7a395;
+        --accent: #f59e0b;
+        --green: #22c55e;
+        --border: rgba(243, 239, 224, 0.14);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --font-body: 'e-Ukraine', system-ui, -apple-system, sans-serif;
+        --font-head: 'e-UkraineHead', 'e-Ukraine', sans-serif;
+      }
+      html[lang="en"] {
+        --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+        --font-head: 'Literata', Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 1.4rem 1.25rem 4.5rem; }
+
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        padding-bottom: 1rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.02rem; }
+      .nav { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 0.45rem; height: 34px; padding: 0 0.85rem;
+        border-radius: 9px; border: 1px solid var(--border); background: var(--surface);
+        color: var(--ink); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+        transition: border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+      .btn:active { transform: translateY(0) scale(0.98); }
+      .btn-primary {
+        background: var(--accent); color: #11110f; border-color: var(--accent);
+      }
+      .btn-primary:hover { color: #11110f; filter: brightness(1.06); }
+
+      @keyframes paperRise {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .paper-anim { animation: paperRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .delay-1 { animation-delay: 0.06s; }
+      .delay-2 { animation-delay: 0.12s; }
+      .delay-3 { animation-delay: 0.18s; }
+      .delay-4 { animation-delay: 0.24s; }
+
+      .hero {
+        margin-top: 1.6rem; padding: 1.7rem; border-radius: 16px;
+        background: var(--surface); border: 1px solid var(--border);
+        position: relative; overflow: hidden;
+      }
+      .kicker { font-family: var(--mono); font-size: 0.72rem; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; }
+      h1 { font-family: var(--font-head); margin: 0.35rem 0 0.5rem; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.2; }
+      .sub { margin: 0; color: var(--muted); max-width: 740px; font-size: 0.92rem; }
+
+      .author-dossier {
+        margin-top: 1.5rem; border-radius: 18px; background: var(--surface);
+        border: 1px solid rgba(245, 158, 11, 0.36); overflow: hidden;
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.4);
+        position: relative;
+      }
+      .author-banner {
+        height: 130px; position: relative;
+        background: linear-gradient(135deg, #1b1a16 0%, #262218 100%);
+        overflow: hidden;
+      }
+      .author-banner img {
+        width: 100%; height: 100%; object-fit: cover; opacity: 0.55;
+        filter: saturate(0.9) contrast(1.05);
+      }
+      .author-banner::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(16,16,15,0.15) 0%, #171715 100%);
+      }
+      .author-body { padding: 0 1.6rem 1.6rem; margin-top: -42px; position: relative; z-index: 2; }
+      .author-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+      .author-id { display: flex; align-items: flex-end; gap: 1rem; }
+      .author-avatar {
+        width: 86px; height: 86px; border-radius: 16px; object-fit: cover;
+        border: 3px solid var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        background: var(--surface-2);
+      }
+      .author-name-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+      .author-name { font-family: var(--font-head); margin: 0; font-size: 1.45rem; line-height: 1.2; }
+      .badge {
+        display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.18rem 0.55rem;
+        border-radius: 999px; font-family: var(--mono); font-size: 0.68rem; font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+      .badge-amber { background: rgba(245, 158, 11, 0.18); color: var(--accent); border: 1px solid rgba(245, 158, 11, 0.4); }
+      .badge-green { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+      .author-handle { margin: 0.25rem 0 0; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+      .author-bio { margin: 1rem 0 0; font-size: 0.9rem; color: #ddd8c8; max-width: 820px; }
+      .author-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+
+      .videos-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        margin: 1.5rem 0 0.85rem; padding-top: 1.25rem; border-top: 1px dashed var(--border);
+        flex-wrap: wrap;
+      }
+      .videos-title { font-family: var(--font-head); margin: 0; font-size: 1.08rem; display: flex; align-items: center; gap: 0.5rem; }
+      .videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.95rem; }
+      .video-card {
+        display: flex; flex-direction: column; border-radius: 13px; overflow: hidden;
+        background: var(--surface-2); border: 1px solid var(--border);
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.22s;
+      }
+      .video-card:hover {
+        transform: translateY(-4px); border-color: var(--accent);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      }
+      .video-thumb-wrap { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0c0c0b; }
+      .video-thumb { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+      .video-card:hover .video-thumb { transform: scale(1.04); }
+      .video-play {
+        position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%;
+        background: rgba(16, 16, 15, 0.86); border: 1px solid rgba(245, 158, 11, 0.6);
+        color: var(--accent); display: flex; align-items: center; justify-content: center;
+      }
+      .video-info { padding: 0.8rem 0.9rem 0.95rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+      .video-name { font-size: 0.86rem; font-weight: 800; line-height: 1.35; color: var(--ink); }
+      .video-date { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-top: auto; }
+
+      .section-heading {
+        margin: 2.2rem 0 0.95rem; display: flex; align-items: center; justify-content: space-between;
+        gap: 0.75rem; flex-wrap: wrap;
+      }
+      .section-heading h2 { font-family: var(--font-head); margin: 0; font-size: 1.25rem; }
+      .section-heading span { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+
+      .upcoming-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+      .dossier-card {
+        position: relative; padding: 1.35rem; border-radius: 15px;
+        background: var(--surface); border: 1px dashed rgba(243, 239, 224, 0.22);
+        display: flex; flex-direction: column; gap: 0.75rem; overflow: hidden;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.22s;
+      }
+      .dossier-card::before {
+        content: ''; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 158, 11, 0.09), transparent 65%);
+        opacity: 0; transition: opacity 0.25s ease;
+      }
+      .dossier-card:hover::before { opacity: 1; }
+      .dossier-card:hover {
+        transform: translateY(-3px); border-color: rgba(245, 158, 11, 0.5);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+      .dossier-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+      .dossier-avatar-mystery {
+        width: 52px; height: 52px; border-radius: 13px;
+        background: repeating-linear-gradient(-45deg, #1d1d19, #1d1d19 6px, #25241e 6px, #25241e 12px);
+        border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+        font-family: var(--mono); font-weight: 900; font-size: 1.15rem; color: var(--accent);
+      }
+      .stamp {
+        font-family: var(--mono); font-size: 0.66rem; font-weight: 900; letter-spacing: 0.08em;
+        padding: 0.22rem 0.55rem; border-radius: 6px;
+        border: 1.5px solid rgba(245, 158, 11, 0.55); color: var(--accent);
+        transform: rotate(-3deg);
+      }
+      .dossier-card h3 { font-family: var(--font-head); margin: 0; font-size: 1.05rem; }
+      .dossier-card p { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.55; }
+      .dossier-foot { margin-top: auto; padding-top: 0.6rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .paper-anim, .video-card, .dossier-card, .btn { animation: none !important; transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
+          <span>MeowLab</span>
+        </a>
+        <nav class="nav">
+          <a href="/" class="btn" data-i18n="navCatalog">← Каталог</a>
+          <a href="/guides/" class="btn" data-i18n="navGuides">Гайди</a>
+          <a href="/tools/" class="btn" data-i18n="navTools">Інструменти</a>
+          <a href="/api/" class="btn">Open API</a>
+          <button type="button" id="team-lang-toggle" class="btn">EN / UA</button>
+        </nav>
+      </header>
+
+      <section class="hero paper-anim">
+        <div class="kicker">TEAM &amp; MODERATORS // MEOWLAB ARCHIVE</div>
+        <h1 data-i18n="heroTitle">Автори та модератори сайту MeowLab</h1>
+        <p class="sub" data-i18n="heroSub">
+          Люди, які створюють, підтримують та перевіряють безпеку проєктів у відкритому каталозі MeowLab. Уся модерація проходить прозоро через GitHub Issues і Pull Requests.
+        </p>
+      </section>
+
+      <section class="author-dossier paper-anim delay-1">
+        <div class="author-banner">
+          <img src="/projects/yt-baneronetwo/banner.jpg" alt="Baneronetwo banner" loading="eager" />
+        </div>
+        <div class="author-body">
+          <div class="author-head">
+            <div class="author-id">
+              <img src="/projects/yt-baneronetwo/icon.jpg" alt="BANSAFAn / Baneronetwo" class="author-avatar" />
+              <div>
+                <div class="author-name-row">
+                  <h2 class="author-name">BANSAFAn</h2>
+                  <span class="badge badge-amber" data-i18n="roleAuthor">AUTHOR &amp; FOUNDER</span>
+                  <span class="badge badge-green" data-i18n="roleMod">LEAD MODERATOR</span>
+                </div>
+                <p class="author-handle">YouTube: @Baneronetwo · GitHub: @BANSAFAn · UA</p>
+              </div>
+            </div>
+            <div class="author-actions">
+              <a href="https://www.youtube.com/@Baneronetwo" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                ▶ YouTube @Baneronetwo
+              </a>
+              <a href="https://github.com/BANSAFAn" target="_blank" rel="noopener noreferrer" class="btn">
+                GitHub @BANSAFAn
+              </a>
+              <a href="https://discord.com/invite/FEyMjn3mtA" target="_blank" rel="noopener noreferrer" class="btn">
+                Discord
+              </a>
+            </div>
+          </div>
+
+          <p class="author-bio" data-i18n="authorBio">
+            Автор та головний модератор екосистеми MeowLab (meowlab.fun, tech.meowlab.fun, Open API на 1 235+ серверів та SDK). Проводить технічні розбори Minecraft-лаунчерів, перевіряє проєкти на безпеку, веде YouTube-канал @Baneronetwo та перевіряє заявки спільноти на GitHub.
+          </p>
+
+          <div class="videos-head">
+            <h3 class="videos-title">
+              <span>▶</span>
+              <span data-i18n="latestVideosTitle">Останні 3 відео на каналі @Baneronetwo</span>
+            </h3>
+            <a href="https://www.youtube.com/@Baneronetwo/videos" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="allVideosBtn">
+              Усі відео на YouTube ↗
+            </a>
+          </div>
+
+          <div class="videos-grid" id="banero-videos-grid">
+            {initialVideos.map((v) => (
+              <a
+                href={`https://www.youtube.com/watch?v=${v.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="video-card"
+              >
+                <div class="video-thumb-wrap">
+                  <img
+                    src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
+                    alt={v.title}
+                    class="video-thumb"
+                    loading="lazy"
+                  />
+                  <span class="video-play" aria-hidden="true">▶</span>
+                </div>
+                <div class="video-info">
+                  <span class="video-name">{v.title}</span>
+                  <span class="video-date">{v.published || ''}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div class="section-heading paper-anim delay-2">
+        <h2 data-i18n="upcomingHeading">Склад модерації — незабаром поповнення</h2>
+        <span data-i18n="upcomingMeta">02–03 // SOON TO BE REVEALED</span>
+      </div>
+
+      <section class="upcoming-grid">
+        <article class="dossier-card paper-anim delay-2" data-spotlight>
+          <div class="dossier-top">
+            <div class="dossier-avatar-mystery">?</div>
+            <span class="stamp" data-i18n="stampSoon">СКОРО ОПРИЛЮДНИМО</span>
+          </div>
+          <h3 data-i18n="slot1Title">Модератор #02 — Незабаром</h3>
+          <p data-i18n="slot1Desc">
+            Незабаром представимо нового модератора команди MeowLab, який відповідатиме за перевірку безпеки лаунчерів, модів та скарг спільноти.
+          </p>
+          <div class="dossier-foot" data-i18n="slot1Foot">STATUS // ANNOUNCEMENT COMING SOON</div>
+        </article>
+
+        <article class="dossier-card paper-anim delay-3" data-spotlight>
+          <div class="dossier-top">
+            <div class="dossier-avatar-mystery">?</div>
+            <span class="stamp" data-i18n="stampSoon">СКОРО ОПРИЛЮДНИМО</span>
+          </div>
+          <h3 data-i18n="slot2Title">Модератор #03 — Незабаром</h3>
+          <p data-i18n="slot2Desc">
+            Другий новий учасник команди вже готується до анонсу — допомагатиме з курацією серверів, оновленнями каталогу та перевіркою Pull Requests.
+          </p>
+          <div class="dossier-foot" data-i18n="slot2Foot">STATUS // ANNOUNCEMENT COMING SOON</div>
+        </article>
+
+        <article class="dossier-card paper-anim delay-4" data-spotlight>
+          <div class="dossier-top">
+            <div class="dossier-avatar-mystery">+</div>
+            <span class="stamp" data-i18n="stampOpen">OPEN CALL</span>
+          </div>
+          <h3 data-i18n="slot3Title">Хочеш допомагати проєкту?</h3>
+          <p data-i18n="slot3Desc">
+            MeowLab — відкритий некомерційний проєкт. Допомагай із перекладами, додавай нові проєкти через GitHub Issues або долучайся до обговорень у Discord.
+          </p>
+          <div class="dossier-foot">
+            <a href="https://github.com/BANSAFAn/meowproject" target="_blank" rel="noopener noreferrer" data-i18n="slot3Foot">
+              GITHUB // BANSAFAn/meowproject ↗
+            </a>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <script is:inline>
+      (function () {
+        document.querySelectorAll('[data-spotlight]').forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+
+        fetch('/data/youtubers.json?t=' + Math.floor(Date.now() / 300000))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            var vids = data && data.channels && data.channels['yt-baneronetwo'] && data.channels['yt-baneronetwo'].latestVideos;
+            if (!Array.isArray(vids) || vids.length === 0) return;
+            var grid = document.getElementById('banero-videos-grid');
+            if (!grid) return;
+            grid.innerHTML = vids.slice(0, 3).map(function (v) {
+              var id = String(v.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+              var title = String(v.title || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+              var pub = String(v.published || '').replace(/</g, '&lt;');
+              return '<a href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener noreferrer" class="video-card">' +
+                '<div class="video-thumb-wrap">' +
+                  '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="' + title + '" class="video-thumb" loading="lazy" />' +
+                  '<span class="video-play" aria-hidden="true">▶</span>' +
+                '</div>' +
+                '<div class="video-info"><span class="video-name">' + title + '</span><span class="video-date">' + pub + '</span></div>' +
+              '</a>';
+            }).join('');
+          })
+          .catch(function () {});
+
+        var DICT = {
+          uk: {
+            navCatalog: '← Каталог',
+            navGuides: 'Гайди',
+            navTools: 'Інструменти',
+            heroTitle: 'Автори та модератори сайту MeowLab',
+            heroSub: 'Люди, які створюють, підтримують та перевіряють безпеку проєктів у відкритому каталозі MeowLab. Уся модерація проходить прозоро через GitHub Issues і Pull Requests.',
+            roleAuthor: 'АВТОР І ЗАСНОВНИК',
+            roleMod: 'ГОЛОВНИЙ МОДЕРАТОР',
+            authorBio: 'Автор та головний модератор екосистеми MeowLab (meowlab.fun, tech.meowlab.fun, Open API на 1 235+ серверів та SDK). Проводить технічні розбори Minecraft-лаунчерів, перевіряє проєкти на безпеку, веде YouTube-канал @Baneronetwo та перевіряє заявки спільноти на GitHub.',
+            latestVideosTitle: 'Останні 3 відео на каналі @Baneronetwo',
+            allVideosBtn: 'Усі відео на YouTube ↗',
+            upcomingHeading: 'Склад модерації — незабаром поповнення',
+            upcomingMeta: '02–03 // СКОРО ОПРИЛЮДНИМО',
+            stampSoon: 'СКОРО ОПРИЛЮДНИМО',
+            stampOpen: 'ВІДКРИТИЙ НАБІР',
+            slot1Title: 'Модератор #02 — Незабаром',
+            slot1Desc: 'Незабаром представимо нового модератора команди MeowLab, який відповідатиме за перевірку безпеки лаунчерів, модів та скарг спільноти.',
+            slot1Foot: 'STATUS // СКОРО ОПРИЛЮДНИМО',
+            slot2Title: 'Модератор #03 — Незабаром',
+            slot2Desc: 'Другий новий учасник команди вже готується до анонсу — допомагатиме з курацією серверів, оновленнями каталогу та перевіркою Pull Requests.',
+            slot2Foot: 'STATUS // СКОРО ОПРИЛЮДНИМО',
+            slot3Title: 'Хочеш допомагати проєкту?',
+            slot3Desc: 'MeowLab — відкритий некомерційний проєкт. Допомагай із перекладами, додавай нові проєкти через GitHub Issues або долучайся до обговорень у Discord.',
+            slot3Foot: 'GITHUB // BANSAFAn/meowproject ↗'
+          },
+          en: {
+            navCatalog: '← Catalog',
+            navGuides: 'Guides',
+            navTools: 'Tools',
+            heroTitle: 'MeowLab Authors & Moderators',
+            heroSub: 'The people who build, maintain, and verify project safety across the open MeowLab directory. All moderation happens transparently via GitHub Issues and Pull Requests.',
+            roleAuthor: 'AUTHOR & FOUNDER',
+            roleMod: 'LEAD MODERATOR',
+            authorBio: 'Founder and Lead Moderator of the MeowLab ecosystem (meowlab.fun, tech.meowlab.fun, 1,235+ Server Open API & SDKs). Conducts technical Minecraft launcher security reviews, runs the @Baneronetwo YouTube channel, and reviews community submissions on GitHub.',
+            latestVideosTitle: 'Latest 3 Videos from @Baneronetwo',
+            allVideosBtn: 'All YouTube Videos ↗',
+            upcomingHeading: 'Moderation Team — Expanding Soon',
+            upcomingMeta: '02–03 // SOON TO BE REVEALED',
+            stampSoon: 'REVEALING SOON',
+            stampOpen: 'OPEN CALL',
+            slot1Title: 'Moderator #02 — Coming Soon',
+            slot1Desc: 'A new MeowLab moderator will be unveiled soon — focusing on launcher & mod security audits and community safety reports.',
+            slot1Foot: 'STATUS // ANNOUNCEMENT COMING SOON',
+            slot2Title: 'Moderator #03 — Coming Soon',
+            slot2Desc: 'Our second upcoming team member is preparing to join — helping curate live servers, catalog updates, and Pull Request reviews.',
+            slot2Foot: 'STATUS // ANNOUNCEMENT COMING SOON',
+            slot3Title: 'Want to Contribute?',
+            slot3Desc: 'MeowLab is an open, non-commercial project. Help with translations, submit projects via GitHub Issues, or join our Discord community.',
+            slot3Foot: 'GITHUB // BANSAFAn/meowproject ↗'
+          }
+        };
+
+        var cookieMatch = document.cookie.match(/(?:^|;\s*)ml_lang=([a-z]{2})/i);
+        var curLang = (cookieMatch && cookieMatch[1] !== 'uk') ? 'en' : ((navigator.language || '').toLowerCase().startsWith('uk') ? 'uk' : 'en');
+        function applyLang(l) {
+          curLang = l;
+          document.documentElement.lang = l;
+          var pack = DICT[l] || DICT.uk;
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var k = el.getAttribute('data-i18n');
+            if (k && pack[k]) el.textContent = pack[k];
+          });
+        }
+        applyLang(curLang);
+        var btn = document.getElementById('team-lang-toggle');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            applyLang(curLang === 'uk' ? 'en' : 'uk');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

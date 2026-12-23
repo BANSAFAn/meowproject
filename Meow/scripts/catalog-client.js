@@ -3533,6 +3533,16 @@
             history.replaceState(null, '', window.location.pathname + (sp.toString() ? '?' + sp.toString() : ''));
           }
         } catch (_) {}
+        if (!window.__mlSpotlightBound) {
+          window.__mlSpotlightBound = true;
+          document.addEventListener('pointermove', (e) => {
+            const card = e.target && e.target.closest ? e.target.closest('.project-card') : null;
+            if (!card) return;
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--ml-mx', `${Math.round(e.clientX - r.left)}px`);
+            card.style.setProperty('--ml-my', `${Math.round(e.clientY - r.top)}px`);
+          }, { passive: true });
+        }
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', setupPage, { once: true });

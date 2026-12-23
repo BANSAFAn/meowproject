@@ -1,0 +1,242 @@
+{
+  "ui": {
+    "pageTitle": "Průvodce a články o Minecraftu — Bezpečnost, FPS, Servery, Crash logy | MeowLab",
+    "pageDesc": "Autorské průvodce MeowLab pro hráče a administrátory Minecraftu: výběr bezpečného launcheru, optimalizace FPS (Sodium, Iris), JVM příznaky pro servery, analýza crash logů a kyberbezpečnost módů.",
+    "brandTitle": "MeowLab Guides",
+    "navCatalog": "← Katalog",
+    "navTools": "Nástroje",
+    "navCompare": "Srovnání",
+    "navApi": "Open API",
+    "navAllGuides": "← Všichni průvodci",
+    "heroKicker": "EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE",
+    "heroTitle": "Autorské průvodce a rozbory MeowLab",
+    "heroSub": "Praktické příručky pro bezpečnost launcherů a módů, zvýšení FPS, nastavení serverů Paper/Purpur, diagnostiku crash logů a výběr multiplayerových serverů.",
+    "minRead": "min čtení",
+    "readGuide": "Číst průvodce →",
+    "moreGuides": "Čtěte také"
+  },
+  "guides": {
+    "safe-minecraft-launchers-2026": {
+      "category": "Bezpečnost a launchery",
+      "title": "Jak vybrat bezpečný Minecraft launcher v roce 2026: Prism Launcher vs. XMCL vs. SKlauncher",
+      "summary": "Podrobný rozbor bezpečnosti populárních Minecraft launcherů: v čem jsou nebezpeční uzavření proprietární klienti jako TLauncher, jak funguje ověřování otevřeného kódu a jak bezpečně přenést světy a módy.",
+      "sections": [
+        {
+          "heading": "Proč volba launcheru přímo ovlivňuje bezpečnost PC a účtu",
+          "paragraphs": [
+            "Minecraft launcher běží s oprávněními uživatele systému, stahuje spustitelné knihovny Java, spravuje ověřovací tokeny Microsoft a má plný přístup k souborům ve složce hry. Pokud má launcher uzavřený zdrojový kód a stahuje vlastní moduly ze vzdálených serverů, běžný hráč nemá šanci ověřit, co se na pozadí skutečně děje.",
+            "Právě proto mezinárodní komunita a moderátoři velkých subredditů i bezpečnostních katalogů doporučují upřednostňovat open-source launchery (GPL-3.0 nebo MIT), jejichž sestavení se transparentně vytvářejí přes GitHub Actions bez skrytých reklamních či telemetrických modulů."
+          ]
+        },
+        {
+          "heading": "Hlavní kritéria ověření launcheru v registru MeowLab",
+          "paragraphs": [
+            "Než projekt v katalogu MeowLab získá status Verified, náš tým kontroluje hned několik technických parametrů, které si může ověřit i každý hráč sám:"
+          ],
+          "bullets": [
+            "Otevřený zdrojový kód na GitHub, GitLab nebo Codeberg s veřejnou historií commitů a srozumitelnou licencí (GPL-3.0, MIT, Apache-2.0).",
+            "Přímé stahování herních souborů z oficiálních serverů Mojang, Modrinth a CurseForge bez podvrhování knihoven cizími zrcadly.",
+            "Izolace instancí (instances): každý modpack má vlastní složku, nastavení Java a konfiguraci, aby si módy navzájem nekolidovaly.",
+            "Absence agresivní reklamy, přepisování seznamu serverů a skryté instalace cizího softwaru."
+          ]
+        },
+        {
+          "heading": "Srovnání nejlepších bezpečných alternativ",
+          "paragraphs": [
+            "Prism Launcher (GPL-3.0) — lehký nativní launcher v C++/Qt, který spotřebuje minimum RAM, podporuje současné stahování módů z Modrinth a CurseForge, automatickou správu verzí Java a okamžitý export balíčků ve formátu .mrpack.",
+            "X Minecraft Launcher (XMCL, MIT) — moderní multiplatformní launcher s výkonným správcem prostředků, deduplikací souborů (šetří gigabajty na SSD), vestavěným prohlížečem módů a shaderů a podporou P2P hraní s přáteli.",
+            "HMCL (GPL-3.0) — lety prověřený open-source launcher v Javě s podporou mnoha lokalizací, flexibilními spouštěcími profily a podporou pro Windows, macOS i Linux."
+          ]
+        },
+        {
+          "heading": "Jak bezpečně přenést světy a nastavení ze starého launcheru",
+          "paragraphs": [
+            "Abyste při přechodu na bezpečný launcher nepřišli o postup, stačí zkopírovat složku saves (vaše světy), resourcepacks, shaderpacks a soubor servers.dat do nové instance v Prism Launcher nebo XMCL. Nepřenášejte staré spustitelné soubory .exe ani neznámé .jar soubory z pochybných zdrojů — raději módy nainstalujte znovu přímo z Modrinth přes vestavěné vyhledávání launcheru."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Katalog ověřených launcherů",
+        "Srovnání Prism vs. TLauncher",
+        "Bezpečnostní registr Open API"
+      ]
+    },
+    "minecraft-fps-optimization-guide": {
+      "category": "Optimalizace a módy",
+      "title": "Maximální FPS v Minecraftu: kompletní průvodce pro Sodium, Lithium, FerriteCore, Iris a Distant Horizons",
+      "summary": "Proč klasický OptiFine v moderních verzích Minecraftu už nedává nejvyšší výkon a jaká sada open-source módů zvedne FPS 3–5× bez ztráty kvality obrazu.",
+      "sections": [
+        {
+          "heading": "Proč Fabric / NeoForge + Sodium překonávají OptiFine",
+          "paragraphs": [
+            "Po mnoho let byl OptiFine standardem optimalizace, ale má uzavřený kód a hluboce zasahuje do vnitřního rendereru hry, což často způsobuje konflikty s dalšími módy a pomalé aktualizace pro nové verze Minecraftu.",
+            "Moderní alternativou je modulární sestava open-source módů na platformě Fabric nebo NeoForge. Každý mód má na starost svou část enginu (vykreslování chunků, logiku mobů, spotřebu RAM, osvětlení), takže si navzájem nepřekážejí a poskytují znatelně stabilnější frame-time bez mikrozáseků."
+          ]
+        },
+        {
+          "heading": "Povinný základ módů pro vysoké FPS",
+          "paragraphs": [
+            "Tato sada se hodí jak pro slabší notebooky s integrovanou grafikou, tak pro výkonné herní PC se 144–240Hz monitory:"
+          ],
+          "bullets": [
+            "Sodium — kompletně přepisuje renderer chunků v Minecraftu na moderní OpenGL, čímž zvyšuje FPS 2–4× a odstraňuje záseky při generování světa.",
+            "Lithium — optimalizuje fyziku, umělou inteligenci mobů, ticky bloků a generování chunků bez jakýchkoli změn vanilla herních mechanik.",
+            "FerriteCore — snižuje spotřebu operační paměti (RAM) o 40–55 %, což je zásadní u modpacků se 100+ módy.",
+            "ImmediatelyFast — zrychluje vykreslování entit, truhel, cedulek, textu i uživatelského rozhraní.",
+            "Entity Culling — neplýtvá výkonem grafické karty na vykreslování mobů a blokových entit, které hráč za stěnami fyzicky nevidí."
+          ]
+        },
+        {
+          "heading": "Shadery a obrovská dohlednost bez propadu FPS",
+          "paragraphs": [
+            "Pro shadery v kombinaci se Sodium použijte Iris Shaders: je plně kompatibilní s moderními balíčky (Complementary Unbound, BSL, MakeUp Ultra Fast, Solas) a udržuje vysokou snímkovou frekvenci.",
+            "Pokud chcete vidět hory a biomy na vzdálenost 64–256 chunků bez zatížení procesoru, přidejte Distant Horizons. Mód využívá systém LOD (Level of Detail) a zjednodušuje geometrii vzdálených chunků tak, aby vypadaly realisticky při minimální spotřebě RAM."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Katalog optimalizačních módů",
+        "Katalog shaderů",
+        "Srovnání Sodium vs. OptiFine"
+      ]
+    },
+    "minecraft-server-jvm-flags": {
+      "category": "Administrace serverů",
+      "title": "Nastavení JVM příznaků pro Minecraft server: Aikar's G1GC vs. Generational ZGC (Java 21+)",
+      "summary": "Jak odstranit lagy a propady TPS na vlastním Paper nebo Purpur serveru pomocí správného rozdělení paměti RAM a vyladěných příznaků Garbage Collectoru.",
+      "sections": [
+        {
+          "heading": "Proč příliš mnoho RAM může lagy serveru naopak zhoršit",
+          "paragraphs": [
+            "Jednou z nejčastějších chyb majitelů Minecraft serverů je přidělení 20–32 GB RAM malému SMP pro 15 hráčů. V Javě vede velký objem paměti bez správného nastavení Garbage Collectoru k dlouhým „Stop-The-World“ pauzám trvajícím 1–3 sekundy, během kterých všichni hráči pocítí tvrdý lag a pokles TPS.",
+            "Zlaté pravidlo: přidělte serveru přesně tolik paměti, kolik potřebuje (pro Paper/Purpur s 10–30 hráči obvykle stačí 6–10 GB), vždy nastavte stejnou hodnotu pro -Xms a -Xmx a nechte alespoň 2 GB RAM pro samotný operační systém."
+          ]
+        },
+        {
+          "heading": "Kdy zvolit Aikar's G1GC a kdy Generational ZGC",
+          "paragraphs": [
+            "Na moderních serverech Minecraft 1.20.5+ a 1.21+ běžících na Java 21 mají administrátoři dvě ověřené možnosti:"
+          ],
+          "bullets": [
+            "Aikar's Flags (G1GC) — nejstabilnější standard pro většinu serverů se 4–16 GB RAM. Nastavuje mladé generace paměti tak, aby se krátkodobé objekty Minecraftu čistily okamžitě bez zastavení hlavního vlákna.",
+            "Generational ZGC (-XX:+UseZGC -XX:+ZGenerational) — ultranízké pauzy pod 1 milisekundu na Java 21+. Ideální pro servery s 12+ GB RAM a vícejádrovými procesory, kde je klíčová dokonale plynulá stabilita TPS."
+          ]
+        },
+        {
+          "heading": "Rychlé vygenerování hotových skriptů start.bat a start.sh",
+          "paragraphs": [
+            "Abyste neudělali chybu v syntaxi příznaků, použijte náš bezplatný generátor v sekci MeowLab Tools: vyberte velikost RAM, jádro (purpur.jar / paper.jar), profil GC a operační systém — a jedním kliknutím stáhněte hotový spouštěcí soubor."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Generátor JVM příznaků (/tools/)",
+        "Katalog 1 235 živých serverů",
+        "Open API pro servery"
+      ]
+    },
+    "fix-minecraft-crash-logs": {
+      "category": "Řešení problémů",
+      "title": "Jak samostatně rozluštit crash log Minecraftu (latest.log a crash-report)",
+      "summary": "Praktická příručka nejčastějších chyb při spouštění Minecraftu s módy: nekompatibilní verze Java, OutOfMemoryError, konflikty Mixin, chybějící knihovny a pády OpenGL.",
+      "sections": [
+        {
+          "heading": "Kde najít soubor s chybou a na které řádky se podívat nejdřív",
+          "paragraphs": [
+            "Po neočekávaném pádu hry uloží launcher zprávu do složky crash-reports/crash-YYYY-MM-DD.txt a celý průběh spouštění do logs/latest.log. Nemusíte číst tisíce řádků: hlavní příčina se téměř vždy skrývá v sekci „Description:“ na začátku zprávy nebo hned za posledním řádkem „Caused by:“ ve výpisu zásobníku."
+          ]
+        },
+        {
+          "heading": "5 nejčastějších chyb a jak je okamžitě opravit",
+          "paragraphs": [
+            "Více než 85 % všech pádů modpacků spadá do pěti typických scénářů:"
+          ],
+          "bullets": [
+            "UnsupportedClassVersionError (class file version 65.0 / 61.0) — nesprávná verze Java. Verze 65.0 vyžaduje Java 21 (Minecraft 1.20.5+), 61.0 vyžaduje Java 17 (Minecraft 1.18–1.20.4) a 52.0 vyžaduje Java 8 (1.12.2 a starší).",
+            "OutOfMemoryError: Java heap space — hře došla přidělená RAM. Zvyšte paměť v nastavení instance (4–6 GB pro lehké balíčky, 6–8 GB pro náročné modpacky), ale nikdy nepřidělujte více než 70 % celkové RAM počítače.",
+            "ModResolutionException / Missing mandatory dependencies — nainstalovali jste mód bez jeho povinné knihovny (např. Fabric API, Cloth Config, Architectury, GeckoLib). Nainstalujte závislost pro stejnou verzi hry.",
+            "MixinApplyError / MixinTransformerError — dva módy se snaží upravit tutéž část kódu Minecraftu, nebo byl jeden z módů sestaven pro jinou podverzi (např. 1.21.1 místo 1.21.4).",
+            "GLFW error 65542 / Pixel format not accelerated — zastaralý nebo poškozený ovladač grafické karty. Aktualizujte ovladače NVIDIA, AMD nebo Intel přímo z oficiálního webu výrobce."
+          ]
+        },
+        {
+          "heading": "Automatická analýza logů přímo v prohlížeči",
+          "paragraphs": [
+            "Svůj soubor latest.log nebo crash-report můžete jednoduše přetáhnout do našeho lokálního analyzátoru na stránce /tools/. Veškeré zpracování probíhá přímo ve vašem prohlížeči bez odesílání souborů na cizí servery a okamžitě zvýrazní problémový mód i přesnou příčinu pádu."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Otevřít analyzátor crash logů (/tools/)",
+        "Katalog ověřených modpacků"
+      ]
+    },
+    "minecraft-mod-security-guide": {
+      "category": "Kyberbezpečnost",
+      "title": "Bezpečnost módů a pluginů v Minecraftu: jak se chránit před stealery a kontrolovat .jar soubory",
+      "summary": "Proč je .jar mód plnohodnotný program ve vašem PC, jak útočníci šíří škodlivé módy pod maskou cheatů či optimalizátorů a jak soubory před spuštěním ověřit.",
+      "sections": [
+        {
+          "heading": "Proč každý .jar soubor vyžaduje stejnou opatrnost jako .exe",
+          "paragraphs": [
+            "Módy a pluginy pro Minecraft jsou napsané v Javě a spouštějí se bez sandboxu přímo ve vašem systému. Škodlivý .jar může přečíst relační tokeny Minecraftu, Discordu a cookies prohlížeče nebo stáhnout další trojské koně. Infikované soubory se nejčastěji šíří přes pochybné popisky na YouTube nebo soukromé Discord servery pod názvy jako „FPS boost“, „soukromé cheaty“ či „uniklé placené pluginy“."
+          ]
+        },
+        {
+          "heading": "Pravidla bezpečného stahování módů",
+          "paragraphs": [
+            "Dodržování několika jednoduchých návyků téměř úplně eliminuje riziko nákazy:"
+          ],
+          "bullets": [
+            "Stahujte módy výhradně z Modrinth, CurseForge nebo oficiálních GitHub Releases autora projektu.",
+            "Kontrolujte datum vzniku projektu, počet stažení, dostupnost otevřeného zdrojového kódu a reputaci autora na MeowLab.",
+            "Nikdy nespouštějte „testovací verze“ módů, které vám cizí lidé pošlou v soukromých zprávách na Discordu těsně před hraním na SMP.",
+            "Vyhýbejte se agregátorovým webům s vtíravými tlačítky ke stažení — často přebalují staré verze módů nebo podstrkují reklamní instalátory."
+          ]
+        },
+        {
+          "heading": "Jak funguje registr varování MeowLab Safety Registry",
+          "paragraphs": [
+            "Každý nebezpečný nebo kompromitovaný projekt v katalogu MeowLab je označen červeným statusem DANGEROUS s jasným vysvětlením rizik a odkazy na veřejné komunitní rozbory. Vývojáři launcherů a Discord botů mohou projekty automaticky ověřovat přes náš otevřený endpoint /api/safety."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Bezpečnostní registr (/api/)",
+        "Nahlásit hrozbu",
+        "Katalog ověřených módů"
+      ]
+    },
+    "licensed-vs-cracked-servers": {
+      "category": "Servery a multiplayer",
+      "title": "Originál vs. warez v Minecraftu: jak vybrat server, ochránit účet a hrát s přáteli",
+      "summary": "Jaký je technický rozdíl mezi originálními (online-mode=true) a warez (offline-mode) Minecraft servery, jak funguje cross-play Java + Bedrock a jak najít ideální server mezi 1 235 možnostmi.",
+      "sections": [
+        {
+          "heading": "Co znamená online-mode na Minecraft serveru",
+          "paragraphs": [
+            "Když server běží v originálním režimu (online-mode=true), při každém přihlášení ověřuje vaše jedinečné UUID a podpis relace přímo přes autentizační servery Microsoft/Mojang. Nikdo se nemůže připojit pod vaší přezdívkou, skiny se zobrazují automaticky a ochrana proti botům i cheaterům je výrazně silnější.",
+            "Offline (warez, online-mode=false) servery se na Mojang nedotazují, takže se na ně lze připojit s libovolnou přezdívkou. K ochraně účtů takové projekty používají přihlašovací pluginy (/register a /login) — proto je naprosto zásadní zvolit pro každý server samostatné unikátní heslo a nikdy nezadávat heslo od e-mailu ani účtu Microsoft."
+          ]
+        },
+        {
+          "heading": "Cross-play mezi Java Edition a Bedrock (telefony a konzole)",
+          "paragraphs": [
+            "Řada moderních serverů v katalogu MeowLab podporuje technologie GeyserMC a Floodgate, které umožňují hráčům na Android, iOS, Xbox, PlayStation a Nintendo Switch hrát na jednom serveru společně s hráči na PC (Java Edition). Využijte ve filtrech katalogu štítek Cross-Play nebo platformu Bedrock Edition."
+          ]
+        },
+        {
+          "heading": "Jak na MeowLab rychle najít server podle vašeho stylu hry",
+          "paragraphs": [
+            "V sekci „Servery“ katalogu MeowLab je shromážděno 1 235 reálných online serverů s filtrem „Vyžaduje originál / Warez“, řazením podle aktuálního počtu hráčů a štítky herních režimů (Survival, SkyBlock, Anarchy, Lifesteal, PvP, Earth, Prison). Vývojáři launcherů navíc mohou celý seznam napojit přímo přes otevřené API meowlab.fun/api/servers."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Katalog 1 235 serverů",
+        "Ověřit stav libovolné IP adresy (/tools/)",
+        "MeowLab Open API"
+      ]
+    }
+  }
+}

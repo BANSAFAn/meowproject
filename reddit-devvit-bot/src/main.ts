@@ -115,7 +115,7 @@ async function syncNewMessages(context: {
   if (!channelId || !botToken) return 0;
 
   const subreddit = await context.reddit.getCurrentSubreddit();
-  const messages = await fetchDiscordMessages(channelId, botToken, 10);
+  const messages = await fetchDiscordMessages(channelId, botToken, 25);
   if (messages.length === 0) return 0;
 
   const postedMap = (await context.redis.hGetAll(POSTED_HASH_KEY)) || {};
@@ -213,10 +213,12 @@ Devvit.addMenuItem({
         return;
       }
       const subreddit = await context.reddit.getCurrentSubreddit();
-      const messages = await fetchDiscordMessages(channelId, botToken, 5);
-      const latest = messages.map(parseDiscordMessage).find(Boolean);
+      const messages = await fetchDiscordMessages(channelId, botToken, 25);
+      const postedMap = (await context.redis.hGetAll(POSTED_HASH_KEY)) || {};
+      const unseen = messages.filter((m) => m.id && !postedMap[m.id]);
+      const latest = unseen.map(parseDiscordMessage).find(Boolean);
       if (!latest) {
-        context.ui.showToast('No messages found in the Discord feed channel.');
+        context.ui.showToast('All projects from the Discord feed are already posted!');
         return;
       }
       await context.reddit.submitPost({

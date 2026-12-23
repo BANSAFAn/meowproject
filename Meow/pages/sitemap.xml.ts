@@ -43,9 +43,20 @@ export const GET: APIRoute = ({ site, url }) => {
     urls.push({ loc: `${origin}/en${suffix}`, priority: '0.8', pathSuffix: suffix, allowedLangs: staticLangs });
   });
 
-  urls.push({ loc: `${origin}/guides/`, priority: '0.9', pathSuffix: '/guides/' });
+  urls.push({ loc: `${origin}/guides/`, priority: '0.9', pathSuffix: '/guides/', allowedLangs: langs });
+  langs
+    .filter((l) => l !== 'uk')
+    .forEach((l) => {
+      urls.push({ loc: `${origin}/${l}/guides/`, priority: '0.85', pathSuffix: '/guides/', allowedLangs: langs });
+    });
   GUIDES.forEach((g) => {
-    urls.push({ loc: `${origin}/guides/${g.slug}/`, priority: '0.85', pathSuffix: `/guides/${g.slug}/` });
+    const suffix = `/guides/${g.slug}/`;
+    urls.push({ loc: `${origin}${suffix}`, priority: '0.85', pathSuffix: suffix, allowedLangs: langs });
+    langs
+      .filter((l) => l !== 'uk')
+      .forEach((l) => {
+        urls.push({ loc: `${origin}/${l}${suffix}`, priority: '0.8', pathSuffix: suffix, allowedLangs: langs });
+      });
   });
 
   urls.push({ loc: `${origin}/compare/`, priority: '0.85', pathSuffix: '/compare/' });
@@ -53,6 +64,7 @@ export const GET: APIRoute = ({ site, url }) => {
     urls.push({ loc: `${origin}/compare/${cp.pair}/`, priority: '0.85', pathSuffix: `/compare/${cp.pair}/` });
   });
 
+  urls.push({ loc: `${origin}/team/`, priority: '0.75', pathSuffix: '/team/' });
   urls.push({ loc: `${origin}/tools/`, priority: '0.85', pathSuffix: '/tools/' });
   urls.push({ loc: `${origin}/api/`, priority: '0.8', pathSuffix: '/api/' });
   urls.push({ loc: `${origin}/privacy/`, priority: '0.5', pathSuffix: '/privacy/' });

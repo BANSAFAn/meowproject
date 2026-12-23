@@ -1,0 +1,242 @@
+{
+  "ui": {
+    "pageTitle": "Minecraft 指南与专题文章 — 安全、FPS 优化、服务器、崩溃日志 | MeowLab",
+    "pageDesc": "MeowLab 原创 Minecraft 玩家与服主实用指南：安全启动器选择、FPS 性能优化（Sodium、Iris）、服务器 JVM 参数、崩溃日志排查与模组安全防护。",
+    "brandTitle": "MeowLab Guides",
+    "navCatalog": "目录",
+    "navTools": "实用工具",
+    "navCompare": "对比评测",
+    "navApi": "Open API",
+    "navAllGuides": "全部指南",
+    "heroKicker": "EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE",
+    "heroTitle": "MeowLab 原创指南与深度解析",
+    "heroSub": "涵盖启动器与模组安全、FPS 帧率优化、Paper/Purpur 服务器调优、崩溃日志诊断以及多人服务器选择的全方位实战手册。",
+    "minRead": "分钟阅读",
+    "readGuide": "阅读指南 →",
+    "moreGuides": "延伸阅读"
+  },
+  "guides": {
+    "safe-minecraft-launchers-2026": {
+      "category": "安全与启动器",
+      "title": "2026 年如何选择安全的 Minecraft 启动器：Prism Launcher vs XMCL vs SKlauncher",
+      "summary": "深度解析主流 Minecraft 启动器的安全性：为什么 TLauncher 等闭源专有客户端存在风险，开源代码审查如何运作，以及如何安全迁移存档与模组。",
+      "sections": [
+        {
+          "heading": "为什么启动器的选择会直接影响电脑与账号安全",
+          "paragraphs": [
+            "Minecraft 启动器以当前系统用户权限运行，负责加载可执行的 Java 库、管理 Microsoft 授权令牌，并对游戏目录拥有完整读写权限。如果启动器采用闭源代码并从远程服务器动态下载私有模块，普通玩家根本无法核实它在后台执行了哪些操作。",
+            "正因如此，国际社区以及大型论坛和安全目录的版主一致建议优先选择开源启动器（Open Source —— 如 GPL-3.0 或 MIT 协议），其构建产物均通过 GitHub Actions 透明编译，不包含隐藏的广告或遥测模块。"
+          ]
+        },
+        {
+          "heading": "MeowLab 收录启动器的核心安全审核标准",
+          "paragraphs": [
+            "在为项目授予 MeowLab 目录的 Verified 认证状态前，团队会核查多项玩家自己也能验证的技术指标："
+          ],
+          "bullets": [
+            "源代码托管于 GitHub、GitLab 或 Codeberg，拥有公开的提交历史和清晰的开源许可证（GPL-3.0、MIT、Apache-2.0）。",
+            "直接从 Mojang、Modrinth 和 CurseForge 官方服务器下载游戏文件，不使用第三方镜像替换底层库。",
+            "实例隔离（instances）：每个整合包拥有独立的文件夹、Java 设置和配置文件，避免模组之间产生冲突。",
+            "无侵入式广告、不篡改服务器列表，也不会在后台静默安装捆绑软件。"
+          ]
+        },
+        {
+          "heading": "主流安全替代方案对比",
+          "paragraphs": [
+            "Prism Launcher (GPL-3.0) —— 基于 C++/Qt 开发的轻量级原生启动器，内存占用极低，支持同时从 Modrinth 与 CurseForge 下载模组、自动管理 Java 版本，并可一键导出 .mrpack 格式整合包。",
+            "X Minecraft Launcher (XMCL, MIT) —— 现代化的跨平台启动器，内置强大的资源管理器与文件去重功能（可节省数 GB 的 SSD 空间），支持内置浏览模组、光影包以及与好友 P2P 联机。",
+            "HMCL (GPL-3.0) —— 经受多年考验的 Java 开源启动器，支持多国语言本地化与灵活的启动配置，兼容 Windows、macOS 和 Linux。"
+          ]
+        },
+        {
+          "heading": "如何从旧启动器安全迁移存档与设置",
+          "paragraphs": [
+            "切换至安全启动器时，为了不丢失游戏进度，只需将原目录下的 saves（世界存档）、resourcepacks、shaderpacks 文件夹以及 servers.dat 文件复制到 Prism Launcher 或 XMCL 的新实例中即可。切勿迁移来源不明的旧 .exe 可执行文件或可疑 .jar 文件——建议直接通过启动器内置搜索从 Modrinth 重新下载模组。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "已验证启动器目录",
+        "Prism vs TLauncher 对比",
+        "安全注册表 Open API"
+      ]
+    },
+    "minecraft-fps-optimization-guide": {
+      "category": "性能优化与模组",
+      "title": "压榨 Minecraft 极限 FPS：Sodium、Lithium、FerriteCore、Iris 与 Distant Horizons 全攻略",
+      "summary": "为什么经典的 OptiFine 在新版 Minecraft 中已无法带来最佳性能，以及哪套开源模组组合能在不损失画质的前提下将 FPS 提升 3–5 倍。",
+      "sections": [
+        {
+          "heading": "为什么 Fabric / NeoForge + Sodium 全面超越 OptiFine",
+          "paragraphs": [
+            "多年来 OptiFine 一直是画质与性能优化的代名词，但它属于闭源项目且深度魔改了游戏内部渲染管线，经常导致与其他模组冲突，且新版本适配较慢。",
+            "现代更优的方案是在 Fabric 或 NeoForge 平台上组合使用模块化的开源优化模组。每个模组专注于引擎的单一环节（区块渲染、实体逻辑、内存占用、光照计算），互不干扰，从而带来更加稳定、无微卡顿的帧生成时间（frame-time）。"
+          ]
+        },
+        {
+          "heading": "高帧率必备的基础优化模组清单",
+          "paragraphs": [
+            "这套模组组合既适合核显轻薄本，也能充分发挥 144–240 Hz 高刷游戏主机性能："
+          ],
+          "bullets": [
+            "Sodium —— 基于现代 OpenGL 完全重写 Minecraft 区块渲染器，将 FPS 提升 2–4 倍并大幅消除生成新地形时的卡顿。",
+            "Lithium —— 在完全不改变原版游戏机制的前提下，全面优化物理运算、生物 AI、方块刻与区块生成逻辑。",
+            "FerriteCore —— 将内存（RAM）占用降低 40–55%，对于包含 100+ 模组的大型整合包至关重要。",
+            "ImmediatelyFast —— 加速实体、箱子、告示牌、文字与游戏 UI 界面的渲染性能。",
+            "Entity Culling —— 跳过渲染玩家视线背后被墙体遮挡的生物与方块实体，避免浪费显卡算力。"
+          ]
+        },
+        {
+          "heading": "兼顾光影效果与超远视距而不掉帧",
+          "paragraphs": [
+            "如需搭配 Sodium 使用光影，请选择 Iris Shaders：它完美兼容主流现代光影包（Complementary Unbound、BSL、MakeUp Ultra Fast、Solas），同时保持极高帧率。",
+            "若想在不给 CPU 增加沉重负担的情况下眺望 64–256 区块之外的山脉与群系，可搭配 Distant Horizons。该模组利用 LOD（多细节层次）技术简化远景区块几何体，以极低的 RAM 消耗呈现震撼的远景效果。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "优化模组目录",
+        "光影包目录",
+        "Sodium vs OptiFine 对比"
+      ]
+    },
+    "minecraft-server-jvm-flags": {
+      "category": "服务器运维",
+      "title": "Minecraft 服务器 JVM 参数调优：Aikar's G1GC vs Generational ZGC (Java 21+)",
+      "summary": "如何通过合理的内存分配与优化的垃圾回收器（GC）启动参数，彻底消除 Paper 或 Purpur 服务器上的卡顿与 TPS 骤降问题。",
+      "sections": [
+        {
+          "heading": "为什么分配过多 RAM 反而会加剧服务器卡顿",
+          "paragraphs": [
+            "Minecraft 服主最常犯的错误之一，就是为只有 15 名玩家的轻量 SMP 服务器分配 20–32 GB 内存。在 Java 中，如果堆内存过大且缺乏恰当的垃圾回收器（Garbage Collector）调优，会导致长达 1–3 秒的「Stop-The-World」全局停顿，使所有玩家同时感受到严重卡顿和 TPS 暴跌。",
+            "黄金法则：按实际需求精准分配内存（10–30 人的 Paper/Purpur 服务器通常 6–10 GB 即已充足），始终将 -Xms 与 -Xmx 设为相同数值，并至少为操作系统保留 2 GB 物理内存。"
+          ]
+        },
+        {
+          "heading": "何时选择 Aikar's G1GC，何时选用 Generational ZGC",
+          "paragraphs": [
+            "对于运行在 Java 21 上的现代 Minecraft 1.20.5+ 及 1.21+ 服务器，管理员通常有两种成熟选择："
+          ],
+          "bullets": [
+            "Aikar's Flags (G1GC) —— 适用于绝大多数 4–16 GB RAM 服务器的最稳妥行业标准。通过精细调节新生代内存区间，让 Minecraft 产生的短生命周期对象被瞬时回收，避免阻塞主线程。",
+            "Generational ZGC (-XX:+UseZGC -XX:+ZGenerational) —— 在 Java 21+ 上实现低于 1 毫秒的超低停顿延迟。非常适合 12+ GB RAM 且配备多核处理器的高性能服务器，提供极致平滑的 TPS 表现。"
+          ]
+        },
+        {
+          "heading": "一键生成现成的 start.bat 与 start.sh 启动脚本",
+          "paragraphs": [
+            "为了避免手写参数时出现语法错误，欢迎使用 MeowLab Tools 板块的免费脚本生成器：只需选择内存大小、服务端核心（purpur.jar / paper.jar）、GC 配置方案及操作系统，即可一键下载可直接运行的启动脚本。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "JVM 参数生成器 (/tools/)",
+        "1,235 个在线服务器目录",
+        "服务器 Open API"
+      ]
+    },
+    "fix-minecraft-crash-logs": {
+      "category": "故障排查",
+      "title": "如何自行看懂 Minecraft 崩溃日志（latest.log 与 crash-report）",
+      "summary": "模组版 Minecraft 常见启动报错实战速查：Java 版本不匹配、OutOfMemoryError、Mixin 冲突、缺少前置依赖库以及 OpenGL 驱动故障。",
+      "sections": [
+        {
+          "heading": "在哪里找到崩溃文件，以及优先查看哪几行",
+          "paragraphs": [
+            "游戏异常闪退后，启动器会将崩溃报告保存在 crash-reports/crash-YYYY-MM-DD.txt，完整启动过程则记录在 logs/latest.log 中。你无需逐行阅读上千行日志：关键原因通常就在报告开头的「Description:」区块，或者堆栈跟踪中最后一个「Caused by:」之后。"
+          ]
+        },
+        {
+          "heading": "5 大最常见报错及其快速修复方法",
+          "paragraphs": [
+            "超过 85% 的整合包崩溃都可以归结为以下五种典型情况："
+          ],
+          "bullets": [
+            "UnsupportedClassVersionError (class file version 65.0 / 61.0) —— Java 版本错误。65.0 需要 Java 21（Minecraft 1.20.5+），61.0 需要 Java 17（Minecraft 1.18–1.20.4），52.0 则对应 Java 8（1.12.2 及更早版本）。",
+            "OutOfMemoryError: Java heap space —— 游戏分配的内存不足。请在实例设置中调高内存上限（轻度整合包 4–6 GB，大型整合包 6–8 GB），但不要超过电脑总内存的 70%。",
+            "ModResolutionException / Missing mandatory dependencies —— 缺少模组必需的前置支持库（例如 Fabric API、Cloth Config、Architectury、GeckoLib）。请安装对应游戏版本的依赖库。",
+            "MixinApplyError / MixinTransformerError —— 两个模组试图修改 Minecraft 的同一段代码，或者某个模组是针对其他子版本编译的（例如把 1.21.1 的模组装进了 1.21.4）。",
+            "GLFW error 65542 / Pixel format not accelerated —— 显卡驱动过旧或已损坏。请直接前往 NVIDIA、AMD 或 Intel 官网下载安装最新官方驱动。"
+          ]
+        },
+        {
+          "heading": "直接在浏览器中进行本地自动日志分析",
+          "paragraphs": [
+            "你也可以直接将 latest.log 或 crash-report 文件拖入 /tools/ 页面的本地日志分析器。所有解析完全在你的浏览器本地完成，不会将文件上传至任何第三方服务器，几秒内即可精准高亮出问题模组和崩溃根因。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "打开崩溃日志分析器 (/tools/)",
+        "已验证整合包目录"
+      ]
+    },
+    "minecraft-mod-security-guide": {
+      "category": "网络安全",
+      "title": "Minecraft 模组与插件安全指南：防范盗号木马并学会检查 .jar 文件",
+      "summary": "为什么一个 .jar 模组就等同于电脑上的完整可执行程序，不法分子如何将恶意程序伪装成作弊器或优化模组，以及运行前该如何核查。",
+      "sections": [
+        {
+          "heading": "为什么任何 .jar 文件都需要像 .exe 一样谨慎对待",
+          "paragraphs": [
+            "Minecraft 的模组和插件均使用 Java 编写，并在没有任何沙盒隔离的情况下直接在你的系统中运行。恶意 .jar 可以窃取你的 Minecraft 会话令牌、Discord 账号、浏览器 Cookie，甚至下载其他木马程序。此类感染文件最常通过可疑的 YouTube 视频简介、私人 Discord 频道以「FPS boost」、「内部免费外挂」或「泄露版付费插件」的名义传播。"
+          ]
+        },
+        {
+          "heading": "安全下载模组的黄金准则",
+          "paragraphs": [
+            "只要养成以下几个简单的习惯，就能几乎完全杜绝中招风险："
+          ],
+          "bullets": [
+            "仅从 Modrinth、CurseForge 或模组作者官方的 GitHub Releases 页面下载文件。",
+            "检查项目的创建时间、下载量、是否提供公开源代码，以及作者在 MeowLab 中的信誉记录。",
+            "切勿在参加 SMP 联机前，运行陌生人通过 Discord 私信发来的所谓「测试版」模组。",
+            "远离布满诱导性下载按钮的第三方聚合搬运站——它们经常重新打包过时版本，甚至夹带广告安装器。"
+          ]
+        },
+        {
+          "heading": "MeowLab Safety Registry 风险预警库如何运作",
+          "paragraphs": [
+            "MeowLab 目录中所有已被确认危险或曾遭投毒的项目都会被标记为醒目的红色 DANGEROUS 状态，并附上清晰的风险说明和社区公开调查链接。启动器与 Discord 机器人开发者还可通过我们的开放接口 /api/safety 自动查询项目安全状态。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "安全预警库 (/api/)",
+        "举报安全威胁",
+        "已验证模组目录"
+      ]
+    },
+    "licensed-vs-cracked-servers": {
+      "category": "服务器与多人联机",
+      "title": "Minecraft 正版服与离线服（盗版服）对比：如何选服、保护账号并与好友跨平台联机",
+      "summary": "解析正版验证服（online-mode=true）与离线服（offline-mode）的技术差异、Java + Bedrock 互通原理，以及如何在 1,235 个服务器中挑出最适合你的去处。",
+      "sections": [
+        {
+          "heading": "Minecraft 服务器中的 online-mode 是什么意思",
+          "paragraphs": [
+            "当服务器开启正版验证模式（online-mode=true）时，每次玩家加入都会直接通过 Microsoft/Mojang 认证服务器校验你的唯一 UUID 与会话签名。这意味着他人无法冒用你的游戏 ID 登录，皮肤能够自动正确显示，同时对假人攻击和作弊者的防御力也强得多。",
+            "离线服务器（常称离线服/免正版服，online-mode=false）不会向 Mojang 请求验证，因此任何昵称都可以进入。为了保护玩家账号，这类服务器通常会配备登录插件（/register 与 /login）。务必为每个离线服务器单独设置独一无二的密码，切勿输入你的邮箱密码或 Microsoft 账号密码。"
+          ]
+        },
+        {
+          "heading": "Java Edition 与 Bedrock（手机与主机端）跨平台互通",
+          "paragraphs": [
+            "MeowLab 目录中的许多现代服务器都集成了 GeyserMC 与 Floodgate 技术，允许 Android、iOS、Xbox、PlayStation 和 Nintendo Switch 玩家与电脑端（Java Edition）玩家在同一个服务器内无缝联机。只需在目录筛选器中勾选 Cross-Play 标签或 Bedrock Edition 平台即可找到。"
+          ]
+        },
+        {
+          "heading": "如何在 MeowLab 上快速找到契合你玩法的服务器",
+          "paragraphs": [
+            "MeowLab 的「服务器」分类汇集了 1,235 个真实在线服务器，支持按「正版验证 / 免正版」筛选、按实时在线人数排序，并提供丰富的玩法标签（Survival、SkyBlock、Anarchy、Lifesteal、PvP、Earth、Prison）。启动器开发者还可以通过开放接口 meowlab.fun/api/servers 直接接入完整服务器列表。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "1,235 个服务器目录",
+        "检测任意服务器 IP 状态 (/tools/)",
+        "MeowLab Open API"
+      ]
+    }
+  }
+}

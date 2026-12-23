@@ -1,0 +1,242 @@
+{
+  "ui": {
+    "pageTitle": "Poradniki i artykuły o Minecraft — Bezpieczeństwo, FPS, Serwery, Crash logi | MeowLab",
+    "pageDesc": "Autorskie poradniki MeowLab dla graczy i administratorów Minecraft: wybór bezpiecznego launchera, optymalizacja FPS (Sodium, Iris), flagi JVM dla serwerów, analiza crash logów i cyberbezpieczeństwo modów.",
+    "brandTitle": "MeowLab Guides",
+    "navCatalog": "← Katalog",
+    "navTools": "Narzędzia",
+    "navCompare": "Porównanie",
+    "navApi": "Open API",
+    "navAllGuides": "← Wszystkie poradniki",
+    "heroKicker": "EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE",
+    "heroTitle": "Autorskie poradniki i analizy MeowLab",
+    "heroSub": "Praktyczne przewodniki dotyczące bezpieczeństwa launcherów i modów, zwiększania FPS, konfiguracji serwerów Paper/Purpur, diagnostyki crash logów oraz wyboru serwerów multiplayer.",
+    "minRead": "min czytania",
+    "readGuide": "Czytaj poradnik →",
+    "moreGuides": "Przeczytaj również"
+  },
+  "guides": {
+    "safe-minecraft-launchers-2026": {
+      "category": "Bezpieczeństwo i launchery",
+      "title": "Jak wybrać bezpieczny launcher Minecraft w 2026 roku: Prism Launcher vs XMCL vs SKlauncher",
+      "summary": "Szczegółowa analiza bezpieczeństwa popularnych launcherów Minecraft: czym grożą zamknięte, własnościowe klienty takie jak TLauncher, jak działa weryfikacja otwartego kodu oraz jak bezpiecznie przenieść światy i mody.",
+      "sections": [
+        {
+          "heading": "Dlaczego wybór launchera bezpośrednio wpływa na bezpieczeństwo PC i konta",
+          "paragraphs": [
+            "Launcher Minecraft uruchamia się z uprawnieniami użytkownika systemu, pobiera wykonywalne biblioteki Java, zarządza tokenami uwierzytelniania Microsoft i ma pełny dostęp do plików w folderze gry. Jeśli launcher ma zamknięty kod źródłowy i pobiera własne moduły ze zdalnych serwerów, zwykły gracz nie ma możliwości sprawdzenia, co dokładnie dzieje się w tle.",
+            "Właśnie dlatego międzynarodowa społeczność oraz moderatorzy największych subredditów i katalogów bezpieczeństwa zalecają wybieranie launcherów Open Source (GPL-3.0 lub MIT), których kompilacje są przejrzyście budowane przez GitHub Actions bez ukrytych modułów reklamowych czy telemetrycznych."
+          ]
+        },
+        {
+          "heading": "Główne kryteria weryfikacji launchera w rejestrze MeowLab",
+          "paragraphs": [
+            "Zanim projekt otrzyma status Verified w katalogu MeowLab, zespół sprawdza kilka kluczowych parametrów technicznych, które każdy gracz może zweryfikować również samodzielnie:"
+          ],
+          "bullets": [
+            "Otwarty kod źródłowy na GitHub, GitLab lub Codeberg z publiczną historią commitów oraz przejrzystą licencją (GPL-3.0, MIT, Apache-2.0).",
+            "Bezpośrednie pobieranie plików gry z oficjalnych serwerów Mojang, Modrinth i CurseForge bez podmieniania bibliotek przez zewnętrzne mirrory.",
+            "Izolacja instancji (instances): każda paczka modów posiada własny folder, ustawienia Java i konfigurację, dzięki czemu mody nie wchodzą ze sobą w konflikty.",
+            "Brak natrętnych reklam, podmieniania listy serwerów oraz ukrytego instalowania oprogramowania firm trzecich."
+          ]
+        },
+        {
+          "heading": "Porównanie najlepszych bezpiecznych alternatyw",
+          "paragraphs": [
+            "Prism Launcher (GPL-3.0) — lekki, natywny launcher napisany w C++/Qt, zużywający minimum pamięci RAM, obsługujący jednoczesne pobieranie modów z Modrinth i CurseForge, automatyczne zarządzanie wersjami Java oraz błyskawiczny eksport paczek w formacie .mrpack.",
+            "X Minecraft Launcher (XMCL, MIT) — nowoczesny, wieloplatformowy launcher z rozbudowanym menedżerem zasobów, deduplikacją plików (oszczędza gigabajty miejsca na dysku SSD), wbudowaną przeglądarką modów i shaderów oraz obsługą gry P2P ze znajomymi.",
+            "HMCL (GPL-3.0) — sprawdzony przez lata otwartoźródłowy launcher w języku Java z obsługą wielu lokalizacji, elastycznymi profilami uruchamiania oraz wsparciem dla Windows, macOS i Linux."
+          ]
+        },
+        {
+          "heading": "Jak bezpiecznie przenieść światy i ustawienia ze starego launchera",
+          "paragraphs": [
+            "Aby nie stracić postępów przy przejściu na bezpieczny launcher, wystarczy skopiować folder saves (twoje światy), resourcepacks, shaderpacks oraz plik servers.dat do nowej instancji w Prism Launcher lub XMCL. Nie przenoś starych plików wykonywalnych .exe ani nieznanych plików .jar z podejrzanych źródeł — lepiej pobrać mody na nowo bezpośrednio z Modrinth przez wbudowaną wyszukiwarkę launchera."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Katalog zweryfikowanych launcherów",
+        "Porównanie Prism vs TLauncher",
+        "Rejestr bezpieczeństwa Open API"
+      ]
+    },
+    "minecraft-fps-optimization-guide": {
+      "category": "Optymalizacja i mody",
+      "title": "Maksymalne FPS w Minecraft: kompletny poradnik dla Sodium, Lithium, FerriteCore, Iris i Distant Horizons",
+      "summary": "Dlaczego klasyczny OptiFine nie zapewnia już najwyższej wydajności w nowych wersjach Minecrafta oraz jaki zestaw modów open-source podnosi FPS 3–5 razy bez utraty jakości obrazu.",
+      "sections": [
+        {
+          "heading": "Dlaczego Fabric / NeoForge + Sodium wyprzedzają OptiFine",
+          "paragraphs": [
+            "Przez wiele lat OptiFine był standardem optymalizacji, ale ma zamknięty kod i głęboko modyfikuje wewnętrzny silnik renderujący gry, co często wywołuje konflikty z innymi modami oraz opóźnia aktualizacje pod nowe wersje Minecrafta.",
+            "Nowoczesna alternatywa to modularny zestaw otwartych modów na bazie Fabric lub NeoForge. Każdy mod odpowiada za własny obszar silnika (renderowanie chunków, logikę mobów, zużycie pamięci RAM, oświetlenie), dzięki czemu nie kolidują ze sobą i zapewniają znacznie stabilniejszy frame-time bez mikroprzycięć."
+          ]
+        },
+        {
+          "heading": "Obowiązkowa baza modów dla wysokiego FPS",
+          "paragraphs": [
+            "Ten zestaw sprawdza się zarówno na słabszych laptopach ze zintegrowaną grafiką, jak i na wydajnych komputerach gamingowych z monitorami 144–240 Hz:"
+          ],
+          "bullets": [
+            "Sodium — całkowicie przepisuje renderer chunków Minecrafta na nowoczesny OpenGL, podnosząc FPS 2–4 razy i eliminując przycięcia podczas generowania świata.",
+            "Lithium — optymalizuje fizykę, sztuczną inteligencję mobów, ticki bloków i generowanie chunków bez jakichkolwiek zmian w mechanice gry vanilla.",
+            "FerriteCore — zmniejsza zużycie pamięci operacyjnej (RAM) o 40–55%, co jest kluczowe przy paczkach zawierających ponad 100 modów.",
+            "ImmediatelyFast — przyspiesza renderowanie bytów (entities), skrzyń, tabliczek, tekstu oraz interfejsu gry.",
+            "Entity Culling — nie marnuje zasobów karty graficznej na rysowanie mobów i bloków-bytów, których gracz fizycznie nie widzi za ścianami."
+          ]
+        },
+        {
+          "heading": "Shadery i duży zasięg renderowania bez spadków FPS",
+          "paragraphs": [
+            "Do obsługi shaderów w parze z Sodium używaj Iris Shaders: zapewnia pełną kompatybilność ze współczesnymi paczkami (Complementary Unbound, BSL, MakeUp Ultra Fast, Solas) i utrzymuje wysoką liczbę klatek na sekundę.",
+            "Jeśli chcesz podziwiać góry i biomy na dystansie 64–256 chunków bez obciążania procesora, dodaj Distant Horizons. Mod korzysta z systemu LOD (Level of Detail), upraszczając geometrię odległych chunków tak, aby wyglądały realistycznie przy minimalnym zużyciu pamięci RAM."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Katalog modów optymalizacyjnych",
+        "Katalog shaderów",
+        "Porównanie Sodium vs OptiFine"
+      ]
+    },
+    "minecraft-server-jvm-flags": {
+      "category": "Administracja serwerami",
+      "title": "Konfiguracja flag JVM dla serwera Minecraft: Aikar's G1GC vs Generational ZGC (Java 21+)",
+      "summary": "Jak wyeliminować lagi i spadki TPS na własnym serwerze Paper lub Purpur dzięki odpowiedniemu przydziałowi pamięci RAM i zoptymalizowanym flagom Garbage Collectora.",
+      "sections": [
+        {
+          "heading": "Dlaczego zbyt dużo RAM może wręcz pogorszyć lagi serwera",
+          "paragraphs": [
+            "Jednym z najczęstszych błędów właścicieli serwerów Minecraft jest przydzielanie 20–32 GB pamięci RAM małemu SMP dla 15 graczy. W Javie duża sterta pamięci bez odpowiedniej konfiguracji Garbage Collectora prowadzi do długich pauz „Stop-The-World” trwających 1–3 sekundy, podczas których wszyscy gracze odczuwają gwałtowny lag i spadek TPS.",
+            "Złota zasada: przydzielaj serwerowi dokładnie tyle pamięci, ile potrzebuje (dla Paper/Purpur przy 10–30 graczach zazwyczaj wystarcza 6–10 GB), zawsze ustawiaj identyczne wartości -Xms i -Xmx oraz zostawiaj co najmniej 2 GB RAM dla samego systemu operacyjnego."
+          ]
+        },
+        {
+          "heading": "Kiedy wybrać Aikar's G1GC, a kiedy Generational ZGC",
+          "paragraphs": [
+            "Na nowoczesnych serwerach Minecraft 1.20.5+ oraz 1.21+ działających na Java 21 administratorzy mają dwie sprawdzone opcje:"
+          ],
+          "bullets": [
+            "Aikar's Flags (G1GC) — najbardziej stabilny standard dla większości serwerów z 4–16 GB RAM. Dostraja młode pokolenia pamięci tak, aby krótkotrwałe obiekty Minecrafta były czyszczone błyskawicznie bez zatrzymywania głównego wątku.",
+            "Generational ZGC (-XX:+UseZGC -XX:+ZGenerational) — ultraniskie pauzy poniżej 1 milisekundy w Java 21+. Idealny wybór dla serwerów z 12+ GB RAM i wielordzeniowymi procesorami, gdzie liczy się perfekcyjna płynność TPS."
+          ]
+        },
+        {
+          "heading": "Szybkie generowanie gotowych skryptów start.bat i start.sh",
+          "paragraphs": [
+            "Aby uniknąć literówek w składni flag, skorzystaj z naszego darmowego generatora w sekcji MeowLab Tools: wybierz ilość RAM, silnik (purpur.jar / paper.jar), profil GC oraz system operacyjny — i pobierz gotowy plik startowy jednym kliknięciem."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Generator flag JVM (/tools/)",
+        "Katalog 1 235 aktywnych serwerów",
+        "Open API dla serwerów"
+      ]
+    },
+    "fix-minecraft-crash-logs": {
+      "category": "Rozwiązywanie problemów",
+      "title": "Jak samodzielnie odczytać crash log Minecrafta (latest.log i crash-report)",
+      "summary": "Praktyczny poradnik najczęstszych błędów uruchamiania Minecrafta z modami: niewłaściwa wersja Java, OutOfMemoryError, konflikty Mixin, brakujące biblioteki oraz błędy OpenGL.",
+      "sections": [
+        {
+          "heading": "Gdzie znaleźć plik błędu i na które linijki spojrzeć najpierw",
+          "paragraphs": [
+            "Po awaryjnym zamknięciu gry launcher zapisuje raport w folderze crash-reports/crash-YYYY-MM-DD.txt, a pełny przebieg uruchamiania w logs/latest.log. Nie musisz czytać tysięcy linijek: główna przyczyna niemal zawsze znajduje się w sekcji „Description:” na początku raportu lub tuż po ostatniej linii „Caused by:” w śladzie stosu."
+          ]
+        },
+        {
+          "heading": "5 najczęstszych błędów i jak je natychmiast naprawić",
+          "paragraphs": [
+            "Ponad 85% wszystkich crashy paczek modów sprowadza się do pięciu typowych scenariuszy:"
+          ],
+          "bullets": [
+            "UnsupportedClassVersionError (class file version 65.0 / 61.0) — nieprawidłowa wersja Java. Wersja 65.0 wymaga Java 21 (Minecraft 1.20.5+), 61.0 wymaga Java 17 (Minecraft 1.18–1.20.4), a 52.0 — Java 8 (1.12.2 i starsze).",
+            "OutOfMemoryError: Java heap space — grze zabrakło przydzielonego RAM-u. Zwiększ ilość pamięci w ustawieniach instancji (4–6 GB dla lekkich paczek, 6–8 GB dla ciężkich modpacków), ale nie przydzielaj więcej niż 70% pamięci RAM komputera.",
+            "ModResolutionException / Missing mandatory dependencies — zainstalowano mod bez jego obowiązkowej biblioteki (np. Fabric API, Cloth Config, Architectury, GeckoLib). Zainstaluj wymaganą zależność pod tę samą wersję gry.",
+            "MixinApplyError / MixinTransformerError — dwa mody próbują zmodyfikować tę samą część kodu Minecrafta lub jeden z modów został skompilowany pod inną podwersję (np. 1.21.1 zamiast 1.21.4).",
+            "GLFW error 65542 / Pixel format not accelerated — przestarzały lub uszkodzony sterownik karty graficznej. Zaktualizuj sterowniki NVIDIA, AMD lub Intel bezpośrednio z oficjalnej strony producenta."
+          ]
+        },
+        {
+          "heading": "Automatyczna analiza logów bezpośrednio w przeglądarce",
+          "paragraphs": [
+            "Możesz po prostu przeciągnąć swój plik latest.log lub crash-report do naszego lokalnego analizatora na stronie /tools/. Cała analiza odbywa się w twojej przeglądarce bez wysyłania plików na zewnętrzne serwery, natychmiast wskazując problematyczny mod oraz dokładną przyczynę awarii."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Otwórz analizator crash logów (/tools/)",
+        "Katalog zweryfikowanych paczek modów"
+      ]
+    },
+    "minecraft-mod-security-guide": {
+      "category": "Cyberbezpieczeństwo",
+      "title": "Bezpieczeństwo modów i pluginów Minecraft: jak chronić się przed stealerami i sprawdzać pliki .jar",
+      "summary": "Dlaczego mod w formacie .jar to pełnoprawny program na twoim komputerze, jak cyberprzestępcy rozpowszechniają złośliwe mody jako cheaty lub optymalizatory i jak weryfikować pliki przed uruchomieniem.",
+      "sections": [
+        {
+          "heading": "Dlaczego każdy plik .jar wymaga takiej samej ostrożności jak .exe",
+          "paragraphs": [
+            "Mody i pluginy do Minecrafta są napisane w Javie i wykonują się bez piaskownicy (sandboxa) bezpośrednio w twoim systemie. Złośliwy plik .jar może wykraść tokeny sesji Minecraft, Discorda, pliki cookie z przeglądarki lub pobrać kolejne trojany. Zainfekowane pliki najczęściej trafiają z podejrzanych opisów na YouTube lub prywatnych serwerów Discord pod przykrywką „FPS boost”, „prywatnych cheatów” czy „wycieków płatnych pluginów”."
+          ]
+        },
+        {
+          "heading": "Zasady bezpiecznego pobierania modów",
+          "paragraphs": [
+            "Przestrzeganie kilku prostych nawyków niemal całkowicie eliminuje ryzyko infekcji:"
+          ],
+          "bullets": [
+            "Pobieraj mody wyłącznie z Modrinth, CurseForge lub oficjalnych GitHub Releases autora projektu.",
+            "Sprawdzaj datę utworzenia projektu, liczbę pobrań, dostępność otwartego kodu źródłowego oraz reputację autora w MeowLab.",
+            "Nigdy nie uruchamiaj „wersji testowych” modów wysyłanych przez nieznajomych w prywatnych wiadomościach na Discordzie tuż przed grą na SMP.",
+            "Unikaj stron-agregatorów z nachalnymi przyciskami pobierania — często przepakowują stare wersje modów lub podsuwają instalatory reklamowe."
+          ]
+        },
+        {
+          "heading": "Jak działa rejestr ostrzeżeń MeowLab Safety Registry",
+          "paragraphs": [
+            "Każdy niebezpieczny lub skompromitowany projekt w katalogu MeowLab jest oznaczany czerwonym statusem DANGEROUS z jasnym wyjaśnieniem zagrożeń oraz linkami do publicznych analiz społeczności. Twórcy launcherów i botów Discord mogą automatycznie sprawdzać projekty przez nasz otwarty endpoint /api/safety."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Rejestr bezpieczeństwa (/api/)",
+        "Zgłoś zagrożenie",
+        "Katalog zweryfikowanych modów"
+      ]
+    },
+    "licensed-vs-cracked-servers": {
+      "category": "Serwery i multiplayer",
+      "title": "Premium czy non-premium w Minecraft: jak wybrać serwer, zabezpieczyć konto i grać ze znajomymi",
+      "summary": "Na czym polega techniczna różnica między serwerami premium (online-mode=true) a non-premium (offline-mode), jak działa cross-play Java + Bedrock i jak znaleźć idealny serwer spośród 1 235 propozycji.",
+      "sections": [
+        {
+          "heading": "Co oznacza online-mode na serwerze Minecraft",
+          "paragraphs": [
+            "Gdy serwer działa w trybie premium (online-mode=true), przy każdym logowaniu weryfikuje twój unikalny UUID oraz podpis sesji bezpośrednio przez serwery uwierzytelniania Microsoft/Mojang. Nikt nie może wejść pod twoim nickiem, skiny ładują się automatycznie, a ochrona przed botami i cheaterami jest znacznie skuteczniejsza.",
+            "Serwery offline (non-premium, online-mode=false) nie łączą się z Mojang, więc można na nie wejść z dowolnym nickiem. Do ochrony kont takie projekty stosują pluginy logowania (/register oraz /login) — dlatego niezwykle ważne jest ustawianie osobnego, unikalnego hasła na każdy serwer i nigdy niepodawanie hasła do poczty ani konta Microsoft."
+          ]
+        },
+        {
+          "heading": "Cross-play między Java Edition i Bedrock (telefony i konsole)",
+          "paragraphs": [
+            "Wiele nowoczesnych serwerów w katalogu MeowLab obsługuje technologie GeyserMC i Floodgate, które pozwalają graczom na Android, iOS, Xbox, PlayStation oraz Nintendo Switch grać na jednym serwerze razem z graczami PC (Java Edition). Szukaj tagu Cross-Play lub platformy Bedrock Edition w filtrach katalogu."
+          ]
+        },
+        {
+          "heading": "Jak szybko znaleźć serwer pod swój styl gry na MeowLab",
+          "paragraphs": [
+            "W sekcji „Serwery” katalogu MeowLab zebrano 1 235 prawdziwych serwerów online z filtrem „Wymagane premium / Non-premium”, sortowaniem według aktualnej liczby graczy oraz tagami trybów (Survival, SkyBlock, Anarchy, Lifesteal, PvP, Earth, Prison). Twórcy launcherów mogą również zintegrować całą listę bezpośrednio przez otwarte API meowlab.fun/api/servers."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Katalog 1 235 serwerów",
+        "Sprawdź status dowolnego IP (/tools/)",
+        "MeowLab Open API"
+      ]
+    }
+  }
+}
