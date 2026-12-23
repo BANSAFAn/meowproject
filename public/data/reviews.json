@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T10:41:38.537Z",
+  "updatedAt": "2026-12-23T10:49:27.677Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -1464,6 +1464,14 @@
     "mcskintools-image-to-minecraft-skin": {
       "issueNumber": 156,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/156",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "millida-launcher": {
+      "issueNumber": 373,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/373",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
