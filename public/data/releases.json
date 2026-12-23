@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T01:46:09.007Z",
+  "updatedAt": "2026-12-23T07:54:47.613Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11275,
+      "count": 11278,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11458,
+      "count": 11461,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3932,
+      "count": 3933,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2620,
+      "count": 2621,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5900,
+      "count": 5901,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12916,
+      "count": 12915,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3133,7 +3133,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1669,
+      "count": 1671,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -3258,7 +3258,7 @@
       "url": "https://github.com/TeamJM/journeymap"
     },
     "lambdynamiclights": {
-      "count": 530,
+      "count": 529,
       "platform": "github",
       "url": "https://github.com/LambdAurora/LambDynamicLights"
     },
