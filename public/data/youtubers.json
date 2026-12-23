@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T10:49:36.430Z",
+  "updatedAt": "2026-12-23T13:27:05.510Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -153,6 +153,11 @@
       "banner": "/projects/yt-bakiua/banner.jpg",
       "latestVideos": [
         {
+          "id": "UgWNza8Av4M",
+          "title": "🇺🇦 МИ ЗЛІПИЛИ БУДИНОК ВСЕРЕДИНІ СНІГОВИКА В МАЙНКРАФТІ! БАКІ І МІКА",
+          "published": "2026-12-23"
+        },
+        {
           "id": "y9kXDJpZPtQ",
           "title": "🇺🇦 Я ВІДНОВИВ ПОКИНУТУ МАШИНУ В МАЙНКРАФТІ! БАКІ І МІКА",
           "published": "2026-12-21"
@@ -161,11 +166,6 @@
           "id": "DUv8yS5X3F0",
           "title": "🇺🇦 МАЙНКРАФТ АЛЕ МИ ЗАСТРЯГЛИ В ЛІФТІ! БАКІ І МІКА",
           "published": "2026-12-19"
-        },
-        {
-          "id": "opOGtoz-ifU",
-          "title": "🇺🇦 МИ ЗРОБИЛИ КОТА-РОБОТА ЩОБ ЛОВИТИ МИШЕЙ В МАЙНКРАФТІ! БАКІ І МІКА",
-          "published": "2026-12-17"
         }
       ]
     },
@@ -385,6 +385,11 @@
       "banner": "/projects/yt-playzknoxy/banner.jpg",
       "latestVideos": [
         {
+          "id": "YeUwSmrl6XM",
+          "title": "Nobody Can SAVE SANTA CLAUS in Minecraft",
+          "published": "2026-12-23"
+        },
+        {
           "id": "uuWefUQJGgk",
           "title": "Every SANTA CLAUS GIRLS Wants to Marry YOU!",
           "published": "2026-12-21"
@@ -393,11 +398,6 @@
           "id": "JOKwXmaq1WY",
           "title": "YOU Adopted by ELEMENTAL SUPERHEROES in Minecraft!",
           "published": "2026-12-20"
-        },
-        {
-          "id": "iUERayOerc8",
-          "title": "A CRAZY FAN GIRL Kidnapped JJ in Minecraft!",
-          "published": "2026-12-19"
         }
       ]
     }
