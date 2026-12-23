@@ -1,0 +1,26 @@
+{
+  "slug": "quady3d-minecraft-texture-pack-maker",
+  "name": "Quady3D Minecraft Texture Pack Maker",
+  "shortName": "Quady3D Minecraft Texture Pack Maker",
+  "category": "website",
+  "icon": "/projects/quady3d-minecraft-texture-pack-maker/icon.png",
+  "country": "Global",
+  "developer": "Quady3D Minecraft Texture Pack Maker",
+  "license": "Proprietary",
+  "platforms": [
+    "Web"
+  ],
+  "website": "https://quady3d.com/tools/minecraft-texture-pack-maker",
+  "sourceLinks": [],
+  "issueThreadNumber": 367,
+  "issueSearchTerm": "Quady3D Minecraft Texture Pack Maker",
+  "tags": [
+    "website",
+    "Web",
+    "Global"
+  ],
+  "screenshots": [
+    "/projects/quady3d-minecraft-texture-pack-maker/screen-1.png",
+    "/projects/quady3d-minecraft-texture-pack-maker/screen-2.png"
+  ]
+}
