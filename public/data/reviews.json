@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T10:32:03.076Z",
+  "updatedAt": "2026-12-23T10:33:38.958Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -1973,6 +1973,14 @@
     "quady3d-minecraft-build-generator": {
       "issueNumber": 370,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/370",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "quady3d-minecraft-schematic-viewer": {
+      "issueNumber": 371,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/371",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
