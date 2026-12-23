@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T05:30:33.253Z",
+  "updatedAt": "2026-12-23T10:32:03.076Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -1965,6 +1965,14 @@
     "pykmc-pl": {
       "issueNumber": 260,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/260",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "quady3d-minecraft-build-generator": {
+      "issueNumber": 370,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/370",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
