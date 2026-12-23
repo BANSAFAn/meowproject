@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T07:54:47.613Z",
+  "updatedAt": "2026-12-23T15:25:14.646Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11278,
+      "count": 11281,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11461,
+      "count": 11463,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3053,7 +3053,7 @@
       "url": "https://github.com/bbsmc/app"
     },
     "cloth-config": {
-      "count": 264,
+      "count": 265,
       "platform": "github",
       "url": "https://github.com/shedaniel/ClothConfig"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2621,
+      "count": 2624,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5901,
+      "count": 5902,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12915,
+      "count": 12914,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3133,7 +3133,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1671,
+      "count": 1672,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -3198,7 +3198,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4687,
+      "count": 4688,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3218,7 +3218,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3245,
+      "count": 3246,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
@@ -3268,7 +3268,7 @@
       "url": "https://github.com/sakura-ryoko/litematica"
     },
     "lithium": {
-      "count": 2206,
+      "count": 2207,
       "platform": "github",
       "url": "https://github.com/caffeinemc/lithium-fabric"
     },
@@ -3293,7 +3293,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1968,
+      "count": 1969,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
@@ -3343,7 +3343,7 @@
       "url": "https://github.com/isXander/Zoomify"
     },
     "fjordlauncher": {
-      "count": 428,
+      "count": 429,
       "platform": "github",
       "url": "https://github.com/unmojang/FjordLauncher"
     }
