@@ -1,0 +1,26 @@
+{
+  "slug": "quady3d-minecraft-build-generator",
+  "name": "Quady3D Minecraft Build Generator",
+  "shortName": "Quady3D Minecraft Build Generator",
+  "category": "website",
+  "icon": "/projects/quady3d-minecraft-build-generator/icon.png",
+  "country": "Global",
+  "developer": "Quady3D Minecraft Build Generator",
+  "license": "Proprietary",
+  "platforms": [
+    "Web"
+  ],
+  "website": "https://quady3d.com/minecraft-build-generator",
+  "sourceLinks": [],
+  "issueThreadNumber": 364,
+  "issueSearchTerm": "Quady3D Minecraft Build Generator",
+  "tags": [
+    "website",
+    "Web",
+    "Global"
+  ],
+  "screenshots": [
+    "/projects/quady3d-minecraft-build-generator/screen-1.png",
+    "/projects/quady3d-minecraft-build-generator/screen-2.png"
+  ]
+}
