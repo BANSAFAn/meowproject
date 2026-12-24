@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import {
+  GITHUB_TOKEN,
   GITHUB_REPOSITORY,
   LABEL_DEFINITIONS,
 } from './config.js';
