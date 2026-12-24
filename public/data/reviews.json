@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T01:15:50.548Z",
+  "updatedAt": "2026-12-24T07:03:08.830Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -469,6 +469,14 @@
     "ccnet": {
       "issueNumber": 189,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/189",
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
+    },
+    "chunkwise": {
+      "issueNumber": 379,
+      "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/379",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
