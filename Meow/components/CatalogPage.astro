@@ -1829,19 +1829,45 @@ const clientConfig = {
                             <span data-open-single-label={project.slug}>{t.openFullProjectTabBtn}</span>
                           </a>
 
-                          <a
-                            href={reviewUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="paper-btn paper-btn-accent"
-                            data-review-action-btn={project.slug}
-                            style="padding: 0.45rem 0.9rem; font-size: 0.82rem;"
-                          >
-                            <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                              <polygon points="11,1 15,5 6,14 2,14 2,10" />
-                            </svg>
-                            {t.writeReviewBtn}
-                          </a>
+                          <details class="review-platform-menu">
+                            <summary class="paper-btn paper-btn-accent" style="padding: 0.45rem 0.9rem; font-size: 0.82rem; list-style: none; cursor: pointer;">
+                              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+                                <polygon points="11,1 15,5 6,14 2,14 2,10" />
+                              </svg>
+                              <span>{t.writeReviewBtn}</span>
+                              <span style="opacity: 0.8; font-size: 0.7rem;">▾</span>
+                            </summary>
+                            <div class="review-platform-popover">
+                              <a
+                                href={(reviewsData as any)?.projects?.[project.slug]?.issueUrl || reviewUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="review-platform-opt"
+                                data-review-action-btn={project.slug}
+                              >
+                                <strong>GitHub</strong>
+                                <span>Issues</span>
+                              </a>
+                              <a
+                                href={(reviewsData as any)?.projects?.[project.slug]?.codebergIssueUrl || `https://codeberg.org/Baneronetwo/meowlab/issues?q=${encodeURIComponent(project.name)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="review-platform-opt"
+                              >
+                                <strong>Codeberg</strong>
+                                <span>Mirror</span>
+                              </a>
+                              <a
+                                href={(reviewsData as any)?.projects?.[project.slug]?.gitlabIssueUrl || `https://gitlab.com/banernotfake/meowproject/-/issues/?search=${encodeURIComponent(project.name)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="review-platform-opt"
+                              >
+                                <strong>GitLab</strong>
+                                <span>Mirror</span>
+                              </a>
+                            </div>
+                          </details>
 
                           <button
                             type="button"

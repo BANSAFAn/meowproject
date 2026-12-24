@@ -1,21 +1,200 @@
 {
   "ui": {
-    "pageTitle": "Minecraft 指南与专题文章 — 安全、FPS 优化、服务器、崩溃日志 | MeowLab",
-    "pageDesc": "MeowLab 原创 Minecraft 玩家与服主实用指南：安全启动器选择、FPS 性能优化（Sodium、Iris）、服务器 JVM 参数、崩溃日志排查与模组安全防护。",
-    "brandTitle": "MeowLab Guides",
-    "navCatalog": "目录",
+    "pageTitle": "Minecraft 资讯、深度调查与文章 — 安全、FPS 优化、服务器 | MeowLab",
+    "pageDesc": "MeowLab 资讯、启动器安全代码审计（TLauncher）、FPS 性能优化（Sodium、Iris）、服务器 JVM 参数、崩溃日志排查与模组网络安全。",
+    "brandTitle": "MeowLab 资讯与文章",
+    "navCatalog": "← 目录",
     "navTools": "实用工具",
     "navCompare": "对比评测",
     "navApi": "Open API",
-    "navAllGuides": "全部指南",
-    "heroKicker": "EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE",
-    "heroTitle": "MeowLab 原创指南与深度解析",
-    "heroSub": "涵盖启动器与模组安全、FPS 帧率优化、Paper/Purpur 服务器调优、崩溃日志诊断以及多人服务器选择的全方位实战手册。",
+    "navAllGuides": "← 全部文章",
+    "heroKicker": "MEOWLAB 资讯与深度调查 // 知识库",
+    "heroTitle": "MeowLab 资讯、深度调查与文章",
+    "heroSub": "代码级启动器安全审计、深度技术剖析、FPS 优化指南、Paper/Purpur 服务器手册以及 Minecraft 生态最新动态。",
     "minRead": "分钟阅读",
-    "readGuide": "阅读指南 →",
+    "readGuide": "阅读文章 →",
     "moreGuides": "延伸阅读"
   },
   "guides": {
+    "tlauncher-code-audit": {
+      "category": "安全调查",
+      "title": "TLauncher 没有病毒。那它为什么依然危险？",
+      "summary": "对 TLauncher 2.9381 的代码级审计：遥测上报、你的日志文件、隐藏的本地服务器——以及以明文形式存放的账号密钥。",
+      "disclaimer": "本文基于 TLauncher 2.9381 版本（Windows 启动器）以及在真实运行过程中捕获的日志与配置文件转储。我们仅客观描述代码实际执行的行为，不主张任何刑事意图。如果 TLauncher 后续修改了代码，请在引用前重新核实。",
+      "sections": [
+        {
+          "heading": "引言：我们在代码中究竟发现了什么",
+          "paragraphs": [
+            "如果你在 YouTube 上搜索 \"TLauncher\"，会看到几十个重复同一套说辞的视频：它有病毒、它会毁掉你的电脑。但这并不是我们的发现。我们反编译了 TLauncher 2.9381，提取了它的 Java 源代码，通读了大约七百个文件，并将每一项结论与真实机器上实际启动捕获的日志和配置文件进行了交叉验证。",
+            "它没有加壳，没有代码混淆，也不会在第一秒就窃取你的密码。但即便如此，我们依然绝不会称这款程序是安全的。以下是代码实际所做的事情——以及你可以亲自核验每一行结论的具体位置。"
+          ]
+        },
+        {
+          "heading": "首先：TLauncher 是什么",
+          "paragraphs": [
+            "TLauncher 是一款非官方的 Minecraft 启动器，允许玩家在不购买正版游戏的情况下游玩。它拥有数百万次下载和庞大的社区，尤其在乌克兰非常流行。与此同时，围绕它的抱怨也从未间断：游戏卡顿、系统死机、杀毒软件对启动器文件夹高度警惕。因此，我们按顺序通读了它的代码——从你按下“开始游戏”的那一刻起它究竟做了什么。"
+          ]
+        },
+        {
+          "heading": "1. 它把你的“硬件护照”发回服务器",
+          "paragraphs": [
+            "每次启动时，TLauncher 都会向统计服务器“签到”，并且每天发送一次你整台机器的完整硬件档案。在代码中，这是一个名字极其直白的函数：sendMachineInfo——字面意思就是“发送机器信息”。它会收集唯一的设备标识符、显卡型号、CPU、内存大小、屏幕分辨率以及操作系统和 Java 版本。所有这些信息都会发送到 stat.fastrepo.org 和 stat.tlauncher.ru。",
+            "原始数据直接来自 Windows 系统命令——cmd.exe /C chcp 437 & systeminfo 以及针对 Win32_VideoController 的 wmic 查询。",
+            "而且这项功能默认开启。关闭它的设置复选框字面上写着“禁用发送匿名统计信息”——也就是说你只能手动退出，他们从未征求过你的同意。隐私政策倒也坦白承认了数据收集的存在。问题不在于收集本身，而在于接下来发生的事情。"
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_20.png", "caption": "图 20 · sendMachineInfo 在五个不同的地方被调用——这些上报绝非偶然。" },
+            { "src": "/guides/tlauncher-audit/foto_01.png", "caption": "图 1 · sendMachineInfo 代码本身：设备 UUID、GPU、RAM 和 CPU 被打包发往 stat.fastrepo.org。" },
+            { "src": "/guides/tlauncher-audit/foto_13.png", "caption": "图 13 · “硬件护照”的来源：通过 cmd.exe 执行 systeminfo 和 wmic。" },
+            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "图 2 · 默认设置：统计开关出厂即处于“开启”状态。" },
+            { "src": "/guides/tlauncher-audit/foto_19.png", "caption": "图 19 · 代码中并排出现的统计开关与设备 UUID。" }
+          ]
+        },
+        {
+          "heading": "2. 你的日志并不属于你",
+          "paragraphs": [
+            "当启动器崩溃时，它会提示向技术支持“发送完整日志”——并将其上传至 securelogger.net（此外还有 securelogger.top 和 ruzone.securelogger.top，见 inner.tlauncher.properties 中的 log.system 键）。发送之前，readFileLog() 会读取整个日志文件。在测试版本中，这一过程甚至不会弹出提示，而是自动完成。",
+            "这些日志里有什么？你的 Windows 用户名、计算机名以及硬盘上的文件路径。这是我们捕获的一份真实日志——每一行都以 C:\\Users\\vovas\\... 开头。"
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_18.png", "caption": "图 18 · 上传之前：readFileLog() 读取的是整份日志，而非片段。" },
+            { "src": "/guides/tlauncher-audit/foto_03.png", "caption": "图 3 · 日志通过 POST 发送至 securelogger.net——内置配置中列出了三个端点。" },
+            { "src": "/guides/tlauncher-audit/foto_17.png", "caption": "图 17 · 一旦崩溃——日志便会自动发走。" },
+            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "图 4 · 真实运行捕获的日志：每一行都包含 Windows 用户名。" },
+            { "src": "/guides/tlauncher-audit/foto_16.png", "caption": "图 16 · 同一份真实日志：系统详情与正在下载的文件列表。" }
+          ]
+        },
+        {
+          "heading": "3. 每十天运行一次 dxdiag",
+          "paragraphs": [
+            "每隔一段时间，启动器会自行运行一次 Windows 系统诊断工具。如果 dxdiag.txt 不存在或距离上次生成已超过十天，代码就会执行 dxdiag /whql:off /t，并将报告保存在启动器的日志文件夹中。",
+            "这份报告包含你的主板型号、BIOS 版本和硬件序列号。结合日志数据，这组标识符即便在没有任何账号注册的情况下，也足以唯一识别你的电脑。我们将代码与转储中的真实 dxdiag.txt 进行了比对——计算机名、Machine Id、BIOS 版本、笔记本型号、CPU——一应俱全。"
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_05.png", "caption": "图 5 · 如果报告缺失或超过 10 天，启动器会自行运行 dxdiag。" },
+            { "src": "/guides/tlauncher-audit/foto_06.png", "caption": "图 6 · 捕获到的真实 dxdiag 报告：Machine Id、BIOS、笔记本型号。" }
+          ]
+        },
+        {
+          "heading": "4. 你的服务器列表并不由你做主",
+          "paragraphs": [
+            "TLauncher 还会直接干涉游戏本身。一个专门的模块会在启动时打开你的 servers.dat，在列表顶部插入一个推荐服务器——在我们的版本中是 FunnyMC——甚至会把你已经删除的服务器重新恢复回来。",
+            "除此之外，启动器还会从自家服务器获取一份现成的删除名单。我们在缓存中发现了一份真实配置，列出了二十二个要移除的服务器——包括 hypemc.su——代码会悄无声息地将它们从你的列表中抹去。它甚至可以把服务器地址偷换为别的地址（在我们的转储中：ru.dexland.su 被静默改成了 ru.dexland.org）。因此，你在游戏里看到的“收藏服务器列表”，其实在很大程度上是由外部操控的。"
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_22.png", "caption": "图 22 · 转储中缓存的真实广告：FunnyMC 和 BOMJPVP——所谓“推荐”服务器其实就是广告。" },
+            { "src": "/guides/tlauncher-audit/foto_07.png", "caption": "图 7 · 修改 servers.dat 的代码：添加、恢复、删除以及改写地址。" },
+            { "src": "/guides/tlauncher-audit/foto_08.png", "caption": "图 8 · 从服务器下发的真实配置：22 个待删除服务器，缓存在本地磁盘中。" }
+          ]
+        },
+        {
+          "heading": "5. 隐藏在你电脑上的本地服务器",
+          "paragraphs": [
+            "下面这部分几乎没有人提过。启动器内部隐藏着一个小型 Web 服务器，它在你本机的两个端口上开启加密连接——37842 和 42951，取自内置配置键 local.ports.client.play。",
+            "通过这个服务器，tlauncher.org 上的网页可以直接向你的启动器下达指令：用指定服务器启动游戏，或在其中打开任意整合包。而其证书密钥库（keystore）的密码直接硬编码在源码里——字面就是 test123123。换句话说，你的 localhost 上驻留着一个远程控制面板，而保护它的密码任何解包 JAR 的人都能直接读到。"
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_09.png", "caption": "图 9 · 配置中的端口、打开套接字的代码、硬编码的 keystore 密码 test123123——以及真实日志中的 run server on 37842。" }
+          ]
+        },
+        {
+          "heading": "6. 明文存放的账号密钥",
+          "paragraphs": [
+            "登录之后，启动器会保存你的访问令牌（access token）。打个简单的比方：令牌就像你家公寓的钥匙——想要进门根本不需要密码，只要有钥匙就够了。而 TLauncher 将这把钥匙写进了一个普通的文本文件 TlauncherProfiles.json 中，没有任何加密。",
+            "用记事本打开它，密钥就明晃晃地显示在屏幕上。你电脑上的任何程序——任何外挂、任何“病毒”，甚至是一个浏览器扩展——都可以悄悄复制这个文件，在无需密码的情况下进入你的账号：冒用你的名字游玩、盗走你的皮肤、篡改你的资料。"
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_10.png", "caption": "图 10 · Account.java：accessToken 以纯文本形式写入并读回。" }
+          ]
+        },
+        {
+          "heading": "7. 广告模块将你的密钥发送给它的服务器",
+          "paragraphs": [
+            "接下来是最耐人寻味的部分：TLauncher 自身的广告模块在每次启动时都会将这把密钥发送到它的服务器。代码构造一个包含 clientToken 和 accessToken 的 JSON 对象，并将其 POST 到 auth.tlauncher.org/skin/advertising/status。",
+            "与此同时，服务条款却声称 TLauncher 不会向广告商共享你的数据。“不共享数据”和“每次启动都把账号令牌发走的广告模块”这两句话实在格格不入。如果服务器返回 \"Invalid token.\"，启动器就会把该账号从配置文件管理器中移除——可见这枚令牌的价值足以让它在每次启动时都要校验一番。"
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_11.png", "caption": "图 11 · AdvertisingStatusObservable.java：clientToken 和 accessToken 被打包并 POST 上传——每次启动都会执行。" },
+            { "src": "/guides/tlauncher-audit/foto_21.png", "caption": "图 21 · 密钥被发送到的具体端点。" }
+          ]
+        },
+        {
+          "heading": "8. 这也是它卡顿的原因",
+          "paragraphs": [
+            "在你游玩期间，TLauncher 依然在后台保持运行：本地服务器持续监听端口，与更新服务器的连接保持打开状态，而且每次启动游戏都会触发另一份版本上报（save/run/version）。",
+            "首次启动时下载的两百兆字节确实是游戏本体——这部分没有问题。但后续的部分下载却没有任何加密，而是通过 advancedrepository.net 走明文 HTTP——这意味着落到你硬盘上的文件在理论上完全可能在传输途中被篡改替换。启动器还会从你的电脑探测自家域名的连通性，并将结果缓存下来。",
+            "安装包里还捆绑了一个 35 MB 的服务器引擎 MockServer（启动器依赖中的 mockserver-netty-no-dependencies-5.14.0.jar），而在显式代码中找不到任何一行对它的引用。再加上启动器通过内置浏览器在窗口中渲染的广告页面，每一次点击都会上报给服务器，卡顿就不再是未解之谜了：你的 CPU、内存和网络一直在和别人共享。"
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_14.png", "caption": "图 14 · 每次启动游戏都会单独发送一次上报。" },
+            { "src": "/guides/tlauncher-audit/foto_12.png", "caption": "图 12 · 内置配置中第三个仓库采用明文 http://——真实日志证实它确实在运行。" },
+            { "src": "/guides/tlauncher-audit/foto_26.png", "caption": "图 26 · 启动器正在检测自家哪些域名可用——直接从你的电脑发起。" },
+            { "src": "/guides/tlauncher-audit/foto_24.png", "caption": "图 24 · MockServer：35 MB 的内置服务器引擎，被下载到启动器依赖中。" },
+            { "src": "/guides/tlauncher-audit/foto_23.png", "caption": "图 23 · 点击广告即会生成一条发往服务器的报告。" }
+          ]
+        },
+        {
+          "heading": "9. 那么这合法吗？",
+          "paragraphs": [
+            "读一读他们自己的隐私政策。上面写着：“我们不收集能够识别您身份的信息”。但包含你的用户名和硬件序列号的日志恰恰就是能够识别你身份的数据。它还声称数据处理基于你的同意。可根本没人征求过你的同意：一切默认上传，想要关闭还得在设置里翻找藏得很深的选项。",
+            "欧洲的 GDPR 规定得非常明确：先取得明确同意，再收集数据。这里完全没有同意可言——属于直接违规。乌克兰的《个人数据保护法》也有同样要求，同样没人给过这份同意。而这家公司本身注册在塞舌尔，让追究其法律责任几乎成为不可能。"
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "图 4（重复） · 重点回顾：每一行日志里的用户名——正是能够识别你身份的数据。" },
+            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "图 2（重复） · 重点回顾：收集默认开启；所谓“同意”全靠你自己去找开关。" }
+          ]
+        },
+        {
+          "heading": "10. 客观结论",
+          "paragraphs": [
+            "TLauncher 是病毒吗？不是。公允地说：它里面没有传统意义上的恶性病毒——代码没有加壳、没有混淆，也不会在第一秒就窃取你的密码。但换个角度看：没人靠病毒赚大钱——病毒偷一次就会被杀毒软件抓到。而 TLauncher 的这套机制每天都在运转：收集硬件遥测、投放广告、上传带用户名的日志，以及潜在的账号与数据变现。",
+            "我们的结论很简单：它不是病毒，但百分之百危险。它在未经同意的情况下收集数据、将日志上传到第三方服务器、篡改你的游戏文件、用未加密文件保存你的账号密钥——并且同时违反了欧洲 GDPR 和乌克兰个人数据保护法。公司自己写给自己的条款凌驾不了法律，条款更代替不了加密。"
+          ]
+        },
+        {
+          "heading": "11. 你应该怎么做",
+          "paragraphs": [
+            "如果你想正大光明地游玩——请购买正版 Minecraft 并使用官方启动器。如果你需要一款免费的启动器来管理自己的整合包——请安装 Prism Launcher、XMCL 或 Modrinth App：它们全部开源、没有广告，而且没有一个对你的 BIOS 感兴趣。",
+            "如果你暂时仍打算保留 TLauncher，请至少在设置中关闭广告和统计功能，并且不要在其中保存真实密码。最好的做法则是——彻底卸载它，并检查你的用户目录下是否仍残留着隐藏的 .tlauncher 文件夹。"
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_15.png", "caption": "图 15 · 用户目录中隐藏的 .tlauncher 文件夹。" },
+            { "src": "/guides/tlauncher-audit/foto_25.png", "caption": "图 25 · 隐藏的重置功能：removedFolders.txt + ResetView——检查到底删除了哪些内容。" }
+          ]
+        },
+        {
+          "heading": "附录：亲自验证",
+          "paragraphs": [
+            "上述每一项结论都对应 TLauncher 2.9381 反编译源码中的具体文件与代码行："
+          ],
+          "table": {
+            "headers": ["发现项", "验证位置"],
+            "rows": [
+              ["每日发送硬件护照", "StatisticsUtil.java (sendMachineInfo), TLauncher.java"],
+              ["统计功能默认开启", "tlauncher-2.0.properties (gui.statistics.checkbox=false)"],
+              ["执行系统命令（systeminfo、wmic）", "OS.java (cmd.exe /C chcp 437 & systeminfo)"],
+              ["崩溃时上传完整日志", "TlauncherUtil.java (readFileLog → POST to log.system)"],
+              ["日志服务器端点", "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"],
+              ["每 10 天运行一次 dxdiag", "TlauncherUtil.java (dxdiag /whql:off /t)"],
+              ["篡改 servers.dat", "InnerMinecraftServersImpl.java"],
+              ["22 个待删除服务器", "cached inner_servers-1.3.json (removedServers)"],
+              ["隐藏本地服务器与端口", "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"],
+              ["硬编码的密钥库密码", "SitePlay.java (test123123)"],
+              ["明文保存账号密钥", "Account.java → TlauncherProfiles.json"],
+              ["广告模块 POST 发送令牌", "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"],
+              ["通过明文 HTTP 下载", "inner.tlauncher.properties (http://advancedrepository.net)"],
+              ["每次启动游戏均上报", "GameRunningListener.java (save/run/version)"],
+              ["捆绑的 MockServer 引擎", "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"]
+            ]
+          }
+        }
+      ],
+      "relatedLinks": [
+        "TLauncher 目录条目（DANGEROUS）",
+        "已验证的开源启动器",
+        "Prism Launcher vs TLauncher 对比"
+      ]
+    },
     "safe-minecraft-launchers-2026": {
       "category": "安全与启动器",
       "title": "2026 年如何选择安全的 Minecraft 启动器：Prism Launcher vs XMCL vs SKlauncher",

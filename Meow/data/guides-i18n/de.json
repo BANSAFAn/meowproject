@@ -1,21 +1,200 @@
 {
   "ui": {
-    "pageTitle": "Minecraft-Guides & Artikel — Sicherheit, FPS, Server, Crash-Logs | MeowLab",
-    "pageDesc": "Redaktionelle MeowLab-Guides für Minecraft-Spieler und Server-Admins: sichere Launcher wählen, FPS optimieren (Sodium, Iris), Server-JVM-Flags, Crash-Log-Analyse und Mod-Cybersicherheit.",
-    "brandTitle": "MeowLab Guides",
+    "pageTitle": "Minecraft-News, Recherchen & Artikel — Sicherheit, FPS, Server | MeowLab",
+    "pageDesc": "MeowLab-News, Code-Sicherheitsaudits von Launchern (TLauncher), FPS-Optimierung (Sodium, Iris), Server-JVM-Flags, Crash-Log-Diagnose und Mod-Cybersicherheit.",
+    "brandTitle": "MeowLab News & Artikel",
     "navCatalog": "← Katalog",
     "navTools": "Tools",
     "navCompare": "Vergleich",
     "navApi": "Open API",
-    "navAllGuides": "← Alle Guides",
-    "heroKicker": "EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE",
-    "heroTitle": "Redaktionelle Guides & Analysen von MeowLab",
-    "heroSub": "Praxisnahe Handbücher zu Launcher- und Mod-Sicherheit, FPS-Steigerung, Einrichtung von Paper-/Purpur-Servern, Crash-Log-Diagnose und der Wahl des passenden Multiplayer-Servers.",
+    "navAllGuides": "← Alle Artikel",
+    "heroKicker": "MEOWLAB NEWS & RECHERCHEN // WISSENSDATENBANK",
+    "heroTitle": "MeowLab News, Recherchen & Artikel",
+    "heroSub": "Launcher-Sicherheitsaudits auf Code-Ebene, technische Tiefenanalysen, FPS-Optimierungsguides, Paper-/Purpur-Serverhandbücher und News aus dem Minecraft-Ökosystem.",
     "minRead": "Min. Lesezeit",
-    "readGuide": "Guide lesen →",
+    "readGuide": "Artikel lesen →",
     "moreGuides": "Siehe auch"
   },
   "guides": {
+    "tlauncher-code-audit": {
+      "category": "Sicherheitsrecherche",
+      "title": "TLauncher hat keine Viren. Warum ist er trotzdem gefährlich?",
+      "summary": "Ein Code-Audit von TLauncher 2.9381: Telemetrie, eure Logs, ein versteckter lokaler Server – und euer Kontoschlüssel im Klartext.",
+      "disclaimer": "Dieser Artikel basiert auf TLauncher Version 2.9381 (Windows-Starter) sowie einem echten Log- und Konfigurations-Dump aus einem Live-Start. Wir beschreiben, was der Code tut; wir unterstellen keine kriminelle Absicht. Falls TLauncher seinen Code ändert, prüft bitte vor dem Zitieren erneut nach.",
+      "sections": [
+        {
+          "heading": "Einleitung: Was wir im Code tatsächlich gefunden haben",
+          "paragraphs": [
+            "Wer auf YouTube nach „TLauncher“ sucht, findet Dutzende Videos mit demselben Skript: Er enthalte Viren und mache euren PC kaputt. Genau das haben wir nicht gefunden. Wir haben TLauncher 2.9381 dekompiliert, den Java-Quellcode extrahiert, rund siebenhundert Dateien gelesen und jede Behauptung mit echten Logs und Konfigurationen eines realen Starts auf einem echten Rechner abgeglichen.",
+            "Es gibt kein Packing, keine Obfuskation, keinen Passwortdiebstahl in der ersten Sekunde. Und dennoch würden wir dieses Programm nicht als sicher bezeichnen. Hier ist, was der Code wirklich tut – und wo ihr jede einzelne Zeile selbst überprüfen könnt."
+          ]
+        },
+        {
+          "heading": "Zuerst: Was TLauncher ist",
+          "paragraphs": [
+            "TLauncher ist ein inoffizieller Minecraft-Launcher, mit dem man spielen kann, ohne das Spiel zu kaufen. Er hat Millionen von Downloads und eine riesige Community, besonders in der Ukraine. Gleichzeitig zieht er eine ständige Spur von Beschwerden nach sich: Das Spiel ruckelt, das System friert ein, Antivirenprogramme schauen nervös auf den Launcher-Ordner. Also sind wir den Code Schritt für Schritt durchgegangen – angefangen bei dem, was passiert, sobald man auf „Spielen“ klickt."
+          ]
+        },
+        {
+          "heading": "1. Er schickt euren Hardware-Pass nach Hause",
+          "paragraphs": [
+            "Bei jedem Start „meldet“ sich TLauncher auf einem Statistikserver an, und einmal täglich sendet er ein vollständiges Profil eures Rechners. Im Code trägt diese Funktion einen sehr sprechenden Namen: sendMachineInfo – also „Informationen über den Rechner senden“. Sie sammelt eine eindeutige Geräte-ID, euer GPU-Modell, CPU, RAM-Größe, Bildschirmauflösung sowie die Versionen von Betriebssystem und Java. All das geht an stat.fastrepo.org und stat.tlauncher.ru.",
+            "Die Rohdaten stammen direkt aus Windows-Systembefehlen – cmd.exe /C chcp 437 & systeminfo sowie wmic-Abfragen auf Win32_VideoController.",
+            "Und das Ganze ist standardmäßig aktiviert. Das Häkchen in den Einstellungen zum Abschalten heißt wörtlich „Senden anonymer Statistiken deaktivieren“ – ihr müsst also selbst widersprechen, um Erlaubnis wird nie gefragt. Die Datenschutzrichtlinie räumt diese Erhebung ehrlich ein. Das Problem ist nicht die Tatsache an sich. Das Problem ist, was als Nächstes kommt."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_20.png", "caption": "Foto 20 · sendMachineInfo wird an fünf verschiedenen Stellen aufgerufen – die Berichte sind kein einmaliger Zufall." },
+            { "src": "/guides/tlauncher-audit/foto_01.png", "caption": "Foto 1 · Der Code von sendMachineInfo selbst: Geräte-UUID, GPU, RAM und CPU verpackt für stat.fastrepo.org." },
+            { "src": "/guides/tlauncher-audit/foto_13.png", "caption": "Foto 13 · Wo der „Hardware-Pass“ entsteht: systeminfo und wmic werden über cmd.exe ausgeführt." },
+            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "Foto 2 · Standardeinstellungen: Der Statistik-Schalter wird im Zustand „ein“ ausgeliefert." },
+            { "src": "/guides/tlauncher-audit/foto_19.png", "caption": "Foto 19 · Der Statistik-Schalter und die Geräte-UUID direkt nebeneinander im Code." }
+          ]
+        },
+        {
+          "heading": "2. Eure Logs gehören nicht euch",
+          "paragraphs": [
+            "Wenn der Launcher abstürzt, bietet er an, ein „vollständiges Log an den Support“ zu senden – und lädt es auf securelogger.net hoch (sowie securelogger.top und ruzone.securelogger.top, siehe inner.tlauncher.properties, Schlüssel log.system). Vor dem Versand liest readFileLog() die gesamte Log-Datei ein. In Testbuilds geschieht das automatisch, sogar ohne Nachfrage.",
+            "Was steht in diesen Logs? Euer Windows-Benutzername, euer Computername und Pfade zu Dateien auf eurer Festplatte. Hier ist ein echtes Log aus unserer Aufzeichnung – jede Zeile beginnt mit C:\\Users\\vovas\\..."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_18.png", "caption": "Foto 18 · Vor dem Upload: readFileLog() liest das komplette Log, nicht nur einen Ausschnitt." },
+            { "src": "/guides/tlauncher-audit/foto_03.png", "caption": "Foto 3 · Das Log wird per POST an securelogger.net gesendet – drei Endpunkte in der integrierten Konfiguration." },
+            { "src": "/guides/tlauncher-audit/foto_17.png", "caption": "Foto 17 · Ein Absturz – und das Log geht von selbst raus." },
+            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "Foto 4 · Ein echtes Log aus einem Live-Start: Der Windows-Benutzername steht in jeder Zeile." },
+            { "src": "/guides/tlauncher-audit/foto_16.png", "caption": "Foto 16 · Dasselbe echte Log: Systemdetails und die Liste der heruntergeladenen Dateien." }
+          ]
+        },
+        {
+          "heading": "3. dxdiag, alle zehn Tage",
+          "paragraphs": [
+            "Hin und wieder startet der Launcher selbstständig ein Windows-Diagnoseprogramm. Existiert dxdiag.txt nicht oder ist die Datei älter als zehn Tage, führt der Code dxdiag /whql:off /t aus und speichert den Bericht im Log-Ordner des Launchers.",
+            "Dieser Bericht enthält euer Mainboard-Modell, die BIOS-Version und Hardware-Seriennummern. Zusammen mit den Log-Daten ergibt das einen Satz von Kennungen, mit dem euer Computer auch ohne Registrierung eindeutig wiedererkannt werden kann. Wir haben den Code mit der echten dxdiag.txt aus unserem Dump verglichen – Computername, Machine Id, BIOS-Version, Laptop-Modell, CPU – alles steht drin."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_05.png", "caption": "Foto 5 · Der Launcher führt dxdiag selbst aus, wenn der Bericht fehlt oder älter als 10 Tage ist." },
+            { "src": "/guides/tlauncher-audit/foto_06.png", "caption": "Foto 6 · Der echte dxdiag-Bericht aus der Aufzeichnung: Machine Id, BIOS, Laptop-Modell." }
+          ]
+        },
+        {
+          "heading": "4. Eure Serverliste gehört nicht euch",
+          "paragraphs": [
+            "TLauncher greift auch in das Spiel selbst ein. Ein eigenes Modul öffnet beim Start eure servers.dat, setzt einen empfohlenen Server ganz oben auf die Liste – in unserer Version war es FunnyMC – und stellt sogar Server wieder her, die ihr bereits gelöscht habt.",
+            "Obendrein erhält der Launcher vom eigenen Server eine fertige Löschliste. Im Cache fanden wir eine echte Konfiguration mit zweiundzwanzig zu löschenden Servern – darunter hypemc.su – und der Code entfernt sie stillschweigend aus eurer Liste. Er kann sogar Serveradressen durch andere ersetzen (in unserem Dump wurde ru.dexland.su lautlos zu ru.dexland.org). Die „Liste eurer Lieblingsserver“ im Spiel wird also teilweise von außen gesteuert."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_22.png", "caption": "Foto 22 · Echte gecachte Werbung aus dem Dump: FunnyMC und BOMJPVP – die „empfohlenen“ Server sind Anzeigen." },
+            { "src": "/guides/tlauncher-audit/foto_07.png", "caption": "Foto 7 · Der Code bearbeitet servers.dat: fügt hinzu, stellt wieder her, löscht und schreibt Adressen um." },
+            { "src": "/guides/tlauncher-audit/foto_08.png", "caption": "Foto 8 · Eine echte vom Server empfangene Konfiguration: 22 zu löschende Server, lokal gecacht." }
+          ]
+        },
+        {
+          "heading": "5. Ein versteckter Server auf eurem Rechner",
+          "paragraphs": [
+            "Hier kommt der Teil, über den fast niemand spricht. Im Inneren des Launchers läuft ein kleiner versteckter Webserver. Er öffnet verschlüsselte Verbindungen auf zwei Ports eures eigenen Computers – 37842 und 42951, entnommen aus dem integrierten Konfigurationsschlüssel local.ports.client.play.",
+            "Über diesen Server kann eine Webseite auf tlauncher.org eurem Launcher Befehle erteilen: das Spiel mit einem bestimmten Server starten oder ein beliebiges Modpack direkt darin öffnen. Und das Passwort für den Zertifikats-Keystore ist fest im Quellcode einprogrammiert – buchstäblich test123123. Mit anderen Worten: Auf eurem Localhost sitzt eine Fernsteuerungs-Schnittstelle, geschützt durch ein Passwort, das jeder lesen kann, der die JAR entpackt."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_09.png", "caption": "Foto 9 · Die Ports in der Konfiguration, der Socket-Code, das fest kodierte Keystore-Passwort test123123 – und die echte Log-Zeile run server on 37842." }
+          ]
+        },
+        {
+          "heading": "6. Euer Kontoschlüssel im Klartext",
+          "paragraphs": [
+            "Nach dem Login speichert der Launcher euer Zugriffstoken. Einfach erklärt: Das Token ist wie der Schlüssel zu eurer Wohnung – um hineinzukommen, braucht niemand das Passwort, der Schlüssel reicht. Und TLauncher schreibt diesen Schlüssel völlig unverschlüsselt in eine gewöhnliche Textdatei namens TlauncherProfiles.json.",
+            "Öffnet man sie im Editor, steht der Schlüssel direkt auf dem Bildschirm. Jedes Programm auf eurem Computer – jeder Cheat, jeder „Virus“, sogar eine Browser-Erweiterung – kann diese Datei heimlich kopieren und sich ohne Passwort in euer Konto einloggen: unter eurem Namen spielen, Skins entfernen, Daten ändern."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_10.png", "caption": "Foto 10 · Account.java: Das accessToken wird als Klartext geschrieben und wieder ausgelesen." }
+          ]
+        },
+        {
+          "heading": "7. Das Werbemodul schickt euren Schlüssel an seinen Server",
+          "paragraphs": [
+            "Jetzt der spannendste Teil: TLaunchers eigenes Werbemodul sendet diesen Schlüssel bei jedem Start an seinen Server. Der Code baut ein JSON-Objekt mit clientToken und accessToken und schickt es per POST an auth.tlauncher.org/skin/advertising/status.",
+            "In den Nutzungsbedingungen steht derweil, dass TLauncher eure Daten nicht mit Werbetreibenden teilt. Die Worte „wir teilen nicht“ und „Werbemodul, das bei jedem Start euer Konto-Token verschickt“ passen denkbar schlecht zusammen. Antwortet der Server mit „Invalid token.“, entfernt der Launcher das Konto aus dem Profilmanager – das Token ist offensichtlich wertvoll genug, um bei jedem Start geprüft zu werden."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_11.png", "caption": "Foto 11 · AdvertisingStatusObservable.java: clientToken und accessToken werden bei jedem Start verpackt und per POST gesendet." },
+            { "src": "/guides/tlauncher-audit/foto_21.png", "caption": "Foto 21 · Der genaue Endpunkt, an den der Schlüssel gesendet wird." }
+          ]
+        },
+        {
+          "heading": "8. Und genau deshalb ruckelt es",
+          "paragraphs": [
+            "Während ihr spielt, bleibt TLauncher aktiv: Der lokale Server lauscht weiter auf seinen Ports, Verbindungen zu Update-Servern bleiben offen, und jeder Spielstart löst einen weiteren Versionsbericht aus (save/run/version).",
+            "Die zweihundert Megabyte beim ersten Start sind das Spiel selbst – dieser Teil ist ehrlich. Doch manche weiteren Downloads laufen völlig unverschlüsselt über einfaches HTTP via advancedrepository.net – theoretisch könnten die Dateien, die auf eurer Festplatte landen, unterwegs ausgetauscht werden. Zudem testet der Launcher von eurem Rechner aus seine eigenen Domains und speichert die Ergebnisse im Cache.",
+            "Im Paket steckt außerdem eine 35 MB große mitgelieferte Server-Engine, MockServer (mockserver-netty-no-dependencies-5.14.0.jar in den Starter-Abhängigkeiten), auf die keine einzige explizite Codezeile verweist. Kommt noch die Werbeseite hinzu, die der Launcher über einen eingebetteten Browser im eigenen Fenster rendert und bei der jeder Klick an den Server gemeldet wird, sind die Freezes kein Rätsel mehr: Eure CPU, euer RAM und eure Internetleitung werden ständig mit jemand anderem geteilt."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_14.png", "caption": "Foto 14 · Ein separater Bericht wird bei jedem einzelnen Spielstart gesendet." },
+            { "src": "/guides/tlauncher-audit/foto_12.png", "caption": "Foto 12 · Das dritte Repository steht über unverschlüsseltes http:// in der Konfiguration – und das echte Log bestätigt die Nutzung." },
+            { "src": "/guides/tlauncher-audit/foto_26.png", "caption": "Foto 26 · Der Starter prüft von eurem PC aus, welche seiner Domains erreichbar sind." },
+            { "src": "/guides/tlauncher-audit/foto_24.png", "caption": "Foto 24 · MockServer: 35 MB Server-Engine an Bord, heruntergeladen in die Starter-Abhängigkeiten." },
+            { "src": "/guides/tlauncher-audit/foto_23.png", "caption": "Foto 23 · Ein Klick auf eine Anzeige wird zum Bericht an den Server." }
+          ]
+        },
+        {
+          "heading": "9. Ist das überhaupt legal?",
+          "paragraphs": [
+            "Lest deren eigene Datenschutzrichtlinie. Dort steht: „Wir erheben keine Informationen, die Sie identifizieren können.“ Doch Logs mit eurem Benutzernamen und Seriennummern identifizieren euch genau. Dort steht, die Datenverarbeitung beruhe auf eurer Einwilligung. Doch niemand fragt nach einer Einwilligung: Alles wird standardmäßig gesendet, und zum Abschalten muss man eine versteckte Option in den Einstellungen finden.",
+            "Die europäische DSGVO ist eindeutig: erst ausdrückliche Einwilligung, dann Datenerhebung. Hier gibt es überhaupt keine Einwilligung – ein direkter Verstoß. Das ukrainische Gesetz „Über den Schutz personenbezogener Daten“ verlangt dasselbe, und auch diese Einwilligung wurde nie eingeholt. Die Firma selbst ist zudem auf den Seychellen registriert, was eine rechtliche Belangung praktisch unmöglich macht."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "Foto 4 (Wiederholung) · Zur Erinnerung: Der Benutzername in jeder Log-Zeile – Daten, die euch identifizieren." },
+            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "Foto 2 (Wiederholung) · Zur Erinnerung: Die Erhebung ist standardmäßig aktiv; die Einwilligung bleibt eure Hausaufgabe." }
+          ]
+        },
+        {
+          "heading": "10. Das ehrliche Fazit",
+          "paragraphs": [
+            "Ist TLauncher ein Virus? Nein. Um fair zu bleiben: Es gibt darin keine schweren Viren – der Code ist nicht gepackt, es gibt keine Obfuskation, er stiehlt eure Passwörter nicht in der ersten Sekunde. Aber betrachtet es von der anderen Seite. Mit Viren verdient niemand das große Geld – ein Virus stiehlt einmal und dann fängt ihn das Antivirenprogramm. Das TLauncher-Schema läuft jeden einzelnen Tag: Telemetrie über eure Hardware, Werbung, Logs mit eurem Namen und womöglich Monetarisierung von Konten und Daten.",
+            "Unsere Formel ist einfach: Es ist kein Virus, aber es ist zu hundert Prozent gefährlich. Es sammelt Daten ohne Einwilligung, lädt Logs auf fremde Server hoch, manipuliert eure Spieldateien, speichert euren Kontoschlüssel unverschlüsselt – und verstößt dabei sowohl gegen die europäische DSGVO als auch gegen das ukrainische Datenschutzgesetz. Regeln, die sich ein Unternehmen selbst schreibt, stehen nicht über dem Gesetz – und Regeln ersetzen keine Verschlüsselung."
+          ]
+        },
+        {
+          "heading": "11. Was ihr tun solltet",
+          "paragraphs": [
+            "Wenn ihr fair spielen wollt – kauft Minecraft und nutzt den offiziellen Launcher. Wenn ihr eine kostenlose Option für eigene Modpacks braucht – installiert Prism Launcher, XMCL oder die Modrinth App: Open Source, werbefrei, und keines davon interessiert sich für euer BIOS.",
+            "Wenn ihr TLauncher trotzdem behaltet, schaltet zumindest Werbung und Statistiken in den Einstellungen aus und speichert dort keine echten Passwörter. Am besten deinstalliert ihr ihn vollständig und prüft, ob der versteckte Ordner .tlauncher noch in eurem Benutzerprofil liegt."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_15.png", "caption": "Foto 15 · So sieht der versteckte Ordner .tlauncher im Benutzerprofil aus." },
+            { "src": "/guides/tlauncher-audit/foto_25.png", "caption": "Foto 25 · Die versteckte Reset-Funktion: removedFolders.txt + ResetView – prüft, was tatsächlich gelöscht wird." }
+          ]
+        },
+        {
+          "heading": "Anhang: Selbst überprüfen",
+          "paragraphs": [
+            "Jede oben genannte Aussage lässt sich einer konkreten Datei und Zeile im dekompilierten Quellcode von TLauncher 2.9381 zuordnen:"
+          ],
+          "table": {
+            "headers": ["Befund", "Wo nachsehen"],
+            "rows": [
+              ["Hardware-Pass wird täglich gesendet", "StatisticsUtil.java (sendMachineInfo), TLauncher.java"],
+              ["Statistiken standardmäßig aktiviert", "tlauncher-2.0.properties (gui.statistics.checkbox=false)"],
+              ["Systembefehle (systeminfo, wmic)", "OS.java (cmd.exe /C chcp 437 & systeminfo)"],
+              ["Vollständiges Log bei Absturz hochgeladen", "TlauncherUtil.java (readFileLog → POST to log.system)"],
+              ["Logger-Endpunkte", "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"],
+              ["dxdiag alle 10 Tage", "TlauncherUtil.java (dxdiag /whql:off /t)"],
+              ["Bearbeitung von servers.dat", "InnerMinecraftServersImpl.java"],
+              ["22 Server zum Löschen", "cached inner_servers-1.3.json (removedServers)"],
+              ["Versteckter lokaler Server, Ports", "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"],
+              ["Fest kodiertes Keystore-Passwort", "SitePlay.java (test123123)"],
+              ["Kontoschlüssel im Klartext", "Account.java → TlauncherProfiles.json"],
+              ["Werbemodul sendet Token per POST", "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"],
+              ["Downloads über unverschlüsseltes HTTP", "inner.tlauncher.properties (http://advancedrepository.net)"],
+              ["Bericht bei jedem Spielstart", "GameRunningListener.java (save/run/version)"],
+              ["Mitgelieferte MockServer-Engine", "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"]
+            ]
+          }
+        }
+      ],
+      "relatedLinks": [
+        "TLauncher-Katalogeintrag (DANGEROUS)",
+        "Verifizierte Open-Source-Launcher",
+        "Vergleich Prism Launcher vs. TLauncher"
+      ]
+    },
     "safe-minecraft-launchers-2026": {
       "category": "Sicherheit & Launcher",
       "title": "Sichere Minecraft-Launcher 2026 wählen: Prism Launcher vs. XMCL vs. SKlauncher",

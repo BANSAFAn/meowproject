@@ -348,14 +348,18 @@ const GITLAB_PROJECT = process.env.GITLAB_PROJECT || 'banernotfake/meowproject';
 const CODEBERG_REPO = process.env.CODEBERG_REPO || 'Baneronetwo/meowlab';
 
 async function fetchCodebergIssues() {
+  const out = [];
   try {
-    const res = await fetch(`https://codeberg.org/api/v1/repos/${CODEBERG_REPO}/issues?state=open&limit=50`);
-    if (!res.ok) return [];
-    const data = await res.json();
-    return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
-  }
+    for (let page = 1; page <= 35; page++) {
+      const res = await fetch(`https://codeberg.org/api/v1/repos/${CODEBERG_REPO}/issues?state=open&limit=50&page=${page}`);
+      if (!res.ok) break;
+      const data = await res.json();
+      if (!Array.isArray(data) || data.length === 0) break;
+      out.push(...data);
+      if (data.length < 50) break;
+    }
+  } catch {}
+  return out;
 }
 
 async function fetchCodebergComments(num) {
@@ -370,21 +374,29 @@ async function fetchCodebergComments(num) {
 }
 
 async function fetchGitLabIssuesWithNotes() {
+  const out = [];
+  let after = null;
   try {
-    const res = await fetch('https://gitlab.com/api/graphql', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        query: `{ project(fullPath: "${GITLAB_PROJECT}") { issues(state: opened, first: 100) { nodes { iid title webUrl notes(first: 100) { nodes { id body system createdAt url author { username name avatarUrl } } } } } } }`
-      })
-    });
-    if (!res.ok) return [];
-    const data = await res.json();
-    const nodes = data?.data?.project?.issues?.nodes;
-    return Array.isArray(nodes) ? nodes : [];
-  } catch {
-    return [];
-  }
+    for (let page = 0; page < 10; page++) {
+      const afterArg = after ? `, after: "${after}"` : '';
+      const res = await fetch('https://gitlab.com/api/graphql', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: `{ project(fullPath: "${GITLAB_PROJECT}") { issues(state: opened, first: 100${afterArg}) { pageInfo { hasNextPage endCursor } nodes { iid title webUrl notes(first: 100) { nodes { id body system createdAt url author { username name avatarUrl } } } } } } }`
+        })
+      });
+      if (!res.ok) break;
+      const data = await res.json();
+      const conn = data?.data?.project?.issues;
+      const nodes = conn?.nodes;
+      if (!Array.isArray(nodes) || nodes.length === 0) break;
+      out.push(...nodes);
+      if (!conn?.pageInfo?.hasNextPage || !conn?.pageInfo?.endCursor) break;
+      after = conn.pageInfo.endCursor;
+    }
+  } catch {}
+  return out;
 }
 
 async function compileReviews(issues, slugs, projectsDir) {
@@ -534,13 +546,18 @@ async function compileReviews(issues, slugs, projectsDir) {
       });
     }
 
-    const cbIssue = codebergIssues.find(ci => {
+    const cbMatches = codebergIssues.filter(ci => {
       const t = (ci.title || '').toLowerCase();
       return t.includes(meta.name.toLowerCase()) || t.includes(slug.toLowerCase());
     });
-    if (cbIssue && cbIssue.comments > 0) {
+    const cbPrimaryIssue = cbMatches.find(ci => ci.comments > 0) || cbMatches[0] || null;
+    const seenCbCommentIds = new Set();
+    for (const cbIssue of cbMatches) {
+      if (!cbIssue || cbIssue.comments <= 0) continue;
       const cbComments = await fetchCodebergComments(cbIssue.number);
       for (const c of cbComments) {
+        if (seenCbCommentIds.has(c.id)) continue;
+        seenCbCommentIds.add(c.id);
         const rawBody = (c.body || '').trim();
         const match = rawBody.match(RATING_REGEX);
         let score = null;
@@ -572,6 +589,8 @@ async function compileReviews(issues, slugs, projectsDir) {
     reviewsData.projects[slug] = {
       issueNumber: issue.number,
       issueUrl: issue.html_url,
+      codebergIssueUrl: cbPrimaryIssue?.html_url || null,
+      gitlabIssueUrl: glIssue?.webUrl || null,
       averageRating: avg,
       totalRatings: ratings.length,
       commentsCount: reviewsList.length,

@@ -1909,10 +1909,24 @@
     "prismlauncher": {
       "issueNumber": 29,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/29",
-      "averageRating": null,
-      "totalRatings": 0,
-      "commentsCount": 0,
-      "reviews": []
+      "averageRating": 87,
+      "totalRatings": 1,
+      "commentsCount": 1,
+      "reviews": [
+        {
+          "id": "cb-30613700",
+          "source": "codeberg",
+          "author": "Baneronetwo",
+          "avatar": "https://codeberg.org/avatars/24572498945e534733899d956280203a281174641d6c5360b0186f340e1a4202",
+          "date": "2026-12-24",
+          "body": "A fork of MultiMC that isn't really any better... let's just say there won't be any new features from the launcher",
+          "score": 87,
+          "reactions": {},
+          "url": "https://codeberg.org/Baneronetwo/meowlab/issues/570#issuecomment-30613700",
+          "issueNum": 570
+        }
+      ],
+      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/570"
     },
     "prismlinux": {
       "issueNumber": 73,

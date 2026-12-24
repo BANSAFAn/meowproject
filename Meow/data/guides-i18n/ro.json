@@ -1,21 +1,200 @@
 {
   "ui": {
-    "pageTitle": "Ghiduri și articole Minecraft — Securitate, FPS, Servere, Crash-loguri | MeowLab",
-    "pageDesc": "Ghidurile editoriale MeowLab pentru jucătorii și administratorii de Minecraft: alegerea unui lansator sigur, optimizare FPS (Sodium, Iris), flag-uri JVM pentru servere, analiza crash-logurilor și securitatea cibernetică a modurilor.",
-    "brandTitle": "MeowLab Guides",
-    "navCatalog": "Catalog",
+    "pageTitle": "Știri, investigații și articole Minecraft — Securitate, FPS, Servere | MeowLab",
+    "pageDesc": "Știri MeowLab, audituri de cod privind securitatea lansatoarelor (TLauncher), optimizare FPS (Sodium, Iris), flag-uri JVM pentru servere, diagnosticarea crash-logurilor și securitatea cibernetică a modurilor.",
+    "brandTitle": "MeowLab Știri și articole",
+    "navCatalog": "← Catalog",
     "navTools": "Instrumente",
     "navCompare": "Comparații",
     "navApi": "Open API",
-    "navAllGuides": "Toate ghidurile",
-    "heroKicker": "EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE",
-    "heroTitle": "Ghiduri și analize editoriale MeowLab",
-    "heroSub": "Îndrumare practice despre securitatea lansatoarelor și a modurilor, creșterea FPS-ului, configurarea serverelor Paper/Purpur, diagnosticarea crash-logurilor și alegerea serverelor multiplayer.",
+    "navAllGuides": "← Toate articolele",
+    "heroKicker": "MEOWLAB ȘTIRI ȘI INVESTIGAȚII // BAZA DE CUNOȘTINȚE",
+    "heroTitle": "Știri, investigații și articole MeowLab",
+    "heroSub": "Audituri de securitate la nivel de cod pentru lansatoare, analize tehnice aprofundate, ghiduri de optimizare FPS, manuale pentru servere Paper/Purpur și știri din ecosistemul Minecraft.",
     "minRead": "min de citit",
-    "readGuide": "Citește ghidul",
+    "readGuide": "Citește articolul →",
     "moreGuides": "Citește și"
   },
   "guides": {
+    "tlauncher-code-audit": {
+      "category": "Investigație de securitate",
+      "title": "TLauncher nu are viruși. Atunci de ce este periculos?",
+      "summary": "Un audit la nivel de cod al TLauncher 2.9381: telemetrie, logurile tale, un server local ascuns — și cheia contului tău salvată în text clar.",
+      "disclaimer": "Acest articol se bazează pe versiunea TLauncher 2.9381 (starter pentru Windows) și pe o captură reală de loguri și configurații realizată în timpul unei lansări reale. Descriem ceea ce face codul; nu afirmăm intenții criminale. Dacă TLauncher își modifică codul, verifică din nou înainte de a ne cita.",
+      "sections": [
+        {
+          "heading": "Introducere: Ce am găsit de fapt în cod",
+          "paragraphs": [
+            "Dacă cauți pe YouTube „TLauncher”, vei găsi zeci de videoclipuri care repetă același scenariu: are viruși, îți va distruge PC-ul. Nu asta am găsit noi. Am decompilat TLauncher 2.9381, i-am extras codul sursă Java, am citit aproximativ șapte sute de fișiere și am verificat fiecare afirmație față de logurile și configurațiile reale capturate dintr-o lansare autentică pe un calculator real.",
+            "Nu există impachetare, nu există obfuscare, nu există furt de parole în prima secundă. Și totuși, nu am numi acest program sigur. Iată ce face codul în realitate — și unde să te uiți ca să verifici fiecare rând de mai jos."
+          ]
+        },
+        {
+          "heading": "Mai întâi: Ce este TLauncher",
+          "paragraphs": [
+            "TLauncher este un lansator neoficial de Minecraft care permite oamenilor să joace fără a cumpăra jocul. Are milioane de descărcări și o comunitate uriașă, mai ales în Ucraina. Are, de asemenea, un șir constant de plângeri: jocul sacadează, sistemul se blochează, iar programele antivirus privesc cu suspiciune folderul lansatorului. Așa că i-am parcurs codul pe rând — începând cu ceea ce face în momentul în care apeși „Play”."
+          ]
+        },
+        {
+          "heading": "1. Trimite acasă pașaportul hardware al PC-ului tău",
+          "paragraphs": [
+            "La fiecare lansare, TLauncher „se anunță” pe un server de statistici, iar o dată pe zi trimite un profil complet al calculatorului tău. În cod, aceasta este o funcție cu un nume foarte sugestiv: sendMachineInfo — adică „trimite informații despre mașină”. Colectează un identificator unic al dispozitivului, modelul plăcii video (GPU), procesorul (CPU), cantitatea de RAM, rezoluția ecranului și versiunile sistemului de operare și ale Java. Toate acestea pleacă spre stat.fastrepo.org și stat.tlauncher.ru.",
+            "Datele brute provin direct din comenzi de sistem Windows — cmd.exe /C chcp 437 & systeminfo și interogări wmic către Win32_VideoController.",
+            "Și este activat în mod implicit. Caseta de setări care îl dezactivează spune literal „Disable sending of anonymous statistics” — ceea ce înseamnă că tu trebuie să te retragi (opt-out), ei nu cer niciodată permisiunea. Politica de confidențialitate recunoaște sincer că are loc colectarea. Problema nu este faptul în sine. Problema este ceea ce urmează."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_20.png", "caption": "Foto 20 · sendMachineInfo este apelată din cinci locuri diferite — rapoartele nu sunt un accident izolat." },
+            { "src": "/guides/tlauncher-audit/foto_01.png", "caption": "Foto 1 · Codul funcției sendMachineInfo: UUID-ul dispozitivului, GPU, RAM și CPU împachetate pentru stat.fastrepo.org." },
+            { "src": "/guides/tlauncher-audit/foto_13.png", "caption": "Foto 13 · Unde se naște „pașaportul hardware”: systeminfo și wmic executate prin cmd.exe." },
+            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "Foto 2 · Setări implicite: comutatorul de statistici vine din fabrică în poziția „pornit”." },
+            { "src": "/guides/tlauncher-audit/foto_19.png", "caption": "Foto 19 · Comutatorul de statistici și UUID-ul dispozitivului, unul lângă altul în cod." }
+          ]
+        },
+        {
+          "heading": "2. Logurile tale nu sunt doar ale tale",
+          "paragraphs": [
+            "Când lansatorul se blochează, oferă opțiunea de a trimite un „log complet către suport” — și îl încarcă pe securelogger.net (plus securelogger.top și ruzone.securelogger.top, vezi inner.tlauncher.properties, cheia log.system). Înainte de trimitere, readFileLog() citește întregul fișier de log. În versiunile de test, acest lucru se întâmplă automat, fără măcar o întrebare.",
+            "Ce se află în acele loguri? Numele tău de utilizator Windows, numele calculatorului și căile către fișierele de pe disc. Iată un log real din captura noastră — fiecare linie începe cu C:\\Users\\vovas\\..."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_18.png", "caption": "Foto 18 · Înainte de încărcare: readFileLog() citește întregul log, nu doar un fragment." },
+            { "src": "/guides/tlauncher-audit/foto_03.png", "caption": "Foto 3 · Logul trimis prin POST către securelogger.net — trei adrese în configurația integrată." },
+            { "src": "/guides/tlauncher-audit/foto_17.png", "caption": "Foto 17 · Un crash — și logul pleacă de la sine." },
+            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "Foto 4 · Un log real dintr-o lansare reală: numele de utilizator Windows apare pe fiecare linie." },
+            { "src": "/guides/tlauncher-audit/foto_16.png", "caption": "Foto 16 · Același log real: detalii despre sistem și lista fișierelor descărcate." }
+          ]
+        },
+        {
+          "heading": "3. dxdiag, la fiecare zece zile",
+          "paragraphs": [
+            "Din când în când, lansatorul rulează singur un utilitar de diagnosticare Windows. Dacă dxdiag.txt nu există sau este mai vechi de zece zile, codul execută dxdiag /whql:off /t și salvează raportul în folderul de loguri al lansatorului.",
+            "Acel raport conține modelul plăcii de bază, versiunea BIOS și numerele de serie ale componentelor hardware. Împreună cu datele din log, acesta reprezintă un set de identificatori care îți poate recunoaște calculatorul chiar și fără nicio înregistrare. Am comparat codul cu fișierul real dxdiag.txt din captura noastră — numele mașinii, Machine Id, versiunea BIOS, modelul laptopului, procesorul — toate sunt acolo."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_05.png", "caption": "Foto 5 · Lansatorul rulează singur dxdiag dacă raportul lipsește sau este mai vechi de 10 zile." },
+            { "src": "/guides/tlauncher-audit/foto_06.png", "caption": "Foto 6 · Raportul real dxdiag din captură: Machine Id, BIOS, modelul laptopului." }
+          ]
+        },
+        {
+          "heading": "4. Lista ta de servere nu este a ta",
+          "paragraphs": [
+            "TLauncher intervine și asupra jocului în sine. Un modul dedicat deschide fișierul servers.dat în timpul pornirii, pune un server recomandat în partea de sus a listei — în versiunea noastră era FunnyMC — și chiar readuce la viață servere pe care le-ai șters deja.",
+            "Pe lângă asta, lansatorul primește o listă gata pregătită de ștergeri de la propriul server. În cache am găsit o configurație reală cu douăzeci și două de servere de eliminat — inclusiv hypemc.su — iar codul le șterge în tăcere din lista ta. Poate chiar să înlocuiască adresele serverelor cu altele (în captura noastră: ru.dexland.su a devenit pe tăcute ru.dexland.org). Așadar, „lista serverelor tale preferate” pe care o vezi în joc este parțial modelată din exterior."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_22.png", "caption": "Foto 22 · Reclame reale din cache-ul capturii: FunnyMC și BOMJPVP — serverele „recomandate” sunt reclame." },
+            { "src": "/guides/tlauncher-audit/foto_07.png", "caption": "Foto 7 · Codul editează servers.dat: adaugă, readuce, șterge și rescrie adrese." },
+            { "src": "/guides/tlauncher-audit/foto_08.png", "caption": "Foto 8 · O configurație reală primită de la server: 22 de servere de șters, salvată în cache pe disc." }
+          ]
+        },
+        {
+          "heading": "5. Un server ascuns pe calculatorul tău",
+          "paragraphs": [
+            "Iată partea despre care aproape nimeni nu vorbește. În interiorul lansatorului există un mic server web ascuns. Acesta deschide conexiuni criptate pe două porturi ale propriului tău calculator — 37842 și 42951, preluate din cheia de configurare integrată local.ports.client.play.",
+            "Prin acest server, o pagină web de pe tlauncher.org poate comanda lansatorului tău: să pornească jocul cu un anumit server sau să deschidă orice modpack direct în el. Iar parola pentru depozitul de certificate (keystore) este scrisă direct în codul sursă — literal test123123. Cu alte cuvinte, un panou de control de la distanță stă pe localhost-ul tău, protejat de o parolă pe care oricine despachetează fișierul JAR o poate citi."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_09.png", "caption": "Foto 9 · Porturile din configurație, codul care deschide socket-urile, parola keystore hardcodată test123123 — și linia reală de log run server on 37842." }
+          ]
+        },
+        {
+          "heading": "6. Cheia contului tău în text clar",
+          "paragraphs": [
+            "După ce te autentifici, lansatorul salvează token-ul tău de acces. Ca să fie simplu: token-ul este ca cheia de la apartamentul tău — ca să intre, nimeni nu are nevoie de parolă, e suficient să aibă cheia. Iar TLauncher scrie această cheie într-un fișier text obișnuit, TlauncherProfiles.json, fără nicio criptare.",
+            "Deschide-l în Notepad și cheia îți apare pe ecran. Orice program de pe calculatorul tău — orice cheat, orice „virus”, chiar și o extensie de browser — poate copia în liniște acel fișier și intra în contul tău fără parolă: să joace sub numele tău, să-ți ia skin-urile, să-ți modifice datele."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_10.png", "caption": "Foto 10 · Account.java: accessToken este scris și citit înapoi ca text simplu." }
+          ]
+        },
+        {
+          "heading": "7. Modulul de reclame trimite cheia ta către serverul său",
+          "paragraphs": [
+            "Acum vine partea cea mai interesantă: propriul modul publicitar al TLauncher trimite această cheie către serverul său la fiecare lansare. Codul construiește un obiect JSON cu clientToken și accessToken și îl trimite prin POST la auth.tlauncher.org/skin/advertising/status.",
+            "Între timp, Termenii și condițiile afirmă că TLauncher nu partajează datele tale cu agenții de publicitate. Cuvintele „nu partajăm” și „modul publicitar care trimite token-ul contului tău la fiecare pornire” se împacă greu împreună. Dacă serverul răspunde „Invalid token.”, lansatorul elimină contul din managerul de profiluri — token-ul este clar suficient de valoros încât să fie validat la fiecare pornire."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_11.png", "caption": "Foto 11 · AdvertisingStatusObservable.java: clientToken și accessToken împachetate și trimise prin POST — la fiecare lansare." },
+            { "src": "/guides/tlauncher-audit/foto_21.png", "caption": "Foto 21 · Adresa exactă către care este trimisă cheia." }
+          ]
+        },
+        {
+          "heading": "8. Și de aceea ai lag",
+          "paragraphs": [
+            "În timp ce joci, TLauncher rămâne activ: serverul local continuă să asculte pe porturile sale, conexiunile către serverele de actualizare rămân deschise, iar fiecare pornire a jocului declanșează încă un raport de versiune (save/run/version).",
+            "Cei două sute de megabytes pe care îi descarcă la prima lansare reprezintă jocul în sine — acea parte este corectă. Dar unele descărcări ulterioare au loc fără nicio criptare, prin HTTP simplu via advancedrepository.net — ceea ce înseamnă că fișierele care ajung pe discul tău ar putea fi, teoretic, înlocuite pe drum. De asemenea, lansatorul își testează propriile domenii de pe calculatorul tău și păstrează un cache al rezultatelor.",
+            "În pachet există și un motor de server integrat de 35 MB, MockServer (mockserver-netty-no-dependencies-5.14.0.jar în dependențele starterului), la care niciun rând de cod explicit nu face referire. Adaugă pagina de publicitate pe care lansatorul o afișează în propria fereastră printr-un browser integrat, cu fiecare clic raportat înapoi serverului, și blocajele încetează să mai fie un mister: procesorul, memoria RAM și conexiunea ta la internet sunt împărțite constant cu altcineva."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_14.png", "caption": "Foto 14 · Un raport separat trimis la fiecare pornire a jocului." },
+            { "src": "/guides/tlauncher-audit/foto_12.png", "caption": "Foto 12 · Al treilea depozit este listat prin http:// necriptat în configurația integrată — iar logul real confirmă că rulează." },
+            { "src": "/guides/tlauncher-audit/foto_26.png", "caption": "Foto 26 · Starterul verifică care dintre domeniile sale sunt disponibile — direct de pe PC-ul tău." },
+            { "src": "/guides/tlauncher-audit/foto_24.png", "caption": "Foto 24 · MockServer: 35 MB de motor de server la bord, descărcat în dependențele starterului." },
+            { "src": "/guides/tlauncher-audit/foto_23.png", "caption": "Foto 23 · Un clic pe o reclamă devine un raport trimis către server." }
+          ]
+        },
+        {
+          "heading": "9. Deci este legal?",
+          "paragraphs": [
+            "Citește propria lor politică de confidențialitate. Spune: „nu colectăm informații care te pot identifica”. Dar logurile cu numele tău de utilizator și numerele de serie sunt exact ceea ce te identifică. Spune că prelucrarea datelor se bazează pe consimțământul tău. Dar nimeni nu cere consimțământul: totul pleacă implicit, iar dezactivarea necesită găsirea unei opțiuni ascunse în setări.",
+            "Regulamentul european GDPR este tranșant: mai întâi consimțământ explicit, apoi colectarea datelor. Aici nu există niciun consimțământ — o încălcare directă. Legea Ucrainei „Cu privire la protecția datelor cu caracter personal” cere același lucru, și nici acel consimțământ nu a fost dat de nimeni. Iar compania însăși este înregistrată în Seychelles, ceea ce face tragerea ei la răspundere practic imposibilă."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "Foto 4 (repetare) · Cadru de reamintire: numele de utilizator pe fiecare linie de log — datele care te identifică." },
+            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "Foto 2 (repetare) · Cadru de reamintire: colectarea este activată implicit; consimțământul rămâne tema ta de acasă." }
+          ]
+        },
+        {
+          "heading": "10. Verdictul sincer",
+          "paragraphs": [
+            "Este TLauncher un virus? Nu. Ca să fim corecți: nu conține viruși clasici periculoși — codul nu este impachetat, nu există obfuscare, nu îți fură parolele în prima secundă. Dar privește lucrurile din cealaltă perspectivă. Nimeni nu face bani serioși din viruși — un virus fură o singură dată, iar apoi antivirusul îl prinde. Schema TLauncher funcționează în fiecare zi: telemetrie despre hardware-ul tău, reclame, loguri cu numele tău și, posibil, monetizarea conturilor și a datelor.",
+            "Formula noastră este simplă: nu este un virus, dar este sută la sută periculos. Colectează date fără consimțământ, încarcă loguri pe servere terțe, modifică fișierele jocului tău, păstrează cheia contului tău într-un fișier necriptat — și face toate acestea încălcând atât regulamentul european GDPR, cât și legea ucraineană privind datele personale. Regulile scrise de companie pentru ea însăși nu prevalează asupra legii, iar regulile nu înlocuiesc criptarea."
+          ]
+        },
+        {
+          "heading": "11. Ce ai de făcut",
+          "paragraphs": [
+            "Dacă vrei să joci corect — cumpără Minecraft și folosește lansatorul oficial. Dacă ai nevoie de o opțiune gratuită pentru propriile modpack-uri — instalează Prism Launcher, XMCL sau Modrinth App: cod sursă deschis, fără reclame și niciunul dintre ele nu este interesat de BIOS-ul tău.",
+            "Dacă totuși păstrezi TLauncher, cel puțin dezactivează reclamele și statisticile din setări și nu stoca parole reale acolo. Cel mai bine însă — dezinstalează-l complet și verifică dacă folderul ascuns .tlauncher nu a rămas încă în profilul tău de utilizator."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_15.png", "caption": "Foto 15 · Cum arată folderul ascuns .tlauncher într-un profil de utilizator." },
+            { "src": "/guides/tlauncher-audit/foto_25.png", "caption": "Foto 25 · Funcția ascunsă de resetare: removedFolders.txt + ResetView — verifică ce anume este șters de fapt." }
+          ]
+        },
+        {
+          "heading": "Anexă: Verifică tu însuți",
+          "paragraphs": [
+            "Fiecare afirmație de mai sus corespunde unui fișier și unei linii concrete din codul sursă decompilat al TLauncher 2.9381:"
+          ],
+          "table": {
+            "headers": ["Constatare", "Unde să verifici"],
+            "rows": [
+              ["Pașaportul hardware trimis zilnic", "StatisticsUtil.java (sendMachineInfo), TLauncher.java"],
+              ["Statisticile activate implicit", "tlauncher-2.0.properties (gui.statistics.checkbox=false)"],
+              ["Comenzi de sistem (systeminfo, wmic)", "OS.java (cmd.exe /C chcp 437 & systeminfo)"],
+              ["Log complet încărcat la crash", "TlauncherUtil.java (readFileLog → POST to log.system)"],
+              ["Adresele serverului de loguri", "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"],
+              ["dxdiag la fiecare 10 zile", "TlauncherUtil.java (dxdiag /whql:off /t)"],
+              ["Editarea fișierului servers.dat", "InnerMinecraftServersImpl.java"],
+              ["22 de servere de șters", "cached inner_servers-1.3.json (removedServers)"],
+              ["Server local ascuns, porturi", "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"],
+              ["Parolă keystore hardcodată", "SitePlay.java (test123123)"],
+              ["Cheia contului în text clar", "Account.java → TlauncherProfiles.json"],
+              ["Modulul de reclame trimite token-ul prin POST", "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"],
+              ["Descărcări prin HTTP necriptat", "inner.tlauncher.properties (http://advancedrepository.net)"],
+              ["Raport la fiecare pornire a jocului", "GameRunningListener.java (save/run/version)"],
+              ["Motor MockServer integrat", "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"]
+            ]
+          }
+        }
+      ],
+      "relatedLinks": [
+        "Fișa TLauncher din catalog (PERICULOS)",
+        "Lansatoare open-source verificate",
+        "Comparație Prism Launcher vs TLauncher"
+      ]
+    },
     "safe-minecraft-launchers-2026": {
       "category": "Securitate și lansatoare",
       "title": "Cum să alegi un lansator Minecraft sigur în 2026: Prism Launcher vs XMCL vs SKlauncher",

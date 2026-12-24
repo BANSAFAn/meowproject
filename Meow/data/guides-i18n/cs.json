@@ -1,21 +1,200 @@
 {
   "ui": {
-    "pageTitle": "Průvodce a články o Minecraftu — Bezpečnost, FPS, Servery, Crash logy | MeowLab",
-    "pageDesc": "Autorské průvodce MeowLab pro hráče a administrátory Minecraftu: výběr bezpečného launcheru, optimalizace FPS (Sodium, Iris), JVM příznaky pro servery, analýza crash logů a kyberbezpečnost módů.",
-    "brandTitle": "MeowLab Guides",
+    "pageTitle": "Zprávy, investigace a články o Minecraftu — Bezpečnost, FPS, Servery | MeowLab",
+    "pageDesc": "Zprávy MeowLab, bezpečnostní audity kódu launcherů (TLauncher), optimalizace FPS (Sodium, Iris), JVM příznaky pro servery, diagnostika crash logů a kyberbezpečnost módů.",
+    "brandTitle": "MeowLab Zprávy a články",
     "navCatalog": "← Katalog",
     "navTools": "Nástroje",
     "navCompare": "Srovnání",
     "navApi": "Open API",
-    "navAllGuides": "← Všichni průvodci",
-    "heroKicker": "EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE",
-    "heroTitle": "Autorské průvodce a rozbory MeowLab",
-    "heroSub": "Praktické příručky pro bezpečnost launcherů a módů, zvýšení FPS, nastavení serverů Paper/Purpur, diagnostiku crash logů a výběr multiplayerových serverů.",
+    "navAllGuides": "← Všechny články",
+    "heroKicker": "MEOWLAB ZPRÁVY A INVESTIGACE // ZNALOSTNÍ BÁZE",
+    "heroTitle": "Zprávy, investigace a články MeowLab",
+    "heroSub": "Bezpečnostní audity launcherů na úrovni kódu, technické hloubkové rozbory, návody na optimalizaci FPS, příručky pro servery Paper/Purpur a novinky ze světa Minecraftu.",
     "minRead": "min čtení",
-    "readGuide": "Číst průvodce →",
+    "readGuide": "Číst článek →",
     "moreGuides": "Čtěte také"
   },
   "guides": {
+    "tlauncher-code-audit": {
+      "category": "Bezpečnostní investigace",
+      "title": "TLauncher nemá viry. Proč je tedy nebezpečný?",
+      "summary": "Audit kódu TLauncher 2.9381: telemetrie, vaše logy, skrytý lokální server — a klíč k vašemu účtu uložený v čistém textu.",
+      "disclaimer": "Tento článek vychází z verze TLauncher 2.9381 (Windows starter) a reálného výpisu logů a konfigurací zachyceného při živém spuštění. Popisujeme, co kód dělá; netvrdíme, že jde o kriminální úmysl. Pokud TLauncher svůj kód změní, před citováním si vše znovu ověřte.",
+      "sections": [
+        {
+          "heading": "Úvod: Co jsme v kódu skutečně našli",
+          "paragraphs": [
+            "Pokud na YouTube vyhledáte „TLauncher“, narazíte na desítky videí opakujících tentýž scénář: má viry, zničí vám počítač. To ale není to, co jsme našli. Dekompilovali jsme TLauncher 2.9381, vytáhli jeho zdrojový kód v Javě, přečetli zhruba sedm set souborů a každé tvrzení ověřili proti skutečným logům a konfiguracím zachyceným při reálném spuštění na opravdovém stroji.",
+            "Není tam žádné balení, žádná obfuskace ani krádež hesel v první sekundě. Přesto bychom tento program nenazvali bezpečným. Tady je, co kód skutečně dělá — a kde se podívat, abyste si mohli ověřit každý řádek níže."
+          ]
+        },
+        {
+          "heading": "Nejprve: Co je TLauncher",
+          "paragraphs": [
+            "TLauncher je neoficiální launcher pro Minecraft, který umožňuje hrát bez zakoupení hry. Má miliony stažení a obrovskou komunitu, zejména na Ukrajině. Zároveň se za ním táhne vytrvalá stopa stížností: hra se seká, systém zamrzá, antiviry nervózně sledují složku launcheru. Prošli jsme tedy jeho kód pěkně popořadě — počínaje tím, co udělá v okamžiku, kdy stisknete „Hrát“."
+          ]
+        },
+        {
+          "heading": "1. Posílá domů pas vašeho hardwaru",
+          "paragraphs": [
+            "Při každém spuštění se TLauncher „přihlásí“ na statistickém serveru a jednou denně odešle kompletní profil vašeho počítače. V kódu je to funkce s velmi výmluvným názvem: sendMachineInfo — tedy „odeslat informace o stroji“. Sbírá unikátní identifikátor zařízení, model grafické karty, procesor, velikost RAM, rozlišení obrazovky a verze operačního systému i Javy. Všechno to letí na stat.fastrepo.org a stat.tlauncher.ru.",
+            "Surová data pocházejí přímo ze systémových příkazů Windows — cmd.exe /C chcp 437 & systeminfo a dotazů wmic na Win32_VideoController.",
+            "A je to zapnuté ve výchozím nastavení. Zaškrtávací políčko v nastavení, které to vypíná, doslova zní „Zakázat odesílání anonymních statistik“ — tedy musíte se sami odhlásit, nikdo se neptá na povolení. Zásady ochrany osobních údajů sběr poctivě přiznávají. Problém není samotný fakt. Problém je to, co následuje."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_20.png", "caption": "Foto 20 · sendMachineInfo se volá z pěti různých míst — hlášení nejsou jednorázová náhoda." },
+            { "src": "/guides/tlauncher-audit/foto_01.png", "caption": "Foto 1 · Samotný kód sendMachineInfo: UUID zařízení, GPU, RAM a CPU zabalené pro stat.fastrepo.org." },
+            { "src": "/guides/tlauncher-audit/foto_13.png", "caption": "Foto 13 · Kde vzniká „hardwarový pas“: systeminfo a wmic spouštěné přes cmd.exe." },
+            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "Foto 2 · Výchozí nastavení: přepínač statistik je dodáván v zapnuté poloze." },
+            { "src": "/guides/tlauncher-audit/foto_19.png", "caption": "Foto 19 · Přepínač statistik a UUID zařízení, hned vedle sebe v kódu." }
+          ]
+        },
+        {
+          "heading": "2. Vaše logy nejsou vaše",
+          "paragraphs": [
+            "Když launcher spadne, nabídne odeslání „celého logu podpoře“ — a nahraje ho na securelogger.net (plus securelogger.top a ruzone.securelogger.top, viz inner.tlauncher.properties, klíč log.system). Před odesláním přečte readFileLog() celý soubor logu. V testovacích sestaveních se to děje automaticky, dokonce bez vyzvání.",
+            "Co v těch lozích je? Vaše uživatelské jméno ve Windows, název vašeho počítače a cesty k souborům na disku. Zde je skutečný log z našeho zachycení — každý řádek začíná C:\\Users\\vovas\\..."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_18.png", "caption": "Foto 18 · Před nahráním: readFileLog() načte celý log, ne jen výňatek." },
+            { "src": "/guides/tlauncher-audit/foto_03.png", "caption": "Foto 3 · Log odesílaný metodou POST na securelogger.net — tři koncové body ve vestavěné konfiguraci." },
+            { "src": "/guides/tlauncher-audit/foto_17.png", "caption": "Foto 17 · Pád — a log odchází sám od sebe." },
+            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "Foto 4 · Skutečný log z živého spuštění: uživatelské jméno Windows je na každém řádku." },
+            { "src": "/guides/tlauncher-audit/foto_16.png", "caption": "Foto 16 · Tentýž skutečný log: podrobnosti o systému a seznam stahovaných souborů." }
+          ]
+        },
+        {
+          "heading": "3. dxdiag, každých deset dní",
+          "paragraphs": [
+            "Čas od času launcher sám spustí diagnostický nástroj Windows. Pokud soubor dxdiag.txt neexistuje nebo je starší než deset dní, kód spustí dxdiag /whql:off /t a uloží zprávu do složky logů launcheru.",
+            "Tato zpráva obsahuje model základní desky, verzi BIOSu a sériová čísla hardwaru. Spolu s údaji z logů tvoří sadu identifikátorů, která dokáže váš počítač rozpoznat i bez jakékoli registrace. Porovnali jsme kód se skutečným souborem dxdiag.txt z našeho výpisu — název stroje, Machine Id, verze BIOSu, model notebooku, CPU — všechno tam je."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_05.png", "caption": "Foto 5 · Launcher sám spustí dxdiag, pokud zpráva chybí nebo je starší než 10 dní." },
+            { "src": "/guides/tlauncher-audit/foto_06.png", "caption": "Foto 6 · Skutečná zpráva dxdiag ze zachycení: Machine Id, BIOS, model notebooku." }
+          ]
+        },
+        {
+          "heading": "4. Váš seznam serverů není váš",
+          "paragraphs": [
+            "TLauncher zasahuje i do samotné hry. Samostatný modul při spuštění otevře váš soubor servers.dat, vloží na první místo doporučený server — v naší verzi to byl FunnyMC — a dokonce obnoví servery, které jste už smazali.",
+            "Navíc launcher z vlastního serveru dostává hotový seznam k odstranění. V mezipaměti jsme našli skutečnou konfiguraci s dvaceti dvěma servery ke smazání — včetně hypemc.su — a kód je tiše smaže z vašeho seznamu. Dokáže dokonce přepsat adresy serverů na jiné (v našem výpisu se ru.dexland.su potichu změnil na ru.dexland.org). „Seznam vašich oblíbených serverů“, který vidíte ve hře, je tedy částečně utvářen zvenčí."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_22.png", "caption": "Foto 22 · Skutečné reklamy v mezipaměti z výpisu: FunnyMC a BOMJPVP — „doporučené“ servery jsou reklamy." },
+            { "src": "/guides/tlauncher-audit/foto_07.png", "caption": "Foto 7 · Kód upravuje servers.dat: přidává, obnovuje, maže a přepisuje adresy." },
+            { "src": "/guides/tlauncher-audit/foto_08.png", "caption": "Foto 8 · Skutečná konfigurace přijatá ze serveru: 22 serverů ke smazání, uložená v cache na disku." }
+          ]
+        },
+        {
+          "heading": "5. Skrytý server na vašem počítači",
+          "paragraphs": [
+            "Tady je část, o které skoro nikdo nemluví. Uvnitř launcheru běží malý skrytý webový server. Otevírá šifrovaná spojení na dvou portech vašeho vlastního počítače — 37842 a 42951, převzatých z vestavěného konfiguračního klíče local.ports.client.play.",
+            "Přes tento server může webová stránka na tlauncher.org dávat vašemu launcheru příkazy: spustit hru s konkrétním serverem nebo přímo v něm otevřít libovolný modpack. A heslo k jeho úložišti certifikátů je natvrdo zapsané ve zdrojovém kódu — doslova test123123. Jinými slovy, na vašem localhostu sedí panel pro vzdálené ovládání, chráněný heslem, které si přečte každý, kdo rozbalí JAR."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_09.png", "caption": "Foto 9 · Porty v konfiguraci, kód otevírající sockety, natvrdo zapsané heslo keystore test123123 — a skutečný řádek z logu run server on 37842." }
+          ]
+        },
+        {
+          "heading": "6. Klíč k vašemu účtu v čistém textu",
+          "paragraphs": [
+            "Po přihlášení launcher uloží váš přístupový token. Zjednodušeně řečeno: token je jako klíč od bytu — aby se někdo dostal dovnitř, nepotřebuje heslo, stačí mít klíč. A TLauncher tento klíč zapisuje do obyčejného textového souboru TlauncherProfiles.json bez jakéhokoli šifrování.",
+            "Otevřete ho v Poznámkovém bloku a klíč máte na obrazovce. Jakýkoli program na vašem počítači — jakýkoli cheat, „virus“, dokonce i rozšíření prohlížeče — může tento soubor potichu zkopírovat a přihlásit se k vašemu účtu bez hesla: hrát pod vaším jménem, sebrat skiny, změnit vaše údaje."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_10.png", "caption": "Foto 10 · Account.java: accessToken se zapisuje a znovu čte jako prostý text." }
+          ]
+        },
+        {
+          "heading": "7. Reklamní modul posílá váš klíč na svůj server",
+          "paragraphs": [
+            "A teď to nejzajímavější: vlastní reklamní modul TLauncheru posílá tento klíč při každém spuštění na svůj server. Kód sestaví objekt JSON s clientToken a accessToken a odešle ho požadavkem POST na auth.tlauncher.org/skin/advertising/status.",
+            "Mezitím Podmínky používání (Terms of Service) tvrdí, že TLauncher vaše data nesdílí s inzerenty. Slova „nesdílíme“ a „reklamní modul, který při každém startu odesílá token vašeho účtu“ k sobě jdou jen velmi těžko. Pokud server odpoví „Invalid token.“, launcher odstraní účet ze správce profilů — token je zjevně dost cenný na to, aby se při každém spuštění ověřoval."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_11.png", "caption": "Foto 11 · AdvertisingStatusObservable.java: clientToken a accessToken zabalené a odesílané přes POST — při každém spuštění." },
+            { "src": "/guides/tlauncher-audit/foto_21.png", "caption": "Foto 21 · Přesný koncový bod, kam se klíč posílá." }
+          ]
+        },
+        {
+          "heading": "8. A právě proto se hra seká",
+          "paragraphs": [
+            "Zatímco hrajete, TLauncher zůstává aktivní: lokální server dál naslouchá na svých portech, spojení s aktualizačními servery zůstávají otevřená a každé spuštění hry spustí další hlášení verze (save/run/version).",
+            "Dvě stě megabajtů, které se stáhnou při prvním spuštění, je samotná hra — ta část je poctivá. Část dalších stažení ale probíhá bez jakéhokoli šifrování, přes prosté HTTP z advancedrepository.net — což znamená, že soubory končící na vašem disku by mohly být cestou teoreticky podvrženy. Launcher také z vašeho počítače testuje dostupnost vlastních domén a ukládá výsledky do mezipaměti.",
+            "Uvnitř balíčku se také nachází 35 MB přibaleného serverového enginu MockServer (mockserver-netty-no-dependencies-5.14.0.jar v závislostech starteru), na který neodkazuje žádný explicitní řádek kódu. Přidejte reklamní stránku, kterou launcher vykresluje ve vlastním okně přes vestavěný prohlížeč, přičemž každé kliknutí hlásí na server, a záseky přestávají být záhadou: váš procesor, RAM a internetové připojení se neustále dělí s někým dalším."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_14.png", "caption": "Foto 14 · Samostatné hlášení odesílané při každém spuštění hry." },
+            { "src": "/guides/tlauncher-audit/foto_12.png", "caption": "Foto 12 · Třetí repozitář je ve vestavěné konfiguraci uveden přes prosté http:// — a skutečný log potvrzuje jeho použití." },
+            { "src": "/guides/tlauncher-audit/foto_26.png", "caption": "Foto 26 · Starter z vašeho PC ověřuje, které z jeho domén jsou dostupné." },
+            { "src": "/guides/tlauncher-audit/foto_24.png", "caption": "Foto 24 · MockServer: 35 MB serverového enginu na palubě, stažené do závislostí starteru." },
+            { "src": "/guides/tlauncher-audit/foto_23.png", "caption": "Foto 23 · Kliknutí na reklamu se mění v hlášení na server." }
+          ]
+        },
+        {
+          "heading": "9. Je to tedy legální?",
+          "paragraphs": [
+            "Přečtěte si jejich vlastní zásady ochrany osobních údajů. Píše se v nich: „nesbíráme informace, které vás mohou identifikovat“. Jenže logy s vaším uživatelským jménem a sériovými čísly jsou přesně to, co vás identifikuje. Píše se tam, že zpracování dat probíhá na základě vašeho souhlasu. Nikdo se ale na souhlas neptá: vše odchází automaticky a pro vypnutí musíte najít skrytou volbu v nastavení.",
+            "Evropské GDPR mluví jasně: nejprve výslovný souhlas, teprve potom sběr dat. Tady žádný souhlas není — přímé porušení. Ukrajinský zákon „O ochraně osobních údajů“ vyžaduje totéž a ani tento souhlas nikdo nedal. A samotná společnost je registrována na Seychelách, což znemožňuje prakticky jakékoli vymáhání odpovědnosti."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "Foto 4 (opakování) · Připomínka: uživatelské jméno na každém řádku logu — údaje, které vás identifikují." },
+            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "Foto 2 (opakování) · Připomínka: sběr je zapnutý ve výchozím stavu; souhlas je váš domácí úkol." }
+          ]
+        },
+        {
+          "heading": "10. Upřímný verdikt",
+          "paragraphs": [
+            "Je TLauncher virus? Ne. Buďme féroví: žádné těžké viry v něm nejsou — kód není zabalený, není obfuskovaný, nekrade vaše hesla v první sekundě. Ale podívejte se na to z druhé strany. Na virech nikdo nevydělá velké peníze — virus ukradne jednou a pak ho chytí antivirus. Schéma TLauncheru funguje každý jednotlivý den: telemetrie o vašem hardwaru, reklama, logy s vaším jménem a možná i monetizace účtů a dat.",
+            "Náš vzorec je jednoduchý: není to virus, ale je stoprocentně nebezpečný. Sbírá data bez souhlasu, nahrává logy na cizí servery, upravuje soubory hry, ukládá klíč vašeho účtu v nešifrovaném souboru — a dělá to v rozporu s evropským GDPR i ukrajinským zákonem o ochraně osobních údajů. Pravidla, která si firma napsala sama pro sebe, nestojí nad zákonem a pravidla nejsou šifrování."
+          ]
+        },
+        {
+          "heading": "11. Co dělat",
+          "paragraphs": [
+            "Pokud chcete hrát fér — kupte si Minecraft a používejte oficiální launcher. Pokud potřebujete bezplatnou možnost pro vlastní modpacky — nainstalujte si Prism Launcher, XMCL nebo Modrinth App: otevřený zdrojový kód, žádné reklamy a žádný z nich se nezajímá o váš BIOS.",
+            "Pokud si TLauncher přesto necháváte, vypněte v nastavení alespoň reklamy a statistiky a neukládejte v něm skutečná hesla. Nejlépe však uděláte, když ho úplně odinstalujete a zkontrolujete, zda ve vašem uživatelském profilu nezůstala skrytá složka .tlauncher."
+          ],
+          "images": [
+            { "src": "/guides/tlauncher-audit/foto_15.png", "caption": "Foto 15 · Takto vypadá skrytá složka .tlauncher v uživatelském profilu." },
+            { "src": "/guides/tlauncher-audit/foto_25.png", "caption": "Foto 25 · Skrytá funkce resetu: removedFolders.txt + ResetView — zkontrolujte, co se skutečně maže." }
+          ]
+        },
+        {
+          "heading": "Příloha: Ověřte si to sami",
+          "paragraphs": [
+            "Každé výše uvedené tvrzení odpovídá konkrétnímu souboru a řádku v dekompilovaných zdrojových kódech TLauncher 2.9381:"
+          ],
+          "table": {
+            "headers": ["Zjištění", "Kde hledat"],
+            "rows": [
+              ["Hardwarový pas odesílaný denně", "StatisticsUtil.java (sendMachineInfo), TLauncher.java"],
+              ["Statistiky zapnuté ve výchozím nastavení", "tlauncher-2.0.properties (gui.statistics.checkbox=false)"],
+              ["Systémové příkazy (systeminfo, wmic)", "OS.java (cmd.exe /C chcp 437 & systeminfo)"],
+              ["Celý log nahrán při pádu", "TlauncherUtil.java (readFileLog → POST to log.system)"],
+              ["Koncové body loggeru", "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"],
+              ["dxdiag každých 10 dní", "TlauncherUtil.java (dxdiag /whql:off /t)"],
+              ["Úpravy souboru servers.dat", "InnerMinecraftServersImpl.java"],
+              ["22 serverů ke smazání", "cached inner_servers-1.3.json (removedServers)"],
+              ["Skrytý lokální server, porty", "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"],
+              ["Natvrdo zapsané heslo keystore", "SitePlay.java (test123123)"],
+              ["Klíč účtu v čistém textu", "Account.java → TlauncherProfiles.json"],
+              ["Reklamní modul posílá token přes POST", "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"],
+              ["Stahování přes prosté HTTP", "inner.tlauncher.properties (http://advancedrepository.net)"],
+              ["Hlášení při každém spuštění hry", "GameRunningListener.java (save/run/version)"],
+              ["Přibalený engine MockServer", "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"]
+            ]
+          }
+        }
+      ],
+      "relatedLinks": [
+        "Záznam TLauncher v katalogu (DANGEROUS)",
+        "Ověřené open-source launchery",
+        "Srovnání Prism Launcher vs. TLauncher"
+      ]
+    },
     "safe-minecraft-launchers-2026": {
       "category": "Bezpečnost a launchery",
       "title": "Jak vybrat bezpečný Minecraft launcher v roce 2026: Prism Launcher vs. XMCL vs. SKlauncher",

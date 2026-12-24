@@ -21,6 +21,7 @@ export interface LocalizedGuidePayload {
   category: string;
   title: string;
   summary: string;
+  disclaimer?: string;
   sections: GuideSection[];
   relatedLinks: string[];
 }
@@ -31,19 +32,19 @@ export interface GuideLocaleBundle {
 }
 
 const UK_UI: GuideUiStrings = {
-  pageTitle: 'Гайди та статті про Minecraft — Безпека, FPS, Сервери, Краш-логи | MeowLab',
-  pageDesc: 'Авторські гайди MeowLab для гравців і адміністраторів Minecraft: вибір безпечного лаунчера, оптимізація FPS (Sodium, Iris), JVM-прапори для серверів, аналіз краш-логів та кібербезпека модів.',
-  brandTitle: 'MeowLab Guides',
+  pageTitle: 'Новини, розслідування та статті про Minecraft — Безпека, FPS, Сервери | MeowLab',
+  pageDesc: 'Новини, технічні розслідування безпеки лаунчерів (TLauncher), оптимізація FPS (Sodium, Iris), JVM-прапори для серверів, аналіз краш-логів та кібербезпека модів від MeowLab.',
+  brandTitle: 'MeowLab News & Articles',
   navCatalog: '← Каталог',
   navTools: 'Інструменти',
   navCompare: 'Порівняння',
   navApi: 'Open API',
-  navAllGuides: '← Усі гайди',
-  heroKicker: 'EDITORIAL GUIDES // MINECRAFT KNOWLEDGE BASE',
-  heroTitle: 'Авторські гайди та розбори MeowLab',
-  heroSub: 'Практичні посібники з безпеки лаунчерів і модів, підвищення FPS, налаштування серверів Paper/Purpur, діагностики краш-логів і вибору мультиплеєрних серверів.',
+  navAllGuides: '← Усі статті',
+  heroKicker: 'MEOWLAB NEWS & INVESTIGATIONS // KNOWLEDGE BASE',
+  heroTitle: 'Новини, розслідування та статті MeowLab',
+  heroSub: 'Технічні аудити безпеки лаунчерів, розбори вихідного коду, гайди з FPS, налаштування серверів Paper/Purpur та новини екосистеми Minecraft.',
   minRead: 'хв читання',
-  readGuide: 'Читати гайд →',
+  readGuide: 'Читати статтю →',
   moreGuides: 'Читайте також',
 };
 
@@ -92,12 +93,29 @@ export function getLocalizedGuides(lang: string): GuideArticle[] {
   return GUIDES.map((base) => {
     const loc = bundle.guides[base.slug];
     if (!loc) return base;
+    const mergedSections =
+      Array.isArray(loc.sections) && loc.sections.length > 0
+        ? loc.sections.map((sec, idx) => {
+            const baseSec = base.sections[idx];
+            const images =
+              Array.isArray(sec.images) && sec.images.length > 0
+                ? sec.images
+                : baseSec?.images;
+            const table = sec.table || baseSec?.table;
+            return {
+              ...sec,
+              ...(images ? { images } : {}),
+              ...(table ? { table } : {}),
+            };
+          })
+        : base.sections;
     return {
       ...base,
       category: loc.category || base.category,
       title: loc.title || base.title,
       summary: loc.summary || base.summary,
-      sections: Array.isArray(loc.sections) && loc.sections.length > 0 ? loc.sections : base.sections,
+      disclaimer: loc.disclaimer || base.disclaimer,
+      sections: mergedSections,
       relatedLinks: base.relatedLinks.map((rl, idx) => ({
         label: (Array.isArray(loc.relatedLinks) && loc.relatedLinks[idx]) || rl.label,
         href: rl.href.startsWith('/category/') ? (lang === 'uk' ? rl.href : `/${lang}${rl.href}`) : rl.href,
