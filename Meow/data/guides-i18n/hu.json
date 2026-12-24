@@ -16,6 +16,69 @@
     "moreGuides": "Olvasd el ezt is"
   },
   "guides": {
+    "legacy-launcher-investigation": {
+      "category": "Biztonsági tényfeltárás",
+      "title": "Miért nem bízhatsz a Legacy Launcherben: a népszerű TLauncher-alternatíva auditja",
+      "summary": "A Legacy Launchert (korábban TL Legacy) évek óta a TLauncher «tiszta» alternatívájaként ajánlják. Íme, miért jelenti a zárt forráskódú, saját tulajdonú kód, a külső vezérlés és a biztonsági kockázatok azt, hogy nem szabad vakon megbízni benne.",
+      "disclaimer": "Ez a cikk a @Baneronetwo videós elemzésén (wdUvzeElcHw) és a MeowLab nyilvántartásában szereplő Legacy Launcher biztonsági dosszién alapul. Ellenőrzött tényeket dokumentálunk a terjesztési modellről, az eredetről és az architektúráról, és minden játékost arra biztatunk, hogy futtatás előtt önállóan ellenőrizze a szoftvert.",
+      "sections": [
+        {
+          "heading": "Miért lett ennyire népszerű a Legacy Launcher?",
+          "paragraphs": [
+            "A TLauncher körüli ismétlődő botrányok után a fórumok és ajánlószálak «biztonságos és tiszta» csereként kezdték népszerűsíteni a Legacy Launchert (korábban TL Legacy). Támogatja a vanilla Minecraftot, a Forge-ot, a Fabricot, a NeoForge-ot és az OptiFine-t, valamint lehetővé teszi a bejelentkezést Microsoft-, Ely.by- vagy offline profilokkal.",
+            "A népszerűség önmagában azonban nem tesz egy szoftvert átláthatóvá. A fenti videós elemzésben megvizsgáltuk a hivatalos launcherfájlt, az indításkori futásidejű viselkedését, és azt, hogy valójában ki irányítja az alkalmazás működését."
+          ]
+        },
+        {
+          "heading": "A zárt forráskódú, saját tulajdonú kód a fő kockázat",
+          "paragraphs": [
+            "A Prism Launcherrel, az XMCL-lel vagy a HMCL-lel ellentétben a Legacy Launcher NEM szabad és nem nyílt forráskódú szoftver. A forráskódja zárt (Proprietary), ami azt jelenti, hogy a közösség nem tudja függetlenül ellenőrizni a frissítéseket, a hálózati kéréseket vagy a háttérben zajló műveleteket.",
+            "Minden Minecraft-launcher az operációs rendszered felhasználói jogosultságaival fut, futtatható Java-könyvtárakat tölt le, és hozzáfér a játékmappádhoz és a hitelesítési tokenjeidhez. Amikor a kód zárt, nincs más választásod, mint vakon hinni a fejlesztő szavának."
+          ],
+          "bullets": [
+            "Zárt forráskódú, saját tulajdonú szoftver — nincs nyilvános commit-előzmény a GitHubon, GitLabon vagy Codebergen.",
+            "A projekt eredete és infrastruktúrája: Oroszország (turikhay fejlesztő, korábban TL Legacy néven ismert).",
+            "Központosított frissítésvezérlés: a launcher dönti el, hogy indításkor milyen modulokat, erőforrásokat és konfigurációkat tölt le.",
+            "MeowLab biztonsági nyilvántartási státusz: VESZÉLYES a zárt forráskód és a dokumentált biztonsági kockázatok miatt."
+          ]
+        },
+        {
+          "heading": "Miért veszélyes vakon bízni a fórumos ajánlásokban?",
+          "paragraphs": [
+            "A nem hivatalos Minecraft-launcherekről szóló beszélgetések legnagyobb csapdája az ismétlésre épülő hírnév («mindenki azt mondja, hogy tiszta»). A valódi biztonság nem abból fakad, hogy hányan ismételnek meg egy tippet a kommentek között — hanem a független műszaki ellenőrzésből.",
+            "Még ha egy program ma nem is tűnik klasszikus vírusnak, a saját tulajdonú architektúra azt jelenti, hogy a viselkedése a felhasználó tudta nélkül, távolról megváltoztatható távoli konfigurációkkal, letöltési tükrökkel vagy launcher-frissítésekkel."
+          ]
+        },
+        {
+          "heading": "Ellenőrzőlista: hogyan értékeld önállóan bármelyik Minecraft-launchert",
+          "paragraphs": [
+            "Mielőtt bármilyen launchert elindítasz a számítógépeden, ellenőrizz négy alapvető szempontot:"
+          ],
+          "bullets": [
+            "Nyílt-e a forráskód egyértelmű licenc (GPL-3.0, MIT, Apache-2.0) alatt?",
+            "Honnan tölti le a játékfájlokat és könyvtárakat — a hivatalos Mojang-, Modrinth- és CurseForge-szerverekről, vagy ismeretlen proxykról?",
+            "Ki tartja karban a projektet, hol található a székhelye, és van-e átlátható hibakövetője (issue tracker)?",
+            "Van-e tolakodó reklám, kényszerített szerverlista-bejegyzés vagy megmagyarázhatatlan háttértevékenység indítás után?"
+          ]
+        },
+        {
+          "heading": "Biztonságos nyílt forráskódú alternatívák",
+          "paragraphs": [
+            "Ha a legegyszerűbb hivatalos megoldást szeretnéd, használd a hivatalos Minecraft Launchert. Ha rugalmas modpack-kezelésre, Java-verziók elkülönítésére és beépített Modrinth/CurseForge-támogatásra van szükséged teljes mértékben ellenőrizhető kóddal, válts a MeowLab katalógusának ellenőrzött, nyílt forráskódú launchereire:"
+          ],
+          "bullets": [
+            "Prism Launcher (GPL-3.0) — könnyűsúlyú, natív C++/Qt launcher .mrpack-támogatással és szigorú példány-elkülönítéssel.",
+            "XMCL — X Minecraft Launcher (MIT) — modern, többplatformos launcher fájldeduplikációval, beépített MeowLab szerverkatalógussal és P2P-támogatással.",
+            "HMCL (GPL-3.0) — jól bevált, nyílt forráskódú Java launcher Windowsra, macOS-re és Linuxra."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Legacy Launcher biztonsági dosszié (VESZÉLYES)",
+        "TLauncher kód-audit tényfeltárás",
+        "Ellenőrzött nyílt forráskódú launcherek"
+      ]
+    },
     "tlauncher-code-audit": {
       "category": "Biztonsági tényfeltárás",
       "title": "A TLauncherben nincs vírus. Akkor miért veszélyes?",
@@ -43,11 +106,26 @@
             "És ez alapértelmezés szerint be van kapcsolva. A kikapcsolására szolgáló beállítási jelölőnégyzet szövege szó szerint „Disable sending of anonymous statistics” — vagyis neked kell leiratkoznod (opt-out), soha nem kérnek engedélyt. Az adatvédelmi irányelv őszintén elismeri, hogy az adatgyűjtés megtörténik. Nem maga a tény a probléma. A probléma az, ami ezután következik."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_20.png", "caption": "20. kép · A sendMachineInfo öt különböző helyről hívódik meg — a jelentések nem egyszeri véletlenek." },
-            { "src": "/guides/tlauncher-audit/foto_01.png", "caption": "1. kép · Maga a sendMachineInfo kódja: az eszköz UUID-je, GPU, RAM és CPU becsomagolva a stat.fastrepo.org számára." },
-            { "src": "/guides/tlauncher-audit/foto_13.png", "caption": "13. kép · Ahol a „hardveres útlevél” születik: systeminfo és wmic futtatása cmd.exe-n keresztül." },
-            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "2. kép · Alapértelmezett beállítások: a statisztikai kapcsoló „bekapcsolva” állapotban érkezik." },
-            { "src": "/guides/tlauncher-audit/foto_19.png", "caption": "19. kép · A statisztikai kapcsoló és az eszköz UUID-je egymás mellett a kódban." }
+            {
+              "src": "/guides/tlauncher-audit/foto_20.png",
+              "caption": "20. kép · A sendMachineInfo öt különböző helyről hívódik meg — a jelentések nem egyszeri véletlenek."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_01.png",
+              "caption": "1. kép · Maga a sendMachineInfo kódja: az eszköz UUID-je, GPU, RAM és CPU becsomagolva a stat.fastrepo.org számára."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_13.png",
+              "caption": "13. kép · Ahol a „hardveres útlevél” születik: systeminfo és wmic futtatása cmd.exe-n keresztül."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_02.png",
+              "caption": "2. kép · Alapértelmezett beállítások: a statisztikai kapcsoló „bekapcsolva” állapotban érkezik."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_19.png",
+              "caption": "19. kép · A statisztikai kapcsoló és az eszköz UUID-je egymás mellett a kódban."
+            }
           ]
         },
         {
@@ -57,11 +135,26 @@
             "Mi van ezekben a naplókban? A Windows felhasználóneved, a számítógéped neve és a lemezeden lévő fájlok elérési útjai. Íme egy valós napló a rögzítésünkből — minden sor a C:\\Users\\vovas\\... útvonallal kezdődik."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_18.png", "caption": "18. kép · Feltöltés előtt: a readFileLog() a teljes naplót beolvassa, nem csak egy részletet." },
-            { "src": "/guides/tlauncher-audit/foto_03.png", "caption": "3. kép · A napló POST kéréssel elküldve a securelogger.net-re — három végpont a beépített konfigurációban." },
-            { "src": "/guides/tlauncher-audit/foto_17.png", "caption": "17. kép · Egy összeomlás — és a napló magától elindul." },
-            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "4. kép · Valós napló egy élő indításból: a Windows felhasználónév minden sorban ott van." },
-            { "src": "/guides/tlauncher-audit/foto_16.png", "caption": "16. kép · Ugyanez a valós napló: rendszeradatok és a letöltött fájlok listája." }
+            {
+              "src": "/guides/tlauncher-audit/foto_18.png",
+              "caption": "18. kép · Feltöltés előtt: a readFileLog() a teljes naplót beolvassa, nem csak egy részletet."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_03.png",
+              "caption": "3. kép · A napló POST kéréssel elküldve a securelogger.net-re — három végpont a beépített konfigurációban."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_17.png",
+              "caption": "17. kép · Egy összeomlás — és a napló magától elindul."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_04.png",
+              "caption": "4. kép · Valós napló egy élő indításból: a Windows felhasználónév minden sorban ott van."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_16.png",
+              "caption": "16. kép · Ugyanez a valós napló: rendszeradatok és a letöltött fájlok listája."
+            }
           ]
         },
         {
@@ -71,8 +164,14 @@
             "Ez a jelentés tartalmazza az alaplapod modelljét, a BIOS-verziót és a hardverek sorozatszámait. A naplóadatokkal együtt ez olyan azonosítók összessége, amely regisztráció nélkül is képes felismerni a számítógépedet. Összevetettük a kódot a mentésünkből származó valódi dxdiag.txt fájllal — gépnév, Machine Id, BIOS-verzió, laptopmodell, CPU — minden benne van."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_05.png", "caption": "5. kép · A launcher magától futtatja a dxdiag-ot, ha a jelentés hiányzik vagy 10 napnál régebbi." },
-            { "src": "/guides/tlauncher-audit/foto_06.png", "caption": "6. kép · A rögzítésből származó valós dxdiag jelentés: Machine Id, BIOS, laptopmodell." }
+            {
+              "src": "/guides/tlauncher-audit/foto_05.png",
+              "caption": "5. kép · A launcher magától futtatja a dxdiag-ot, ha a jelentés hiányzik vagy 10 napnál régebbi."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_06.png",
+              "caption": "6. kép · A rögzítésből származó valós dxdiag jelentés: Machine Id, BIOS, laptopmodell."
+            }
           ]
         },
         {
@@ -82,9 +181,18 @@
             "Ráadásul a launcher saját szerveréről kap egy kész törlési listát is. A gyorsítótárban találtunk egy valós konfigurációt huszonkét törlendő szerverrel — köztük a hypemc.su-val —, amelyeket a kód csendben eltávolít a listádról. Még szervercímeket is képes másokra cserélni (a mentésünkben a ru.dexland.su észrevétlenül ru.dexland.org lett). Tehát a „kedvenc szervereid listája”, amit a játékban látsz, részben kívülről van formálva."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_22.png", "caption": "22. kép · Valós, gyorsítótárazott hirdetések a mentésből: FunnyMC és BOMJPVP — az „ajánlott” szerverek valójában reklámok." },
-            { "src": "/guides/tlauncher-audit/foto_07.png", "caption": "7. kép · A kód szerkeszti a servers.dat fájlt: hozzáad, visszaállít, töröl és átír címeket." },
-            { "src": "/guides/tlauncher-audit/foto_08.png", "caption": "8. kép · A szervertől kapott valós konfiguráció: 22 törlendő szerver a lemez gyorsítótárában." }
+            {
+              "src": "/guides/tlauncher-audit/foto_22.png",
+              "caption": "22. kép · Valós, gyorsítótárazott hirdetések a mentésből: FunnyMC és BOMJPVP — az „ajánlott” szerverek valójában reklámok."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_07.png",
+              "caption": "7. kép · A kód szerkeszti a servers.dat fájlt: hozzáad, visszaállít, töröl és átír címeket."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_08.png",
+              "caption": "8. kép · A szervertől kapott valós konfiguráció: 22 törlendő szerver a lemez gyorsítótárában."
+            }
           ]
         },
         {
@@ -94,7 +202,10 @@
             "Ezen a szerveren keresztül a tlauncher.org egy weboldala utasításokat adhat a launcherednek: elindíthatja a játékot egy adott szerverrel, vagy megnyithat benne bármilyen modcsomagot. A tanúsítvány-kulcstár (keystore) jelszava pedig bele van égetve a forráskódba — szó szerint test123123. Más szóval egy távirányító panel ül a localhostodon, olyan jelszóval védve, amelyet bárki kiolvashat, aki kicsomagolja a JAR fájlt."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_09.png", "caption": "9. kép · A portok a konfigurációban, a socketeket megnyitó kód, a beleégetett test123123 keystore-jelszó — és a valós naplósor: run server on 37842." }
+            {
+              "src": "/guides/tlauncher-audit/foto_09.png",
+              "caption": "9. kép · A portok a konfigurációban, a socketeket megnyitó kód, a beleégetett test123123 keystore-jelszó — és a valós naplósor: run server on 37842."
+            }
           ]
         },
         {
@@ -104,7 +215,10 @@
             "Nyisd meg Jegyzettömbben, és a kulcs ott van a képernyőn. Bármelyik program a gépeden — bármilyen csalás, bármilyen „vírus”, de még egy böngészőbővítmény is — csendben lemásolhatja ezt a fájlt, és jelszó nélkül beléphet a fiókodba: játszhat a nevedben, elveheti a skinjeidet, megváltoztathatja az adataidat."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_10.png", "caption": "10. kép · Account.java: az accessToken sima szövegként íródik ki és olvasódik vissza." }
+            {
+              "src": "/guides/tlauncher-audit/foto_10.png",
+              "caption": "10. kép · Account.java: az accessToken sima szövegként íródik ki és olvasódik vissza."
+            }
           ]
         },
         {
@@ -114,8 +228,14 @@
             "Eközben a Felhasználási feltételek azt állítják, hogy a TLauncher nem osztja meg az adataidat hirdetőkkel. A „nem osztjuk meg” és a „hirdetési modul, amely minden indításkor elküldi a fiókod tokenjét” kifejezések nehezen férnek meg egymás mellett. Ha a szerver „Invalid token.” választ ad, a launcher eltávolítja a fiókot a profilkezelőből — a token tehát egyértelműen elég értékes ahhoz, hogy minden indításkor ellenőrizzék."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_11.png", "caption": "11. kép · AdvertisingStatusObservable.java: clientToken és accessToken becsomagolva és POST-tal elküldve — minden indításkor." },
-            { "src": "/guides/tlauncher-audit/foto_21.png", "caption": "21. kép · A pontos végpont, ahová a kulcsot elküldik." }
+            {
+              "src": "/guides/tlauncher-audit/foto_11.png",
+              "caption": "11. kép · AdvertisingStatusObservable.java: clientToken és accessToken becsomagolva és POST-tal elküldve — minden indításkor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_21.png",
+              "caption": "21. kép · A pontos végpont, ahová a kulcsot elküldik."
+            }
           ]
         },
         {
@@ -126,11 +246,26 @@
             "A csomagban van egy 35 MB-os beépített szervermotor is, a MockServer (mockserver-netty-no-dependencies-5.14.0.jar a starter függőségeiben), amelyre egyetlen sor explicit kód sem hivatkozik. Add hozzá a reklámoldalt, amelyet a launcher egy beágyazott böngészőn keresztül jelenít meg a saját ablakában, ahol minden kattintás jelentésre kerül a szerver felé — és a fagyások máris nem rejtélyesek: a CPU-don, a RAM-odon és az interneteden folyamatosan osztozol valaki mással."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_14.png", "caption": "14. kép · Külön jelentés minden egyes játék indításakor." },
-            { "src": "/guides/tlauncher-audit/foto_12.png", "caption": "12. kép · A harmadik tároló sima http:// címmel szerepel a beépített konfigurációban — és a valós napló megerősíti, hogy fut." },
-            { "src": "/guides/tlauncher-audit/foto_26.png", "caption": "26. kép · A starter ellenőrzi, mely domainjei érhetők el — a te PC-dről." },
-            { "src": "/guides/tlauncher-audit/foto_24.png", "caption": "24. kép · MockServer: 35 MB-nyi szervermotor a fedélzeten, a starter függőségei közé letöltve." },
-            { "src": "/guides/tlauncher-audit/foto_23.png", "caption": "23. kép · Egy hirdetésre való kattintás jelentéssé válik a szerver felé." }
+            {
+              "src": "/guides/tlauncher-audit/foto_14.png",
+              "caption": "14. kép · Külön jelentés minden egyes játék indításakor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_12.png",
+              "caption": "12. kép · A harmadik tároló sima http:// címmel szerepel a beépített konfigurációban — és a valós napló megerősíti, hogy fut."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_26.png",
+              "caption": "26. kép · A starter ellenőrzi, mely domainjei érhetők el — a te PC-dről."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_24.png",
+              "caption": "24. kép · MockServer: 35 MB-nyi szervermotor a fedélzeten, a starter függőségei közé letöltve."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_23.png",
+              "caption": "23. kép · Egy hirdetésre való kattintás jelentéssé válik a szerver felé."
+            }
           ]
         },
         {
@@ -140,8 +275,14 @@
             "Az európai GDPR egyértelmű: előbb kifejezett hozzájárulás, utána adatgyűjtés. Itt egyáltalán nincs hozzájárulás — ez közvetlen jogsértés. Ukrajna „A személyes adatok védelméről” szóló törvénye ugyanezt követeli meg, és azt a hozzájárulást sem adta meg senki. Maga a cég pedig a Seychelle-szigeteken van bejegyezve, ami gyakorlatilag lehetetlenné teszi a felelősségre vonását."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "4. kép (ismétlés) · Emlékeztető: a felhasználónév minden naplósorban — az adatok, amelyek azonosítanak." },
-            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "2. kép (ismétlés) · Emlékeztető: az adatgyűjtés alapértelmezés szerint aktív; a hozzájárulás a te házi feladatod." }
+            {
+              "src": "/guides/tlauncher-audit/foto_04.png",
+              "caption": "4. kép (ismétlés) · Emlékeztető: a felhasználónév minden naplósorban — az adatok, amelyek azonosítanak."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_02.png",
+              "caption": "2. kép (ismétlés) · Emlékeztető: az adatgyűjtés alapértelmezés szerint aktív; a hozzájárulás a te házi feladatod."
+            }
           ]
         },
         {
@@ -158,8 +299,14 @@
             "Ha mégis megtartod a TLaunchert, legalább kapcsold ki a reklámokat és a statisztikákat a beállításaiban, és ne tárolj benne valódi jelszavakat. A legjobb azonban, ha teljesen eltávolítod, és ellenőrzöd, hogy a rejtett .tlauncher mappa ott maradt-e még a felhasználói profilodban."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_15.png", "caption": "15. kép · Így néz ki a rejtett .tlauncher mappa egy felhasználói profilban." },
-            { "src": "/guides/tlauncher-audit/foto_25.png", "caption": "25. kép · A rejtett visszaállítási funkció: removedFolders.txt + ResetView — ellenőrizd, mi törlődik valójában." }
+            {
+              "src": "/guides/tlauncher-audit/foto_15.png",
+              "caption": "15. kép · Így néz ki a rejtett .tlauncher mappa egy felhasználói profilban."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_25.png",
+              "caption": "25. kép · A rejtett visszaállítási funkció: removedFolders.txt + ResetView — ellenőrizd, mi törlődik valójában."
+            }
           ]
         },
         {
@@ -168,23 +315,71 @@
             "A fenti állítások mindegyike konkrét fájlhoz és sorhoz köthető a TLauncher 2.9381 visszafejtett forráskódjában:"
           ],
           "table": {
-            "headers": ["Megállapítás", "Hol keresd"],
+            "headers": [
+              "Megállapítás",
+              "Hol keresd"
+            ],
             "rows": [
-              ["Hardveres útlevél napi küldése", "StatisticsUtil.java (sendMachineInfo), TLauncher.java"],
-              ["Statisztika alapértelmezés szerint bekapcsolva", "tlauncher-2.0.properties (gui.statistics.checkbox=false)"],
-              ["Rendszerparancsok (systeminfo, wmic)", "OS.java (cmd.exe /C chcp 437 & systeminfo)"],
-              ["Teljes napló feltöltése összeomláskor", "TlauncherUtil.java (readFileLog → POST to log.system)"],
-              ["Naplószerver végpontjai", "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"],
-              ["dxdiag 10 naponta", "TlauncherUtil.java (dxdiag /whql:off /t)"],
-              ["A servers.dat szerkesztése", "InnerMinecraftServersImpl.java"],
-              ["22 törlendő szerver", "cached inner_servers-1.3.json (removedServers)"],
-              ["Rejtett helyi szerver, portok", "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"],
-              ["Beleégetett keystore-jelszó", "SitePlay.java (test123123)"],
-              ["Fiókkulcs sima szövegként", "Account.java → TlauncherProfiles.json"],
-              ["A reklámmodul POST-tal küldi a tokent", "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"],
-              ["Letöltések sima HTTP-n keresztül", "inner.tlauncher.properties (http://advancedrepository.net)"],
-              ["Jelentés minden játék indításakor", "GameRunningListener.java (save/run/version)"],
-              ["Beépített MockServer motor", "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"]
+              [
+                "Hardveres útlevél napi küldése",
+                "StatisticsUtil.java (sendMachineInfo), TLauncher.java"
+              ],
+              [
+                "Statisztika alapértelmezés szerint bekapcsolva",
+                "tlauncher-2.0.properties (gui.statistics.checkbox=false)"
+              ],
+              [
+                "Rendszerparancsok (systeminfo, wmic)",
+                "OS.java (cmd.exe /C chcp 437 & systeminfo)"
+              ],
+              [
+                "Teljes napló feltöltése összeomláskor",
+                "TlauncherUtil.java (readFileLog → POST to log.system)"
+              ],
+              [
+                "Naplószerver végpontjai",
+                "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"
+              ],
+              [
+                "dxdiag 10 naponta",
+                "TlauncherUtil.java (dxdiag /whql:off /t)"
+              ],
+              [
+                "A servers.dat szerkesztése",
+                "InnerMinecraftServersImpl.java"
+              ],
+              [
+                "22 törlendő szerver",
+                "cached inner_servers-1.3.json (removedServers)"
+              ],
+              [
+                "Rejtett helyi szerver, portok",
+                "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"
+              ],
+              [
+                "Beleégetett keystore-jelszó",
+                "SitePlay.java (test123123)"
+              ],
+              [
+                "Fiókkulcs sima szövegként",
+                "Account.java → TlauncherProfiles.json"
+              ],
+              [
+                "A reklámmodul POST-tal küldi a tokent",
+                "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"
+              ],
+              [
+                "Letöltések sima HTTP-n keresztül",
+                "inner.tlauncher.properties (http://advancedrepository.net)"
+              ],
+              [
+                "Jelentés minden játék indításakor",
+                "GameRunningListener.java (save/run/version)"
+              ],
+              [
+                "Beépített MockServer motor",
+                "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"
+              ]
             ]
           }
         }

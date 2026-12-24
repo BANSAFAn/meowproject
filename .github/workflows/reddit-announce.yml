@@ -5,10 +5,11 @@ on:
     branches: [main]
     paths:
       - 'Meow/projects/*/project.json'
+      - 'Meow/data/guides.ts'
   workflow_dispatch:
     inputs:
       slug:
-        description: 'Project slug to post manually (e.g. xmcl)'
+        description: 'Project slug, guide:<slug>, or "next"'
         required: true
         type: string
       dry_run:

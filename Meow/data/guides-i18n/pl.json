@@ -16,6 +16,69 @@
     "moreGuides": "Przeczytaj również"
   },
   "guides": {
+    "legacy-launcher-investigation": {
+      "category": "Śledztwo bezpieczeństwa",
+      "title": "Dlaczego nie można ufać Legacy Launcher: audyt popularnej alternatywy dla TLaunchera",
+      "summary": "Legacy Launcher (dawniej TL Legacy) od lat jest polecany jako „czysta” alternatywa dla TLaunchera. Oto dlaczego zamknięty, własnościowy kod, zewnętrzna kontrola i ryzyka bezpieczeństwa sprawiają, że nie należy mu ufać bezkrytycznie.",
+      "disclaimer": "Ten artykuł opiera się na analizie wideo @Baneronetwo (wdUvzeElcHw) oraz dossier bezpieczeństwa Legacy Launcher w rejestrze MeowLab. Dokumentujemy zweryfikowane fakty dotyczące modelu dystrybucji, pochodzenia i architektury oraz zachęcamy każdego gracza do samodzielnej weryfikacji oprogramowania przed jego uruchomieniem.",
+      "sections": [
+        {
+          "heading": "Dlaczego Legacy Launcher stał się tak popularny",
+          "paragraphs": [
+            "Po powtarzających się kontrowersjach wokół TLaunchera fora i wątki z rekomendacjami zaczęły promować Legacy Launcher (dawniej TL Legacy) jako „bezpieczny i czysty” zamiennik. Obsługuje on vanilla Minecrafta, Forge, Fabric, NeoForge i OptiFine oraz pozwala logować się przez Microsoft, Ely.by lub profile offline.",
+            "Sama popularność nie czyni jednak oprogramowania przejrzystym. W powyższej analizie wideo przyjrzeliśmy się oficjalnemu plikowi launchera, jego zachowaniu podczas uruchamiania oraz temu, kto faktycznie kontroluje sposób działania aplikacji."
+          ]
+        },
+        {
+          "heading": "Zamknięty kod własnościowy to główne ryzyko",
+          "paragraphs": [
+            "W przeciwieństwie do Prism Launcher, XMCL czy HMCL, Legacy Launcher NIE jest wolnym ani otwartym oprogramowaniem (open source). Jego kod źródłowy jest zamknięty (własnościowy), co oznacza, że społeczność nie może niezależnie audytować aktualizacji, żądań sieciowych ani działania w tle.",
+            "Każdy launcher Minecrafta działa z uprawnieniami Twojego użytkownika systemu operacyjnego, pobiera wykonywalne biblioteki Java oraz ma dostęp do folderu gry i tokenów uwierzytelniania. Gdy kod jest zamknięty, nie masz innego wyjścia, jak zaufać słowu programisty."
+          ],
+          "bullets": [
+            "Zamknięte oprogramowanie własnościowe — brak publicznej historii commitów na GitHubie, GitLabie czy Codebergu.",
+            "Pochodzenie projektu i infrastruktura: Rosja (programista turikhay, dawniej pod marką TL Legacy).",
+            "Scentralizowana kontrola aktualizacji: launcher decyduje, które moduły, zasoby i konfiguracje są pobierane przy starcie.",
+            "Status w rejestrze bezpieczeństwa MeowLab: DANGEROUS z powodu zamkniętego kodu źródłowego i udokumentowanych ryzyk bezpieczeństwa."
+          ]
+        },
+        {
+          "heading": "Dlaczego ślepe zaufanie do rekomendacji z forów jest niebezpieczne",
+          "paragraphs": [
+            "Największą pułapką w dyskusjach o nieoficjalnych launcherach Minecrafta jest reputacja budowana na powtórzeniach („wszyscy mówią, że jest czysty”). Prawdziwe bezpieczeństwo nie wynika z tego, ile osób powtórzy poradę w komentarzach — lecz z niezależnej weryfikacji technicznej.",
+            "Nawet jeśli program nie wygląda dziś jak klasyczny wirus, własnościowa architektura oznacza, że jego zachowanie może zmienić się zdalnie bez wiedzy użytkownika poprzez zdalne konfiguracje, serwery lustrzane lub aktualizacje launchera."
+          ]
+        },
+        {
+          "heading": "Lista kontrolna: jak samodzielnie ocenić dowolny launcher Minecrafta",
+          "paragraphs": [
+            "Przed uruchomieniem jakiegokolwiek launchera na swoim komputerze sprawdź cztery podstawowe kryteria:"
+          ],
+          "bullets": [
+            "Czy kod źródłowy jest otwarty na jasnej licencji (GPL-3.0, MIT, Apache-2.0)?",
+            "Skąd pobierane są pliki gry i biblioteki — z oficjalnych serwerów Mojang, Modrinth i CurseForge, czy z nieznanych serwerów proxy?",
+            "Kto utrzymuje projekt, gdzie ma siedzibę i czy istnieje przejrzysty system zgłaszania błędów (issue tracker)?",
+            "Czy po uruchomieniu występują nachalne reklamy, wymuszone wpisy na liście serwerów lub niewyjaśniona aktywność w tle?"
+          ]
+        },
+        {
+          "heading": "Bezpieczne alternatywy open source",
+          "paragraphs": [
+            "Jeśli szukasz najprostszej oficjalnej konfiguracji, użyj oficjalnego Minecraft Launchera. Jeśli potrzebujesz elastycznego zarządzania modpackami, izolacji wersji Javy i wbudowanej obsługi Modrinth/CurseForge z w pełni audytowalnym kodem, przejdź na zweryfikowane launchery open source z katalogu MeowLab:"
+          ],
+          "bullets": [
+            "Prism Launcher (GPL-3.0) — lekki, natywny launcher w C++/Qt z obsługą .mrpack i ścisłą izolacją instancji.",
+            "XMCL — X Minecraft Launcher (MIT) — nowoczesny, wieloplatformowy launcher z deduplikacją plików, wbudowanym katalogiem serwerów MeowLab i obsługą P2P.",
+            "HMCL (GPL-3.0) — sprawdzony launcher Java o otwartym kodzie źródłowym dla Windows, macOS i Linux."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Dossier bezpieczeństwa Legacy Launcher (DANGEROUS)",
+        "Śledztwo i audyt kodu TLauncher",
+        "Zweryfikowane launchery Open Source"
+      ]
+    },
     "tlauncher-code-audit": {
       "category": "Śledztwo bezpieczeństwa",
       "title": "TLauncher nie ma wirusów. Dlaczego więc jest niebezpieczny?",
@@ -43,11 +106,26 @@
             "I jest to domyślnie włączone. Pole wyboru w ustawieniach, które to wyłącza, brzmi dosłownie „Wyłącz wysyłanie anonimowych statystyk” — co oznacza, że sam musisz zrezygnować, nikt nie pyta o zgodę. Polityka prywatności uczciwie przyznaje, że zbieranie danych ma miejsce. Problemem nie jest sam fakt. Problemem jest to, co następuje dalej."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_20.png", "caption": "Zdjęcie 20 · sendMachineInfo jest wywoływane z pięciu różnych miejsc — raporty to nie jednorazowy przypadek." },
-            { "src": "/guides/tlauncher-audit/foto_01.png", "caption": "Zdjęcie 1 · Sam kod sendMachineInfo: UUID urządzenia, GPU, RAM i CPU spakowane do wysłania na stat.fastrepo.org." },
-            { "src": "/guides/tlauncher-audit/foto_13.png", "caption": "Zdjęcie 13 · Skąd bierze się „paszport sprzętowy”: systeminfo i wmic uruchamiane przez cmd.exe." },
-            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "Zdjęcie 2 · Ustawienia domyślne: przełącznik statystyk jest dostarczany w pozycji „włączony”." },
-            { "src": "/guides/tlauncher-audit/foto_19.png", "caption": "Zdjęcie 19 · Przełącznik statystyk i UUID urządzenia, tuż obok siebie w kodzie." }
+            {
+              "src": "/guides/tlauncher-audit/foto_20.png",
+              "caption": "Zdjęcie 20 · sendMachineInfo jest wywoływane z pięciu różnych miejsc — raporty to nie jednorazowy przypadek."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_01.png",
+              "caption": "Zdjęcie 1 · Sam kod sendMachineInfo: UUID urządzenia, GPU, RAM i CPU spakowane do wysłania na stat.fastrepo.org."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_13.png",
+              "caption": "Zdjęcie 13 · Skąd bierze się „paszport sprzętowy”: systeminfo i wmic uruchamiane przez cmd.exe."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_02.png",
+              "caption": "Zdjęcie 2 · Ustawienia domyślne: przełącznik statystyk jest dostarczany w pozycji „włączony”."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_19.png",
+              "caption": "Zdjęcie 19 · Przełącznik statystyk i UUID urządzenia, tuż obok siebie w kodzie."
+            }
           ]
         },
         {
@@ -57,11 +135,26 @@
             "Co znajduje się w tych logach? Twoja nazwa użytkownika Windows, nazwa komputera i ścieżki do plików na dysku. Oto prawdziwy log z naszego przechwycenia — każda linia zaczyna się od C:\\Users\\vovas\\..."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_18.png", "caption": "Zdjęcie 18 · Przed wysłaniem: readFileLog() czyta cały log, nie jego fragment." },
-            { "src": "/guides/tlauncher-audit/foto_03.png", "caption": "Zdjęcie 3 · Log wysyłany metodą POST na securelogger.net — trzy punkty końcowe we wbudowanej konfiguracji." },
-            { "src": "/guides/tlauncher-audit/foto_17.png", "caption": "Zdjęcie 17 · Awaria — i log wychodzi sam." },
-            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "Zdjęcie 4 · Prawdziwy log z uruchomienia na żywo: nazwa użytkownika Windows widnieje w każdej linii." },
-            { "src": "/guides/tlauncher-audit/foto_16.png", "caption": "Zdjęcie 16 · Ten sam prawdziwy log: szczegóły systemu i lista pobieranych plików." }
+            {
+              "src": "/guides/tlauncher-audit/foto_18.png",
+              "caption": "Zdjęcie 18 · Przed wysłaniem: readFileLog() czyta cały log, nie jego fragment."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_03.png",
+              "caption": "Zdjęcie 3 · Log wysyłany metodą POST na securelogger.net — trzy punkty końcowe we wbudowanej konfiguracji."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_17.png",
+              "caption": "Zdjęcie 17 · Awaria — i log wychodzi sam."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_04.png",
+              "caption": "Zdjęcie 4 · Prawdziwy log z uruchomienia na żywo: nazwa użytkownika Windows widnieje w każdej linii."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_16.png",
+              "caption": "Zdjęcie 16 · Ten sam prawdziwy log: szczegóły systemu i lista pobieranych plików."
+            }
           ]
         },
         {
@@ -71,8 +164,14 @@
             "Ten raport zawiera model płyty głównej, wersję BIOS-u i numery seryjne sprzętu. Razem z danymi z logów tworzy zestaw identyfikatorów, który pozwala rozpoznać twój komputer nawet bez żadnej rejestracji. Porównaliśmy kod z prawdziwym plikiem dxdiag.txt z naszego zrzutu — nazwa maszyny, Machine Id, wersja BIOS-u, model laptopa, CPU — wszystko tam jest."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_05.png", "caption": "Zdjęcie 5 · Launcher sam uruchamia dxdiag, jeśli raportu brakuje lub jest starszy niż 10 dni." },
-            { "src": "/guides/tlauncher-audit/foto_06.png", "caption": "Zdjęcie 6 · Prawdziwy raport dxdiag z przechwycenia: Machine Id, BIOS, model laptopa." }
+            {
+              "src": "/guides/tlauncher-audit/foto_05.png",
+              "caption": "Zdjęcie 5 · Launcher sam uruchamia dxdiag, jeśli raportu brakuje lub jest starszy niż 10 dni."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_06.png",
+              "caption": "Zdjęcie 6 · Prawdziwy raport dxdiag z przechwycenia: Machine Id, BIOS, model laptopa."
+            }
           ]
         },
         {
@@ -82,9 +181,18 @@
             "Ponadto launcher pobiera z własnego serwera gotową listę do usunięcia. W pamięci podręcznej znaleźliśmy prawdziwą konfigurację z dwudziestoma dwoma serwerami do wykasowania — w tym hypemc.su — a kod po cichu usuwa je z twojej listy. Potrafi nawet podmienić adresy serwerów na inne (w naszym zrzucie ru.dexland.su po cichu zamieniło się w ru.dexland.org). Zatem „lista twoich ulubionych serwerów”, którą widzisz w grze, jest częściowo kształtowana z zewnątrz."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_22.png", "caption": "Zdjęcie 22 · Prawdziwe reklamy z pamięci podręcznej w zrzucie: FunnyMC i BOMJPVP — „polecane” serwery to reklamy." },
-            { "src": "/guides/tlauncher-audit/foto_07.png", "caption": "Zdjęcie 7 · Kod edytuje servers.dat: dodaje, przywraca, usuwa i przepisuje adresy." },
-            { "src": "/guides/tlauncher-audit/foto_08.png", "caption": "Zdjęcie 8 · Prawdziwa konfiguracja otrzymana z serwera: 22 serwery do usunięcia, zapisane w cache na dysku." }
+            {
+              "src": "/guides/tlauncher-audit/foto_22.png",
+              "caption": "Zdjęcie 22 · Prawdziwe reklamy z pamięci podręcznej w zrzucie: FunnyMC i BOMJPVP — „polecane” serwery to reklamy."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_07.png",
+              "caption": "Zdjęcie 7 · Kod edytuje servers.dat: dodaje, przywraca, usuwa i przepisuje adresy."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_08.png",
+              "caption": "Zdjęcie 8 · Prawdziwa konfiguracja otrzymana z serwera: 22 serwery do usunięcia, zapisane w cache na dysku."
+            }
           ]
         },
         {
@@ -94,7 +202,10 @@
             "Przez ten serwer strona internetowa na tlauncher.org może wydawać polecenia twojemu launcherowi: uruchomić grę na konkretnym serwerze albo otworzyć w nim dowolną paczkę modów. A hasło do jego magazynu certyfikatów jest wpisane na sztywno w kodzie źródłowym — dosłownie test123123. Innymi słowy, na twoim localhost działa panel zdalnego sterowania, chroniony hasłem, które może odczytać każdy, kto rozpakuje plik JAR."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_09.png", "caption": "Zdjęcie 9 · Porty w konfiguracji, kod otwierający gniazda, wpisane na sztywno hasło keystore test123123 — i prawdziwa linia z logu run server on 37842." }
+            {
+              "src": "/guides/tlauncher-audit/foto_09.png",
+              "caption": "Zdjęcie 9 · Porty w konfiguracji, kod otwierający gniazda, wpisane na sztywno hasło keystore test123123 — i prawdziwa linia z logu run server on 37842."
+            }
           ]
         },
         {
@@ -104,7 +215,10 @@
             "Otwórz go w Notatniku, a klucz pojawi się na ekranie. Dowolny program na twoim komputerze — dowolny cheat, „wirus”, a nawet rozszerzenie przeglądarki — może po cichu skopiować ten plik i wejść na twoje konto bez hasła: grać pod twoim nickiem, zabrać skiny, zmienić dane."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_10.png", "caption": "Zdjęcie 10 · Account.java: accessToken jest zapisywany i odczytywany jako zwykły tekst." }
+            {
+              "src": "/guides/tlauncher-audit/foto_10.png",
+              "caption": "Zdjęcie 10 · Account.java: accessToken jest zapisywany i odczytywany jako zwykły tekst."
+            }
           ]
         },
         {
@@ -114,8 +228,14 @@
             "Tymczasem Regulamin (Terms of Service) twierdzi, że TLauncher nie udostępnia twoich danych reklamodawcom. Słowa „nie udostępniamy” oraz „moduł reklamowy wysyłający token twojego konta przy każdym starcie” bardzo źle się ze sobą gryzą. Jeśli serwer odpowie „Invalid token.”, launcher usuwa konto z menedżera profili — token jest najwyraźniej wystarczająco cenny, by weryfikować go przy każdym uruchomieniu."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_11.png", "caption": "Zdjęcie 11 · AdvertisingStatusObservable.java: clientToken i accessToken pakowane i wysyłane przez POST — przy każdym starcie." },
-            { "src": "/guides/tlauncher-audit/foto_21.png", "caption": "Zdjęcie 21 · Dokładny adres końcowy, na który wysyłany jest klucz." }
+            {
+              "src": "/guides/tlauncher-audit/foto_11.png",
+              "caption": "Zdjęcie 11 · AdvertisingStatusObservable.java: clientToken i accessToken pakowane i wysyłane przez POST — przy każdym starcie."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_21.png",
+              "caption": "Zdjęcie 21 · Dokładny adres końcowy, na który wysyłany jest klucz."
+            }
           ]
         },
         {
@@ -126,11 +246,26 @@
             "W pakiecie znajduje się także wbudowany silnik serwerowy o rozmiarze 35 MB, MockServer (mockserver-netty-no-dependencies-5.14.0.jar w zależnościach startera), do którego nie odwołuje się żadna jawna linia kodu. Dodaj do tego stronę reklamową wyświetlaną w oknie launchera przez wbudowaną przeglądarkę, w której każde kliknięcie jest raportowane na serwer, a przycinki przestają być tajemnicą: twój procesor, RAM i łącze internetowe są stale współdzielone z kimś innym."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_14.png", "caption": "Zdjęcie 14 · Oddzielny raport wysyłany przy każdym pojedynczym uruchomieniu gry." },
-            { "src": "/guides/tlauncher-audit/foto_12.png", "caption": "Zdjęcie 12 · Trzecie repozytorium wpisane po zwykłym http:// w konfiguracji — i prawdziwy log potwierdzający jego użycie." },
-            { "src": "/guides/tlauncher-audit/foto_26.png", "caption": "Zdjęcie 26 · Starter sprawdza, które z jego domen są dostępne — z twojego komputera." },
-            { "src": "/guides/tlauncher-audit/foto_24.png", "caption": "Zdjęcie 24 · MockServer: 35 MB silnika serwerowego na pokładzie, pobrane do zależności startera." },
-            { "src": "/guides/tlauncher-audit/foto_23.png", "caption": "Zdjęcie 23 · Kliknięcie w reklamę zamienia się w raport wysyłany na serwer." }
+            {
+              "src": "/guides/tlauncher-audit/foto_14.png",
+              "caption": "Zdjęcie 14 · Oddzielny raport wysyłany przy każdym pojedynczym uruchomieniu gry."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_12.png",
+              "caption": "Zdjęcie 12 · Trzecie repozytorium wpisane po zwykłym http:// w konfiguracji — i prawdziwy log potwierdzający jego użycie."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_26.png",
+              "caption": "Zdjęcie 26 · Starter sprawdza, które z jego domen są dostępne — z twojego komputera."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_24.png",
+              "caption": "Zdjęcie 24 · MockServer: 35 MB silnika serwerowego na pokładzie, pobrane do zależności startera."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_23.png",
+              "caption": "Zdjęcie 23 · Kliknięcie w reklamę zamienia się w raport wysyłany na serwer."
+            }
           ]
         },
         {
@@ -140,8 +275,14 @@
             "Europejskie RODO (GDPR) jest bezwzględne: najpierw wyraźna zgoda, dopiero potem zbieranie danych. Tutaj nie ma żadnej zgody — to bezpośrednie naruszenie. Ukraińska ustawa „O ochronie danych osobowych” wymaga tego samego i tej zgody również nikt nie udzielił. A sama firma jest zarejestrowana na Seszelach, co czyni pociągnięcie jej do odpowiedzialności praktycznie niemożliwym."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "Zdjęcie 4 (powtórzenie) · Dla przypomnienia: nazwa użytkownika w każdej linii logu — dane, które cię identyfikują." },
-            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "Zdjęcie 2 (powtórzenie) · Dla przypomnienia: zbieranie jest włączone domyślnie; zgoda to twoje zadanie domowe." }
+            {
+              "src": "/guides/tlauncher-audit/foto_04.png",
+              "caption": "Zdjęcie 4 (powtórzenie) · Dla przypomnienia: nazwa użytkownika w każdej linii logu — dane, które cię identyfikują."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_02.png",
+              "caption": "Zdjęcie 2 (powtórzenie) · Dla przypomnienia: zbieranie jest włączone domyślnie; zgoda to twoje zadanie domowe."
+            }
           ]
         },
         {
@@ -158,8 +299,14 @@
             "Jeśli mimo wszystko zostajesz przy TLauncherze, przynajmniej wyłącz reklamy i statystyki w ustawieniach i nie przechowuj tam prawdziwych haseł. Najlepiej jednak — odinstaluj go całkowicie i sprawdź, czy ukryty folder .tlauncher nie pozostał w twoim profilu użytkownika."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_15.png", "caption": "Zdjęcie 15 · Tak wygląda ukryty folder .tlauncher w profilu użytkownika." },
-            { "src": "/guides/tlauncher-audit/foto_25.png", "caption": "Zdjęcie 25 · Ukryta funkcja resetu: removedFolders.txt + ResetView — sprawdź, co faktycznie zostaje usunięte." }
+            {
+              "src": "/guides/tlauncher-audit/foto_15.png",
+              "caption": "Zdjęcie 15 · Tak wygląda ukryty folder .tlauncher w profilu użytkownika."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_25.png",
+              "caption": "Zdjęcie 25 · Ukryta funkcja resetu: removedFolders.txt + ResetView — sprawdź, co faktycznie zostaje usunięte."
+            }
           ]
         },
         {
@@ -168,23 +315,71 @@
             "Każde z powyższych twierdzeń odpowiada konkretnemu plikowi i linii w zdekompilowanym kodzie źródłowym TLauncher 2.9381:"
           ],
           "table": {
-            "headers": ["Ustalenie", "Gdzie szukać"],
+            "headers": [
+              "Ustalenie",
+              "Gdzie szukać"
+            ],
             "rows": [
-              ["Paszport sprzętowy wysyłany codziennie", "StatisticsUtil.java (sendMachineInfo), TLauncher.java"],
-              ["Statystyki włączone domyślnie", "tlauncher-2.0.properties (gui.statistics.checkbox=false)"],
-              ["Polecenia systemowe (systeminfo, wmic)", "OS.java (cmd.exe /C chcp 437 & systeminfo)"],
-              ["Pełny log wysyłany po awarii", "TlauncherUtil.java (readFileLog → POST to log.system)"],
-              ["Punkty końcowe loggera", "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"],
-              ["dxdiag co 10 dni", "TlauncherUtil.java (dxdiag /whql:off /t)"],
-              ["Edycja pliku servers.dat", "InnerMinecraftServersImpl.java"],
-              ["22 serwery do usunięcia", "cached inner_servers-1.3.json (removedServers)"],
-              ["Ukryty lokalny serwer, porty", "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"],
-              ["Wpisane na sztywno hasło keystore", "SitePlay.java (test123123)"],
-              ["Klucz konta otwartym tekstem", "Account.java → TlauncherProfiles.json"],
-              ["Moduł reklamowy wysyła token przez POST", "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"],
-              ["Pobieranie po zwykłym HTTP", "inner.tlauncher.properties (http://advancedrepository.net)"],
-              ["Raport przy każdym uruchomieniu gry", "GameRunningListener.java (save/run/version)"],
-              ["Wbudowany silnik MockServer", "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"]
+              [
+                "Paszport sprzętowy wysyłany codziennie",
+                "StatisticsUtil.java (sendMachineInfo), TLauncher.java"
+              ],
+              [
+                "Statystyki włączone domyślnie",
+                "tlauncher-2.0.properties (gui.statistics.checkbox=false)"
+              ],
+              [
+                "Polecenia systemowe (systeminfo, wmic)",
+                "OS.java (cmd.exe /C chcp 437 & systeminfo)"
+              ],
+              [
+                "Pełny log wysyłany po awarii",
+                "TlauncherUtil.java (readFileLog → POST to log.system)"
+              ],
+              [
+                "Punkty końcowe loggera",
+                "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"
+              ],
+              [
+                "dxdiag co 10 dni",
+                "TlauncherUtil.java (dxdiag /whql:off /t)"
+              ],
+              [
+                "Edycja pliku servers.dat",
+                "InnerMinecraftServersImpl.java"
+              ],
+              [
+                "22 serwery do usunięcia",
+                "cached inner_servers-1.3.json (removedServers)"
+              ],
+              [
+                "Ukryty lokalny serwer, porty",
+                "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"
+              ],
+              [
+                "Wpisane na sztywno hasło keystore",
+                "SitePlay.java (test123123)"
+              ],
+              [
+                "Klucz konta otwartym tekstem",
+                "Account.java → TlauncherProfiles.json"
+              ],
+              [
+                "Moduł reklamowy wysyła token przez POST",
+                "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"
+              ],
+              [
+                "Pobieranie po zwykłym HTTP",
+                "inner.tlauncher.properties (http://advancedrepository.net)"
+              ],
+              [
+                "Raport przy każdym uruchomieniu gry",
+                "GameRunningListener.java (save/run/version)"
+              ],
+              [
+                "Wbudowany silnik MockServer",
+                "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"
+              ]
             ]
           }
         }

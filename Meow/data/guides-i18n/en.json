@@ -16,6 +16,69 @@
     "moreGuides": "Read also"
   },
   "guides": {
+    "legacy-launcher-investigation": {
+      "category": "Security Investigation",
+      "title": "Why You Cannot Trust Legacy Launcher: Auditing the Popular TLauncher Alternative",
+      "summary": "Legacy Launcher (formerly TL Legacy) has been recommended for years as a 'clean' alternative to TLauncher. Here is why closed-source proprietary code, external control, and security risks mean you should not trust it blindly.",
+      "disclaimer": "This article is based on the @Baneronetwo video breakdown (wdUvzeElcHw) and the Legacy Launcher security dossier in the MeowLab registry. We document verified facts about its distribution model, origin, and architecture, and encourage every player to verify software independently before running it.",
+      "sections": [
+        {
+          "heading": "Why Legacy Launcher Became So Popular",
+          "paragraphs": [
+            "After repeated controversies around TLauncher, forums and recommendation threads began promoting Legacy Launcher (formerly TL Legacy) as a 'safe and clean' replacement. It supports vanilla Minecraft, Forge, Fabric, NeoForge, and OptiFine, and allows logging in with Microsoft, Ely.by, or offline profiles.",
+            "However, popularity alone does not make software transparent. In the video breakdown above, we examined the official launcher file, its runtime behavior on startup, and who actually controls how the application operates."
+          ]
+        },
+        {
+          "heading": "Closed-Source Proprietary Code Is the Core Risk",
+          "paragraphs": [
+            "Unlike Prism Launcher, XMCL, or HMCL, Legacy Launcher is NOT free or open-source software. Its source code is closed (Proprietary), meaning the community cannot independently audit updates, network requests, or background behavior.",
+            "Every Minecraft launcher runs with your OS user privileges, downloads executable Java libraries, and accesses your game folder and auth tokens. When the code is closed, you have no choice but to take the developer's word for it."
+          ],
+          "bullets": [
+            "Closed-source proprietary software — no public commit history on GitHub, GitLab, or Codeberg.",
+            "Project origin and infrastructure: Russia (developer turikhay, formerly branded as TL Legacy).",
+            "Centralized update control: the launcher decides which modules, resources, and configs are pulled at startup.",
+            "MeowLab security registry status: DANGEROUS due to closed-source code and documented security risks."
+          ]
+        },
+        {
+          "heading": "Why Blind Trust in Forum Recommendations Is Dangerous",
+          "paragraphs": [
+            "The biggest trap in unofficial Minecraft launcher discussions is reputation built on repetition ('everyone says it's clean'). Real security does not come from how many people repeat a tip in a comment section — it comes from independent technical verification.",
+            "Even when a program does not look like a classic virus today, a proprietary architecture means its behavior can change remotely without the user's knowledge through remote configs, download mirrors, or launcher updates."
+          ]
+        },
+        {
+          "heading": "Checklist: How to Evaluate Any Minecraft Launcher Yourself",
+          "paragraphs": [
+            "Before running any launcher on your computer, check four basic criteria:"
+          ],
+          "bullets": [
+            "Is the source code open under a clear license (GPL-3.0, MIT, Apache-2.0)?",
+            "Where are game files and libraries downloaded from — official Mojang, Modrinth, and CurseForge servers, or unknown proxies?",
+            "Who maintains the project, where is it based, and is there a transparent issue tracker?",
+            "Is there intrusive advertising, forced server list entries, or unexplained background activity after launch?"
+          ]
+        },
+        {
+          "heading": "Safe Open-Source Alternatives",
+          "paragraphs": [
+            "If you want the simplest official setup, use the official Minecraft Launcher. If you need flexible modpack management, Java version isolation, and built-in Modrinth/CurseForge support with fully auditable code, switch to verified open-source launchers from the MeowLab catalog:"
+          ],
+          "bullets": [
+            "Prism Launcher (GPL-3.0) — lightweight native C++/Qt launcher with .mrpack support and strict instance isolation.",
+            "XMCL — X Minecraft Launcher (MIT) — modern cross-platform launcher with file deduplication, built-in MeowLab server catalog, and P2P support.",
+            "HMCL (GPL-3.0) — battle-tested open-source Java launcher for Windows, macOS, and Linux."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Legacy Launcher Security Dossier (DANGEROUS)",
+        "TLauncher Code Audit Investigation",
+        "Verified Open-Source Launchers"
+      ]
+    },
     "tlauncher-code-audit": {
       "category": "Security Investigation",
       "title": "TLauncher Has No Viruses. So Why Is It Dangerous?",

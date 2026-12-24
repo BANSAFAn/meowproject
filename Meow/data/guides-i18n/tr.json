@@ -16,6 +16,69 @@
     "moreGuides": "Bunları da oku"
   },
   "guides": {
+    "legacy-launcher-investigation": {
+      "category": "Güvenlik İncelemesi",
+      "title": "Legacy Launcher'a Neden Güvenemezsiniz: Popüler TLauncher Alternatifinin İncelemesi",
+      "summary": "Legacy Launcher (eski adıyla TL Legacy), yıllardır TLauncher'a \"temiz\" bir alternatif olarak öneriliyor. Kapalı kaynaklı özel kod, harici kontrol ve güvenlik riskleri nedeniyle ona neden körü körüne güvenmemeniz gerektiğini açıklıyoruz.",
+      "disclaimer": "Bu makale @Baneronetwo video analizine (wdUvzeElcHw) ve MeowLab kaydındaki Legacy Launcher güvenlik dosyasına dayanmaktadır. Dağıtım modeli, kökeni ve mimarisi hakkındaki doğrulanmış gerçekleri belgeliyor ve her oyuncuyu yazılımı çalıştırmadan önce bağımsız olarak doğrulamaya teşvik ediyoruz.",
+      "sections": [
+        {
+          "heading": "Legacy Launcher Neden Bu Kadar Popüler Oldu?",
+          "paragraphs": [
+            "TLauncher etrafındaki tekrar eden tartışmaların ardından forumlar ve öneri başlıkları, Legacy Launcher'ı (eski adıyla TL Legacy) \"güvenli ve temiz\" bir alternatif olarak tanıtmaya başladı. Vanilla Minecraft, Forge, Fabric, NeoForge ve OptiFine'ı destekliyor ve Microsoft, Ely.by veya çevrimdışı profillerle giriş yapmaya olanak tanıyor.",
+            "Ancak popülerlik tek başına bir yazılımı şeffaf yapmaz. Yukarıdaki video analizinde resmi launcher dosyasını, başlangıçtaki çalışma zamanı davranışını ve uygulamanın çalışma şeklini gerçekte kimin kontrol ettiğini inceledik."
+          ]
+        },
+        {
+          "heading": "Kapalı Kaynaklı Özel Kod Temel Risktir",
+          "paragraphs": [
+            "Prism Launcher, XMCL veya HMCL'in aksine Legacy Launcher özgür veya açık kaynaklı bir yazılım DEĞİLDİR. Kaynak kodu kapalıdır (Proprietary); bu da topluluğun güncellemeleri, ağ isteklerini veya arka plan davranışlarını bağımsız olarak denetleyemeyeceği anlamına gelir.",
+            "Her Minecraft launcher'ı işletim sistemi kullanıcı yetkilerinizle çalışır, çalıştırılabilir Java kütüphaneleri indirir ve oyun klasörünüz ile kimlik doğrulama belirteçlerinize (token) erişir. Kod kapalı olduğunda geliştiricinin sözüne güvenmekten başka seçeneğiniz kalmaz."
+          ],
+          "bullets": [
+            "Kapalı kaynaklı özel yazılım — GitHub, GitLab veya Codeberg üzerinde herkese açık bir commit geçmişi yoktur.",
+            "Proje kökeni ve altyapısı: Rusya (geliştirici turikhay, eski markasıyla TL Legacy).",
+            "Merkezi güncelleme kontrolü: launcher başlangıçta hangi modüllerin, kaynakların ve yapılandırmaların çekileceğine kendisi karar verir.",
+            "MeowLab güvenlik kaydı durumu: kapalı kaynak kod ve belgelenmiş güvenlik riskleri nedeniyle DANGEROUS."
+          ]
+        },
+        {
+          "heading": "Forum Önerilerine Körü Körüne Güvenmek Neden Tehlikelidir?",
+          "paragraphs": [
+            "Resmi olmayan Minecraft launcher tartışmalarındaki en büyük tuzak, tekrara dayalı itibardır (\"herkes temiz olduğunu söylüyor\"). Gerçek güvenlik, yorum bölümünde kaç kişinin aynı tavsiyeyi tekrarladığından değil — bağımsız teknik doğrulamadan gelir.",
+            "Bir program bugün klasik bir virüs gibi görünmese bile, özel (kapalı) bir mimari, davranışının uzak yapılandırmalar, indirme yansıları veya launcher güncellemeleri aracılığıyla kullanıcının bilgisi olmadan uzaktan değiştirilebileceği anlamına gelir."
+          ]
+        },
+        {
+          "heading": "Kontrol Listesi: Herhangi Bir Minecraft Launcher'ı Kendiniz Nasıl Değerlendirirsiniz?",
+          "paragraphs": [
+            "Bilgisayarınızda herhangi bir launcher çalıştırmadan önce dört temel kriteri kontrol edin:"
+          ],
+          "bullets": [
+            "Kaynak kodu açık bir lisans (GPL-3.0, MIT, Apache-2.0) altında herkese açık mı?",
+            "Oyun dosyaları ve kütüphaneler nereden indiriliyor — resmi Mojang, Modrinth ve CurseForge sunucularından mı, yoksa bilinmeyen proxy'lerden mi?",
+            "Projeyi kim sürdürüyor, nerede bulunuyor ve şeffaf bir sorun takip sistemi (issue tracker) var mı?",
+            "Başlatma sonrasında rahatsız edici reklamlar, zorunlu sunucu listesi girişleri veya açıklanamayan arka plan etkinliği var mı?"
+          ]
+        },
+        {
+          "heading": "Güvenli Açık Kaynak Alternatifler",
+          "paragraphs": [
+            "En basit resmi kurulumu istiyorsanız resmi Minecraft Launcher'ı kullanın. Tamamen denetlenebilir kodla esnek mod paketi yönetimi, Java sürüm izolasyonu ve yerleşik Modrinth/CurseForge desteğine ihtiyacınız varsa MeowLab kataloğundaki doğrulanmış açık kaynak launcher'lara geçin:"
+          ],
+          "bullets": [
+            "Prism Launcher (GPL-3.0) — .mrpack desteği ve sıkı örnek (instance) izolasyonuna sahip hafif yerel C++/Qt launcher.",
+            "XMCL — X Minecraft Launcher (MIT) — dosya tekilleştirme, yerleşik MeowLab sunucu kataloğu ve P2P desteğine sahip modern çapraz platform launcher.",
+            "HMCL (GPL-3.0) — Windows, macOS ve Linux için kendini kanıtlamış açık kaynaklı Java launcher."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Legacy Launcher Güvenlik Dosyası (DANGEROUS)",
+        "TLauncher Kod Denetimi İncelemesi",
+        "Doğrulanmış Açık Kaynak Launcher'lar"
+      ]
+    },
     "tlauncher-code-audit": {
       "category": "Güvenlik İncelemesi",
       "title": "TLauncher'da Virüs Yok. Peki Neden Tehlikeli?",
@@ -43,11 +106,26 @@
             "Ve bu özellik varsayılan olarak açıktır. Bunu kapatan ayar kutucuğunda kelimesi kelimesine \"Anonim istatistik gönderimini devre dışı bırak\" yazar — yani çıkmak için sizin kapatmanız gerekir, asla izin istemezler. Gizlilik politikası toplamanın yapıldığını dürüstçe kabul eder. Sorun bu gerçeğin kendisi değil. Sorun bundan sonra gelenlerdir."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_20.png", "caption": "Fotoğraf 20 · sendMachineInfo beş farklı yerden çağrılıyor — bu raporlar tek seferlik bir tesadüf değil." },
-            { "src": "/guides/tlauncher-audit/foto_01.png", "caption": "Fotoğraf 1 · sendMachineInfo kodunun kendisi: cihaz UUID'si, GPU, RAM ve CPU stat.fastrepo.org için paketleniyor." },
-            { "src": "/guides/tlauncher-audit/foto_13.png", "caption": "Fotoğraf 13 · \"Donanım pasaportunun\" doğduğu yer: cmd.exe üzerinden çalıştırılan systeminfo ve wmic." },
-            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "Fotoğraf 2 · Varsayılan ayarlar: istatistik anahtarı \"açık\" konumda geliyor." },
-            { "src": "/guides/tlauncher-audit/foto_19.png", "caption": "Fotoğraf 19 · İstatistik anahtarı ve cihaz UUID'si kodda yan yana." }
+            {
+              "src": "/guides/tlauncher-audit/foto_20.png",
+              "caption": "Fotoğraf 20 · sendMachineInfo beş farklı yerden çağrılıyor — bu raporlar tek seferlik bir tesadüf değil."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_01.png",
+              "caption": "Fotoğraf 1 · sendMachineInfo kodunun kendisi: cihaz UUID'si, GPU, RAM ve CPU stat.fastrepo.org için paketleniyor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_13.png",
+              "caption": "Fotoğraf 13 · \"Donanım pasaportunun\" doğduğu yer: cmd.exe üzerinden çalıştırılan systeminfo ve wmic."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_02.png",
+              "caption": "Fotoğraf 2 · Varsayılan ayarlar: istatistik anahtarı \"açık\" konumda geliyor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_19.png",
+              "caption": "Fotoğraf 19 · İstatistik anahtarı ve cihaz UUID'si kodda yan yana."
+            }
           ]
         },
         {
@@ -57,11 +135,26 @@
             "Bu günlüklerde ne var? Windows kullanıcı adınız, bilgisayarınızın adı ve diskinizdeki dosya yolları. İşte yakaladığımız gerçek bir günlük — her satır C:\\Users\\vovas\\... ile başlıyor."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_18.png", "caption": "Fotoğraf 18 · Yüklemeden önce: readFileLog() bir parçayı değil, günlüğün tamamını okuyor." },
-            { "src": "/guides/tlauncher-audit/foto_03.png", "caption": "Fotoğraf 3 · securelogger.net adresine POST edilen günlük — yerleşik yapılandırmada üç uç nokta." },
-            { "src": "/guides/tlauncher-audit/foto_17.png", "caption": "Fotoğraf 17 · Bir çökme — ve günlük kendiliğinden gönderiliyor." },
-            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "Fotoğraf 4 · Canlı çalıştırmadan gerçek bir günlük: Windows kullanıcı adı her satırda yer alıyor." },
-            { "src": "/guides/tlauncher-audit/foto_16.png", "caption": "Fotoğraf 16 · Aynı gerçek günlük: sistem ayrıntıları ve indirilen dosyaların listesi." }
+            {
+              "src": "/guides/tlauncher-audit/foto_18.png",
+              "caption": "Fotoğraf 18 · Yüklemeden önce: readFileLog() bir parçayı değil, günlüğün tamamını okuyor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_03.png",
+              "caption": "Fotoğraf 3 · securelogger.net adresine POST edilen günlük — yerleşik yapılandırmada üç uç nokta."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_17.png",
+              "caption": "Fotoğraf 17 · Bir çökme — ve günlük kendiliğinden gönderiliyor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_04.png",
+              "caption": "Fotoğraf 4 · Canlı çalıştırmadan gerçek bir günlük: Windows kullanıcı adı her satırda yer alıyor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_16.png",
+              "caption": "Fotoğraf 16 · Aynı gerçek günlük: sistem ayrıntıları ve indirilen dosyaların listesi."
+            }
           ]
         },
         {
@@ -71,8 +164,14 @@
             "Bu rapor anakart modelinizi, BIOS sürümünüzü ve donanım seri numaralarınızı içerir. Günlük verileriyle birlikte bu, herhangi bir kayıt olmadan bile bilgisayarınızı tanıyabilecek bir tanımlayıcı kümesidir. Kodu dökümümüzdeki gerçek dxdiag.txt ile karşılaştırdık — makine adı, Machine Id, BIOS sürümü, dizüstü bilgisayar modeli, CPU — hepsi orada."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_05.png", "caption": "Fotoğraf 5 · Rapor eksikse veya 10 günden eskiyse launcher dxdiag'ı kendisi çalıştırıyor." },
-            { "src": "/guides/tlauncher-audit/foto_06.png", "caption": "Fotoğraf 6 · Yakalamadan gerçek dxdiag raporu: Machine Id, BIOS, dizüstü bilgisayar modeli." }
+            {
+              "src": "/guides/tlauncher-audit/foto_05.png",
+              "caption": "Fotoğraf 5 · Rapor eksikse veya 10 günden eskiyse launcher dxdiag'ı kendisi çalıştırıyor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_06.png",
+              "caption": "Fotoğraf 6 · Yakalamadan gerçek dxdiag raporu: Machine Id, BIOS, dizüstü bilgisayar modeli."
+            }
           ]
         },
         {
@@ -82,9 +181,18 @@
             "Bunun da ötesinde launcher, kendi sunucusundan hazır bir silme listesi alır. Önbellekte kaldırılacak yirmi iki sunucuyu listeleyen gerçek bir yapılandırma bulduk — hypemc.su dahil — ve kod bunları listenizden sessizce siliyor. Hatta sunucu adreslerini başkalarıyla değiştirebiliyor (bizim dökümümüzde: ru.dexland.su sessizce ru.dexland.org oldu). Yani oyunda gördüğünüz \"favori sunucular listeniz\" kısmen dışarıdan şekillendiriliyor."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_22.png", "caption": "Fotoğraf 22 · Dökümden gerçek önbelleğe alınmış reklamlar: FunnyMC ve BOMJPVP — \"önerilen\" sunucular aslında reklam." },
-            { "src": "/guides/tlauncher-audit/foto_07.png", "caption": "Fotoğraf 7 · Kod servers.dat dosyasını düzenliyor: ekliyor, geri getiriyor, siliyor ve adresleri yeniden yazıyor." },
-            { "src": "/guides/tlauncher-audit/foto_08.png", "caption": "Fotoğraf 8 · Sunucudan alınan gerçek bir yapılandırma: silinecek 22 sunucu, diskte önbelleğe alınmış." }
+            {
+              "src": "/guides/tlauncher-audit/foto_22.png",
+              "caption": "Fotoğraf 22 · Dökümden gerçek önbelleğe alınmış reklamlar: FunnyMC ve BOMJPVP — \"önerilen\" sunucular aslında reklam."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_07.png",
+              "caption": "Fotoğraf 7 · Kod servers.dat dosyasını düzenliyor: ekliyor, geri getiriyor, siliyor ve adresleri yeniden yazıyor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_08.png",
+              "caption": "Fotoğraf 8 · Sunucudan alınan gerçek bir yapılandırma: silinecek 22 sunucu, diskte önbelleğe alınmış."
+            }
           ]
         },
         {
@@ -94,7 +202,10 @@
             "Bu sunucu aracılığıyla tlauncher.org üzerindeki bir web sayfası launcher'ınıza komut verebilir: oyunu belirli bir sunucuyla başlatmak veya herhangi bir mod paketini doğrudan içinde açmak gibi. Sertifika anahtar deposunun (keystore) şifresi ise kaynak kodda sabit olarak yazılıdır — kelimesi kelimesine test123123. Başka bir deyişle, localhost'unuzda JAR dosyasını açan herkesin okuyabileceği bir şifreyle korunan bir uzaktan kontrol paneli duruyor."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_09.png", "caption": "Fotoğraf 9 · Yapılandırmadaki portlar, soketleri açan kod, sabit kodlanmış keystore şifresi test123123 — ve gerçek günlük satırı run server on 37842." }
+            {
+              "src": "/guides/tlauncher-audit/foto_09.png",
+              "caption": "Fotoğraf 9 · Yapılandırmadaki portlar, soketleri açan kod, sabit kodlanmış keystore şifresi test123123 — ve gerçek günlük satırı run server on 37842."
+            }
           ]
         },
         {
@@ -104,7 +215,10 @@
             "Not Defteri ile açtığınızda anahtar ekranınızdadır. Bilgisayarınızdaki herhangi bir program — herhangi bir hile, herhangi bir \"virüs\", hatta bir tarayıcı eklentisi — bu dosyayı sessizce kopyalayıp şifre olmadan hesabınıza girebilir: adınızla oynayabilir, skin'lerinizi alabilir, verilerinizi değiştirebilir."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_10.png", "caption": "Fotoğraf 10 · Account.java: accessToken düz metin olarak yazılıp geri okunuyor." }
+            {
+              "src": "/guides/tlauncher-audit/foto_10.png",
+              "caption": "Fotoğraf 10 · Account.java: accessToken düz metin olarak yazılıp geri okunuyor."
+            }
           ]
         },
         {
@@ -114,8 +228,14 @@
             "Bu sırada Hizmet Şartları, TLauncher'ın verilerinizi reklamverenlerle paylaşmadığını belirtir. \"Paylaşmıyoruz\" sözleri ile \"her açılışta hesap belirtecinizi gönderen reklam modülü\" pek uyuşmuyor. Sunucu \"Invalid token.\" yanıtı verirse launcher hesabı profil yöneticisinden kaldırır — belirteç açıkça her başlangıçta doğrulanacak kadar değerlidir."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_11.png", "caption": "Fotoğraf 11 · AdvertisingStatusObservable.java: clientToken ve accessToken paketlenip POST ediliyor — her başlatmada." },
-            { "src": "/guides/tlauncher-audit/foto_21.png", "caption": "Fotoğraf 21 · Anahtarın gönderildiği tam uç nokta." }
+            {
+              "src": "/guides/tlauncher-audit/foto_11.png",
+              "caption": "Fotoğraf 11 · AdvertisingStatusObservable.java: clientToken ve accessToken paketlenip POST ediliyor — her başlatmada."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_21.png",
+              "caption": "Fotoğraf 21 · Anahtarın gönderildiği tam uç nokta."
+            }
           ]
         },
         {
@@ -126,11 +246,26 @@
             "Paketin içinde ayrıca 35 MB boyutunda gömülü bir sunucu motoru olan MockServer (başlatıcı bağımlılıklarında mockserver-netty-no-dependencies-5.14.0.jar) bulunur ve açık kaynak kodun hiçbir satırı buna atıfta bulunmaz. Buna launcher'ın yerleşik bir tarayıcı aracılığıyla kendi penceresinde gösterdiği ve her tıklamayı sunucuya raporladığı reklam sayfasını da eklediğinizde donmalar gizem olmaktan çıkar: CPU'nuz, RAM'iniz ve internetiniz sürekli başkasıyla paylaşılıyor."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_14.png", "caption": "Fotoğraf 14 · Her oyun başlatmasında gönderilen ayrı bir rapor." },
-            { "src": "/guides/tlauncher-audit/foto_12.png", "caption": "Fotoğraf 12 · Üçüncü depo yerleşik yapılandırmada düz http:// olarak listelenmiş — ve gerçek günlük bunun çalıştığını doğruluyor." },
-            { "src": "/guides/tlauncher-audit/foto_26.png", "caption": "Fotoğraf 26 · Başlatıcı hangi alan adlarının erişilebilir olduğunu kontrol ediyor — sizin bilgisayarınızdan." },
-            { "src": "/guides/tlauncher-audit/foto_24.png", "caption": "Fotoğraf 24 · MockServer: başlatıcı bağımlılıklarına indirilmiş 35 MB'lık yerleşik sunucu motoru." },
-            { "src": "/guides/tlauncher-audit/foto_23.png", "caption": "Fotoğraf 23 · Bir reklama tıklamak sunucuya gönderilen bir rapora dönüşüyor." }
+            {
+              "src": "/guides/tlauncher-audit/foto_14.png",
+              "caption": "Fotoğraf 14 · Her oyun başlatmasında gönderilen ayrı bir rapor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_12.png",
+              "caption": "Fotoğraf 12 · Üçüncü depo yerleşik yapılandırmada düz http:// olarak listelenmiş — ve gerçek günlük bunun çalıştığını doğruluyor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_26.png",
+              "caption": "Fotoğraf 26 · Başlatıcı hangi alan adlarının erişilebilir olduğunu kontrol ediyor — sizin bilgisayarınızdan."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_24.png",
+              "caption": "Fotoğraf 24 · MockServer: başlatıcı bağımlılıklarına indirilmiş 35 MB'lık yerleşik sunucu motoru."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_23.png",
+              "caption": "Fotoğraf 23 · Bir reklama tıklamak sunucuya gönderilen bir rapora dönüşüyor."
+            }
           ]
         },
         {
@@ -140,8 +275,14 @@
             "Avrupa GDPR'ı bu konuda nettir: önce açık rıza, sonra veri toplama. Burada hiç rıza yok — doğrudan bir ihlal. Ukrayna'nın \"Kişisel Verilerin Korunması Hakkında\" yasası da aynısını talep ediyor ve kimse bu rızayı vermedi. Şirketin kendisi ise Seyşeller'de kayıtlı, bu da onu hukuken sorumlu tutmayı neredeyse imkansız kılıyor."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "Fotoğraf 4 (tekrar) · Hatırlatma karesi: her günlük satırındaki kullanıcı adı — sizi tanımlayan veri." },
-            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "Fotoğraf 2 (tekrar) · Hatırlatma karesi: toplama varsayılan olarak açık; rıza sizin ödeviniz." }
+            {
+              "src": "/guides/tlauncher-audit/foto_04.png",
+              "caption": "Fotoğraf 4 (tekrar) · Hatırlatma karesi: her günlük satırındaki kullanıcı adı — sizi tanımlayan veri."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_02.png",
+              "caption": "Fotoğraf 2 (tekrar) · Hatırlatma karesi: toplama varsayılan olarak açık; rıza sizin ödeviniz."
+            }
           ]
         },
         {
@@ -158,8 +299,14 @@
             "TLauncher'ı tutmaya devam ediyorsanız, en azından ayarlarından reklamları ve istatistikleri kapatın ve orada gerçek şifrelerinizi saklamayın. En iyisi ise — tamamen kaldırın ve kullanıcı profilinizde gizli .tlauncher klasörünün hâlâ durup durmadığını kontrol edin."
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_15.png", "caption": "Fotoğraf 15 · Kullanıcı profilindeki gizli .tlauncher klasörü böyle görünüyor." },
-            { "src": "/guides/tlauncher-audit/foto_25.png", "caption": "Fotoğraf 25 · Gizli sıfırlama özelliği: removedFolders.txt + ResetView — gerçekte nelerin silindiğini kontrol edin." }
+            {
+              "src": "/guides/tlauncher-audit/foto_15.png",
+              "caption": "Fotoğraf 15 · Kullanıcı profilindeki gizli .tlauncher klasörü böyle görünüyor."
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_25.png",
+              "caption": "Fotoğraf 25 · Gizli sıfırlama özelliği: removedFolders.txt + ResetView — gerçekte nelerin silindiğini kontrol edin."
+            }
           ]
         },
         {
@@ -168,23 +315,71 @@
             "Yukarıdaki her iddia, TLauncher 2.9381'in tersine derlenmiş kaynak kodundaki somut bir dosya ve satıra karşılık gelir:"
           ],
           "table": {
-            "headers": ["Bulgu", "Nereye bakmalı"],
+            "headers": [
+              "Bulgu",
+              "Nereye bakmalı"
+            ],
             "rows": [
-              ["Donanım pasaportu günlük gönderiliyor", "StatisticsUtil.java (sendMachineInfo), TLauncher.java"],
-              ["İstatistikler varsayılan olarak açık", "tlauncher-2.0.properties (gui.statistics.checkbox=false)"],
-              ["Sistem komutları (systeminfo, wmic)", "OS.java (cmd.exe /C chcp 437 & systeminfo)"],
-              ["Çökmede tam günlük yükleniyor", "TlauncherUtil.java (readFileLog → POST to log.system)"],
-              ["Günlük sunucusu uç noktaları", "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"],
-              ["Her 10 günde bir dxdiag", "TlauncherUtil.java (dxdiag /whql:off /t)"],
-              ["servers.dat dosyasının düzenlenmesi", "InnerMinecraftServersImpl.java"],
-              ["Silinecek 22 sunucu", "cached inner_servers-1.3.json (removedServers)"],
-              ["Gizli yerel sunucu, portlar", "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"],
-              ["Sabit kodlanmış keystore şifresi", "SitePlay.java (test123123)"],
-              ["Düz metin hesap anahtarı", "Account.java → TlauncherProfiles.json"],
-              ["Reklam modülü belirteci POST ediyor", "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"],
-              ["Düz HTTP üzerinden indirmeler", "inner.tlauncher.properties (http://advancedrepository.net)"],
-              ["Her oyun başlatmasında rapor", "GameRunningListener.java (save/run/version)"],
-              ["Gömülü MockServer motoru", "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"]
+              [
+                "Donanım pasaportu günlük gönderiliyor",
+                "StatisticsUtil.java (sendMachineInfo), TLauncher.java"
+              ],
+              [
+                "İstatistikler varsayılan olarak açık",
+                "tlauncher-2.0.properties (gui.statistics.checkbox=false)"
+              ],
+              [
+                "Sistem komutları (systeminfo, wmic)",
+                "OS.java (cmd.exe /C chcp 437 & systeminfo)"
+              ],
+              [
+                "Çökmede tam günlük yükleniyor",
+                "TlauncherUtil.java (readFileLog → POST to log.system)"
+              ],
+              [
+                "Günlük sunucusu uç noktaları",
+                "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"
+              ],
+              [
+                "Her 10 günde bir dxdiag",
+                "TlauncherUtil.java (dxdiag /whql:off /t)"
+              ],
+              [
+                "servers.dat dosyasının düzenlenmesi",
+                "InnerMinecraftServersImpl.java"
+              ],
+              [
+                "Silinecek 22 sunucu",
+                "cached inner_servers-1.3.json (removedServers)"
+              ],
+              [
+                "Gizli yerel sunucu, portlar",
+                "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"
+              ],
+              [
+                "Sabit kodlanmış keystore şifresi",
+                "SitePlay.java (test123123)"
+              ],
+              [
+                "Düz metin hesap anahtarı",
+                "Account.java → TlauncherProfiles.json"
+              ],
+              [
+                "Reklam modülü belirteci POST ediyor",
+                "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"
+              ],
+              [
+                "Düz HTTP üzerinden indirmeler",
+                "inner.tlauncher.properties (http://advancedrepository.net)"
+              ],
+              [
+                "Her oyun başlatmasında rapor",
+                "GameRunningListener.java (save/run/version)"
+              ],
+              [
+                "Gömülü MockServer motoru",
+                "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"
+              ]
             ]
           }
         }

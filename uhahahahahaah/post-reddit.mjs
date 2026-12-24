@@ -215,8 +215,8 @@ const DEFAULT_DISCORD_CHANNEL_ID = '1584635779752271963';
 
 function extractSlugFromContent(text) {
   const raw = String(text || '');
-  const m = raw.match(/meowlab\.fun\/(?:[a-z]{2}\/)?project\/([a-z0-9_-]+)/i);
-  if (m && m[1]) return m[1].toLowerCase();
+  const m = raw.match(/meowlab\.fun\/(?:[a-z]{2}\/)?(project|guides)\/([a-z0-9_-]+)/i);
+  if (m && m[2]) return (m[1].toLowerCase() === 'guides' ? `guide:${m[2]}` : m[2]).toLowerCase();
   return null;
 }
 
@@ -338,16 +338,101 @@ async function sendToDiscordChannel(botToken, channelId, post) {
   }
 }
 
+function getDiffRange() {
+  const before = (process.env.GITHUB_BEFORE || '').trim();
+  const sha = (process.env.GITHUB_SHA || 'HEAD').trim();
+  return before && !/^0+$/.test(before) ? `${before} ${sha}` : 'HEAD~1 HEAD';
+}
+
+function detectNewGuideSlugs() {
+  const manualSlug = (process.env.MANUAL_SLUG || '').trim();
+  if (manualSlug) {
+    if (manualSlug.toLowerCase().startsWith('guide:')) {
+      return manualSlug
+        .slice(6)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+    return [];
+  }
+
+  const range = getDiffRange();
+  let patch = '';
+  try {
+    patch = execSync(`git diff -U0 ${range} -- "Meow/data/guides.ts"`, { encoding: 'utf8' });
+  } catch {
+    try {
+      patch = execSync('git diff -U0 HEAD~1 HEAD -- "Meow/data/guides.ts"', { encoding: 'utf8' });
+    } catch {
+      return [];
+    }
+  }
+
+  const added = [];
+  const re = /^\+\s*slug:\s*['"]([a-z0-9_-]+)['"]/gim;
+  let m;
+  while ((m = re.exec(patch)) !== null) {
+    if (!added.includes(m[1])) added.push(m[1]);
+  }
+  return added;
+}
+
+function buildGuidePost(slug) {
+  const enBundle = readJsonSafe(path.join('Meow', 'data', 'guides-i18n', 'en.json'));
+  const g = enBundle?.guides?.[slug];
+  if (!g || !g.title) return null;
+
+  const isSecurity = /security|danger|unsafe|audit|investigation|tlauncher|legacy/i.test(`${g.category || ''} ${g.title || ''} ${slug}`);
+  const prefix = isSecurity ? '[News]' : '[News]';
+  let title = `${prefix} ${g.title}`.trim();
+  if (title.length > 295) title = title.slice(0, 292).trimEnd() + '...';
+
+  const articleUrl = `https://meowlab.fun/en/guides/${slug}/`;
+  const lines = [];
+  if (g.summary) lines.push(`**${g.summary}**`, '');
+  if (isSecurity) {
+    lines.push('⚠️ **Security Note:** Read the full investigation and safety alternatives on MeowLab.', '');
+  }
+
+  const guidesTs = fs.existsSync('Meow/data/guides.ts') ? fs.readFileSync('Meow/data/guides.ts', 'utf8') : '';
+  const blockRe = new RegExp(`slug:\\s*['"]${slug}['"][\\s\\S]{0,600}?youtubeId:\\s*['"]([A-Za-z0-9_-]{6,})['"]`);
+  const ytMatch = guidesTs.match(blockRe);
+  if (ytMatch && ytMatch[1]) {
+    lines.push(`▶️ **Video Breakdown:** https://www.youtube.com/watch?v=${ytMatch[1]}`, '');
+  }
+
+  if (Array.isArray(g.sections) && g.sections.length > 0) {
+    lines.push('**What is inside:**');
+    for (const sec of g.sections.slice(0, 5)) {
+      if (sec.heading) lines.push(`- ${sec.heading}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('---', '');
+  lines.push(`📰 **[Read Full Article in 15 Languages on MeowLab](${articleUrl})**`);
+  lines.push(`🛡️ **[Browse Verified Open-Source Launchers](https://meowlab.fun/en/category/launcher/)**`);
+
+  return {
+    slug: `guide:${slug}`,
+    title,
+    text: lines.join('\n').trim(),
+  };
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run') || process.env.DRY_RUN === '1';
   const subreddit = (process.env.REDDIT_SUBREDDIT || DEFAULT_SUBREDDIT).trim().replace(/^r\//i, '');
   const discordWebhook = (process.env.DISCORD_FEED_WEBHOOK_URL || '').trim();
   const discordBotToken = (process.env.DISCORD_BOT_TOKEN || '').trim();
   const discordChannelId = (process.env.DISCORD_FEED_CHANNEL_ID || DEFAULT_DISCORD_CHANNEL_ID).trim();
-  const files = detectNewProjectFiles();
+  const manualRaw = (process.env.MANUAL_SLUG || '').trim();
+  const guideSlugs = detectNewGuideSlugs();
+  const files = manualRaw.toLowerCase().startsWith('guide:') ? [] : detectNewProjectFiles();
 
-  if (files.length === 0) {
-    console.log('No newly added projects detected. Nothing to post.');
+  if (files.length === 0 && guideSlugs.length === 0) {
+    console.log('No newly added projects or news articles detected. Nothing to post.');
     return;
   }
 
@@ -355,6 +440,19 @@ async function main() {
   const { postedSlugs, postedTitles } = await fetchAlreadyPostedFromDiscord(discordBotToken, discordChannelId);
   const usedSlugs = new Set();
   const posts = [];
+
+  for (const gSlug of guideSlugs) {
+    const gPost = buildGuidePost(gSlug);
+    if (!gPost) continue;
+    const gKey = gPost.slug.toLowerCase();
+    const gTitleKey = normalizeTitleKey(gPost.title);
+    if (postedSlugs.has(gKey) || postedTitles.has(gTitleKey) || usedSlugs.has(gKey)) {
+      console.log(`Skipping guide "${gSlug}" (already published).`);
+      continue;
+    }
+    usedSlugs.add(gKey);
+    posts.push(gPost);
+  }
 
   for (const file of batch) {
     if (file === '__AUTO_NEXT__') {

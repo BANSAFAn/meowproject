@@ -16,6 +16,69 @@
     "moreGuides": "あわせて読みたい"
   },
   "guides": {
+    "legacy-launcher-investigation": {
+      "category": "セキュリティ調査",
+      "title": "Legacy Launcher を信頼できない理由：人気の TLauncher 代替ランチャーを監査する",
+      "summary": "Legacy Launcher（旧 TL Legacy）は長年、TLauncher の「クリーンな」代替品として推奨されてきました。クローズドソースのプロプライエタリなコード、外部からの制御、セキュリティリスクにより、盲目的に信頼すべきではない理由を解説します。",
+      "disclaimer": "この記事は @Baneronetwo の動画解説（wdUvzeElcHw）と、MeowLab レジストリに掲載されている Legacy Launcher のセキュリティ調査資料に基づいています。配布モデル、出自、アーキテクチャに関する確認済みの事実を記録しており、すべてのプレイヤーに実行前の独立した確認を推奨しています。",
+      "sections": [
+        {
+          "heading": "Legacy Launcher が人気を集めた理由",
+          "paragraphs": [
+            "TLauncher をめぐる相次ぐ論争の後、フォーラムやおすすめスレッドでは Legacy Launcher（旧 TL Legacy）が「安全でクリーンな」代替品として広まりました。バニラ Minecraft、Forge、Fabric、NeoForge、OptiFine に対応し、Microsoft、Ely.by、オフラインプロファイルでのログインを可能にしています。",
+            "しかし、人気があるだけではソフトウェアの透明性は保証されません。上記の動画解説では、公式ランチャーファイル、起動時のランタイム挙動、そして実際にアプリケーションの動作を制御している主体を調査しました。"
+          ]
+        },
+        {
+          "heading": "クローズドソースのプロプライエタリなコードが最大のリスク",
+          "paragraphs": [
+            "Prism Launcher、XMCL、HMCL とは異なり、Legacy Launcher はフリーソフトウェアでもオープンソースでもありません。ソースコードは非公開（プロプライエタリ）であり、コミュニティがアップデート、ネットワーク通信、バックグラウンド挙動を独立して監査することはできません。",
+            "Minecraft ランチャーはすべて OS のユーザー権限で動作し、実行可能な Java ライブラリをダウンロードし、ゲームフォルダや認証トークンにアクセスします。コードが非公開であれば、開発者の言葉をそのまま信じるしかありません。"
+          ],
+          "bullets": [
+            "クローズドソースのプロプライエタリソフトウェア — GitHub、GitLab、Codeberg 上に公開コミット履歴がありません。",
+            "プロジェクトの出自とインフラ：ロシア（開発者 turikhay、旧ブランド名 TL Legacy）。",
+            "中央集権的なアップデート制御：起動時にどのモジュール、リソース、設定を取得するかをランチャーが決定します。",
+            "MeowLab セキュリティレジストリでのステータス：クローズドソースと確認されたセキュリティリスクのため DANGEROUS。"
+          ]
+        },
+        {
+          "heading": "フォーラムのおすすめを盲目的に信頼するのが危険な理由",
+          "paragraphs": [
+            "非公式 Minecraft ランチャーの議論における最大の落とし穴は、繰り返しによって作られた評判（「みんなクリーンだと言っている」）です。本当の安全性はコメント欄でどれだけ多くの人が同じ助言を繰り返しているかではなく、独立した技術検証から生まれます。",
+            "たとえ今すぐ古典的なウイルスのように見えなくても、プロプライエタリなアーキテクチャである以上、リモート設定、ダウンロードミラー、ランチャー更新を通じて、ユーザーの知らないうちに遠隔で挙動が変更される可能性があります。"
+          ]
+        },
+        {
+          "heading": "チェックリスト：Minecraft ランチャーを自分で評価する方法",
+          "paragraphs": [
+            "PC でランチャーを実行する前に、次の 4 つの基本基準を確認してください："
+          ],
+          "bullets": [
+            "ソースコードは明確なライセンス（GPL-3.0、MIT、Apache-2.0）の下で公開されていますか？",
+            "ゲームファイルやライブラリはどこからダウンロードされますか？公式の Mojang、Modrinth、CurseForge サーバーですか、それとも不明なプロキシですか？",
+            "プロジェクトの管理者や拠点は誰でどこにあり、透明な課題トラッカー（issue tracker）はありますか？",
+            "起動後に煩わしい広告、強制的に追加されたサーバーリスト項目、説明のつかないバックグラウンド活動はありませんか？"
+          ]
+        },
+        {
+          "heading": "安全なオープンソースの代替ランチャー",
+          "paragraphs": [
+            "最もシンプルな公式環境を求めるなら、公式 Minecraft Launcher を使用してください。完全に監査可能なコードで、柔軟な Modpack 管理、Java バージョン分離、内蔵 Modrinth/CurseForge サポートが必要な場合は、MeowLab カタログの検証済みオープンソースランチャーへ移行してください："
+          ],
+          "bullets": [
+            "Prism Launcher（GPL-3.0）— .mrpack サポートと厳格なインスタンス分離を備えた軽量なネイティブ C++/Qt ランチャー。",
+            "XMCL — X Minecraft Launcher（MIT）— ファイル重複排除、内蔵 MeowLab サーバーカタログ、P2P サポートを備えたモダンなクロスプラットフォームランチャー。",
+            "HMCL（GPL-3.0）— Windows、macOS、Linux 向けの実績あるオープンソース Java ランチャー。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Legacy Launcher セキュリティ調査資料（DANGEROUS）",
+        "TLauncher コード監査調査",
+        "検証済みオープンソースランチャー"
+      ]
+    },
     "tlauncher-code-audit": {
       "category": "セキュリティ調査",
       "title": "TLauncher にウイルスはない。では、なぜ危険なのか？",
@@ -43,11 +106,26 @@
             "しかもこれはデフォルトでオンになっています。オフにする設定チェックボックスには文字通り「匿名統計の送信を無効にする」と書かれており、オプトアウト方式で、許可を求められることはありません。プライバシーポリシー自体は収集を行っていることを正直に認めています。問題はその事実そのものではなく、その先に起きていることです。"
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_20.png", "caption": "写真 20 · sendMachineInfo は 5 か所から呼び出されている——送信は一度きりの偶然ではない。" },
-            { "src": "/guides/tlauncher-audit/foto_01.png", "caption": "写真 1 · sendMachineInfo のコード本体：デバイス UUID、GPU、RAM、CPU が stat.fastrepo.org 向けにまとめられる。" },
-            { "src": "/guides/tlauncher-audit/foto_13.png", "caption": "写真 13 · 「ハードウェアパスポート」が作られる場所：cmd.exe 経由で実行される systeminfo と wmic。" },
-            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "写真 2 · 初期設定：統計送信のトグルは最初から「オン」の状態で出荷されている。" },
-            { "src": "/guides/tlauncher-audit/foto_19.png", "caption": "写真 19 · コード内に並んで記述された統計スイッチとデバイス UUID。" }
+            {
+              "src": "/guides/tlauncher-audit/foto_20.png",
+              "caption": "写真 20 · sendMachineInfo は 5 か所から呼び出されている——送信は一度きりの偶然ではない。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_01.png",
+              "caption": "写真 1 · sendMachineInfo のコード本体：デバイス UUID、GPU、RAM、CPU が stat.fastrepo.org 向けにまとめられる。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_13.png",
+              "caption": "写真 13 · 「ハードウェアパスポート」が作られる場所：cmd.exe 経由で実行される systeminfo と wmic。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_02.png",
+              "caption": "写真 2 · 初期設定：統計送信のトグルは最初から「オン」の状態で出荷されている。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_19.png",
+              "caption": "写真 19 · コード内に並んで記述された統計スイッチとデバイス UUID。"
+            }
           ]
         },
         {
@@ -57,11 +135,26 @@
             "そのログには何が含まれているのか？あなたの Windows ユーザー名、コンピュータ名、ディスク上のファイルパスです。こちらが実際に取得したログ——すべての行が C:\\Users\\vovas\\... で始まっています。"
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_18.png", "caption": "写真 18 · アップロード前：readFileLog() は一部ではなくログ全体を読み込む。" },
-            { "src": "/guides/tlauncher-audit/foto_03.png", "caption": "写真 3 · securelogger.net へ POST されるログ——内蔵設定には 3 つのエンドポイントがある。" },
-            { "src": "/guides/tlauncher-audit/foto_17.png", "caption": "写真 17 · クラッシュが発生すると——ログが自動で送信される。" },
-            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "写真 4 · 実機起動で取得した実際のログ：すべての行に Windows ユーザー名が含まれている。" },
-            { "src": "/guides/tlauncher-audit/foto_16.png", "caption": "写真 16 · 同じ実機ログ：システム詳細とダウンロード中のファイル一覧。" }
+            {
+              "src": "/guides/tlauncher-audit/foto_18.png",
+              "caption": "写真 18 · アップロード前：readFileLog() は一部ではなくログ全体を読み込む。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_03.png",
+              "caption": "写真 3 · securelogger.net へ POST されるログ——内蔵設定には 3 つのエンドポイントがある。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_17.png",
+              "caption": "写真 17 · クラッシュが発生すると——ログが自動で送信される。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_04.png",
+              "caption": "写真 4 · 実機起動で取得した実際のログ：すべての行に Windows ユーザー名が含まれている。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_16.png",
+              "caption": "写真 16 · 同じ実機ログ：システム詳細とダウンロード中のファイル一覧。"
+            }
           ]
         },
         {
@@ -71,8 +164,14 @@
             "そのレポートにはマザーボードの型番、BIOS バージョン、ハードウェアのシリアル番号が含まれます。ログデータと組み合わせれば、アカウント登録が一切なくてもあなたのコンピュータを特定できる識別子のセットになります。コードとダンプ内の実際の dxdiag.txt を照合したところ、マシン名、Machine Id、BIOS バージョン、ノート PC の型番、CPU まで、すべて記録されていました。"
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_05.png", "caption": "写真 5 · レポートが存在しないか 10 日以上古い場合、ランチャーが自動で dxdiag を実行する。" },
-            { "src": "/guides/tlauncher-audit/foto_06.png", "caption": "写真 6 · 取得した実際の dxdiag レポート：Machine Id、BIOS、ノート PC の型番。" }
+            {
+              "src": "/guides/tlauncher-audit/foto_05.png",
+              "caption": "写真 5 · レポートが存在しないか 10 日以上古い場合、ランチャーが自動で dxdiag を実行する。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_06.png",
+              "caption": "写真 6 · 取得した実際の dxdiag レポート：Machine Id、BIOS、ノート PC の型番。"
+            }
           ]
         },
         {
@@ -82,9 +181,18 @@
             "それだけでなく、ランチャーは独自サーバーから削除リストを受け取ります。キャッシュの中から、削除対象となる 22 個のサーバー（hypemc.su を含む）が記された実際の設定ファイルが見つかり、コードはそれらをリストから静かに消去します。さらにはサーバーアドレスを別のものに書き換えることさえ可能です（私たちのダンプでは ru.dexland.su が無断で ru.dexland.org に書き換えられていました）。つまり、ゲーム内で見ている「お気に入りサーバー一覧」は、部分的に外部から操作されているのです。"
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_22.png", "caption": "写真 22 · ダンプ内のキャッシュされた実際の広告：FunnyMC と BOMJPVP——「おすすめ」サーバーの正体は広告。" },
-            { "src": "/guides/tlauncher-audit/foto_07.png", "caption": "写真 7 · servers.dat を編集するコード：追加、復活、削除、アドレス書き換えを行う。" },
-            { "src": "/guides/tlauncher-audit/foto_08.png", "caption": "写真 8 · サーバーから受信した実際の設定：削除対象の 22 サーバーがディスクにキャッシュされている。" }
+            {
+              "src": "/guides/tlauncher-audit/foto_22.png",
+              "caption": "写真 22 · ダンプ内のキャッシュされた実際の広告：FunnyMC と BOMJPVP——「おすすめ」サーバーの正体は広告。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_07.png",
+              "caption": "写真 7 · servers.dat を編集するコード：追加、復活、削除、アドレス書き換えを行う。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_08.png",
+              "caption": "写真 8 · サーバーから受信した実際の設定：削除対象の 22 サーバーがディスクにキャッシュされている。"
+            }
           ]
         },
         {
@@ -94,7 +202,10 @@
             "このサーバーを通じて、tlauncher.org の Web ページからあなたのランチャーへ命令を送ることができます。特定のサーバーを指定してゲームを起動させたり、任意の MOD パックを開かせたりできるのです。しかも証明書キーストアのパスワードはソースコードにハードコードされています——文字通り test123123 です。言い換えれば、JAR を展開した誰もが読めるパスワードで守られたリモート操作パネルが、あなたの localhost 上で動いていることになります。"
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_09.png", "caption": "写真 9 · 設定内のポート、ソケットを開くコード、ハードコードされたキーストアパスワード test123123——そして実際のログ行 run server on 37842。" }
+            {
+              "src": "/guides/tlauncher-audit/foto_09.png",
+              "caption": "写真 9 · 設定内のポート、ソケットを開くコード、ハードコードされたキーストアパスワード test123123——そして実際のログ行 run server on 37842。"
+            }
           ]
         },
         {
@@ -104,7 +215,10 @@
             "メモ帳で開くだけで、鍵が画面に表示されます。あなたの PC 上のあらゆるプログラム——チートツールでも、「ウイルス」でも、ブラウザ拡張機能でさえ——そのファイルを密かにコピーしてパスワードなしでアカウントに侵入できます。あなたの名前でプレイしたり、スキンを奪ったり、データを書き換えたりできてしまうのです。"
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_10.png", "caption": "写真 10 · Account.java：accessToken が平文のまま書き込まれ、そのまま読み戻されている。" }
+            {
+              "src": "/guides/tlauncher-audit/foto_10.png",
+              "caption": "写真 10 · Account.java：accessToken が平文のまま書き込まれ、そのまま読み戻されている。"
+            }
           ]
         },
         {
@@ -114,8 +228,14 @@
             "一方で利用規約には、TLauncher は広告主とデータを共有しないと記されています。「共有しない」という言葉と「起動のたびにアカウントトークンを送信する広告モジュール」はまったく噛み合いません。サーバーが \"Invalid token.\" と返した場合、ランチャーはプロファイルマネージャーからそのアカウントを削除します——毎回の起動時に検証するほど、このトークンが重要視されているのは明らかです。"
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_11.png", "caption": "写真 11 · AdvertisingStatusObservable.java：clientToken と accessToken がまとめられ、起動のたびに POST される。" },
-            { "src": "/guides/tlauncher-audit/foto_21.png", "caption": "写真 21 · 鍵が送信される具体的なエンドポイント。" }
+            {
+              "src": "/guides/tlauncher-audit/foto_11.png",
+              "caption": "写真 11 · AdvertisingStatusObservable.java：clientToken と accessToken がまとめられ、起動のたびに POST される。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_21.png",
+              "caption": "写真 21 · 鍵が送信される具体的なエンドポイント。"
+            }
           ]
         },
         {
@@ -126,11 +246,26 @@
             "さらにパッケージ内には 35 MB のサーバーエンジン MockServer（スターターの依存関係にある mockserver-netty-no-dependencies-5.14.0.jar）が同梱されていますが、明示的なコードのどこからも参照されていません。これに、内蔵ブラウザでウィンドウ内に描画され、クリックのたびにサーバーへ報告される広告ページを加えれば、フリーズの謎は解けます。あなたの CPU、RAM、そしてインターネット回線は常に誰かと共有されているのです。"
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_14.png", "caption": "写真 14 · ゲーム起動のたびに送信される別のレポート。" },
-            { "src": "/guides/tlauncher-audit/foto_12.png", "caption": "写真 12 · 内蔵設定で 3 つ目のリポジトリが平文 http:// で記述されており、実機ログでも動作が確認できる。" },
-            { "src": "/guides/tlauncher-audit/foto_26.png", "caption": "写真 26 · スターターが自社ドメインの疎通を確認している——あなたの PC から。" },
-            { "src": "/guides/tlauncher-audit/foto_24.png", "caption": "写真 24 · MockServer：スターターの依存関係としてダウンロードされる 35 MB のサーバーエンジン。" },
-            { "src": "/guides/tlauncher-audit/foto_23.png", "caption": "写真 23 · 広告をクリックするとサーバーへのレポートとして送信される。" }
+            {
+              "src": "/guides/tlauncher-audit/foto_14.png",
+              "caption": "写真 14 · ゲーム起動のたびに送信される別のレポート。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_12.png",
+              "caption": "写真 12 · 内蔵設定で 3 つ目のリポジトリが平文 http:// で記述されており、実機ログでも動作が確認できる。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_26.png",
+              "caption": "写真 26 · スターターが自社ドメインの疎通を確認している——あなたの PC から。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_24.png",
+              "caption": "写真 24 · MockServer：スターターの依存関係としてダウンロードされる 35 MB のサーバーエンジン。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_23.png",
+              "caption": "写真 23 · 広告をクリックするとサーバーへのレポートとして送信される。"
+            }
           ]
         },
         {
@@ -140,8 +275,14 @@
             "欧州の GDPR は明確です。まず明示的な同意があり、その後にデータ収集です。ここには同意が一切なく、明確な違反です。ウクライナの「個人データ保護法」も同様の要件を定めており、そこでも誰も同意を与えていません。そして運営会社自体はセーシェルに登記されており、法的に責任を問うことは事実上不可能です。"
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_04.png", "caption": "写真 4（再掲） · 確認用ショット：ログの各行に含まれるユーザー名——あなたを特定するデータ。" },
-            { "src": "/guides/tlauncher-audit/foto_02.png", "caption": "写真 2（再掲） · 確認用ショット：収集はデフォルトでオン。同意の解除はユーザー任せ。" }
+            {
+              "src": "/guides/tlauncher-audit/foto_04.png",
+              "caption": "写真 4（再掲） · 確認用ショット：ログの各行に含まれるユーザー名——あなたを特定するデータ。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_02.png",
+              "caption": "写真 2（再掲） · 確認用ショット：収集はデフォルトでオン。同意の解除はユーザー任せ。"
+            }
           ]
         },
         {
@@ -158,8 +299,14 @@
             "もし TLauncher を使い続ける場合でも、せめて設定で広告と統計送信をオフにし、本物のパスワードをそこに保存しないでください。最も良いのは完全にアンインストールし、ユーザープロファイル内に隠しの .tlauncher フォルダが残っていないか確認することです。"
           ],
           "images": [
-            { "src": "/guides/tlauncher-audit/foto_15.png", "caption": "写真 15 · ユーザープロファイル内の隠し .tlauncher フォルダの様子。" },
-            { "src": "/guides/tlauncher-audit/foto_25.png", "caption": "写真 25 · 隠されたリセット機能：removedFolders.txt + ResetView——実際に何が削除されるのか確認を。" }
+            {
+              "src": "/guides/tlauncher-audit/foto_15.png",
+              "caption": "写真 15 · ユーザープロファイル内の隠し .tlauncher フォルダの様子。"
+            },
+            {
+              "src": "/guides/tlauncher-audit/foto_25.png",
+              "caption": "写真 25 · 隠されたリセット機能：removedFolders.txt + ResetView——実際に何が削除されるのか確認を。"
+            }
           ]
         },
         {
@@ -168,23 +315,71 @@
             "上記のすべての主張は、TLauncher 2.9381 の逆コンパイル済みソースコード内の具体的なファイルと行に対応しています："
           ],
           "table": {
-            "headers": ["調査結果", "確認箇所"],
+            "headers": [
+              "調査結果",
+              "確認箇所"
+            ],
             "rows": [
-              ["ハードウェアパスポートを毎日送信", "StatisticsUtil.java (sendMachineInfo), TLauncher.java"],
-              ["統計送信がデフォルトで有効", "tlauncher-2.0.properties (gui.statistics.checkbox=false)"],
-              ["システムコマンド（systeminfo、wmic）", "OS.java (cmd.exe /C chcp 437 & systeminfo)"],
-              ["クラッシュ時に完全なログを送信", "TlauncherUtil.java (readFileLog → POST to log.system)"],
-              ["ログ送信先エンドポイント", "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"],
-              ["10 日ごとの dxdiag 実行", "TlauncherUtil.java (dxdiag /whql:off /t)"],
-              ["servers.dat の改変", "InnerMinecraftServersImpl.java"],
-              ["削除対象の 22 サーバー", "cached inner_servers-1.3.json (removedServers)"],
-              ["隠しローカルサーバーとポート", "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"],
-              ["ハードコードされたキーストアパスワード", "SitePlay.java (test123123)"],
-              ["平文で保存されるアカウントキー", "Account.java → TlauncherProfiles.json"],
-              ["広告モジュールがトークンを POST 送信", "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"],
-              ["平文 HTTP によるダウンロード", "inner.tlauncher.properties (http://advancedrepository.net)"],
-              ["ゲーム起動ごとのレポート送信", "GameRunningListener.java (save/run/version)"],
-              ["同梱された MockServer エンジン", "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"]
+              [
+                "ハードウェアパスポートを毎日送信",
+                "StatisticsUtil.java (sendMachineInfo), TLauncher.java"
+              ],
+              [
+                "統計送信がデフォルトで有効",
+                "tlauncher-2.0.properties (gui.statistics.checkbox=false)"
+              ],
+              [
+                "システムコマンド（systeminfo、wmic）",
+                "OS.java (cmd.exe /C chcp 437 & systeminfo)"
+              ],
+              [
+                "クラッシュ時に完全なログを送信",
+                "TlauncherUtil.java (readFileLog → POST to log.system)"
+              ],
+              [
+                "ログ送信先エンドポイント",
+                "inner.tlauncher.properties (securelogger.net, securelogger.top, ruzone.securelogger.top)"
+              ],
+              [
+                "10 日ごとの dxdiag 実行",
+                "TlauncherUtil.java (dxdiag /whql:off /t)"
+              ],
+              [
+                "servers.dat の改変",
+                "InnerMinecraftServersImpl.java"
+              ],
+              [
+                "削除対象の 22 サーバー",
+                "cached inner_servers-1.3.json (removedServers)"
+              ],
+              [
+                "隠しローカルサーバーとポート",
+                "SitePlay.java, inner.tlauncher.properties (local.ports.client.play=37842,42951)"
+              ],
+              [
+                "ハードコードされたキーストアパスワード",
+                "SitePlay.java (test123123)"
+              ],
+              [
+                "平文で保存されるアカウントキー",
+                "Account.java → TlauncherProfiles.json"
+              ],
+              [
+                "広告モジュールがトークンを POST 送信",
+                "AdvertisingStatusObservable.java → auth.tlauncher.org/skin/advertising/status"
+              ],
+              [
+                "平文 HTTP によるダウンロード",
+                "inner.tlauncher.properties (http://advancedrepository.net)"
+              ],
+              [
+                "ゲーム起動ごとのレポート送信",
+                "GameRunningListener.java (save/run/version)"
+              ],
+              [
+                "同梱された MockServer エンジン",
+                "starter dependencies (mockserver-netty-no-dependencies-5.14.0.jar, 35 MB)"
+              ]
             ]
           }
         }

@@ -53,8 +53,8 @@ interface ParsedPost {
 
 function extractProjectKey(title: string, text: string, url?: string): string {
   const combined = `${url || ''}\n${text}\n${title}`;
-  const m = combined.match(/meowlab\.fun\/(?:[a-z]{2}\/)?project\/([a-z0-9_-]+)/i);
-  if (m && m[1]) return `slug:${m[1].toLowerCase()}`;
+  const m = combined.match(/meowlab\.fun\/(?:[a-z]{2}\/)?(project|guides)\/([a-z0-9_-]+)/i);
+  if (m && m[2]) return `${m[1].toLowerCase() === 'guides' ? 'guide' : 'slug'}:${m[2].toLowerCase()}`;
   return `title:${title.toLowerCase().replace(/\s+/g, ' ').trim()}`;
 }
 
