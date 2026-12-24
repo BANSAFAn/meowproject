@@ -186,11 +186,18 @@ const jsonLdSchema = {
       '@type': 'Organization',
       '@id': `${siteOrigin}/#organization`,
       name: 'MeowLab',
-      alternateName: ['meowlab', 'meowlab.fun', 'meowl', 'meowlabs', 'MeowProject'],
+      alternateName: ['meowlab', 'meowlab.fun', 'MeowLab.fun', 'meowl', 'meowlabs', 'r/Meowlabs', 'MeowProject'],
       url: `${siteOrigin}/`,
       logo: `${siteOrigin}/apple-touch-icon.png`,
       founder: { '@id': `${siteOrigin}/#author` },
-      sameAs: [siteRepoUrl, youtubeJoinUrl, 'https://gitlab.com/banernotfake/meowproject', 'https://codeberg.org/Baneronetwo/meowlab'],
+      sameAs: [
+        siteRepoUrl,
+        youtubeJoinUrl,
+        'https://www.reddit.com/r/Meowlabs/',
+        'https://discord.com/invite/FEyMjn3mtA',
+        'https://gitlab.com/banernotfake/meowproject',
+        'https://codeberg.org/Baneronetwo/meowlab',
+      ],
     },
     ...(breadcrumbItems.length > 1
       ? [
@@ -206,9 +213,13 @@ const jsonLdSchema = {
 ---
 
 <title>{seoPageTitle}</title>
+<meta name="application-name" content="MeowLab (meowlab.fun)" />
 <meta name="description" content={pageDescription} />
 <meta name="keywords" content={seoKeywords} />
 <meta name="author" content="Baneronetwo (MeowLab)" />
+<link rel="me" href="https://github.com/BANSAFAn/meowproject" />
+<link rel="me" href="https://www.reddit.com/r/Meowlabs/" />
+<link rel="me" href="https://www.youtube.com/@Baneronetwo" />
 <meta name="google-adsense-account" content="ca-pub-1971537508108235" />
 <script
   async

@@ -234,7 +234,10 @@ const canonicalUrl = selectedProject
     ? `${siteOrigin}${getCategoryHref(lang, initialCategory)}`
     : `${siteOrigin}${getLangHref(lang)}`;
 
-const seoPageTitle = pageTitle.includes('MeowLab') ? pageTitle : `${pageTitle} | MeowLab`;
+const seoPageTitle =
+  !selectedProject && (!initialCategory || initialCategory === 'all')
+    ? (pageTitle.includes('meowlab.fun') ? pageTitle : `MeowLab (meowlab.fun) — ${pageTitle.replace(/^MeowLab\s*[—–|-]\s*/i, '')}`)
+    : (pageTitle.includes('MeowLab') ? pageTitle : `${pageTitle} | MeowLab (meowlab.fun)`);
 const seoKeywords = `meowlab, meowl, meowlabs, baneronetwo, meowlab.fun, MeowProject, ${t.metaKeywords || ''}`;
 const seoCategoryMap: Record<string, string> = {
   launcher: t.catLauncher,

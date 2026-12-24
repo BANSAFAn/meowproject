@@ -28,7 +28,7 @@ Devvit.addSettings([
 const POSTED_HASH_KEY = 'meowlab:posted_discord_msgs';
 const POSTED_SLUGS_KEY = 'meowlab:posted_project_slugs';
 const JOB_ID_KEY = 'meowlab:scheduler_job_id';
-const MAX_POSTS_PER_SYNC = 3;
+const MAX_POSTS_PER_SYNC = 6;
 
 interface DiscordEmbed {
   title?: string;
@@ -154,7 +154,7 @@ async function syncNewMessages(context: {
   if (!channelId || !botToken) return 0;
 
   const subreddit = await context.reddit.getCurrentSubreddit();
-  const messages = await fetchDiscordMessages(channelId, botToken, 50);
+  const messages = await fetchDiscordMessages(channelId, botToken, 100);
   if (messages.length === 0) return 0;
 
   const postedMap = (await context.redis.hGetAll(POSTED_HASH_KEY)) || {};
@@ -176,11 +176,16 @@ async function syncNewMessages(context: {
       await context.redis.hSet(POSTED_HASH_KEY, { [msg.id]: 'duplicate-skipped' });
       continue;
     }
-    await context.reddit.submitPost({
+    const submitted = await context.reddit.submitPost({
       subredditName: subreddit.name,
       title: parsed.title,
       text: parsed.text,
     });
+    try {
+      await submitted.approve();
+    } catch (approveErr) {
+      console.warn('[MeowLab Discord->Reddit] Auto-approve note:', approveErr);
+    }
     const nowIso = new Date().toISOString();
     await context.redis.hSet(POSTED_HASH_KEY, { [msg.id]: nowIso });
     await context.redis.hSet(POSTED_SLUGS_KEY, { [parsed.key]: nowIso });
@@ -285,15 +290,20 @@ Devvit.addMenuItem({
         context.ui.showToast('All projects from the Discord feed are already posted!');
         return;
       }
-      await context.reddit.submitPost({
+      const submitted = await context.reddit.submitPost({
         subredditName: subreddit.name,
         title: latest.title,
         text: latest.text,
       });
+      try {
+        await submitted.approve();
+      } catch (approveErr) {
+        console.warn('[MeowLab Discord->Reddit] Auto-approve note:', approveErr);
+      }
       const nowIso = new Date().toISOString();
       await context.redis.hSet(POSTED_HASH_KEY, { [latest.id]: nowIso });
       await context.redis.hSet(POSTED_SLUGS_KEY, { [latest.key]: nowIso });
-      context.ui.showToast(`Posted "${latest.title.slice(0, 60)}" to r/${subreddit.name}!`);
+      context.ui.showToast(`Posted & approved "${latest.title.slice(0, 55)}" to r/${subreddit.name}!`);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       console.error('[MeowLab Discord->Reddit] Post latest failed:', err);
