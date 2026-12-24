@@ -1,0 +1,23 @@
+{
+  "slug": "chunkwise",
+  "name": "Chunkwise",
+  "shortName": "Chunkwise",
+  "category": "website",
+  "icon": "/projects/chunkwise/icon.png",
+  "country": "Global",
+  "developer": "Chunkwise",
+  "license": "Proprietary",
+  "platforms": [
+    "Web"
+  ],
+  "website": "https://chunkwise.cc/",
+  "sourceLinks": [],
+  "issueThreadNumber": 377,
+  "issueSearchTerm": "Chunkwise",
+  "tags": [
+    "website",
+    "Web",
+    "Global"
+  ],
+  "screenshots": []
+}
