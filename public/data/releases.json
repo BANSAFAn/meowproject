@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T01:02:59.836Z",
+  "updatedAt": "2026-12-24T07:23:58.859Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -70,13 +70,22 @@
     "gilealauncher": {
       "repo": "TensaCraft/GileaLauncher",
       "source": "github",
-      "tag": "v0.1.9",
-      "name": "GileaLauncher 0.1.9",
-      "publishedAt": "2026-12-22",
-      "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.9",
+      "tag": "v0.1.10",
+      "name": "GileaLauncher 0.1.10",
+      "publishedAt": "2026-12-24",
+      "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.10",
       "prerelease": false,
-      "changelog": "# v0.1.9\n\nChanges since `v0.1.8`.\n\n## New Features\n\n- **Launch:** Skin cache files of only zeros are removed before a launch\n- **Builds:** A build's caches can be cleared to the recycle bin from its menu\n\n## Fixes\n\n- **Builds:** Cache clearing keeps to player data under any name and answers its own dialog\n- **Builds:** A cache folder without files is not offered for clearing",
+      "changelog": "# v0.1.10\n\nChanges since `v0.1.9`.\n\n## New Features\n\n- **Horizon:** Pick the Minecraft version of a build and move a build to a newer one\n\n## Fixes\n\n- **Horizon:** Each build keeps a working Horizon of its own Minecraft version\n- **Horizon:** Keep working builds through a damaged state, running games and versions that cannot start\n- **Horizon:** Make the newer version mark a button and drop late answers in the dialogs\n- **Horizon:** Keep builds that only did not answer, ask again after a garbled reply, stay busy on reopen",
       "history": [
+        {
+          "tag": "v0.1.10",
+          "name": "GileaLauncher 0.1.10",
+          "publishedAt": "2026-12-24",
+          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.10",
+          "prerelease": false,
+          "changelog": "# v0.1.10\n\nChanges since `v0.1.9`.\n\n## New Features\n\n- **Horizon:** Pick the Minecraft version of a build and move a build to a newer one\n\n## Fixes\n\n- **Horizon:** Each build keeps a working Horizon of its own Minecraft version\n- **Horizon:** Keep working builds through a damaged state, running games and versions that cannot start\n- **Horizon:** Make the newer version mark a button and drop late answers in the dialogs\n- **Horizon:** Keep builds that only did not answer, ask again after a garbled reply, stay busy on reopen",
+          "source": "github"
+        },
         {
           "tag": "v0.1.9",
           "name": "GileaLauncher 0.1.9",
@@ -120,15 +129,6 @@
           "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.5",
           "prerelease": false,
           "changelog": "# v0.1.5\n\nChanges since `v0.1.4`.\n\n## New Features\n\n- **Net:** A host the system's DNS cannot find is looked up through Cloudflare and Google over HTTPS\n\n## Fixes\n\n- **Net:** A download waits up to a minute for a dropped network before the files left fail\n- **Install:** An install the network cut off tells the player plainly that a retry goes on",
-          "source": "github"
-        },
-        {
-          "tag": "v0.1.4",
-          "name": "GileaLauncher 0.1.4",
-          "publishedAt": "2026-11-10",
-          "url": "https://github.com/TensaCraft/GileaLauncher/releases/tag/v0.1.4",
-          "prerelease": false,
-          "changelog": "# v0.1.4\n\nChanges since `v0.1.3`.\n\n## New Features\n\n- **Content:** A module's game lists and switches its own mods and shader pack in the launcher\n- **Horizon:** Horizon builds get content mods and switchable packs from a source named just Horizon",
           "source": "github"
         }
       ]
@@ -1626,65 +1626,65 @@
     "distant-horizons": {
       "repo": "modrinth:distanthorizons",
       "source": "modrinth",
-      "tag": "3.4.1-26.4",
-      "name": "3.4.1 - 26.4 neo/fabric",
-      "publishedAt": "2026-12-09",
-      "url": "https://modrinth.com/mod/distanthorizons/version/6z84fgxm",
+      "tag": "3.5.0-26.4.1",
+      "name": "3.5.0 - 26.4.1 neo/fabric",
+      "publishedAt": "2026-12-24",
+      "url": "https://modrinth.com/mod/distanthorizons/version/uKIztHql",
       "prerelease": false,
-      "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+      "changelog": "## Highlights:\n\n- Upped API version 7.3.0 -> 7.4.0\n- Add MC 26.4.1 support\n- Reduce VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC versions\n\t- Using Iris on an older MC version will result in these savings not being present for compatibility reasons\n- Increased the max render distance to allow rendering the entire world\n- Added tree, structure, and foliage generation to surface generation\n- Significantly improved surface world gen speed for Minecraft 1.19.2 and newer\n- New BlockID API for shader mods like Iris (needs Iris support)\n- Accurate glass rendering\n- Plant model offsets and connected fences in 1.12.2\n\n### Known Issues\n- The world gen ETA is extremely inaccurate for Surface generation\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4.1 support\n- Tree, structure, and foliage generation to surface generation\n- Saved LODs only mode for servers\n\t- A server can be set to only send the LODs it already has, without generating new ones for players\n- F3+U frustum capture debug keybind\n- Show VRAM usage and LOD buffer count in F3\n- 1.12.2 model offsets\n- Chat messages for world import errors\n- New BlockID API for shader mods like Iris (needs Iris support)\n\n**Improvements:**\n\n- New vertex format lowers LOD buffer VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC version",
       "history": [
         {
-          "tag": "3.4.1-26.4",
-          "name": "3.4.1 - 26.4 neo/fabric",
-          "publishedAt": "2026-12-09",
-          "url": "https://modrinth.com/mod/distanthorizons/version/6z84fgxm",
+          "tag": "3.5.0-26.4.1",
+          "name": "3.5.0 - 26.4.1 neo/fabric",
+          "publishedAt": "2026-12-24",
+          "url": "https://modrinth.com/mod/distanthorizons/version/uKIztHql",
           "prerelease": false,
-          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "changelog": "## Highlights:\n\n- Upped API version 7.3.0 -> 7.4.0\n- Add MC 26.4.1 support\n- Reduce VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC versions\n\t- Using Iris on an older MC version will result in these savings not being present for compatibility reasons\n- Increased the max render distance to allow rendering the entire world\n- Added tree, structure, and foliage generation to surface generation\n- Significantly improved surface world gen speed for Minecraft 1.19.2 and newer\n- New BlockID API for shader mods like Iris (needs Iris support)\n- Accurate glass rendering\n- Plant model offsets and connected fences in 1.12.2\n\n### Known Issues\n- The world gen ETA is extremely inaccurate for Surface generation\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4.1 support\n- Tree, structure, and foliage generation to surface generation\n- Saved LODs only mode for servers\n\t- A server can be set to only send the LODs it already has, without generating new ones for players\n- F3+U frustum capture debug keybind\n- Show VRAM usage and LOD buffer count in F3\n- 1.12.2 model offsets\n- Chat messages for world import errors\n- New BlockID API for shader mods like Iris (needs Iris support)\n\n**Improvements:**\n\n- New vertex format lowers LOD buffer VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC version",
           "source": "modrinth"
         },
         {
-          "tag": "3.4.1-26.3",
-          "name": "3.4.1 - 26.3 neo/fabric",
-          "publishedAt": "2026-12-09",
-          "url": "https://modrinth.com/mod/distanthorizons/version/IhoXrCRh",
+          "tag": "3.5.0-26.3",
+          "name": "3.5.0 - 26.3 neo/fabric",
+          "publishedAt": "2026-12-24",
+          "url": "https://modrinth.com/mod/distanthorizons/version/XaC1n3Jz",
           "prerelease": false,
-          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "changelog": "## Highlights:\n\n- Upped API version 7.3.0 -> 7.4.0\n- Add MC 26.4.1 support\n- Reduce VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC versions\n\t- Using Iris on an older MC version will result in these savings not being present for compatibility reasons\n- Increased the max render distance to allow rendering the entire world\n- Added tree, structure, and foliage generation to surface generation\n- Significantly improved surface world gen speed for Minecraft 1.19.2 and newer\n- New BlockID API for shader mods like Iris (needs Iris support)\n- Accurate glass rendering\n- Plant model offsets and connected fences in 1.12.2\n\n### Known Issues\n- The world gen ETA is extremely inaccurate for Surface generation\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4.1 support\n- Tree, structure, and foliage generation to surface generation\n- Saved LODs only mode for servers\n\t- A server can be set to only send the LODs it already has, without generating new ones for players\n- F3+U frustum capture debug keybind\n- Show VRAM usage and LOD buffer count in F3\n- 1.12.2 model offsets\n- Chat messages for world import errors\n- New BlockID API for shader mods like Iris (needs Iris support)\n\n**Improvements:**\n\n- New vertex format lowers LOD buffer VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC version",
           "source": "modrinth"
         },
         {
-          "tag": "3.4.1-26.2",
-          "name": "3.4.1 - 26.2 neo/fabric",
-          "publishedAt": "2026-12-09",
-          "url": "https://modrinth.com/mod/distanthorizons/version/P7LAZZ88",
+          "tag": "3.5.0-26.2",
+          "name": "3.5.0 - 26.2 neo/fabric",
+          "publishedAt": "2026-12-24",
+          "url": "https://modrinth.com/mod/distanthorizons/version/8AS3yeeq",
           "prerelease": false,
-          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "changelog": "## Highlights:\n\n- Upped API version 7.3.0 -> 7.4.0\n- Add MC 26.4.1 support\n- Reduce VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC versions\n\t- Using Iris on an older MC version will result in these savings not being present for compatibility reasons\n- Increased the max render distance to allow rendering the entire world\n- Added tree, structure, and foliage generation to surface generation\n- Significantly improved surface world gen speed for Minecraft 1.19.2 and newer\n- New BlockID API for shader mods like Iris (needs Iris support)\n- Accurate glass rendering\n- Plant model offsets and connected fences in 1.12.2\n\n### Known Issues\n- The world gen ETA is extremely inaccurate for Surface generation\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4.1 support\n- Tree, structure, and foliage generation to surface generation\n- Saved LODs only mode for servers\n\t- A server can be set to only send the LODs it already has, without generating new ones for players\n- F3+U frustum capture debug keybind\n- Show VRAM usage and LOD buffer count in F3\n- 1.12.2 model offsets\n- Chat messages for world import errors\n- New BlockID API for shader mods like Iris (needs Iris support)\n\n**Improvements:**\n\n- New vertex format lowers LOD buffer VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC version",
           "source": "modrinth"
         },
         {
-          "tag": "3.4.1-26.1.2",
-          "name": "3.4.1 - 26.1.2 neo/fabric",
-          "publishedAt": "2026-12-09",
-          "url": "https://modrinth.com/mod/distanthorizons/version/1ezNA5K5",
+          "tag": "3.5.0-26.1.2",
+          "name": "3.5.0 - 26.1.2 neo/fabric",
+          "publishedAt": "2026-12-24",
+          "url": "https://modrinth.com/mod/distanthorizons/version/GSy9D1lk",
           "prerelease": false,
-          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "changelog": "## Highlights:\n\n- Upped API version 7.3.0 -> 7.4.0\n- Add MC 26.4.1 support\n- Reduce VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC versions\n\t- Using Iris on an older MC version will result in these savings not being present for compatibility reasons\n- Increased the max render distance to allow rendering the entire world\n- Added tree, structure, and foliage generation to surface generation\n- Significantly improved surface world gen speed for Minecraft 1.19.2 and newer\n- New BlockID API for shader mods like Iris (needs Iris support)\n- Accurate glass rendering\n- Plant model offsets and connected fences in 1.12.2\n\n### Known Issues\n- The world gen ETA is extremely inaccurate for Surface generation\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4.1 support\n- Tree, structure, and foliage generation to surface generation\n- Saved LODs only mode for servers\n\t- A server can be set to only send the LODs it already has, without generating new ones for players\n- F3+U frustum capture debug keybind\n- Show VRAM usage and LOD buffer count in F3\n- 1.12.2 model offsets\n- Chat messages for world import errors\n- New BlockID API for shader mods like Iris (needs Iris support)\n\n**Improvements:**\n\n- New vertex format lowers LOD buffer VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC version",
           "source": "modrinth"
         },
         {
-          "tag": "3.4.1-1.21.11",
-          "name": "3.4.1 - 1.21.11 neo/fabric",
-          "publishedAt": "2026-12-09",
-          "url": "https://modrinth.com/mod/distanthorizons/version/nJU5El3j",
+          "tag": "3.5.0-1.21.11",
+          "name": "3.5.0 - 1.21.11 neo/fabric",
+          "publishedAt": "2026-12-24",
+          "url": "https://modrinth.com/mod/distanthorizons/version/ZanNAXDM",
           "prerelease": false,
-          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "changelog": "## Highlights:\n\n- Upped API version 7.3.0 -> 7.4.0\n- Add MC 26.4.1 support\n- Reduce VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC versions\n\t- Using Iris on an older MC version will result in these savings not being present for compatibility reasons\n- Increased the max render distance to allow rendering the entire world\n- Added tree, structure, and foliage generation to surface generation\n- Significantly improved surface world gen speed for Minecraft 1.19.2 and newer\n- New BlockID API for shader mods like Iris (needs Iris support)\n- Accurate glass rendering\n- Plant model offsets and connected fences in 1.12.2\n\n### Known Issues\n- The world gen ETA is extremely inaccurate for Surface generation\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4.1 support\n- Tree, structure, and foliage generation to surface generation\n- Saved LODs only mode for servers\n\t- A server can be set to only send the LODs it already has, without generating new ones for players\n- F3+U frustum capture debug keybind\n- Show VRAM usage and LOD buffer count in F3\n- 1.12.2 model offsets\n- Chat messages for world import errors\n- New BlockID API for shader mods like Iris (needs Iris support)\n\n**Improvements:**\n\n- New vertex format lowers LOD buffer VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC version",
           "source": "modrinth"
         },
         {
-          "tag": "3.4.1-1.21.10",
-          "name": "3.4.1 - 1.21.10 neo/fabric",
-          "publishedAt": "2026-12-09",
-          "url": "https://modrinth.com/mod/distanthorizons/version/Uqrh4WcV",
+          "tag": "3.5.0-1.21.10",
+          "name": "3.5.0 - 1.21.10 neo/fabric",
+          "publishedAt": "2026-12-24",
+          "url": "https://modrinth.com/mod/distanthorizons/version/AtPchYDa",
           "prerelease": false,
-          "changelog": "## Highlights:\n\n- Add MC 26.4 support\n- Improve LOD loading speed\n- Improve LOD loading speed when zooming in\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4 support\n\n**Improvements:**\n\n- Improve chunk -> LOD building performance for BigGlobe worlds\n- Optimize render loading\n- Reworked zoom and LOD render load priority\n\t- LODs will now start loading directly where the camera is looking\n\n**Changes:**\n\n- Updated ZStd library 1.5 -> 1.6\n\n**Bug Fixes:**\n\n- Fix corrupted LOD data not being deleted\n\n**Removals:**\n\n- Remove raw OpenGL rendering for MC 26.4\n\t- All older MC versions still have raw OpenGL rendering\n\t- This is in preparation for MC moving fully to Vulkan",
+          "changelog": "## Highlights:\n\n- Upped API version 7.3.0 -> 7.4.0\n- Add MC 26.4.1 support\n- Reduce VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC versions\n\t- Using Iris on an older MC version will result in these savings not being present for compatibility reasons\n- Increased the max render distance to allow rendering the entire world\n- Added tree, structure, and foliage generation to surface generation\n- Significantly improved surface world gen speed for Minecraft 1.19.2 and newer\n- New BlockID API for shader mods like Iris (needs Iris support)\n- Accurate glass rendering\n- Plant model offsets and connected fences in 1.12.2\n\n### Known Issues\n- The world gen ETA is extremely inaccurate for Surface generation\n\n## Full Changelog\n\n**Additions:**\n\n- MC 26.4.1 support\n- Tree, structure, and foliage generation to surface generation\n- Saved LODs only mode for servers\n\t- A server can be set to only send the LODs it already has, without generating new ones for players\n- F3+U frustum capture debug keybind\n- Show VRAM usage and LOD buffer count in F3\n- 1.12.2 model offsets\n- Chat messages for world import errors\n- New BlockID API for shader mods like Iris (needs Iris support)\n\n**Improvements:**\n\n- New vertex format lowers LOD buffer VRAM usage by ~66%\n\t- Iris requires an update in order to see these savings when using shaders on newer MC version",
           "source": "modrinth"
         }
       ]
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11284,
+      "count": 11287,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11469,
+      "count": 11470,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2625,
+      "count": 2626,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3153,7 +3153,7 @@
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
     "ae2": {
-      "count": 1861,
+      "count": 1862,
       "platform": "github",
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
