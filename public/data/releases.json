@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T15:00:22.168Z",
+  "updatedAt": "2026-12-24T20:30:52.406Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11291,
+      "count": 11294,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3933,
+      "count": 3936,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5901,
+      "count": 5903,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3118,12 +3118,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6026,
+      "count": 6027,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12909,
+      "count": 12910,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3133,7 +3133,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1672,
+      "count": 1673,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -3198,7 +3198,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4688,
+      "count": 4689,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3208,7 +3208,7 @@
       "url": "https://gitlab.com/distant-horizons-team/distant-horizons"
     },
     "embeddium": {
-      "count": 282,
+      "count": 283,
       "platform": "github",
       "url": "https://github.com/FiniteReality/embeddium"
     },
@@ -3228,7 +3228,7 @@
       "url": "https://github.com/Faithful-Resource-Pack/Faithful-Java-32x"
     },
     "farmers-delight": {
-      "count": 501,
+      "count": 502,
       "platform": "github",
       "url": "https://github.com/vectorwing/FarmersDelight"
     },
@@ -3248,7 +3248,7 @@
       "url": "https://github.com/Snownee/Jade"
     },
     "jei": {
-      "count": 1070,
+      "count": 1071,
       "platform": "github",
       "url": "https://github.com/mezz/JustEnoughItems"
     },
@@ -3283,12 +3283,12 @@
       "url": "https://github.com/mateuskreuch/minecraft-miniature-shader"
     },
     "modernfix": {
-      "count": 263,
+      "count": 264,
       "platform": "github",
       "url": "https://github.com/embeddedt/ModernFix"
     },
     "mouse-tweaks": {
-      "count": 220,
+      "count": 221,
       "platform": "github",
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
