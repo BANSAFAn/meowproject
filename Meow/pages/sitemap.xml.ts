@@ -64,6 +64,7 @@ export const GET: APIRoute = ({ site, url }) => {
     urls.push({ loc: `${origin}/compare/${cp.pair}/`, priority: '0.85', pathSuffix: `/compare/${cp.pair}/` });
   });
 
+  urls.push({ loc: `${origin}/tierlist/`, priority: '0.85', pathSuffix: '/tierlist/' });
   urls.push({ loc: `${origin}/team/`, priority: '0.75', pathSuffix: '/team/' });
   urls.push({ loc: `${origin}/tools/`, priority: '0.85', pathSuffix: '/tools/' });
   urls.push({ loc: `${origin}/api/`, priority: '0.8', pathSuffix: '/api/' });

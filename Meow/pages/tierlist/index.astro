@@ -1,0 +1,987 @@
+---
+import { PROJECTS } from '../../data/projects';
+
+const catalogItems = PROJECTS.map((p) => ({
+  slug: p.slug,
+  name: p.shortName || p.name,
+  fullName: p.name,
+  category: p.category,
+  icon: p.icon && p.icon !== '/favicon.svg' ? p.icon : '/favicon.svg',
+  verified: Boolean(p.verified),
+  danger: Boolean(p.dangerReport),
+}));
+
+const categories = [
+  { key: 'all', label: 'Усі', en: 'All' },
+  { key: 'launcher', label: 'Лаунчери', en: 'Launchers' },
+  { key: 'mod', label: 'Моди', en: 'Mods' },
+  { key: 'modpack', label: 'Модпаки', en: 'Modpacks' },
+  { key: 'shader', label: 'Шейдери', en: 'Shaders' },
+  { key: 'resourcepack', label: 'Ресурспаки', en: 'Resource Packs' },
+  { key: 'client', label: 'Клієнти', en: 'Clients' },
+  { key: 'website', label: 'Сайти', en: 'Websites' },
+  { key: 'youtuber', label: 'Ютубери', en: 'YouTubers' },
+  { key: 'project', label: 'Інструменти', en: 'Projects' },
+];
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minecraft Tier List Maker — MeowLab (meowlab.fun)</title>
+    <meta
+      name="description"
+      content="Створюй власні красиві Tier List з Minecraft-лаунчерів, модів, модпаків, шейдерів і клієнтів на основі каталогу MeowLab. Зберігай як PNG і ділися на Reddit, X, Discord, Telegram та YouTube."
+    />
+    <link rel="canonical" href="https://meowlab.fun/tierlist/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971537508108235"
+      crossorigin="anonymous"
+    ></script>
+    <style is:global>
+      @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'e-UkraineHead'; src: url('/fonts/e-UkraineHead-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Literata'; src: url('/fonts/Literata-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-SemiBold.woff2') format('woff2'); font-weight: 600 800; font-style: normal; font-display: swap; }
+
+      :root {
+        --bg: #10100f;
+        --surface: #171715;
+        --surface-2: #1f1f1c;
+        --ink: #f3efe0;
+        --muted: #a7a395;
+        --accent: #f59e0b;
+        --green: #22c55e;
+        --red: #ef4444;
+        --border: rgba(243, 239, 224, 0.14);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --font-body: 'e-Ukraine', system-ui, -apple-system, sans-serif;
+        --font-head: 'e-UkraineHead', 'e-Ukraine', sans-serif;
+      }
+      html[lang="en"] {
+        --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+        --font-head: 'Literata', Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      a { color: inherit; text-decoration: none; }
+      button, input { font-family: inherit; }
+
+      .tl-wrap { max-width: 1220px; margin: 0 auto; padding: 1.25rem 1.15rem 4rem; }
+
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 800; font-size: 1rem; }
+      .nav { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 0.4rem; height: 34px; padding: 0 0.82rem;
+        border-radius: 9px; border: 1px solid var(--border); background: var(--surface);
+        color: var(--ink); font-size: 0.79rem; font-weight: 700; cursor: pointer;
+        transition: border-color 0.16s, transform 0.14s, background 0.16s, color 0.16s;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+      .btn:active { transform: translateY(0) scale(0.98); }
+      .btn-accent { background: var(--accent); color: #11110f; border-color: var(--accent); }
+      .btn-accent:hover { color: #11110f; filter: brightness(1.06); }
+      .btn-sm { height: 29px; padding: 0 0.62rem; font-size: 0.74rem; border-radius: 8px; }
+      .btn-danger:hover { border-color: var(--red); color: var(--red); }
+
+      .hero {
+        margin-top: 1.2rem; padding: 1.25rem 1.4rem; border-radius: 15px;
+        background: var(--surface); border: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      }
+      .kicker { font-family: var(--mono); font-size: 0.7rem; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; }
+      .hero h1 { font-family: var(--font-head); margin: 0.25rem 0 0.3rem; font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.2; }
+      .hero p { margin: 0; color: var(--muted); font-size: 0.87rem; max-width: 640px; }
+
+      .presets-row {
+        display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.9rem;
+      }
+      .presets-label { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); font-weight: 700; margin-right: 0.2rem; }
+
+      .board-card {
+        margin-top: 1rem; border-radius: 16px; background: var(--surface);
+        border: 1.5px solid rgba(243, 239, 224, 0.18);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+        overflow: hidden;
+      }
+      .board-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        padding: 0.95rem 1.15rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+        background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), transparent);
+      }
+      .title-input {
+        flex: 1; min-width: 240px; background: transparent; border: 1px dashed transparent;
+        border-radius: 8px; padding: 0.3rem 0.45rem; color: var(--ink);
+        font-family: var(--font-head); font-size: 1.22rem; font-weight: 800;
+      }
+      .title-input:hover, .title-input:focus {
+        outline: none; border-color: rgba(245, 158, 11, 0.55); background: rgba(255,255,255,0.03);
+      }
+      .board-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+      .tier-rows { display: flex; flex-direction: column; }
+      .tier-row {
+        display: grid; grid-template-columns: 112px 1fr auto; min-height: 92px;
+        border-bottom: 1px solid var(--border); background: #141412;
+        transition: background 0.15s;
+      }
+      .tier-row:last-child { border-bottom: 0; }
+      .tier-row.drag-over { background: rgba(245, 158, 11, 0.12); }
+
+      .tier-label-box {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 0.45rem; position: relative; color: #11110f; font-weight: 900;
+      }
+      .tier-label-input {
+        width: 100%; background: transparent; border: 0; text-align: center;
+        color: #11110f; font-family: var(--font-head); font-size: 1.15rem; font-weight: 900;
+        cursor: text;
+      }
+      .tier-label-input:focus { outline: 2px solid rgba(0,0,0,0.35); border-radius: 6px; }
+      .tier-color-pick {
+        position: absolute; right: 5px; bottom: 5px; width: 16px; height: 16px;
+        padding: 0; border: 1px solid rgba(0,0,0,0.35); border-radius: 4px;
+        cursor: pointer; background: transparent; opacity: 0.72;
+      }
+      .tier-color-pick:hover { opacity: 1; }
+
+      .tier-items {
+        display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.5rem;
+        padding: 0.65rem 0.75rem; min-height: 92px;
+      }
+      .tier-empty-hint {
+        color: rgba(243, 239, 224, 0.25); font-family: var(--mono); font-size: 0.72rem;
+        align-self: center; pointer-events: none;
+      }
+      .tier-row-ctrl {
+        display: flex; flex-direction: column; justify-content: center; gap: 0.28rem;
+        padding: 0.4rem; border-left: 1px solid var(--border); background: #171715;
+      }
+      .ctrl-btn {
+        width: 26px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
+        background: var(--surface-2); color: var(--muted); cursor: pointer;
+        font-size: 0.72rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      }
+      .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .ctrl-btn.del:hover { border-color: var(--red); color: var(--red); }
+
+      .tl-chip {
+        width: 78px; display: flex; flex-direction: column; align-items: center; gap: 0.28rem;
+        padding: 0.42rem 0.3rem; border-radius: 10px;
+        background: var(--surface-2); border: 1.5px solid var(--border);
+        cursor: grab; user-select: none; position: relative;
+        transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+      }
+      .tl-chip:active { cursor: grabbing; }
+      .tl-chip:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.38); }
+      .tl-chip.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45); transform: translateY(-2px); }
+      .tl-chip.is-danger { border-color: rgba(239, 68, 68, 0.65); }
+      .tl-chip.is-verified::after {
+        content: '✓'; position: absolute; top: 3px; right: 4px; width: 14px; height: 14px;
+        border-radius: 50%; background: var(--green); color: #081c0f; font-size: 0.58rem;
+        font-weight: 900; display: flex; align-items: center; justify-content: center;
+      }
+      .tl-chip.is-danger::after {
+        content: '!'; position: absolute; top: 3px; right: 4px; width: 14px; height: 14px;
+        border-radius: 50%; background: var(--red); color: #fff; font-size: 0.62rem;
+        font-weight: 900; display: flex; align-items: center; justify-content: center;
+      }
+      .tl-chip img {
+        width: 44px; height: 44px; border-radius: 9px; object-fit: cover;
+        background: #0d0d0c; pointer-events: none;
+      }
+      .tl-chip span {
+        font-size: 0.66rem; font-weight: 700; text-align: center; line-height: 1.15;
+        max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        color: var(--ink);
+      }
+
+      .share-bar {
+        margin-top: 0.95rem; padding: 0.9rem 1.05rem; border-radius: 14px;
+        background: var(--surface); border: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; flex-wrap: wrap;
+      }
+      .share-btns { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+      .share-toast {
+        font-family: var(--mono); font-size: 0.74rem; color: var(--green); font-weight: 700;
+      }
+
+      .quick-assign {
+        margin-top: 0.75rem; padding: 0.65rem 0.95rem; border-radius: 12px;
+        background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+        display: none; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.8rem;
+      }
+      .quick-assign.open { display: flex; }
+
+      .pool-card {
+        margin-top: 1.1rem; border-radius: 16px; background: var(--surface);
+        border: 1px solid var(--border); padding: 1rem 1.1rem;
+      }
+      .pool-toolbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+        margin-bottom: 0.85rem;
+      }
+      .pool-search {
+        flex: 1; min-width: 220px; height: 36px; padding: 0 0.85rem; border-radius: 9px;
+        border: 1px solid var(--border); background: #121210; color: var(--ink); font-size: 0.84rem;
+      }
+      .pool-search:focus { outline: none; border-color: var(--accent); }
+      .cat-pills { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+      .cat-pill {
+        height: 28px; padding: 0 0.68rem; border-radius: 999px; border: 1px solid var(--border);
+        background: var(--surface-2); color: var(--muted); font-size: 0.73rem; font-weight: 700; cursor: pointer;
+      }
+      .cat-pill.active { background: var(--accent); color: #11110f; border-color: var(--accent); }
+      .pool-grid {
+        display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 110px;
+        max-height: 410px; overflow-y: auto; padding: 0.2rem 0.1rem;
+      }
+
+      @media (max-width: 640px) {
+        .tier-row { grid-template-columns: 78px 1fr auto; }
+        .tier-label-input { font-size: 0.95rem; }
+        .tl-chip { width: 68px; }
+        .tl-chip img { width: 38px; height: 38px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tl-wrap">
+      <header class="topbar">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
+          <span>MeowLab</span>
+        </a>
+        <nav class="nav">
+          <a href="/" class="btn" data-i18n="navCatalog">← Каталог</a>
+          <a href="/guides/" class="btn" data-i18n="navNews">Новини та статті</a>
+          <a href="/tools/" class="btn" data-i18n="navTools">Інструменти</a>
+          <a href="/api/" class="btn">Open API</a>
+          <button type="button" id="tl-lang-toggle" class="btn">EN / UA</button>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div>
+          <div class="kicker">TIER LIST MAKER // MEOWLAB</div>
+          <h1 data-i18n="heroTitle">Конструктор Tier List із проєктів MeowLab</h1>
+          <p data-i18n="heroSub">
+            Перетягуй лаунчери, моди, шейдери, клієнти й ютуберів у власні рівні (або клікни на картку й обери рівень). Зберігай у красивий PNG та публікуй на Reddit, X, Discord, Telegram або YouTube!
+          </p>
+          <div class="presets-row">
+            <span class="presets-label" data-i18n="presetsLabel">ШАБЛОНИ:</span>
+            <button type="button" class="btn btn-sm" data-preset="launchers" data-i18n="presetLaunchers">🚀 Лаунчери</button>
+            <button type="button" class="btn btn-sm" data-preset="mods" data-i18n="presetMods">🧩 Оптимізація</button>
+            <button type="button" class="btn btn-sm" data-preset="shaders" data-i18n="presetShaders">✨ Шейдери</button>
+            <button type="button" class="btn btn-sm" data-preset="clients" data-i18n="presetClients">⚡ Клієнти</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="board-card" id="tierlist-board">
+        <div class="board-head">
+          <input
+            type="text"
+            id="tl-title-input"
+            class="title-input"
+            value="My Minecraft Tier List — MeowLab"
+            maxlength="70"
+            aria-label="Tier List Title"
+          />
+          <div class="board-actions">
+            <button type="button" id="tl-add-tier" class="btn btn-sm" data-i18n="addTier">+ Рівень</button>
+            <button type="button" id="tl-clear-items" class="btn btn-sm btn-danger" data-i18n="clearItems">Очистити</button>
+          </div>
+        </div>
+        <div class="tier-rows" id="tl-rows"></div>
+      </section>
+
+      <div class="quick-assign" id="tl-quick-assign">
+        <span id="tl-quick-label"></span>
+        <div id="tl-quick-btns" style="display:flex;gap:0.35rem;flex-wrap:wrap;"></div>
+        <button type="button" class="btn btn-sm" id="tl-quick-cancel">✕</button>
+      </div>
+
+      <section class="share-bar">
+        <div class="share-btns">
+          <button type="button" id="tl-export-png" class="btn btn-accent" data-i18n="savePng">⬇ Зберегти PNG</button>
+          <button type="button" id="tl-copy-link" class="btn" data-i18n="copyLink">🔗 Посилання</button>
+          <button type="button" id="tl-share-reddit" class="btn">Reddit (r/Meowlabs)</button>
+          <button type="button" id="tl-share-x" class="btn">X / Twitter</button>
+          <button type="button" id="tl-share-yt" class="btn">YouTube</button>
+          <button type="button" id="tl-share-tg" class="btn">Telegram</button>
+          <button type="button" id="tl-copy-discord" class="btn">Discord</button>
+        </div>
+        <span class="share-toast" id="tl-toast"></span>
+      </section>
+
+      <section class="pool-card" id="tl-pool-zone">
+        <div class="pool-toolbar">
+          <input type="search" id="tl-search" class="pool-search" placeholder="Пошук проєкту, мода, лаунчера..." />
+          <span class="kicker" id="tl-pool-count"></span>
+        </div>
+        <div class="cat-pills" id="tl-cats">
+          {categories.map((c) => (
+            <button
+              type="button"
+              class={`cat-pill${c.key === 'all' ? ' active' : ''}`}
+              data-cat={c.key}
+              data-uk={c.label}
+              data-en={c.en}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <div class="pool-grid" id="tl-pool"></div>
+      </section>
+    </div>
+
+    <script id="tl-catalog-data" type="application/json" set:html={JSON.stringify(catalogItems)}></script>
+
+    <script is:inline>
+      (function () {
+        const ITEMS = JSON.parse(document.getElementById('tl-catalog-data').textContent || '[]');
+        const ITEM_MAP = new Map(ITEMS.map((it) => [it.slug, it]));
+
+        const DEFAULT_TIERS = [
+          { id: 't-s', label: 'S', color: '#ef4444', items: [] },
+          { id: 't-a', label: 'A', color: '#f97316', items: [] },
+          { id: 't-b', label: 'B', color: '#f59e0b', items: [] },
+          { id: 't-c', label: 'C', color: '#eab308', items: [] },
+          { id: 't-d', label: 'D', color: '#64748b', items: [] },
+        ];
+
+        const PRESETS = {
+          launchers: {
+            title: 'Minecraft Launchers Tier List',
+            tiers: [
+              { id: 't-s', label: 'S', color: '#22c55e', items: ['prismlauncher', 'xmcl', 'hmcl'] },
+              { id: 't-a', label: 'A', color: '#84cc16', items: ['modrinth-app', 'fjordlauncher'] },
+              { id: 't-b', label: 'B', color: '#f59e0b', items: ['sklauncher', 'atlauncher'] },
+              { id: 't-c', label: 'C', color: '#f97316', items: ['gdlauncher', 'multimc'] },
+              { id: 't-d', label: 'D', color: '#ef4444', items: ['tlauncher', 'legacy-launcher', 'millida-launcher'] },
+            ],
+          },
+          mods: {
+            title: 'Best Optimization Mods Tier List',
+            tiers: [
+              { id: 't-s', label: 'S', color: '#22c55e', items: ['sodium', 'lithium', 'ferritecore'] },
+              { id: 't-a', label: 'A', color: '#f59e0b', items: ['iris', 'entityculling', 'immediatelyfast'] },
+              { id: 't-b', label: 'B', color: '#3b82f6', items: ['modernfix', 'starlight', 'krypton'] },
+              { id: 't-c', label: 'C', color: '#64748b', items: [] },
+            ],
+          },
+          shaders: {
+            title: 'Minecraft Shaders Tier List',
+            tiers: [
+              { id: 't-s', label: 'S', color: '#a855f7', items: ['complementary-unbound', 'bsl-shaders', 'solas-shader'] },
+              { id: 't-a', label: 'A', color: '#ec4899', items: ['bliss-shaders', 'rethinking-voxels', 'sildurs-vibrant-shaders'] },
+              { id: 't-b', label: 'B', color: '#06b6d4', items: ['makeup-ultra-fast', 'super-duper-vanilla'] },
+              { id: 't-c', label: 'C', color: '#64748b', items: [] },
+            ],
+          },
+          clients: {
+            title: 'Minecraft Clients Tier List',
+            tiers: [
+              { id: 't-s', label: 'S', color: '#22c55e', items: ['lunarclient', 'labymod'] },
+              { id: 't-a', label: 'A', color: '#f59e0b', items: ['badlion-client', 'feather-client'] },
+              { id: 't-b', label: 'B', color: '#3b82f6', items: ['salwyrr-client', 'soar-client', 'ore-client'] },
+              { id: 't-c', label: 'C', color: '#64748b', items: [] },
+            ],
+          },
+        };
+
+        const I18N = {
+          uk: {
+            navCatalog: '← Каталог',
+            navNews: 'Новини та статті',
+            navTools: 'Інструменти',
+            heroTitle: 'Конструктор Tier List із проєктів MeowLab',
+            heroSub: 'Перетягуй лаунчери, моди, шейдери, клієнти й ютуберів у власні рівні (або клікни на картку й обери рівень). Зберігай у красивий PNG та публікуй на Reddit, X, Discord, Telegram або YouTube!',
+            presetsLabel: 'ШАБЛОНИ:',
+            presetLaunchers: '🚀 Лаунчери',
+            presetMods: '🧩 Оптимізація',
+            presetShaders: '✨ Шейдери',
+            presetClients: '⚡ Клієнти',
+            addTier: '+ Рівень',
+            clearItems: 'Очистити',
+            savePng: '⬇ Зберегти PNG',
+            copyLink: '🔗 Посилання',
+            searchPlaceholder: 'Пошук проєкту, мода, лаунчера...',
+            dropHere: 'Перетягни картку сюди',
+            toastPng: '✅ PNG збережено! Можеш прикріпити до посту.',
+            toastLink: '✅ Посилання на твій Tier List скопійовано!',
+            toastDiscord: '✅ Текст для Discord скопійовано!',
+            toastYt: '✅ Текст для YouTube Community скопійовано — встав його і прикріпи PNG!',
+            toastReddit: '✅ Текст скопійовано! Відкриваю r/Meowlabs (прикріпи PNG).',
+            selectedPrefix: 'Обрано:',
+            toPool: 'У пул',
+            countLabel: (n) => `У пулі: ${n}`,
+          },
+          en: {
+            navCatalog: '← Catalog',
+            navNews: 'News & Articles',
+            navTools: 'Tools',
+            heroTitle: 'MeowLab Minecraft Tier List Maker',
+            heroSub: 'Drag launchers, mods, shaders, clients & creators into custom tiers (or click any card to assign). Save as a crisp PNG and share on Reddit, X, Discord, Telegram, or YouTube Community!',
+            presetsLabel: 'PRESETS:',
+            presetLaunchers: '🚀 Launchers',
+            presetMods: '🧩 Optimization',
+            presetShaders: '✨ Shaders',
+            presetClients: '⚡ Clients',
+            addTier: '+ Tier',
+            clearItems: 'Clear',
+            savePng: '⬇ Save PNG',
+            copyLink: '🔗 Copy Link',
+            searchPlaceholder: 'Search project, mod, launcher...',
+            dropHere: 'Drop card here',
+            toastPng: '✅ PNG saved! Ready to attach to your post.',
+            toastLink: '✅ Shareable Tier List link copied!',
+            toastDiscord: '✅ Formatted Discord text copied!',
+            toastYt: '✅ YouTube Community text copied — paste it and attach your PNG!',
+            toastReddit: '✅ Summary copied! Opening r/Meowlabs (attach your PNG).',
+            selectedPrefix: 'Selected:',
+            toPool: 'Pool',
+            countLabel: (n) => `In pool: ${n}`,
+          },
+        };
+
+        let lang = (navigator.language || '').toLowerCase().startsWith('uk') ? 'uk' : 'en';
+        let activeCat = 'all';
+        let searchTerm = '';
+        let selectedSlug = null;
+        let dragSlug = null;
+
+        let state = {
+          title: 'My Minecraft Tier List — MeowLab',
+          tiers: JSON.parse(JSON.stringify(DEFAULT_TIERS)),
+        };
+
+        function loadFromHash() {
+          try {
+            const h = location.hash || '';
+            if (!h.startsWith('#tl=')) return false;
+            const raw = decodeURIComponent(escape(atob(h.slice(4))));
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.tiers)) {
+              state.title = String(parsed.title || 'MeowLab Tier List').slice(0, 70);
+              state.tiers = parsed.tiers.map((t, idx) => ({
+                id: 't-' + idx + '-' + Math.random().toString(36).slice(2, 6),
+                label: String(t.l || t.label || 'T').slice(0, 14),
+                color: /^#[0-9a-f]{6}$/i.test(t.c || t.color) ? (t.c || t.color) : '#f59e0b',
+                items: (t.i || t.items || []).filter((sl) => ITEM_MAP.has(sl)),
+              }));
+              return true;
+            }
+          } catch (_) {}
+          return false;
+        }
+
+        function saveToHash() {
+          try {
+            const compact = {
+              title: state.title,
+              tiers: state.tiers.map((t) => ({ l: t.label, c: t.color, i: t.items })),
+            };
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
+            history.replaceState(null, '', '#tl=' + encoded);
+            return location.href;
+          } catch (_) {
+            return location.href;
+          }
+        }
+
+        function toast(msg) {
+          const el = document.getElementById('tl-toast');
+          if (!el) return;
+          el.textContent = msg;
+          clearTimeout(el._t);
+          el._t = setTimeout(() => { el.textContent = ''; }, 3600);
+        }
+
+        function usedSlugs() {
+          const s = new Set();
+          state.tiers.forEach((t) => t.items.forEach((id) => s.add(id)));
+          return s;
+        }
+
+        function moveItem(slug, targetTierId) {
+          if (!ITEM_MAP.has(slug)) return;
+          state.tiers.forEach((t) => {
+            t.items = t.items.filter((x) => x !== slug);
+          });
+          if (targetTierId) {
+            const t = state.tiers.find((x) => x.id === targetTierId);
+            if (t) t.items.push(slug);
+          }
+          selectedSlug = null;
+          saveToHash();
+          render();
+        }
+
+        function makeChip(item, inTier) {
+          const div = document.createElement('div');
+          div.className = 'tl-chip' + (item.danger ? ' is-danger' : item.verified ? ' is-verified' : '') + (selectedSlug === item.slug ? ' selected' : '');
+          div.draggable = true;
+          div.dataset.slug = item.slug;
+          div.title = item.fullName;
+          div.innerHTML = `<img src="${item.icon}" alt="${item.fullName.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src='/favicon.svg'" /><span></span>`;
+          div.querySelector('span').textContent = item.name;
+
+          div.addEventListener('dragstart', (e) => {
+            dragSlug = item.slug;
+            try { e.dataTransfer.setData('text/plain', item.slug); } catch (_) {}
+          });
+          div.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectedSlug = selectedSlug === item.slug ? null : item.slug;
+            renderQuickAssign();
+            document.querySelectorAll('.tl-chip').forEach((el) => {
+              el.classList.toggle('selected', el.dataset.slug === selectedSlug);
+            });
+          });
+          if (inTier) {
+            div.addEventListener('dblclick', () => moveItem(item.slug, null));
+          }
+          return div;
+        }
+
+        function renderQuickAssign() {
+          const bar = document.getElementById('tl-quick-assign');
+          const lbl = document.getElementById('tl-quick-label');
+          const btns = document.getElementById('tl-quick-btns');
+          const tr = I18N[lang];
+          if (!selectedSlug || !ITEM_MAP.has(selectedSlug)) {
+            bar.classList.remove('open');
+            return;
+          }
+          const item = ITEM_MAP.get(selectedSlug);
+          lbl.textContent = `${tr.selectedPrefix} ${item.fullName} →`;
+          btns.innerHTML = '';
+          state.tiers.forEach((t) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn btn-sm';
+            b.style.background = t.color;
+            b.style.color = '#11110f';
+            b.style.borderColor = 'transparent';
+            b.textContent = t.label;
+            b.addEventListener('click', () => moveItem(selectedSlug, t.id));
+            btns.appendChild(b);
+          });
+          const poolBtn = document.createElement('button');
+          poolBtn.type = 'button';
+          poolBtn.className = 'btn btn-sm';
+          poolBtn.textContent = tr.toPool;
+          poolBtn.addEventListener('click', () => moveItem(selectedSlug, null));
+          btns.appendChild(poolBtn);
+          bar.classList.add('open');
+        }
+
+        function renderRows() {
+          const rowsEl = document.getElementById('tl-rows');
+          const tr = I18N[lang];
+          rowsEl.innerHTML = '';
+
+          state.tiers.forEach((t, idx) => {
+            const row = document.createElement('div');
+            row.className = 'tier-row';
+
+            const lblBox = document.createElement('div');
+            lblBox.className = 'tier-label-box';
+            lblBox.style.background = t.color;
+
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.className = 'tier-label-input';
+            inp.value = t.label;
+            inp.maxLength = 14;
+            inp.addEventListener('change', () => {
+              t.label = inp.value.trim() || 'T';
+              saveToHash();
+              renderQuickAssign();
+            });
+
+            const cp = document.createElement('input');
+            cp.type = 'color';
+            cp.className = 'tier-color-pick';
+            cp.value = t.color;
+            cp.title = 'Tier color';
+            cp.addEventListener('input', () => {
+              t.color = cp.value;
+              lblBox.style.background = cp.value;
+              saveToHash();
+            });
+
+            lblBox.appendChild(inp);
+            lblBox.appendChild(cp);
+
+            const itemsWrap = document.createElement('div');
+            itemsWrap.className = 'tier-items';
+            if (t.items.length === 0) {
+              const hint = document.createElement('span');
+              hint.className = 'tier-empty-hint';
+              hint.textContent = tr.dropHere;
+              itemsWrap.appendChild(hint);
+            } else {
+              t.items.forEach((slug) => {
+                const it = ITEM_MAP.get(slug);
+                if (it) itemsWrap.appendChild(makeChip(it, true));
+              });
+            }
+
+            row.addEventListener('dragover', (e) => {
+              e.preventDefault();
+              row.classList.add('drag-over');
+            });
+            row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+            row.addEventListener('drop', (e) => {
+              e.preventDefault();
+              row.classList.remove('drag-over');
+              const slug = dragSlug || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+              if (slug) moveItem(slug, t.id);
+              dragSlug = null;
+            });
+
+            const ctrl = document.createElement('div');
+            ctrl.className = 'tier-row-ctrl';
+            const up = document.createElement('button');
+            up.type = 'button'; up.className = 'ctrl-btn'; up.textContent = '↑';
+            up.disabled = idx === 0;
+            up.addEventListener('click', () => {
+              if (idx > 0) {
+                const tmp = state.tiers[idx - 1];
+                state.tiers[idx - 1] = state.tiers[idx];
+                state.tiers[idx] = tmp;
+                saveToHash(); render();
+              }
+            });
+            const dn = document.createElement('button');
+            dn.type = 'button'; dn.className = 'ctrl-btn'; dn.textContent = '↓';
+            dn.disabled = idx === state.tiers.length - 1;
+            dn.addEventListener('click', () => {
+              if (idx < state.tiers.length - 1) {
+                const tmp = state.tiers[idx + 1];
+                state.tiers[idx + 1] = state.tiers[idx];
+                state.tiers[idx] = tmp;
+                saveToHash(); render();
+              }
+            });
+            const del = document.createElement('button');
+            del.type = 'button'; del.className = 'ctrl-btn del'; del.textContent = '✕';
+            del.addEventListener('click', () => {
+              if (state.tiers.length <= 1) return;
+              state.tiers.splice(idx, 1);
+              saveToHash(); render();
+            });
+            ctrl.append(up, dn, del);
+
+            row.append(lblBox, itemsWrap, ctrl);
+            rowsEl.appendChild(row);
+          });
+        }
+
+        function renderPool() {
+          const poolEl = document.getElementById('tl-pool');
+          const countEl = document.getElementById('tl-pool-count');
+          const used = usedSlugs();
+          const q = searchTerm.toLowerCase().trim();
+          const filtered = ITEMS.filter((it) => {
+            if (used.has(it.slug)) return false;
+            if (activeCat !== 'all' && it.category !== activeCat) return false;
+            if (q && !it.fullName.toLowerCase().includes(q) && !it.slug.includes(q)) return false;
+            return true;
+          });
+          poolEl.innerHTML = '';
+          filtered.forEach((it) => poolEl.appendChild(makeChip(it, false)));
+          countEl.textContent = I18N[lang].countLabel(filtered.length);
+        }
+
+        function applyLang() {
+          document.documentElement.lang = lang;
+          const tr = I18N[lang];
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const k = el.getAttribute('data-i18n');
+            if (tr[k] && typeof tr[k] === 'string') el.textContent = tr[k];
+          });
+          document.getElementById('tl-search').placeholder = tr.searchPlaceholder;
+          document.querySelectorAll('.cat-pill').forEach((btn) => {
+            btn.textContent = lang === 'uk' ? btn.dataset.uk : btn.dataset.en;
+          });
+          render();
+        }
+
+        function render() {
+          document.getElementById('tl-title-input').value = state.title;
+          renderRows();
+          renderPool();
+          renderQuickAssign();
+        }
+
+        function buildTextSummary() {
+          const lines = [`**${state.title}**`, ''];
+          state.tiers.forEach((t) => {
+            const names = t.items.map((sl) => ITEM_MAP.get(sl)?.fullName || sl);
+            if (names.length > 0) lines.push(`[${t.label}] ${names.join(', ')}`);
+          });
+          lines.push('', `Made with MeowLab Tier List Maker: ${saveToHash()}`);
+          return lines.join('\n');
+        }
+
+        function loadImage(src) {
+          return new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = () => resolve(null);
+            img.src = src;
+          });
+        }
+
+        async function exportPng() {
+          const scale = 2;
+          const W = 1280;
+          const labelW = 140;
+          const pad = 18;
+          const chipW = 92;
+          const chipH = 98;
+          const chipGap = 10;
+          const usableW = W - labelW - pad * 3 - 40;
+          const perRow = Math.max(4, Math.floor((usableW + chipGap) / (chipW + chipGap)));
+
+          const rowHeights = state.tiers.map((t) => {
+            const rows = Math.max(1, Math.ceil(t.items.length / perRow));
+            return Math.max(114, rows * (chipH + chipGap) + pad * 1.4);
+          });
+          const headerH = 102;
+          const footerH = 54;
+          const H = headerH + rowHeights.reduce((a, b) => a + b, 0) + footerH + 36;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = W * scale;
+          canvas.height = H * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.scale(scale, scale);
+
+          // Paper drafting grid background
+          ctx.fillStyle = '#10100f';
+          ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = 'rgba(243,239,224,0.035)';
+          ctx.lineWidth = 1;
+          for (let x = 0; x < W; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+          for (let y = 0; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+          // Header
+          ctx.fillStyle = '#f59e0b';
+          ctx.font = '800 14px ui-monospace, Menlo, monospace';
+          ctx.fillText('MEOWLAB // TIER LIST MAKER', 32, 40);
+          ctx.fillStyle = '#f3efe0';
+          ctx.font = '800 32px system-ui, sans-serif';
+          ctx.fillText(state.title.slice(0, 48), 32, 78);
+
+          // Rows
+          let curY = headerH;
+          for (let r = 0; r < state.tiers.length; r++) {
+            const t = state.tiers[r];
+            const rh = rowHeights[r];
+
+            ctx.fillStyle = '#171715';
+            ctx.fillRect(24, curY, W - 48, rh - 6);
+            ctx.strokeStyle = 'rgba(243,239,224,0.16)';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(24, curY, W - 48, rh - 6);
+
+            // Tier label block
+            ctx.fillStyle = t.color;
+            ctx.fillRect(24, curY, labelW, rh - 6);
+            ctx.fillStyle = '#11110f';
+            ctx.font = '900 28px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(t.label, 24 + labelW / 2, curY + (rh - 6) / 2);
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'alphabetic';
+
+            // Items
+            for (let i = 0; i < t.items.length; i++) {
+              const it = ITEM_MAP.get(t.items[i]);
+              if (!it) continue;
+              const col = i % perRow;
+              const rowIdx = Math.floor(i / perRow);
+              const cx = 24 + labelW + 18 + col * (chipW + chipGap);
+              const cy = curY + 12 + rowIdx * (chipH + chipGap);
+
+              ctx.fillStyle = '#1f1f1c';
+              ctx.fillRect(cx, cy, chipW, chipH);
+              ctx.strokeStyle = it.danger ? '#ef4444' : it.verified ? 'rgba(34,197,94,0.55)' : 'rgba(243,239,224,0.18)';
+              ctx.lineWidth = it.danger ? 2.5 : 1.5;
+              ctx.strokeRect(cx, cy, chipW, chipH);
+
+              const img = await loadImage(it.icon);
+              if (img) {
+                try {
+                  ctx.drawImage(img, cx + (chipW - 54) / 2, cy + 10, 54, 54);
+                } catch (_) {}
+              } else {
+                ctx.fillStyle = '#f59e0b';
+                ctx.font = '800 24px system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText((it.name || '?')[0].toUpperCase(), cx + chipW / 2, cy + 46);
+                ctx.textAlign = 'left';
+              }
+
+              ctx.fillStyle = '#f3efe0';
+              ctx.font = '700 11px system-ui, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(it.name.slice(0, 13), cx + chipW / 2, cy + 84);
+              ctx.textAlign = 'left';
+            }
+
+            curY += rh;
+          }
+
+          // Watermark footer
+          ctx.fillStyle = '#a7a395';
+          ctx.font = '700 14px ui-monospace, Menlo, monospace';
+          ctx.fillText('meowlab.fun/tierlist  ·  Open Minecraft Catalog & Security Registry', 32, H - 22);
+
+          const a = document.createElement('a');
+          a.download = 'meowlab-tierlist.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+          toast(I18N[lang].toastPng);
+        }
+
+        // Events
+        document.getElementById('tl-lang-toggle').addEventListener('click', () => {
+          lang = lang === 'uk' ? 'en' : 'uk';
+          applyLang();
+        });
+        document.getElementById('tl-title-input').addEventListener('input', (e) => {
+          state.title = e.target.value;
+          saveToHash();
+        });
+        document.getElementById('tl-search').addEventListener('input', (e) => {
+          searchTerm = e.target.value;
+          renderPool();
+        });
+        document.getElementById('tl-cats').addEventListener('click', (e) => {
+          const btn = e.target.closest('.cat-pill');
+          if (!btn) return;
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('.cat-pill').forEach((b) => b.classList.toggle('active', b === btn));
+          renderPool();
+        });
+        document.getElementById('tl-add-tier').addEventListener('click', () => {
+          const palette = ['#3b82f6', '#a855f7', '#ec4899', '#14b8a6', '#84cc16'];
+          state.tiers.push({
+            id: 't-' + Date.now(),
+            label: 'E',
+            color: palette[state.tiers.length % palette.length],
+            items: [],
+          });
+          saveToHash(); render();
+        });
+        document.getElementById('tl-clear-items').addEventListener('click', () => {
+          state.tiers.forEach((t) => { t.items = []; });
+          selectedSlug = null;
+          saveToHash(); render();
+        });
+        document.getElementById('tl-quick-cancel').addEventListener('click', () => {
+          selectedSlug = null;
+          renderQuickAssign();
+          document.querySelectorAll('.tl-chip').forEach((el) => el.classList.remove('selected'));
+        });
+        document.querySelectorAll('[data-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = PRESETS[btn.dataset.preset];
+            if (!p) return;
+            state.title = p.title;
+            state.tiers = p.tiers.map((t, i) => ({
+              id: 't-p-' + i,
+              label: t.label,
+              color: t.color,
+              items: t.items.filter((sl) => ITEM_MAP.has(sl)),
+            }));
+            saveToHash(); render();
+          });
+        });
+
+        const poolZone = document.getElementById('tl-pool-zone');
+        poolZone.addEventListener('dragover', (e) => e.preventDefault());
+        poolZone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const slug = dragSlug || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+          if (slug) moveItem(slug, null);
+          dragSlug = null;
+        });
+
+        document.getElementById('tl-export-png').addEventListener('click', exportPng);
+        document.getElementById('tl-copy-link').addEventListener('click', async () => {
+          const url = saveToHash();
+          try { await navigator.clipboard.writeText(url); } catch (_) {}
+          toast(I18N[lang].toastLink);
+        });
+        document.getElementById('tl-share-reddit').addEventListener('click', async () => {
+          const txt = buildTextSummary();
+          try { await navigator.clipboard.writeText(txt); } catch (_) {}
+          toast(I18N[lang].toastReddit);
+          const url = `https://www.reddit.com/r/Meowlabs/submit?type=TEXT&title=${encodeURIComponent(state.title)}&text=${encodeURIComponent(txt)}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+        document.getElementById('tl-share-x').addEventListener('click', () => {
+          const link = saveToHash();
+          const text = `${state.title} — made on MeowLab! #Minecraft #MeowLab`;
+          window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(link)}`, '_blank', 'noopener,noreferrer');
+        });
+        document.getElementById('tl-share-yt').addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(buildTextSummary()); } catch (_) {}
+          toast(I18N[lang].toastYt);
+          window.open('https://www.youtube.com/post', '_blank', 'noopener,noreferrer');
+        });
+        document.getElementById('tl-share-tg').addEventListener('click', () => {
+          const link = saveToHash();
+          window.open(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(state.title)}`, '_blank', 'noopener,noreferrer');
+        });
+        document.getElementById('tl-copy-discord').addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(buildTextSummary()); } catch (_) {}
+          toast(I18N[lang].toastDiscord);
+        });
+
+        // Init with hash or launchers preset
+        if (!loadFromHash()) {
+          const p = PRESETS.launchers;
+          state.title = p.title;
+          state.tiers = p.tiers.map((t, i) => ({
+            id: 't-init-' + i,
+            label: t.label,
+            color: t.color,
+            items: t.items.filter((sl) => ITEM_MAP.has(sl)),
+          }));
+        }
+        applyLang();
+      })();
+    </script>
+  </body>
+</html>
