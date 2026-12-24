@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T07:23:58.859Z",
+  "updatedAt": "2026-12-24T15:00:22.168Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -1958,13 +1958,22 @@
     "immediatelyfast": {
       "repo": "RaphiMC/ImmediatelyFast",
       "source": "github",
-      "tag": "v1.17.2",
-      "name": "ImmediatelyFast 1.17.2",
-      "publishedAt": "2026-12-14",
-      "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.17.2",
+      "tag": "v1.18.1",
+      "name": "ImmediatelyFast 1.18.1",
+      "publishedAt": "2026-12-24",
+      "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.18.1",
       "prerelease": false,
-      "changelog": "**Changelog**\n* New optimization: Optimized GUI layer intersection lookup (Improves UI rendering performance. Most noticeable in complex screens and the F3 debug graphs)",
+      "changelog": "**Changelog**\n* Fixed NeoForge mod metadata (Adds Minecraft 26.4.1 support)",
       "history": [
+        {
+          "tag": "v1.18.1",
+          "name": "ImmediatelyFast 1.18.1",
+          "publishedAt": "2026-12-24",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.18.1",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* Fixed NeoForge mod metadata (Adds Minecraft 26.4.1 support)",
+          "source": "github"
+        },
         {
           "tag": "v1.17.2",
           "name": "ImmediatelyFast 1.17.2",
@@ -2008,15 +2017,6 @@
           "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.13.7",
           "prerelease": false,
           "changelog": "**Changelog**\n* Fixed config file handle leak\n* Fixed exception when closing unused buffers",
-          "source": "github"
-        },
-        {
-          "tag": "v1.8.8",
-          "name": "ImmediatelyFast 1.8.8",
-          "publishedAt": "2026-12-14",
-          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.8.8",
-          "prerelease": false,
-          "changelog": "**Changelog**\n* Fixed config file handle leak\n* Fixed exception when closing unused buffers\n* Fixed Cosmetica screen rendering",
           "source": "github"
         }
       ]
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11287,
+      "count": 11291,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,12 +3023,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11470,
+      "count": 11473,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1749,
+      "count": 1748,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3063,7 +3063,7 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1195,
+      "count": 1196,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3931,
+      "count": 3933,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3118,17 +3118,17 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6025,
+      "count": 6026,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12910,
+      "count": 12909,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2447,
+      "count": 2448,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
@@ -3233,7 +3233,7 @@
       "url": "https://github.com/vectorwing/FarmersDelight"
     },
     "fast-better-grass": {
-      "count": 1195,
+      "count": 1196,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
