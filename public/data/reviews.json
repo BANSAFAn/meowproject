@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-25T01:11:37.057Z",
+  "updatedAt": "2026-12-25T10:04:27.549Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/11",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/812",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/11",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": 98,
-      "totalRatings": 2,
-      "commentsCount": 2,
+      "totalRatings": 1,
+      "commentsCount": 1,
       "reviews": [
         {
           "id": 6797979650,
@@ -21,29 +21,17 @@
           "reactions": {},
           "url": "https://github.com/BANSAFAn/meowproject/issues/11#issuecomment-6797979650",
           "issueNum": 11
-        },
-        {
-          "id": "gl-4279317830",
-          "source": "gitlab",
-          "author": "banernotfake",
-          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798135578",
-          "date": "2026-11-11",
-          "body": "good launcher",
-          "score": 98,
-          "reactions": {},
-          "url": "https://gitlab.com/banernotfake/meowproject/-/work_items/11#note_4279317830",
-          "issueNum": 11
         }
       ]
     },
     "hmcl": {
       "issueNumber": 12,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/12",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/813",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/12",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": 100,
-      "totalRatings": 2,
-      "commentsCount": 3,
+      "totalRatings": 1,
+      "commentsCount": 1,
       "reviews": [
         {
           "id": 6797985068,
@@ -56,41 +44,17 @@
           "reactions": {},
           "url": "https://github.com/BANSAFAn/meowproject/issues/12#issuecomment-6797985068",
           "issueNum": 12
-        },
-        {
-          "id": "gl-4279317925",
-          "source": "gitlab",
-          "author": "banernotfake",
-          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798135578",
-          "date": "2026-11-11",
-          "body": "very fast launcher",
-          "score": 100,
-          "reactions": {},
-          "url": "https://gitlab.com/banernotfake/meowproject/-/work_items/12#note_4279317925",
-          "issueNum": 12
-        },
-        {
-          "id": "gl-4279369269",
-          "source": "gitlab",
-          "author": "banernotfake",
-          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798135578",
-          "date": "2026-11-19",
-          "body": "Привіт я з Gitlab !",
-          "score": null,
-          "reactions": {},
-          "url": "https://gitlab.com/banernotfake/meowproject/-/work_items/12#note_4279369269",
-          "issueNum": 12
         }
       ]
     },
     "atm9": {
       "issueNumber": 13,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/13",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/37",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/13",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": 94,
-      "totalRatings": 2,
-      "commentsCount": 2,
+      "totalRatings": 1,
+      "commentsCount": 1,
       "reviews": [
         {
           "id": 6805703550,
@@ -103,49 +67,24 @@
           "reactions": {},
           "url": "https://github.com/BANSAFAn/meowproject/issues/13#issuecomment-6805703550",
           "issueNum": 13
-        },
-        {
-          "id": "gl-4279317964",
-          "source": "gitlab",
-          "author": "banernotfake",
-          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798135578",
-          "date": "2026-11-11",
-          "body": "ну норм зборка",
-          "score": 94,
-          "reactions": {},
-          "url": "https://gitlab.com/banernotfake/meowproject/-/work_items/13#note_4279317964",
-          "issueNum": 13
         }
       ]
     },
     "sodium": {
       "issueNumber": 14,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/14",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/829",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/14",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
-      "commentsCount": 1,
-      "reviews": [
-        {
-          "id": "gl-4279318326",
-          "source": "gitlab",
-          "author": "banernotfake",
-          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798135578",
-          "date": "2026-11-18",
-          "body": "### [MeowProject Bot] Project Accepted & Published to Catalog! 🎉\n\n**Modrinth** has been accepted and merged into the live MeowProject catalog!\n\nThe official community discussion and reviews thread has been established here: #40.\n\n*Closing this proposal issue as completed.*",
-          "score": null,
-          "reactions": {},
-          "url": "https://gitlab.com/banernotfake/meowproject/-/work_items/14#note_4279318326",
-          "issueNum": 14
-        }
-      ]
+      "commentsCount": 0,
+      "reviews": []
     },
     "lunarclient": {
       "issueNumber": 15,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/15",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/881",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/15",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -154,8 +93,8 @@
     "2b2t": {
       "issueNumber": 16,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/16",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/564",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/16",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -184,7 +123,7 @@
     "5b5t": {
       "issueNumber": 175,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/175",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/924",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -194,7 +133,7 @@
     "6b6t": {
       "issueNumber": 176,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/176",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/925",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -204,7 +143,7 @@
     "9b9t": {
       "issueNumber": 161,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/161",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/910",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -214,7 +153,7 @@
     "advancius": {
       "issueNumber": 177,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/177",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/926",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -234,7 +173,7 @@
     "aged": {
       "issueNumber": 81,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/81",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/864",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -244,7 +183,7 @@
     "akumamc": {
       "issueNumber": 178,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/178",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/927",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -264,7 +203,7 @@
     "amulet-map-editor": {
       "issueNumber": 103,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/103",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/885",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -274,7 +213,7 @@
     "anarchia-gg": {
       "issueNumber": 179,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/179",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/928",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -284,7 +223,7 @@
     "applemc": {
       "issueNumber": 162,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/162",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/911",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -304,7 +243,7 @@
     "ardacraft": {
       "issueNumber": 82,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/82",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/865",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -314,8 +253,8 @@
     "autcraft": {
       "issueNumber": 180,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/180",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/929",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/230",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -334,7 +273,7 @@
     "backroomsff": {
       "issueNumber": 83,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/83",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/866",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -364,8 +303,8 @@
     "basicland-cz": {
       "issueNumber": 181,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/181",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/930",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/229",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -384,8 +323,8 @@
     "bausucht": {
       "issueNumber": 182,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/182",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/931",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/228",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -394,8 +333,8 @@
     "bbsmc": {
       "issueNumber": 38,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/38",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/29",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/38",
       "averageRating": 76,
       "totalRatings": 1,
       "commentsCount": 1,
@@ -417,8 +356,8 @@
     "bedwarspractice": {
       "issueNumber": 183,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/183",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/932",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/227",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -458,7 +397,7 @@
       "issueNumber": 346,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/346",
       "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1040",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/74",
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -467,7 +406,7 @@
     "blocksmc": {
       "issueNumber": 163,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/163",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/912",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -477,8 +416,8 @@
     "blossomcraft": {
       "issueNumber": 184,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/184",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/933",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/226",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -497,7 +436,7 @@
     "brasil-cobblemon-mobile": {
       "issueNumber": 84,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/84",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/867",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -517,8 +456,8 @@
     "buildersrefuge": {
       "issueNumber": 185,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/185",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/934",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/225",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -527,8 +466,8 @@
     "buildtheearth": {
       "issueNumber": 186,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/186",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/935",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/224",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -537,8 +476,8 @@
     "bumblecraft": {
       "issueNumber": 187,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/187",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/936",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/223",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -547,8 +486,8 @@
     "catcraft": {
       "issueNumber": 188,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/188",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/937",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/222",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -557,8 +496,8 @@
     "ccnet": {
       "issueNumber": 189,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/189",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/938",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/221",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -567,7 +506,7 @@
     "chunkwise": {
       "issueNumber": 379,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/379",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1070",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/51",
       "averageRating": null,
       "totalRatings": 0,
@@ -577,7 +516,7 @@
     "chunky": {
       "issueNumber": 299,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/299",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/774",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/121",
       "averageRating": null,
       "totalRatings": 0,
@@ -587,7 +526,7 @@
     "clegendary-launcher": {
       "issueNumber": 37,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/37",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/853",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/37",
       "averageRating": null,
       "totalRatings": 0,
@@ -597,7 +536,7 @@
     "cloth-config": {
       "issueNumber": 61,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/61",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/843",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -607,7 +546,7 @@
     "cm-client": {
       "issueNumber": 300,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/300",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/775",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/120",
       "averageRating": null,
       "totalRatings": 0,
@@ -617,8 +556,8 @@
     "cobblemon-gg": {
       "issueNumber": 190,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/190",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/939",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/220",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -627,8 +566,8 @@
     "cobblemon-islands": {
       "issueNumber": 191,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/191",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/940",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/219",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -637,8 +576,8 @@
     "coldpvp": {
       "issueNumber": 192,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/192",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/941",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/218",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -647,7 +586,7 @@
     "complementary-reimagined": {
       "issueNumber": 301,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/301",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/776",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/119",
       "averageRating": null,
       "totalRatings": 0,
@@ -657,7 +596,7 @@
     "complementary-unbound": {
       "issueNumber": 302,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/302",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/777",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/118",
       "averageRating": null,
       "totalRatings": 0,
@@ -667,8 +606,8 @@
     "complex-gaming": {
       "issueNumber": 17,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/17",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/565",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/17",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -677,7 +616,7 @@
     "constantiam": {
       "issueNumber": 164,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/164",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/913",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -687,7 +626,7 @@
     "continuity": {
       "issueNumber": 303,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/303",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/778",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/117",
       "averageRating": null,
       "totalRatings": 0,
@@ -697,8 +636,8 @@
     "coralmc": {
       "issueNumber": 193,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/193",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/942",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/217",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -707,7 +646,7 @@
     "cosmic-client": {
       "issueNumber": 304,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/304",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/779",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/116",
       "averageRating": null,
       "totalRatings": 0,
@@ -717,8 +656,8 @@
     "cosmicprisons": {
       "issueNumber": 194,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/194",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/943",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/216",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -727,8 +666,8 @@
     "cosmicsky": {
       "issueNumber": 195,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/195",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/944",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/215",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -737,8 +676,8 @@
     "cosmosmc": {
       "issueNumber": 196,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/196",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/945",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/214",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -747,8 +686,8 @@
     "craftadia": {
       "issueNumber": 197,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/197",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/946",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/213",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -757,8 +696,8 @@
     "crafted-pl": {
       "issueNumber": 198,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/198",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/947",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/212",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -767,8 +706,8 @@
     "craftmc-pl": {
       "issueNumber": 199,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/199",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/948",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/211",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -777,8 +716,8 @@
     "craftplay": {
       "issueNumber": 200,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/200",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/949",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/210",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -787,8 +726,8 @@
     "craftyourtown": {
       "issueNumber": 201,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/201",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/950",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/209",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -797,7 +736,7 @@
     "create": {
       "issueNumber": 305,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/305",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/868",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/115",
       "averageRating": null,
       "totalRatings": 0,
@@ -807,7 +746,7 @@
     "create_plus": {
       "issueNumber": 85,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/85",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/868",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -817,8 +756,8 @@
     "creativefun": {
       "issueNumber": 202,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/202",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/951",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/208",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -827,8 +766,8 @@
     "cubecraft": {
       "issueNumber": 25,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/25",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/577",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/25",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -837,8 +776,8 @@
     "curseforge": {
       "issueNumber": 39,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/39",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/542",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/39",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -847,8 +786,8 @@
     "cytooxien": {
       "issueNumber": 203,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/203",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/952",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/207",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -857,7 +796,7 @@
     "distant-horizons": {
       "issueNumber": 306,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/306",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/869",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/114",
       "averageRating": null,
       "totalRatings": 0,
@@ -867,7 +806,7 @@
     "distant-horizons-iris-shaders": {
       "issueNumber": 86,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/86",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/869",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -877,8 +816,8 @@
     "donutsmp": {
       "issueNumber": 18,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/18",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/566",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/18",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -887,7 +826,7 @@
     "dramatic-skys": {
       "issueNumber": 307,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/307",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/782",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/113",
       "averageRating": null,
       "totalRatings": 0,
@@ -897,7 +836,7 @@
     "earthmc": {
       "issueNumber": 104,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/104",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/886",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -907,8 +846,8 @@
     "ecocitycraft": {
       "issueNumber": 204,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/204",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/953",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/206",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -917,7 +856,7 @@
     "embeddium": {
       "issueNumber": 308,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/308",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/783",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/112",
       "averageRating": null,
       "totalRatings": 0,
@@ -927,7 +866,7 @@
     "emi": {
       "issueNumber": 309,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/309",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/784",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/111",
       "averageRating": null,
       "totalRatings": 0,
@@ -937,7 +876,7 @@
     "entityculling": {
       "issueNumber": 62,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/62",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/844",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -947,7 +886,7 @@
     "essential-mod": {
       "issueNumber": 310,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/310",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/785",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/110",
       "averageRating": null,
       "totalRatings": 0,
@@ -957,8 +896,8 @@
     "extremecraft": {
       "issueNumber": 205,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/205",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/954",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/205",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -967,7 +906,7 @@
     "fabric-api": {
       "issueNumber": 311,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/311",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/786",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/109",
       "averageRating": null,
       "totalRatings": 0,
@@ -977,7 +916,7 @@
     "fabulously-optimized": {
       "issueNumber": 28,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/28",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/847",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/28",
       "averageRating": null,
       "totalRatings": 0,
@@ -1001,7 +940,7 @@
           "id": "gl-4279318968",
           "source": "gitlab",
           "author": "banernotfake",
-          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798135578",
+          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798172160",
           "date": "2026-11-15",
           "body": "Зараз граю на цьому модпаці і скажу ідеально",
           "score": null,
@@ -1014,8 +953,8 @@
     "fadecloud": {
       "issueNumber": 206,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/206",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/955",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/204",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -1024,7 +963,7 @@
     "faithful-32x": {
       "issueNumber": 312,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/312",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/798",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/108",
       "averageRating": null,
       "totalRatings": 0,
@@ -1034,8 +973,8 @@
     "fakepixel": {
       "issueNumber": 207,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/207",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/956",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/203",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -1044,7 +983,7 @@
     "farmer_fox": {
       "issueNumber": 80,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/80",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/863",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1054,7 +993,7 @@
     "farmers-delight": {
       "issueNumber": 313,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/313",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/799",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/107",
       "averageRating": null,
       "totalRatings": 0,
@@ -1064,7 +1003,7 @@
     "fast-better-grass": {
       "issueNumber": 314,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/314",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/800",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/106",
       "averageRating": null,
       "totalRatings": 0,
@@ -1074,8 +1013,8 @@
     "feargames": {
       "issueNumber": 208,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/208",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/957",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/202",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -1084,7 +1023,7 @@
     "feather-client": {
       "issueNumber": 315,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/315",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/801",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/105",
       "averageRating": null,
       "totalRatings": 0,
@@ -1114,8 +1053,8 @@
     "flamemc": {
       "issueNumber": 209,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/209",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/958",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/201",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -1124,11 +1063,11 @@
     "fluenlauncher": {
       "issueNumber": 19,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/19",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/567",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/19",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": 80,
-      "totalRatings": 2,
-      "commentsCount": 6,
+      "totalRatings": 1,
+      "commentsCount": 3,
       "reviews": [
         {
           "id": 6822271226,
@@ -1165,49 +1104,13 @@
           "reactions": {},
           "url": "https://github.com/BANSAFAn/meowproject/issues/19#issuecomment-6958952650",
           "issueNum": 19
-        },
-        {
-          "id": "gl-4279318674",
-          "source": "gitlab",
-          "author": "banernotfake",
-          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798135578",
-          "date": "2026-11-12",
-          "body": "Жаль що пійшов на покой....упс точніше в архів",
-          "score": 80,
-          "reactions": {},
-          "url": "https://gitlab.com/banernotfake/meowproject/-/work_items/19#note_4279318674",
-          "issueNum": 19
-        },
-        {
-          "id": "gl-4279318683",
-          "source": "gitlab",
-          "author": "banernotfake",
-          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798135578",
-          "date": "2026-11-17",
-          "body": "Тепер він в архівчику...:(",
-          "score": null,
-          "reactions": {},
-          "url": "https://gitlab.com/banernotfake/meowproject/-/work_items/19#note_4279318683",
-          "issueNum": 19
-        },
-        {
-          "id": "gl-4279318686",
-          "source": "gitlab",
-          "author": "banernotfake",
-          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798135578",
-          "date": "2026-11-17",
-          "body": "А в мене ще 3 PR на нього залишилось :3",
-          "score": null,
-          "reactions": {},
-          "url": "https://gitlab.com/banernotfake/meowproject/-/work_items/19#note_4279318686",
-          "issueNum": 19
         }
       ]
     },
     "fresh-animations": {
       "issueNumber": 316,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/316",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/802",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/104",
       "averageRating": null,
       "totalRatings": 0,
@@ -1217,7 +1120,7 @@
     "fresh-smooth": {
       "issueNumber": 87,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/87",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/870",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1227,7 +1130,7 @@
     "gamster": {
       "issueNumber": 165,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/165",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/914",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1237,7 +1140,7 @@
     "gdlauncher": {
       "issueNumber": 49,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/49",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/819",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/49",
       "averageRating": null,
       "totalRatings": 0,
@@ -1247,7 +1150,7 @@
     "geysermc": {
       "issueNumber": 105,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/105",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/887",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1257,8 +1160,8 @@
     "gilealauncher": {
       "issueNumber": 32,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/32",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/53",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/32",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": 67,
       "totalRatings": 1,
       "commentsCount": 1,
@@ -1280,7 +1183,7 @@
     "gladmc": {
       "issueNumber": 210,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/210",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/959",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/200",
       "averageRating": null,
       "totalRatings": 0,
@@ -1290,8 +1193,8 @@
     "gommehd": {
       "issueNumber": 20,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/20",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/568",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/20",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -1300,7 +1203,7 @@
     "griefergames": {
       "issueNumber": 211,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/211",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/960",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/199",
       "averageRating": null,
       "totalRatings": 0,
@@ -1310,8 +1213,8 @@
     "grubielauncher": {
       "issueNumber": 33,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/33",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/309",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/33",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -1320,7 +1223,7 @@
     "heromc": {
       "issueNumber": 212,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/212",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/961",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/198",
       "averageRating": null,
       "totalRatings": 0,
@@ -1330,7 +1233,7 @@
     "homestead": {
       "issueNumber": 88,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/88",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/871",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1340,7 +1243,7 @@
     "hoplite": {
       "issueNumber": 166,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/166",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/915",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1350,7 +1253,7 @@
     "hoplite-for-lunar-client": {
       "issueNumber": 89,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/89",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/872",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1360,7 +1263,7 @@
     "hycraft": {
       "issueNumber": 213,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/213",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/962",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/197",
       "averageRating": null,
       "totalRatings": 0,
@@ -1370,7 +1273,7 @@
     "hylex-br": {
       "issueNumber": 214,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/214",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/964",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/196",
       "averageRating": null,
       "totalRatings": 0,
@@ -1380,7 +1283,7 @@
     "hylexmc": {
       "issueNumber": 215,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/215",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/964",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/195",
       "averageRating": null,
       "totalRatings": 0,
@@ -1390,7 +1293,7 @@
     "hyping": {
       "issueNumber": 216,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/216",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/965",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/194",
       "averageRating": null,
       "totalRatings": 0,
@@ -1400,7 +1303,7 @@
     "hypixel": {
       "issueNumber": 56,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/56",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/880",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1410,7 +1313,7 @@
     "icons-rp": {
       "issueNumber": 317,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/317",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/803",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/103",
       "averageRating": null,
       "totalRatings": 0,
@@ -1420,7 +1323,7 @@
     "immediatelyfast": {
       "issueNumber": 318,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/318",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/804",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/102",
       "averageRating": null,
       "totalRatings": 0,
@@ -1430,7 +1333,7 @@
     "insanitycraft": {
       "issueNumber": 217,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/217",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/966",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/193",
       "averageRating": null,
       "totalRatings": 0,
@@ -1440,7 +1343,7 @@
     "invadedlands": {
       "issueNumber": 218,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/218",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/967",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/192",
       "averageRating": null,
       "totalRatings": 0,
@@ -1450,7 +1353,7 @@
     "iris": {
       "issueNumber": 64,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/64",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/869",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1460,7 +1363,7 @@
     "jade": {
       "issueNumber": 319,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/319",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/805",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/101",
       "averageRating": null,
       "totalRatings": 0,
@@ -1470,7 +1373,7 @@
     "jartex-network": {
       "issueNumber": 167,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/167",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/916",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1480,7 +1383,7 @@
     "jei": {
       "issueNumber": 320,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/320",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/806",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/100",
       "averageRating": null,
       "totalRatings": 0,
@@ -1490,7 +1393,7 @@
     "journeymap": {
       "issueNumber": 321,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/321",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/807",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/99",
       "averageRating": null,
       "totalRatings": 0,
@@ -1500,7 +1403,7 @@
     "kappa-shader": {
       "issueNumber": 322,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/322",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/808",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/98",
       "averageRating": null,
       "totalRatings": 0,
@@ -1510,7 +1413,7 @@
     "kokscraft": {
       "issueNumber": 219,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/219",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/968",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/191",
       "averageRating": null,
       "totalRatings": 0,
@@ -1520,11 +1423,11 @@
     "labymod": {
       "issueNumber": 50,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/50",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/547",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/50",
       "averageRating": 91,
       "totalRatings": 1,
-      "commentsCount": 1,
+      "commentsCount": 2,
       "reviews": [
         {
           "id": 7190782569,
@@ -1537,13 +1440,25 @@
           "reactions": {},
           "url": "https://github.com/BANSAFAn/meowproject/issues/50#issuecomment-7190782569",
           "issueNum": 50
+        },
+        {
+          "id": "gl-4279411930",
+          "source": "gitlab",
+          "author": "banernotfake",
+          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798172160",
+          "date": "2026-11-19",
+          "body": "Чудовий клієнт який вільний в інтернеті",
+          "score": null,
+          "reactions": {},
+          "url": "https://gitlab.com/banernotfake/meowproject/-/work_items/50#note_4279411930",
+          "issueNum": 50
         }
       ]
     },
     "lambdynamiclights": {
       "issueNumber": 323,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/323",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/809",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/97",
       "averageRating": null,
       "totalRatings": 0,
@@ -1553,7 +1468,7 @@
     "landscapes-reimagined-genesis": {
       "issueNumber": 90,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/90",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/873",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1563,7 +1478,7 @@
     "legacy-launcher": {
       "issueNumber": 51,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/51",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/23",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1573,7 +1488,7 @@
     "lemoncloud": {
       "issueNumber": 220,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/220",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/969",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/190",
       "averageRating": null,
       "totalRatings": 0,
@@ -1583,7 +1498,7 @@
     "librecraft": {
       "issueNumber": 221,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/221",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/970",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/189",
       "averageRating": null,
       "totalRatings": 0,
@@ -1593,7 +1508,7 @@
     "litematica": {
       "issueNumber": 324,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/324",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/810",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/96",
       "averageRating": null,
       "totalRatings": 0,
@@ -1603,7 +1518,7 @@
     "lithium": {
       "issueNumber": 325,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/325",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/811",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/95",
       "averageRating": null,
       "totalRatings": 0,
@@ -1613,7 +1528,7 @@
     "lokamc": {
       "issueNumber": 222,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/222",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/971",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/188",
       "averageRating": null,
       "totalRatings": 0,
@@ -1623,7 +1538,7 @@
     "loverfella": {
       "issueNumber": 223,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/223",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/972",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/187",
       "averageRating": null,
       "totalRatings": 0,
@@ -1633,7 +1548,7 @@
     "low-on-fire": {
       "issueNumber": 326,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/326",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/903",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/94",
       "averageRating": null,
       "totalRatings": 0,
@@ -1643,7 +1558,7 @@
     "luckyvn": {
       "issueNumber": 224,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/224",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/973",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/186",
       "averageRating": null,
       "totalRatings": 0,
@@ -1653,7 +1568,7 @@
     "makeup-ultra-fast": {
       "issueNumber": 327,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/327",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/256",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/93",
       "averageRating": null,
       "totalRatings": 0,
@@ -1663,7 +1578,7 @@
     "manacube": {
       "issueNumber": 168,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/168",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/917",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1673,7 +1588,7 @@
     "mc-central": {
       "issueNumber": 225,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/225",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/974",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/185",
       "averageRating": null,
       "totalRatings": 0,
@@ -1683,7 +1598,7 @@
     "mc-seed-kit": {
       "issueNumber": 102,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/102",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/884",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1693,11 +1608,11 @@
     "mcc-island": {
       "issueNumber": 22,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/22",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/569",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/22",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": 100,
-      "totalRatings": 2,
-      "commentsCount": 2,
+      "totalRatings": 1,
+      "commentsCount": 1,
       "reviews": [
         {
           "id": 6822315810,
@@ -1710,25 +1625,13 @@
           "reactions": {},
           "url": "https://github.com/BANSAFAn/meowproject/issues/22#issuecomment-6822315810",
           "issueNum": 22
-        },
-        {
-          "id": "gl-4279318743",
-          "source": "gitlab",
-          "author": "banernotfake",
-          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798135578",
-          "date": "2026-11-12",
-          "body": "міні ігри, стиль і головне цікавість дуже чудова",
-          "score": 100,
-          "reactions": {},
-          "url": "https://gitlab.com/banernotfake/meowproject/-/work_items/22#note_4279318743",
-          "issueNum": 22
         }
       ]
     },
     "mchub": {
       "issueNumber": 226,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/226",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/975",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/184",
       "averageRating": null,
       "totalRatings": 0,
@@ -1738,7 +1641,7 @@
     "mcprison": {
       "issueNumber": 227,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/227",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/976",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/183",
       "averageRating": null,
       "totalRatings": 0,
@@ -1748,7 +1651,7 @@
     "mcpvp-club": {
       "issueNumber": 228,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/228",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/977",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/182",
       "averageRating": null,
       "totalRatings": 0,
@@ -1758,7 +1661,7 @@
     "mcskintools-image-to-minecraft-skin": {
       "issueNumber": 156,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/156",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/907",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1778,7 +1681,7 @@
     "mineberry": {
       "issueNumber": 169,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/169",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/918",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1788,7 +1691,7 @@
     "minecadia": {
       "issueNumber": 229,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/229",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/978",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/181",
       "averageRating": null,
       "totalRatings": 0,
@@ -1798,7 +1701,7 @@
     "minecraft-enchantment-calculator": {
       "issueNumber": 55,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/55",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/824",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1808,7 +1711,7 @@
     "minecraft-stronghold-triangulator": {
       "issueNumber": 60,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/60",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/842",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1818,7 +1721,7 @@
     "mineheart": {
       "issueNumber": 230,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/230",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/979",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/180",
       "averageRating": null,
       "totalRatings": 0,
@@ -1828,7 +1731,7 @@
     "minehub-cz": {
       "issueNumber": 231,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/231",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/992",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/179",
       "averageRating": null,
       "totalRatings": 0,
@@ -1838,8 +1741,8 @@
     "minehut": {
       "issueNumber": 23,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/23",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/576",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/23",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -1848,7 +1751,7 @@
     "mineland": {
       "issueNumber": 170,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/170",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/919",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1858,7 +1761,7 @@
     "minelatino": {
       "issueNumber": 232,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/232",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/994",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/178",
       "averageRating": null,
       "totalRatings": 0,
@@ -1868,7 +1771,7 @@
     "minelegacy": {
       "issueNumber": 233,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/233",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/996",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/177",
       "averageRating": null,
       "totalRatings": 0,
@@ -1878,7 +1781,7 @@
     "minemalia": {
       "issueNumber": 234,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/234",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/983",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/176",
       "averageRating": null,
       "totalRatings": 0,
@@ -1888,7 +1791,7 @@
     "minemen-club": {
       "issueNumber": 106,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/106",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/888",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1898,7 +1801,7 @@
     "mineplay": {
       "issueNumber": 235,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/235",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/984",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/175",
       "averageRating": null,
       "totalRatings": 0,
@@ -1908,7 +1811,7 @@
     "mineraze": {
       "issueNumber": 236,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/236",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/985",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/174",
       "averageRating": null,
       "totalRatings": 0,
@@ -1918,7 +1821,7 @@
     "mineserwer-pl": {
       "issueNumber": 237,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/237",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/986",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/173",
       "averageRating": null,
       "totalRatings": 0,
@@ -1928,7 +1831,7 @@
     "minesuperior": {
       "issueNumber": 238,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/238",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/987",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/172",
       "averageRating": null,
       "totalRatings": 0,
@@ -1938,7 +1841,7 @@
     "minetexas": {
       "issueNumber": 239,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/239",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/988",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/171",
       "averageRating": null,
       "totalRatings": 0,
@@ -1948,7 +1851,7 @@
     "minewind": {
       "issueNumber": 240,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/240",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/989",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/170",
       "averageRating": null,
       "totalRatings": 0,
@@ -1958,7 +1861,7 @@
     "miniature-shader": {
       "issueNumber": 328,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/328",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/257",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/92",
       "averageRating": null,
       "totalRatings": 0,
@@ -1968,7 +1871,7 @@
     "minr-org": {
       "issueNumber": 241,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/241",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/990",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/169",
       "averageRating": null,
       "totalRatings": 0,
@@ -1978,7 +1881,7 @@
     "modernfix": {
       "issueNumber": 329,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/329",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/258",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/91",
       "averageRating": null,
       "totalRatings": 0,
@@ -1988,7 +1891,7 @@
     "modmenu": {
       "issueNumber": 65,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/65",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/789",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -1998,30 +1901,17 @@
     "modrinth": {
       "issueNumber": 40,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/40",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/829",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/14",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/40",
       "averageRating": null,
       "totalRatings": 0,
-      "commentsCount": 1,
-      "reviews": [
-        {
-          "id": "gl-4279318326",
-          "source": "gitlab",
-          "author": "banernotfake",
-          "avatar": "https://gitlab.com/uploads/-/system/user/avatar/30774313/avatar.png?v=1798135578",
-          "date": "2026-11-18",
-          "body": "### [MeowProject Bot] Project Accepted & Published to Catalog! 🎉\n\n**Modrinth** has been accepted and merged into the live MeowProject catalog!\n\nThe official community discussion and reviews thread has been established here: #40.\n\n*Closing this proposal issue as completed.*",
-          "score": null,
-          "reactions": {},
-          "url": "https://gitlab.com/banernotfake/meowproject/-/work_items/14#note_4279318326",
-          "issueNum": 14
-        }
-      ]
+      "commentsCount": 0,
+      "reviews": []
     },
     "monicore": {
       "issueNumber": 91,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/91",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/874",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2031,7 +1921,7 @@
     "mouse-tweaks": {
       "issueNumber": 330,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/330",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/259",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/90",
       "averageRating": null,
       "totalRatings": 0,
@@ -2041,8 +1931,8 @@
     "multimc": {
       "issueNumber": 34,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/34",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/310",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/34",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -2051,7 +1941,7 @@
     "munchymc": {
       "issueNumber": 242,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/242",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/991",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/168",
       "averageRating": null,
       "totalRatings": 0,
@@ -2061,7 +1951,7 @@
     "nauticmc": {
       "issueNumber": 243,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/243",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/993",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/167",
       "averageRating": null,
       "totalRatings": 0,
@@ -2071,7 +1961,7 @@
     "nerd-nu": {
       "issueNumber": 244,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/244",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/995",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/166",
       "averageRating": null,
       "totalRatings": 0,
@@ -2081,7 +1971,7 @@
     "oldfag": {
       "issueNumber": 245,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/245",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/997",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/165",
       "averageRating": null,
       "totalRatings": 0,
@@ -2091,7 +1981,7 @@
     "opblocks": {
       "issueNumber": 171,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/171",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/920",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2101,7 +1991,7 @@
     "opsucht": {
       "issueNumber": 246,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/246",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/998",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/164",
       "averageRating": null,
       "totalRatings": 0,
@@ -2111,7 +2001,7 @@
     "ore-client": {
       "issueNumber": 353,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/353",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1012",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/68",
       "averageRating": null,
       "totalRatings": 0,
@@ -2134,7 +2024,7 @@
     "origin-realms": {
       "issueNumber": 107,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/107",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/889",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2144,7 +2034,7 @@
     "papermc": {
       "issueNumber": 108,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/108",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/890",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2154,7 +2044,7 @@
     "parasites-reloaded": {
       "issueNumber": 92,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/92",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/875",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2164,7 +2054,7 @@
     "paxlauncher": {
       "issueNumber": 46,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/46",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/857",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/46",
       "averageRating": null,
       "totalRatings": 0,
@@ -2184,7 +2074,7 @@
     "performium": {
       "issueNumber": 247,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/247",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/999",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/163",
       "averageRating": null,
       "totalRatings": 0,
@@ -2194,7 +2084,7 @@
     "photon-shader": {
       "issueNumber": 331,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/331",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/260",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/89",
       "averageRating": null,
       "totalRatings": 0,
@@ -2204,7 +2094,7 @@
     "pika-network": {
       "issueNumber": 57,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/57",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/826",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2214,7 +2104,7 @@
     "piratemc": {
       "issueNumber": 248,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/248",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1000",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/162",
       "averageRating": null,
       "totalRatings": 0,
@@ -2225,7 +2115,7 @@
       "issueNumber": 348,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/348",
       "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1037",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/72",
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -2234,7 +2124,7 @@
     "pixelblock": {
       "issueNumber": 249,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/249",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1001",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/161",
       "averageRating": null,
       "totalRatings": 0,
@@ -2244,8 +2134,8 @@
     "planetminecraft": {
       "issueNumber": 41,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/41",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/544",
-      "gitlabIssueUrl": null,
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/41",
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -2254,7 +2144,7 @@
     "playmonumenta": {
       "issueNumber": 250,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/250",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1002",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/160",
       "averageRating": null,
       "totalRatings": 0,
@@ -2264,7 +2154,7 @@
     "pokefind": {
       "issueNumber": 251,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/251",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1003",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/159",
       "averageRating": null,
       "totalRatings": 0,
@@ -2274,7 +2164,7 @@
     "pokehub": {
       "issueNumber": 252,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/252",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1004",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/158",
       "averageRating": null,
       "totalRatings": 0,
@@ -2284,7 +2174,7 @@
     "pokemon-elysium": {
       "issueNumber": 93,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/93",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/876",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2295,7 +2185,7 @@
       "issueNumber": 347,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/347",
       "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1039",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/73",
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -2314,30 +2204,17 @@
     "prismlauncher": {
       "issueNumber": 29,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/29",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/570",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/29",
-      "averageRating": 87,
-      "totalRatings": 1,
-      "commentsCount": 1,
-      "reviews": [
-        {
-          "id": "cb-30613700",
-          "source": "codeberg",
-          "author": "Baneronetwo",
-          "avatar": "https://codeberg.org/avatars/9d66fac3d610c19f3c57b8b248de57efe6d18462a0eac3c6b0245d067bffbfa0",
-          "date": "2026-12-24",
-          "body": "A fork of MultiMC that isn't really any better... let's just say there won't be any new features from the launcher",
-          "score": 87,
-          "reactions": {},
-          "url": "https://codeberg.org/Baneronetwo/meowlab/issues/570#issuecomment-30613700",
-          "issueNum": 570
-        }
-      ]
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
+      "averageRating": null,
+      "totalRatings": 0,
+      "commentsCount": 0,
+      "reviews": []
     },
     "prismlinux": {
       "issueNumber": 73,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/73",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/797",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2357,7 +2234,7 @@
     "purple-prison": {
       "issueNumber": 172,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/172",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/921",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2367,7 +2244,7 @@
     "purpur": {
       "issueNumber": 109,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/109",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/891",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2377,7 +2254,7 @@
     "pvp-legacy": {
       "issueNumber": 110,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/110",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/892",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2467,7 +2344,7 @@
     "realisticcraft": {
       "issueNumber": 94,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/94",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/877",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2477,7 +2354,7 @@
     "remarkably": {
       "issueNumber": 95,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/95",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/878",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2487,7 +2364,7 @@
     "replaymod": {
       "issueNumber": 332,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/332",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/261",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/88",
       "averageRating": null,
       "totalRatings": 0,
@@ -2497,7 +2374,7 @@
     "rethinking-voxels": {
       "issueNumber": 333,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/333",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/273",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/87",
       "averageRating": null,
       "totalRatings": 0,
@@ -2507,7 +2384,7 @@
     "ridnaworld": {
       "issueNumber": 357,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/357",
-      "codebergIssueUrl": null,
+      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1013",
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/66",
       "averageRating": null,
       "totalRatings": 0,
@@ -2527,7 +2404,7 @@
     "rso": {
       "issueNumber": 96,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/96",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/923",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2537,7 +2414,7 @@
     "salwyrr-client": {
       "issueNumber": 334,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/334",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/274",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/86",
       "averageRating": null,
       "totalRatings": 0,
@@ -2557,7 +2434,7 @@
     "sildurs-vibrant-shaders": {
       "issueNumber": 335,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/335",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/275",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/85",
       "averageRating": null,
       "totalRatings": 0,
@@ -2567,7 +2444,7 @@
     "simple-voice-chat": {
       "issueNumber": 336,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/336",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/276",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/84",
       "averageRating": null,
       "totalRatings": 0,
@@ -2577,8 +2454,8 @@
     "skin-studio": {
       "issueNumber": 350,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/350",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1010",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/70",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -2587,8 +2464,8 @@
     "sklauncher": {
       "issueNumber": 30,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/30",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/50",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/30",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -2607,7 +2484,7 @@
     "skyblocker-modpack": {
       "issueNumber": 97,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/97",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/880",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2627,7 +2504,7 @@
     "soar-client": {
       "issueNumber": 337,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/337",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/277",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/83",
       "averageRating": null,
       "totalRatings": 0,
@@ -2637,7 +2514,7 @@
     "solas-shader": {
       "issueNumber": 338,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/338",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/278",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/82",
       "averageRating": null,
       "totalRatings": 0,
@@ -2687,7 +2564,7 @@
     "svc-for-lunar-client": {
       "issueNumber": 98,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/98",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/881",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2707,7 +2584,7 @@
     "the-horrors-in-the-fog": {
       "issueNumber": 99,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/99",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/882",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2727,7 +2604,7 @@
     "tlauncher": {
       "issueNumber": 52,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/52",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/549",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2737,7 +2614,7 @@
     "topmclist": {
       "issueNumber": 155,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/155",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/906",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2757,7 +2634,7 @@
     "tulipsurvival": {
       "issueNumber": 173,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/173",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/922",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2777,7 +2654,7 @@
     "universocraft": {
       "issueNumber": 174,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/174",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/923",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2787,7 +2664,7 @@
     "viaversion": {
       "issueNumber": 111,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/111",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/893",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2797,7 +2674,7 @@
     "vmcraft": {
       "issueNumber": 160,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/160",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/909",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2818,7 +2695,7 @@
       "issueNumber": 349,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/349",
       "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1036",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/71",
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -2837,7 +2714,7 @@
     "waystones": {
       "issueNumber": 341,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/341",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1005",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/79",
       "averageRating": null,
       "totalRatings": 0,
@@ -2867,8 +2744,8 @@
     "wynncraft": {
       "issueNumber": 31,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/31",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/571",
-      "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/31",
+      "codebergIssueUrl": null,
+      "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
       "commentsCount": 0,
@@ -2877,7 +2754,7 @@
     "xaeros-minimap": {
       "issueNumber": 342,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/342",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1006",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/78",
       "averageRating": null,
       "totalRatings": 0,
@@ -2887,7 +2764,7 @@
     "xaeros-world-map": {
       "issueNumber": 343,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/343",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1007",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/77",
       "averageRating": null,
       "totalRatings": 0,
@@ -2897,7 +2774,7 @@
     "xalis-enhanced-vanilla": {
       "issueNumber": 344,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/344",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1008",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/76",
       "averageRating": null,
       "totalRatings": 0,
@@ -2907,7 +2784,7 @@
     "yt-acookiegod": {
       "issueNumber": 112,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/112",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/894",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2917,7 +2794,7 @@
     "yt-bakiua": {
       "issueNumber": 74,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/74",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/858",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2927,7 +2804,7 @@
     "yt-baneronetwo": {
       "issueNumber": 66,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/66",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/790",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2937,7 +2814,7 @@
     "yt-cryptozoology": {
       "issueNumber": 113,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/113",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/895",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2947,7 +2824,7 @@
     "yt-dauross": {
       "issueNumber": 67,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/67",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/791",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2957,7 +2834,7 @@
     "yt-icewas": {
       "issueNumber": 114,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/114",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/896",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2967,7 +2844,7 @@
     "yt-imikin": {
       "issueNumber": 115,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/115",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/897",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2977,7 +2854,7 @@
     "yt-likad": {
       "issueNumber": 68,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/68",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/792",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2987,7 +2864,7 @@
     "yt-lockdownlife": {
       "issueNumber": 116,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/116",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/898",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2997,7 +2874,7 @@
     "yt-mrbeastgaming": {
       "issueNumber": 117,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/117",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/899",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -3007,7 +2884,7 @@
     "yt-playzknoxy": {
       "issueNumber": 118,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/118",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/900",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -3017,7 +2894,7 @@
     "yt-potomkich": {
       "issueNumber": 75,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/75",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/859",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -3027,7 +2904,7 @@
     "yt-proboiz95": {
       "issueNumber": 119,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/119",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/901",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -3037,7 +2914,7 @@
     "yt-purplebytecreations": {
       "issueNumber": 120,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/120",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/902",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -3047,7 +2924,7 @@
     "yt-retkon18": {
       "issueNumber": 69,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/69",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/793",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -3057,7 +2934,7 @@
     "yt-sanyaua": {
       "issueNumber": 76,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/76",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/860",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -3067,7 +2944,7 @@
     "yt-weezzykk": {
       "issueNumber": 70,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/70",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/794",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -3077,7 +2954,7 @@
     "yt-winord-ua": {
       "issueNumber": 77,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/77",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/861",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -3087,7 +2964,7 @@
     "yt-yazefa": {
       "issueNumber": 71,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/71",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/795",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -3107,7 +2984,7 @@
     "zoomify": {
       "issueNumber": 345,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/345",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1009",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": "https://gitlab.com/banernotfake/meowproject/-/work_items/75",
       "averageRating": null,
       "totalRatings": 0,
