@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T14:31:32.326Z",
+  "updatedAt": "2026-12-25T20:06:51.845Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -185,6 +185,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "kpFwwF76pJQ",
+          "title": "🇺🇦 Я СТАВ СПРАВЖНІМ ЦУЦЕНЯМ І ЗАТРОЛИВ МІКУ В МАЙНКРАФТІ! БАКІ І МІКА",
+          "published": "2026-12-25"
+        },
+        {
           "id": "UgWNza8Av4M",
           "title": "🇺🇦 МИ ЗЛІПИЛИ БУДИНОК ВСЕРЕДИНІ СНІГОВИКА В МАЙНКРАФТІ! БАКІ І МІКА",
           "published": "2026-12-23"
@@ -193,11 +198,6 @@
           "id": "y9kXDJpZPtQ",
           "title": "🇺🇦 Я ВІДНОВИВ ПОКИНУТУ МАШИНУ В МАЙНКРАФТІ! БАКІ І МІКА",
           "published": "2026-12-21"
-        },
-        {
-          "id": "DUv8yS5X3F0",
-          "title": "🇺🇦 МАЙНКРАФТ АЛЕ МИ ЗАСТРЯГЛИ В ЛІФТІ! БАКІ І МІКА",
-          "published": "2026-12-19"
         }
       ]
     },

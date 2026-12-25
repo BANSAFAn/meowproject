@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T14:32:32.383Z",
+  "updatedAt": "2026-12-25T20:07:50.670Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11303,
+      "count": 11305,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11479,
+      "count": 11483,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2627,
+      "count": 2629,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5901,
+      "count": 5903,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3183,12 +3183,12 @@
       "url": "https://github.com/pop4959/Chunky"
     },
     "complementary-reimagined": {
-      "count": 381,
+      "count": 382,
       "platform": "github",
       "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined"
     },
     "complementary-unbound": {
-      "count": 381,
+      "count": 382,
       "platform": "github",
       "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined"
     },
@@ -3198,7 +3198,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4689,
+      "count": 4690,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3343,7 +3343,7 @@
       "url": "https://github.com/isXander/Zoomify"
     },
     "fjordlauncher": {
-      "count": 429,
+      "count": 430,
       "platform": "github",
       "url": "https://github.com/unmojang/FjordLauncher"
     }
