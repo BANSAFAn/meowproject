@@ -141,7 +141,7 @@ const categories = [
 
       .tier-rows { display: flex; flex-direction: column; }
       .tier-row {
-        display: grid; grid-template-columns: 112px 1fr auto; min-height: 92px;
+        display: grid; grid-template-columns: 112px 1fr 40px; min-height: 98px;
         border-bottom: 1px solid var(--border); background: #141412;
         transition: background 0.15s;
       }
@@ -174,8 +174,8 @@ const categories = [
         align-self: center; pointer-events: none;
       }
       .tier-row-ctrl {
-        display: flex; flex-direction: column; justify-content: center; gap: 0.28rem;
-        padding: 0.4rem; border-left: 1px solid var(--border); background: #171715;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.28rem;
+        padding: 0.35rem 0.2rem; border-left: 1px solid var(--border); background: #171715;
       }
       .ctrl-btn {
         width: 26px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
@@ -186,8 +186,8 @@ const categories = [
       .ctrl-btn.del:hover { border-color: var(--red); color: var(--red); }
 
       .tl-chip {
-        width: 78px; display: flex; flex-direction: column; align-items: center; gap: 0.28rem;
-        padding: 0.42rem 0.3rem; border-radius: 10px;
+        width: 90px; display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+        padding: 0.45rem 0.32rem; border-radius: 10px;
         background: var(--surface-2); border: 1.5px solid var(--border);
         cursor: grab; user-select: none; position: relative;
         transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
@@ -196,24 +196,21 @@ const categories = [
       .tl-chip:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.38); }
       .tl-chip.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45); transform: translateY(-2px); }
       .tl-chip.is-danger { border-color: rgba(239, 68, 68, 0.65); }
-      .tl-chip.is-verified::after {
-        content: '✓'; position: absolute; top: 3px; right: 4px; width: 14px; height: 14px;
-        border-radius: 50%; background: var(--green); color: #081c0f; font-size: 0.58rem;
-        font-weight: 900; display: flex; align-items: center; justify-content: center;
+      .tl-chip-badge {
+        position: absolute; top: 4px; right: 4px; width: 15px; height: 15px;
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        pointer-events: none;
       }
-      .tl-chip.is-danger::after {
-        content: '!'; position: absolute; top: 3px; right: 4px; width: 14px; height: 14px;
-        border-radius: 50%; background: var(--red); color: #fff; font-size: 0.62rem;
-        font-weight: 900; display: flex; align-items: center; justify-content: center;
-      }
+      .tl-chip-badge.ok { background: var(--green); color: #081c0f; }
+      .tl-chip-badge.bad { background: var(--red); color: #fff; }
       .tl-chip img {
         width: 44px; height: 44px; border-radius: 9px; object-fit: cover;
         background: #0d0d0c; pointer-events: none;
       }
       .tl-chip span {
-        font-size: 0.66rem; font-weight: 700; text-align: center; line-height: 1.15;
-        max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-        color: var(--ink);
+        font-size: 0.66rem; font-weight: 700; text-align: center; line-height: 1.18;
+        max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+        overflow: hidden; word-break: break-word; color: var(--ink);
       }
 
       .share-bar {
@@ -273,9 +270,9 @@ const categories = [
           <span>MeowLab</span>
         </a>
         <nav class="nav">
-          <a href="/" class="btn" data-i18n="navCatalog">← Каталог</a>
-          <a href="/guides/" class="btn" data-i18n="navNews">Новини та статті</a>
-          <a href="/tools/" class="btn" data-i18n="navTools">Інструменти</a>
+          <a href="/" class="btn" data-i18n="navCatalog">Каталог</a>
+          <a href="/tierlist/" class="btn btn-accent">Tier List</a>
+          <a href="/guides/" class="btn" data-i18n="navNews">News &amp; Articles</a>
           <a href="/api/" class="btn">Open API</a>
           <button type="button" id="tl-lang-toggle" class="btn">EN / UA</button>
         </nav>
@@ -290,10 +287,22 @@ const categories = [
           </p>
           <div class="presets-row">
             <span class="presets-label" data-i18n="presetsLabel">ШАБЛОНИ:</span>
-            <button type="button" class="btn btn-sm" data-preset="launchers" data-i18n="presetLaunchers">🚀 Лаунчери</button>
-            <button type="button" class="btn btn-sm" data-preset="mods" data-i18n="presetMods">🧩 Оптимізація</button>
-            <button type="button" class="btn btn-sm" data-preset="shaders" data-i18n="presetShaders">✨ Шейдери</button>
-            <button type="button" class="btn btn-sm" data-preset="clients" data-i18n="presetClients">⚡ Клієнти</button>
+            <button type="button" class="btn btn-sm" data-preset="launchers">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.5 1L4 8h4l-1.5 7L13 7.5H9L9.5 1z"/></svg>
+              <span data-i18n="presetLaunchers">Лаунчери</span>
+            </button>
+            <button type="button" class="btn btn-sm" data-preset="mods">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 0h5v5H9V9z"/></svg>
+              <span data-i18n="presetMods">Оптимізація</span>
+            </button>
+            <button type="button" class="btn btn-sm" data-preset="shaders">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9.5 12.5,14.5 8,11.5 3.5,14.5 5,9.5 1,6 6,6"/></svg>
+              <span data-i18n="presetShaders">Шейдери</span>
+            </button>
+            <button type="button" class="btn btn-sm" data-preset="clients">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1L2 3.5V8c0 3.7 2.6 6.7 6 7.5 3.4-.8 6-3.8 6-7.5V3.5L8 1z"/></svg>
+              <span data-i18n="presetClients">Клієнти</span>
+            </button>
           </div>
         </div>
       </section>
@@ -324,8 +333,14 @@ const categories = [
 
       <section class="share-bar">
         <div class="share-btns">
-          <button type="button" id="tl-export-png" class="btn btn-accent" data-i18n="savePng">⬇ Зберегти PNG</button>
-          <button type="button" id="tl-copy-link" class="btn" data-i18n="copyLink">🔗 Посилання</button>
+          <button type="button" id="tl-export-png" class="btn btn-accent">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 1h2v7h3L8 12 4 8h3V1zM2 13h12v2H2v-2z"/></svg>
+            <span data-i18n="savePng">Зберегти PNG</span>
+          </button>
+          <button type="button" id="tl-copy-link" class="btn">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.5 10.5l-2 2a2 2 0 1 1-2.8-2.8l2-2 1.1 1.1-2 2a.5.5 0 0 0 .7.7l2-2 1.1 1.1zm3-5l2-2a2 2 0 1 1 2.8 2.8l-2 2-1.1-1.1 2-2a.5.5 0 0 0-.7-.7l-2 2L9.5 5.5zM5.6 9.3l3.7-3.7 1.1 1.1-3.7 3.7-1.1-1.1z"/></svg>
+            <span data-i18n="copyLink">Посилання</span>
+          </button>
           <button type="button" id="tl-share-reddit" class="btn">Reddit (r/Meowlabs)</button>
           <button type="button" id="tl-share-x" class="btn">X / Twitter</button>
           <button type="button" id="tl-share-yt" class="btn">YouTube</button>
@@ -414,53 +429,53 @@ const categories = [
 
         const I18N = {
           uk: {
-            navCatalog: '← Каталог',
-            navNews: 'Новини та статті',
+            navCatalog: 'Каталог',
+            navNews: 'News & Articles',
             navTools: 'Інструменти',
             heroTitle: 'Конструктор Tier List із проєктів MeowLab',
-            heroSub: 'Перетягуй лаунчери, моди, шейдери, клієнти й ютуберів у власні рівні (або клікни на картку й обери рівень). Зберігай у красивий PNG та публікуй на Reddit, X, Discord, Telegram або YouTube!',
+            heroSub: 'Перетягуй лаунчери, моди, шейдери, клієнти й ютуберів у власні рівні (або клікни на картку й обери рівень). Зберігай у красивий PNG та публікуй на Reddit, X, Discord, Telegram або YouTube.',
             presetsLabel: 'ШАБЛОНИ:',
-            presetLaunchers: '🚀 Лаунчери',
-            presetMods: '🧩 Оптимізація',
-            presetShaders: '✨ Шейдери',
-            presetClients: '⚡ Клієнти',
+            presetLaunchers: 'Лаунчери',
+            presetMods: 'Оптимізація',
+            presetShaders: 'Шейдери',
+            presetClients: 'Клієнти',
             addTier: '+ Рівень',
             clearItems: 'Очистити',
-            savePng: '⬇ Зберегти PNG',
-            copyLink: '🔗 Посилання',
+            savePng: 'Зберегти PNG',
+            copyLink: 'Посилання',
             searchPlaceholder: 'Пошук проєкту, мода, лаунчера...',
             dropHere: 'Перетягни картку сюди',
-            toastPng: '✅ PNG збережено! Можеш прикріпити до посту.',
-            toastLink: '✅ Посилання на твій Tier List скопійовано!',
-            toastDiscord: '✅ Текст для Discord скопійовано!',
-            toastYt: '✅ Текст для YouTube Community скопійовано — встав його і прикріпи PNG!',
-            toastReddit: '✅ Текст скопійовано! Відкриваю r/Meowlabs (прикріпи PNG).',
+            toastPng: 'PNG збережено! Можеш прикріпити до посту.',
+            toastLink: 'Посилання на твій Tier List скопійовано!',
+            toastDiscord: 'Текст для Discord скопійовано!',
+            toastYt: 'Текст для YouTube Community скопійовано — встав його і прикріпи PNG.',
+            toastReddit: 'Текст скопійовано! Відкриваю r/Meowlabs (прикріпи PNG).',
             selectedPrefix: 'Обрано:',
             toPool: 'У пул',
             countLabel: (n) => `У пулі: ${n}`,
           },
           en: {
-            navCatalog: '← Catalog',
+            navCatalog: 'Catalog',
             navNews: 'News & Articles',
             navTools: 'Tools',
             heroTitle: 'MeowLab Minecraft Tier List Maker',
-            heroSub: 'Drag launchers, mods, shaders, clients & creators into custom tiers (or click any card to assign). Save as a crisp PNG and share on Reddit, X, Discord, Telegram, or YouTube Community!',
+            heroSub: 'Drag launchers, mods, shaders, clients & creators into custom tiers (or click any card to assign). Save as a crisp PNG and share on Reddit, X, Discord, Telegram, or YouTube Community.',
             presetsLabel: 'PRESETS:',
-            presetLaunchers: '🚀 Launchers',
-            presetMods: '🧩 Optimization',
-            presetShaders: '✨ Shaders',
-            presetClients: '⚡ Clients',
+            presetLaunchers: 'Launchers',
+            presetMods: 'Optimization',
+            presetShaders: 'Shaders',
+            presetClients: 'Clients',
             addTier: '+ Tier',
             clearItems: 'Clear',
-            savePng: '⬇ Save PNG',
-            copyLink: '🔗 Copy Link',
+            savePng: 'Save PNG',
+            copyLink: 'Copy Link',
             searchPlaceholder: 'Search project, mod, launcher...',
             dropHere: 'Drop card here',
-            toastPng: '✅ PNG saved! Ready to attach to your post.',
-            toastLink: '✅ Shareable Tier List link copied!',
-            toastDiscord: '✅ Formatted Discord text copied!',
-            toastYt: '✅ YouTube Community text copied — paste it and attach your PNG!',
-            toastReddit: '✅ Summary copied! Opening r/Meowlabs (attach your PNG).',
+            toastPng: 'PNG saved! Ready to attach to your post.',
+            toastLink: 'Shareable Tier List link copied!',
+            toastDiscord: 'Formatted Discord text copied!',
+            toastYt: 'YouTube Community text copied — paste it and attach your PNG.',
+            toastReddit: 'Summary copied! Opening r/Meowlabs (attach your PNG).',
             selectedPrefix: 'Selected:',
             toPool: 'Pool',
             countLabel: (n) => `In pool: ${n}`,
@@ -542,11 +557,16 @@ const categories = [
 
         function makeChip(item, inTier) {
           const div = document.createElement('div');
-          div.className = 'tl-chip' + (item.danger ? ' is-danger' : item.verified ? ' is-verified' : '') + (selectedSlug === item.slug ? ' selected' : '');
+          div.className = 'tl-chip' + (item.danger ? ' is-danger' : '') + (selectedSlug === item.slug ? ' selected' : '');
           div.draggable = true;
           div.dataset.slug = item.slug;
           div.title = item.fullName;
-          div.innerHTML = `<img src="${item.icon}" alt="${item.fullName.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src='/favicon.svg'" /><span></span>`;
+          const badgeHtml = item.danger
+            ? '<span class="tl-chip-badge bad" aria-label="Danger"><svg width="9" height="9" viewBox="0 0 16 16" fill="currentColor"><path d="M7 2h2v7H7V2zm0 9h2v2.5H7V11z"/></svg></span>'
+            : item.verified
+              ? '<span class="tl-chip-badge ok" aria-label="Verified"><svg width="9" height="9" viewBox="0 0 16 16" fill="currentColor"><polygon points="6.2,12.2 2.4,8.4 3.8,7 6.2,9.4 12.2,3.4 13.6,4.8"/></svg></span>'
+              : '';
+          div.innerHTML = `${badgeHtml}<img src="${item.icon}" alt="${item.fullName.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src='/favicon.svg'" /><span></span>`;
           div.querySelector('span').textContent = item.name;
 
           div.addEventListener('dragstart', (e) => {
@@ -667,7 +687,8 @@ const categories = [
             const ctrl = document.createElement('div');
             ctrl.className = 'tier-row-ctrl';
             const up = document.createElement('button');
-            up.type = 'button'; up.className = 'ctrl-btn'; up.textContent = '↑';
+            up.type = 'button'; up.className = 'ctrl-btn'; up.setAttribute('aria-label', 'Move up');
+            up.innerHTML = '<svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><polygon points="8,3 14,11 2,11"/></svg>';
             up.disabled = idx === 0;
             up.addEventListener('click', () => {
               if (idx > 0) {
@@ -678,7 +699,8 @@ const categories = [
               }
             });
             const dn = document.createElement('button');
-            dn.type = 'button'; dn.className = 'ctrl-btn'; dn.textContent = '↓';
+            dn.type = 'button'; dn.className = 'ctrl-btn'; dn.setAttribute('aria-label', 'Move down');
+            dn.innerHTML = '<svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><polygon points="2,5 14,5 8,13"/></svg>';
             dn.disabled = idx === state.tiers.length - 1;
             dn.addEventListener('click', () => {
               if (idx < state.tiers.length - 1) {
@@ -689,7 +711,8 @@ const categories = [
               }
             });
             const del = document.createElement('button');
-            del.type = 'button'; del.className = 'ctrl-btn del'; del.textContent = '✕';
+            del.type = 'button'; del.className = 'ctrl-btn del'; del.setAttribute('aria-label', 'Delete tier');
+            del.innerHTML = '<svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><polygon points="3.4,2 8,6.6 12.6,2 14,3.4 9.4,8 14,12.6 12.6,14 8,9.4 3.4,14 2,12.6 6.6,8 2,3.4"/></svg>';
             del.addEventListener('click', () => {
               if (state.tiers.length <= 1) return;
               state.tiers.splice(idx, 1);

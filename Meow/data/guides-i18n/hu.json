@@ -16,6 +16,72 @@
     "moreGuides": "Olvasd el ezt is"
   },
   "guides": {
+    "millida-launcher-investigation": {
+      "category": "Biztonsági tényfeltárás",
+      "title": "Millida Launcher — Az új TLauncher? Kódelemzés és orosz kapcsolatok",
+      "summary": "A Millida Launcher kódszintű vizsgálata: nem névtelen telemetria 40 másodperces heartbeat jellel, eltávolításkori jelentés, a «Milli» AI adatgyűjtő és egy orosz szolgáltatásüzemeltető.",
+      "disclaimer": "Ez a cikk a @Baneronetwo videós elemzésén (He-mSCzRgg4) és a MeowLab nyilvántartásában szereplő Millida Launcher biztonsági dosszién alapul. A kódban talált dokumentált mechanizmusokat mutatjuk be, és minden játékost arra biztatunk, hogy telepítés előtt ellenőrizze a launchereket.",
+      "sections": [
+        {
+          "heading": "Miért auditáltuk a Millida Launchert?",
+          "paragraphs": [
+            "Sok Minecraft-játékos keres alternatívát a TLauncher helyett. Amikor az ingyenes, többplatformos Millida Launcher (Windows, macOS, Linux, Android) ukrán lokalizációt kapott, megvizsgáltuk, ki üzemelteti, és mi fut valójában az alkalmazáson belül.",
+            "A fenti videós elemzésben valódi kódképernyőképek mutatják meg az ingyenes launcher mögött rejlő adatvédelmi árat."
+          ]
+        },
+        {
+          "heading": "1. Nem névtelen telemetria, 40 másodperces heartbeat és eltávolítási jelentés",
+          "paragraphs": [
+            "A kód vizsgálata során kifejezett felhasználói hozzájárulás nélkül működő telemetriára bukkantunk:"
+          ],
+          "bullets": [
+            "A launcher futása közben 40 másodpercenként egy időszakos heartbeat jel kerül elküldésre.",
+            "A telemetria nem névtelen, és jóváhagyási kérés (opt-in) nélkül továbbítja az adatokat a projekt szervereire.",
+            "Még akkor is külön jelentés indul, amikor a felhasználó eltávolítja a launchert."
+          ]
+        },
+        {
+          "heading": "2. Mit gyűjt a «Milli» AI, és hogyan avatkozik be a modpackekbe?",
+          "paragraphs": [
+            "A Millida egy beépített AI-asszisztenssel («Milli») érkezik, és aktívan módosítja a felhasználó játékpéldányait:"
+          ],
+          "bullets": [
+            "Összegyűjti a PC hardveradatait, a világok nevét és a telepített modok listáját.",
+            "A launcher csendben befecskendezi a saját modját a modpackjeidbe.",
+            "Olyan kódot találtunk, amely erőszakosan letiltja a TLauncherhez kapcsolódó modokat."
+          ]
+        },
+        {
+          "heading": "3. Orosz kapcsolatok és az infrastruktúra irányítása",
+          "paragraphs": [
+            "Annak ellenére, hogy ukrán lokalizációt kínál és globális, többplatformos launcherként reklámozza magát, a kód és a jogi adatok közvetlen orosz kapcsolatokat mutatnak:"
+          ],
+          "bullets": [
+            "A szolgáltatás üzemeltetője orosz adószámmal (INN) rendelkező cégként van bejegyezve.",
+            "Orosz rubeles (RUB) számlázási hivatkozások közvetlenül megjelennek a forráskódban.",
+            "A projekt infrastruktúrája és háttérszolgáltatásai Oroszországhoz kötődnek."
+          ]
+        },
+        {
+          "heading": "Ítélet és biztonságos nyílt forráskódú alternatívák",
+          "paragraphs": [
+            "A MeowLab biztonsági nyilvántartása VESZÉLYES-ként jelöli a Millida Launchert. A lokalizált felület nem tesz egy zárt, erősen telemetriás launchert biztonságossá vagy függetlenné.",
+            "Átlátható kódért, rejtett mod-befecskendezés, titkos telemetria és orosz infrastruktúra nélkül válts ellenőrzött, nyílt forráskódú launcherekre:"
+          ],
+          "bullets": [
+            "Prism Launcher (GPL-3.0) — könnyűsúlyú, natív C++/Qt launcher teljes Modrinth- és CurseForge-támogatással.",
+            "XMCL — X Minecraft Launcher (MIT) — modern, többplatformos launcher fájldeduplikációval és beépített MeowLab szerverkatalógussal.",
+            "HMCL (GPL-3.0) — jól bevált, nyílt forráskódú Java launcher Windowsra, macOS-re és Linuxra.",
+            "Fjord Launcher — nyílt forráskódú Prism Launcher-fork azon játékosok számára, akiknek alternatív hitelesítési lehetőségekre van szükségük."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Millida Launcher biztonsági dosszié (VESZÉLYES)",
+        "TLauncher kódaudit (26 bizonyíték)",
+        "Legacy Launcher tényfeltárás"
+      ]
+    },
     "legacy-launcher-investigation": {
       "category": "Biztonsági tényfeltárás",
       "title": "Miért nem bízhatsz a Legacy Launcherben: a népszerű TLauncher-alternatíva auditja",

@@ -16,6 +16,72 @@
     "moreGuides": "延伸阅读"
   },
   "guides": {
+    "millida-launcher-investigation": {
+      "category": "安全调查",
+      "title": "Millida Launcher — 新的 TLauncher？代码拆解与俄罗斯关联",
+      "summary": "对 Millida Launcher 的代码级调查：每 40 秒发送一次心跳的非匿名遥测、卸载上报、'Milli' AI 数据收集器以及俄罗斯服务运营方。",
+      "disclaimer": "本文基于 @Baneronetwo 视频拆解（He-mSCzRgg4）以及 MeowLab 注册表中的 Millida Launcher 安全档案。我们描述代码中发现的已记录机制，并鼓励每位玩家在安装前核实启动器。",
+      "sections": [
+        {
+          "heading": "我们为何审计 Millida Launcher",
+          "paragraphs": [
+            "许多 Minecraft 玩家都在寻找 TLauncher 的替代品。当免费的跨平台启动器 Millida Launcher（支持 Windows、macOS、Linux、Android）加入乌克兰语本地化后，我们调查了它的运营方以及应用内部实际运行的代码。",
+            "在上述视频拆解中，真实的代码截图展示了这款免费启动器背后隐藏的隐私代价。"
+          ]
+        },
+        {
+          "heading": "1. 非匿名遥测、40 秒心跳与卸载报告",
+          "paragraphs": [
+            "代码检查揭示了在未经用户明确同意的情况下运行的遥测行为："
+          ],
+          "bullets": [
+            "启动器运行期间，每 40 秒发送一次周期性心跳信号。",
+            "遥测数据是非匿名的，且在没有任何主动同意提示（opt-in）的情况下发送到项目服务器。",
+            "即使用户卸载启动器，也会触发一份单独的报告。"
+          ]
+        },
+        {
+          "heading": "2. 'Milli' AI 收集了什么以及对整合包的干扰",
+          "paragraphs": [
+            "Millida 内置了 AI 助手（'Milli'），并会主动修改用户的游戏实例："
+          ],
+          "bullets": [
+            "收集电脑硬件信息、存档世界名称以及已安装模组列表。",
+            "启动器会静默地将自己的模组注入到你的整合包中。",
+            "代码中还发现了强制禁用与 TLauncher 相关模组的逻辑。"
+          ]
+        },
+        {
+          "heading": "3. 俄罗斯关联与基础设施控制",
+          "paragraphs": [
+            "尽管提供了乌克兰语本地化并标榜自己是跨平台全球启动器，但代码和法律信息显示其与俄罗斯存在直接关联："
+          ],
+          "bullets": [
+            "服务运营方是一家注册有俄罗斯税务识别号（INN）的公司。",
+            "代码库中直接出现了俄罗斯卢布（RUB）计费相关引用。",
+            "项目基础设施与后端服务均与俄罗斯绑定。"
+          ]
+        },
+        {
+          "heading": "结论与安全的开源替代方案",
+          "paragraphs": [
+            "MeowLab 安全注册表将 Millida Launcher 标记为 DANGEROUS。拥有本地化界面并不能让一款闭源且重度遥测的启动器变得安全或独立。",
+            "如果希望获得没有静默模组注入、隐藏遥测或俄罗斯基础设施的透明代码，请切换到已验证的开源启动器："
+          ],
+          "bullets": [
+            "Prism Launcher（GPL-3.0）— 轻量级原生 C++/Qt 启动器，完整支持 Modrinth 和 CurseForge。",
+            "XMCL — X Minecraft Launcher（MIT）— 现代跨平台启动器，具备文件去重和内置 MeowLab 服务器目录。",
+            "HMCL（GPL-3.0）— 久经考验的开源 Java 启动器，支持 Windows、macOS 和 Linux。",
+            "Fjord Launcher — 开源的 Prism Launcher 分支，适合需要替代身份验证方式的玩家。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Millida Launcher 安全档案（DANGEROUS）",
+        "TLauncher 代码审计（26 项证据）",
+        "Legacy Launcher 调查"
+      ]
+    },
     "legacy-launcher-investigation": {
       "category": "安全调查",
       "title": "为什么你不能信任 Legacy Launcher：热门 TLauncher 替代品审计",

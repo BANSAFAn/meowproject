@@ -16,6 +16,72 @@
     "moreGuides": "Lee también"
   },
   "guides": {
+    "millida-launcher-investigation": {
+      "category": "Investigación de seguridad",
+      "title": "Millida Launcher — ¿El nuevo TLauncher? Análisis del código y vínculos con Rusia",
+      "summary": "Una investigación a nivel de código de Millida Launcher: telemetría no anónima con señal heartbeat cada 40 segundos, informe al desinstalar, el recopilador de datos IA «Milli» y un operador de servicios ruso.",
+      "disclaimer": "Este artículo se basa en el análisis en vídeo de @Baneronetwo (He-mSCzRgg4) y en el dossier de seguridad de Millida Launcher en el registro de MeowLab. Describimos mecanismos documentados encontrados en el código y animamos a cada jugador a verificar los launchers antes de instalarlos.",
+      "sections": [
+        {
+          "heading": "Por qué auditamos Millida Launcher",
+          "paragraphs": [
+            "Muchos jugadores de Minecraft buscan un reemplazo para TLauncher. Cuando el launcher gratuito multiplataforma Millida Launcher (Windows, macOS, Linux, Android) añadió localización al ucraniano, comprobamos quién lo opera y qué se ejecuta realmente dentro de la aplicación.",
+            "En el análisis en vídeo anterior, capturas reales de código muestran el coste oculto para la privacidad detrás de este launcher gratuito."
+          ]
+        },
+        {
+          "heading": "1. Telemetría no anónima, señal heartbeat cada 40 segundos e informe de desinstalación",
+          "paragraphs": [
+            "La inspección del código reveló un comportamiento de telemetría que opera sin el consentimiento explícito del usuario:"
+          ],
+          "bullets": [
+            "Se envía una señal heartbeat periódica cada 40 segundos mientras el launcher está en ejecución.",
+            "La telemetría no es anónima y se transmite a los servidores del proyecto sin solicitar permiso previo (opt-in).",
+            "Incluso se dispara un informe independiente cuando el usuario desinstala el launcher."
+          ]
+        },
+        {
+          "heading": "2. Qué recopila la IA «Milli» e interferencia con los modpacks",
+          "paragraphs": [
+            "Millida incluye un asistente de IA integrado («Milli») y altera activamente las instancias de juego del usuario:"
+          ],
+          "bullets": [
+            "Recopila detalles del hardware del PC, nombres de los mundos y la lista de mods instalados.",
+            "El launcher inyecta silenciosamente su propio mod en tus modpacks.",
+            "Se encontró código que desactiva a la fuerza los mods asociados con TLauncher."
+          ]
+        },
+        {
+          "heading": "3. Vínculos con Rusia y control de la infraestructura",
+          "paragraphs": [
+            "A pesar de ofrecer localización ucraniana y promocionarse como un launcher global multiplataforma, el código y los detalles legales muestran vínculos directos con Rusia:"
+          ],
+          "bullets": [
+            "El operador del servicio está registrado como una empresa con número de identificación fiscal ruso (INN).",
+            "Aparecen referencias de facturación en rublos rusos (RUB) directamente en el código fuente.",
+            "La infraestructura del proyecto y los servicios backend están vinculados a Rusia."
+          ]
+        },
+        {
+          "heading": "Veredicto y alternativas de código abierto seguras",
+          "paragraphs": [
+            "El registro de seguridad de MeowLab marca a Millida Launcher como PELIGROSO. Tener una interfaz localizada no hace que un launcher cerrado y cargado de telemetría sea seguro ni independiente.",
+            "Para obtener código transparente sin inyección silenciosa de mods, telemetría oculta ni infraestructura rusa, cámbiate a launchers de código abierto verificados:"
+          ],
+          "bullets": [
+            "Prism Launcher (GPL-3.0) — launcher nativo ligero en C++/Qt con soporte completo para Modrinth y CurseForge.",
+            "XMCL — X Minecraft Launcher (MIT) — launcher moderno multiplataforma con deduplicación de archivos y catálogo de servidores MeowLab integrado.",
+            "HMCL (GPL-3.0) — launcher Java de código abierto probado durante años para Windows, macOS y Linux.",
+            "Fjord Launcher — fork de código abierto de Prism Launcher para jugadores que necesitan opciones de autenticación alternativas."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Dossier de seguridad de Millida Launcher (PELIGROSO)",
+        "Auditoría de código de TLauncher (26 pruebas)",
+        "Investigación sobre Legacy Launcher"
+      ]
+    },
     "legacy-launcher-investigation": {
       "category": "Investigación de seguridad",
       "title": "Por qué no puedes confiar en Legacy Launcher: auditoría de la popular alternativa a TLauncher",

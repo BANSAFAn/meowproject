@@ -16,6 +16,72 @@
     "moreGuides": "Čtěte také"
   },
   "guides": {
+    "millida-launcher-investigation": {
+      "category": "Bezpečnostní investigace",
+      "title": "Millida Launcher — nový TLauncher? Rozbor kódu a ruské vazby",
+      "summary": "Investigace Millida Launcheru na úrovni kódu: neanonymní telemetrie se 40sekundovým heartbeatem, hlášení při odinstalaci, AI sběrač dat ‚Milli‘ a ruský provozovatel služby.",
+      "disclaimer": "Tento článek vychází z videorozboru @Baneronetwo (He-mSCzRgg4) a bezpečnostního spisu Millida Launcheru v registru MeowLab. Popisujeme zdokumentované mechanismy nalezené v kódu a povzbuzujeme každého hráče, aby si launchery před instalací ověřil.",
+      "sections": [
+        {
+          "heading": "Proč jsme Millida Launcher prověřili",
+          "paragraphs": [
+            "Mnoho hráčů Minecraftu hledá náhradu za TLauncher. Když bezplatný multiplatformní Millida Launcher (Windows, macOS, Linux, Android) přidal ukrajinskou lokalizaci, zkontrolovali jsme, kdo jej provozuje a co se uvnitř aplikace skutečně děje.",
+            "Ve výše uvedeném videorozboru ukazují skutečné snímky kódu skrytou daň za soukromí, kterou si tento bezplatný launcher vybírá."
+          ]
+        },
+        {
+          "heading": "1. Neanonymní telemetrie, 40sekundový heartbeat a hlášení při odinstalaci",
+          "paragraphs": [
+            "Kontrola kódu odhalila chování telemetrie fungující bez výslovného souhlasu uživatele:"
+          ],
+          "bullets": [
+            "Dokud launcher běží, každých 40 sekund se odesílá periodický signál heartbeat.",
+            "Telemetrie není anonymní a odesílá se na servery projektu bez žádosti o souhlas (opt-in).",
+            "Samostatné hlášení se dokonce spustí i ve chvíli, kdy uživatel launcher odinstaluje."
+          ]
+        },
+        {
+          "heading": "2. Co sbírá AI ‚Milli‘ a zásahy do modpacků",
+          "paragraphs": [
+            "Millida obsahuje vestavěného AI asistenta (‚Milli‘) a aktivně upravuje herní instance uživatele:"
+          ],
+          "bullets": [
+            "Shromažďuje podrobnosti o hardwaru PC, názvy světů a seznam nainstalovaných módů.",
+            "Launcher tiše vkládá vlastní mód do vašich modpacků.",
+            "V kódu byla nalezena logika, která násilně vypíná módy spojené s TLauncherem."
+          ]
+        },
+        {
+          "heading": "3. Ruské vazby a kontrola infrastruktury",
+          "paragraphs": [
+            "Přestože nabízí ukrajinskou lokalizaci a prezentuje se jako multiplatformní globální launcher, kód a právní údaje ukazují přímé vazby na Rusko:"
+          ],
+          "bullets": [
+            "Provozovatel služby je registrován jako společnost s ruským daňovým identifikačním číslem (INN).",
+            "Přímo v kódu se objevují odkazy na platby v ruských rublech (RUB).",
+            "Infrastruktura projektu a backendové služby jsou navázány na Rusko."
+          ]
+        },
+        {
+          "heading": "Verdikt a bezpečné open-source alternativy",
+          "paragraphs": [
+            "Bezpečnostní registr MeowLab označuje Millida Launcher jako DANGEROUS. Lokalizované rozhraní nedělá z uzavřeného launcheru plného telemetrie bezpečný ani nezávislý nástroj.",
+            "Chcete-li transparentní kód bez tichého vkládání módů, skryté telemetrie nebo ruské infrastruktury, přejděte na ověřené open-source launchery:"
+          ],
+          "bullets": [
+            "Prism Launcher (GPL-3.0) — lehký nativní C++/Qt launcher s plnou podporou Modrinth a CurseForge.",
+            "XMCL — X Minecraft Launcher (MIT) — moderní multiplatformní launcher s deduplikací souborů a vestavěným katalogem serverů MeowLab.",
+            "HMCL (GPL-3.0) — osvědčený open-source Java launcher pro Windows, macOS a Linux.",
+            "Fjord Launcher — open-source fork Prism Launcheru pro hráče, kteří potřebují alternativní možnosti přihlášení."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Bezpečnostní spis Millida Launcher (DANGEROUS)",
+        "Audit kódu TLauncheru (26 důkazů)",
+        "Investigace Legacy Launcheru"
+      ]
+    },
     "legacy-launcher-investigation": {
       "category": "Bezpečnostní investigace",
       "title": "Proč nelze věřit Legacy Launcheru: audit populární alternativy k TLauncheru",

@@ -16,6 +16,72 @@
     "moreGuides": "Bunları da oku"
   },
   "guides": {
+    "millida-launcher-investigation": {
+      "category": "Güvenlik İncelemesi",
+      "title": "Millida Launcher — Yeni TLauncher mı? Kod İncelemesi ve Rusya Bağlantıları",
+      "summary": "Millida Launcher'ın kod düzeyinde incelemesi: 40 saniyelik heartbeat ile anonim olmayan telemetri, kaldırma raporlaması, 'Milli' yapay zeka veri toplayıcısı ve Rus hizmet operatörü.",
+      "disclaimer": "Bu makale @Baneronetwo video analizine (He-mSCzRgg4) ve MeowLab kaydındaki Millida Launcher güvenlik dosyasına dayanmaktadır. Kodda bulunan belgelenmiş mekanizmaları anlatıyor ve her oyuncuyu kurulumdan önce launcher'ları doğrulamaya teşvik ediyoruz.",
+      "sections": [
+        {
+          "heading": "Millida Launcher'ı Neden Denetledik",
+          "paragraphs": [
+            "Birçok Minecraft oyuncusu TLauncher'a bir alternatif arıyor. Ücretsiz çapraz platform Millida Launcher (Windows, macOS, Linux, Android) Ukraynaca yerelleştirme eklediğinde, onu kimin işlettiğini ve uygulama içinde gerçekte nelerin çalıştığını kontrol ettik.",
+            "Yukarıdaki video analizinde gerçek kod ekran görüntüleri, ücretsiz launcher'ın arkasındaki gizli gizlilik maliyetini gözler önüne seriyor."
+          ]
+        },
+        {
+          "heading": "1. Anonim Olmayan Telemetri, 40 Saniyelik Heartbeat ve Kaldırma Raporu",
+          "paragraphs": [
+            "Kodun incelenmesi, açık kullanıcı onayı olmadan çalışan telemetri davranışlarını ortaya çıkardı:"
+          ],
+          "bullets": [
+            "Launcher çalışırken her 40 saniyede bir periyodik heartbeat sinyali gönderilir.",
+            "Telemetri anonim değildir ve herhangi bir onay istemi (opt-in) olmadan proje sunucularına iletilir.",
+            "Kullanıcı launcher'ı kaldırdığında bile ayrı bir rapor tetiklenir."
+          ]
+        },
+        {
+          "heading": "2. 'Milli' Yapay Zekası Neleri Topluyor ve Mod Paketlerine Müdahale",
+          "paragraphs": [
+            "Millida yerleşik bir yapay zeka asistanıyla ('Milli') birlikte gelir ve kullanıcının oyun örneklerini aktif olarak değiştirir:"
+          ],
+          "bullets": [
+            "Bilgisayar donanım bilgilerini, dünya adlarını ve yüklü modların listesini toplar.",
+            "Launcher, mod paketlerinize kendi modunu sessizce enjekte eder.",
+            "TLauncher ile ilişkili modları zorla devre dışı bırakan kod bulundu."
+          ]
+        },
+        {
+          "heading": "3. Rusya Bağlantıları ve Altyapı Kontrolü",
+          "paragraphs": [
+            "Ukraynaca yerelleştirme sunmasına ve kendisini çapraz platform küresel bir launcher olarak pazarlamasına rağmen, kod ve yasal ayrıntılar Rusya ile doğrudan bağlantılar gösteriyor:"
+          ],
+          "bullets": [
+            "Hizmet operatörü, Rus vergi kimlik numarasına (INN) sahip bir şirket olarak kayıtlıdır.",
+            "Rus rublesi (RUB) faturalandırma referansları doğrudan kod tabanında yer alır.",
+            "Proje altyapısı ve arka uç (backend) hizmetleri Rusya'ya bağlıdır."
+          ]
+        },
+        {
+          "heading": "Karar ve Güvenli Açık Kaynak Alternatifler",
+          "paragraphs": [
+            "MeowLab Güvenlik Kaydı, Millida Launcher'ı DANGEROUS olarak işaretler. Yerelleştirilmiş bir arayüze sahip olmak, kapalı kaynaklı ve yoğun telemetri içeren bir launcher'ı güvenli veya bağımsız yapmaz.",
+            "Sessiz mod enjeksiyonu, gizli telemetri veya Rus altyapısı olmayan şeffaf kod için doğrulanmış açık kaynak launcher'lara geçin:"
+          ],
+          "bullets": [
+            "Prism Launcher (GPL-3.0) — tam Modrinth ve CurseForge desteğine sahip hafif yerel C++/Qt launcher.",
+            "XMCL — X Minecraft Launcher (MIT) — dosya tekilleştirme ve yerleşik MeowLab sunucu kataloğuna sahip modern çapraz platform launcher.",
+            "HMCL (GPL-3.0) — Windows, macOS ve Linux için kendini kanıtlamış açık kaynaklı Java launcher.",
+            "Fjord Launcher — alternatif kimlik doğrulama seçeneklerine ihtiyaç duyan oyuncular için açık kaynaklı Prism Launcher çatalı (fork)."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Millida Launcher Güvenlik Dosyası (DANGEROUS)",
+        "TLauncher Kod Denetimi (26 Kanıt)",
+        "Legacy Launcher İncelemesi"
+      ]
+    },
     "legacy-launcher-investigation": {
       "category": "Güvenlik İncelemesi",
       "title": "Legacy Launcher'a Neden Güvenemezsiniz: Popüler TLauncher Alternatifinin İncelemesi",

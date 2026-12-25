@@ -1554,6 +1554,11 @@ const clientConfig = {
                               {lang === 'uk' ? 'Читати розбір безпеки' : 'Read Security Breakdown'}
                             </a>
                           )}
+                          {project.slug === 'millida-launcher' && (
+                            <a class="paper-btn" href={lang === 'uk' ? '/guides/millida-launcher-investigation/' : `/${lang}/guides/millida-launcher-investigation/`}>
+                              {lang === 'uk' ? 'Читати розбір коду і сліду РФ' : 'Read Code Breakdown'}
+                            </a>
+                          )}
                           <a class="paper-btn" href={getProjectHref(lang, 'prismlauncher')}>Prism Launcher (GPL-3.0)</a>
                           <a class="paper-btn" href={getProjectHref(lang, 'xmcl')}>XMCL (MIT)</a>
                           <a class="paper-btn" href={getProjectHref(lang, 'hmcl')}>HMCL (GPL-3.0)</a>

@@ -16,6 +16,72 @@
     "moreGuides": "Read also"
   },
   "guides": {
+    "millida-launcher-investigation": {
+      "category": "Security Investigation",
+      "title": "Millida Launcher — The New TLauncher? Code Breakdown & Russian Ties",
+      "summary": "A code-level investigation of Millida Launcher: non-anonymous telemetry with a 40-second heartbeat, uninstall reporting, the 'Milli' AI data collector, and a Russian service operator.",
+      "disclaimer": "This article is based on the @Baneronetwo video breakdown (He-mSCzRgg4) and the Millida Launcher security dossier in the MeowLab registry. We describe documented mechanisms found in the code and encourage every player to verify launchers before installing them.",
+      "sections": [
+        {
+          "heading": "Why We Audited Millida Launcher",
+          "paragraphs": [
+            "Many Minecraft players are looking for a replacement for TLauncher. When the free cross-platform Millida Launcher (Windows, macOS, Linux, Android) added Ukrainian localization, we checked who operates it and what actually runs inside the app.",
+            "In the video breakdown above, real code screenshots show the hidden privacy cost behind the free launcher."
+          ]
+        },
+        {
+          "heading": "1. Non-Anonymous Telemetry, 40-Second Heartbeat & Uninstall Report",
+          "paragraphs": [
+            "Inspection of the code revealed telemetry behavior operating without explicit user consent:"
+          ],
+          "bullets": [
+            "A periodic heartbeat signal is sent every 40 seconds while the launcher is running.",
+            "Telemetry is non-anonymous and transmitted to project servers without an opt-in prompt.",
+            "A separate report is even triggered when the user uninstalls the launcher."
+          ]
+        },
+        {
+          "heading": "2. What the 'Milli' AI Collects & Modpack Interference",
+          "paragraphs": [
+            "Millida ships with a built-in AI assistant ('Milli') and actively alters the user's game instances:"
+          ],
+          "bullets": [
+            "It collects PC hardware details, world names, and the list of installed mods.",
+            "The launcher silently injects its own mod into your modpacks.",
+            "Code was found that forcefully disables mods associated with TLauncher."
+          ]
+        },
+        {
+          "heading": "3. Russian Ties and Infrastructure Control",
+          "paragraphs": [
+            "Despite offering Ukrainian localization and marketing itself as a cross-platform global launcher, code and legal details show direct ties to Russia:"
+          ],
+          "bullets": [
+            "The service operator is registered as a company with a Russian tax ID (INN).",
+            "Russian ruble (RUB) billing references appear directly in the codebase.",
+            "Project infrastructure and backend services are tied to Russia."
+          ]
+        },
+        {
+          "heading": "Verdict and Safe Open-Source Alternatives",
+          "paragraphs": [
+            "The MeowLab Safety Registry flags Millida Launcher as DANGEROUS. Having a localized interface does not make a closed, telemetry-heavy launcher safe or independent.",
+            "For transparent code without silent mod injection, hidden telemetry, or Russian infrastructure, switch to verified open-source launchers:"
+          ],
+          "bullets": [
+            "Prism Launcher (GPL-3.0) — lightweight native C++/Qt launcher with full Modrinth and CurseForge support.",
+            "XMCL — X Minecraft Launcher (MIT) — modern cross-platform launcher with file deduplication and built-in MeowLab server catalog.",
+            "HMCL (GPL-3.0) — proven open-source Java launcher for Windows, macOS, and Linux.",
+            "Fjord Launcher — open-source Prism Launcher fork for players needing alternative authentication options."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Millida Launcher Security Dossier (DANGEROUS)",
+        "TLauncher Code Audit (26 Proofs)",
+        "Legacy Launcher Investigation"
+      ]
+    },
     "legacy-launcher-investigation": {
       "category": "Security Investigation",
       "title": "Why You Cannot Trust Legacy Launcher: Auditing the Popular TLauncher Alternative",
