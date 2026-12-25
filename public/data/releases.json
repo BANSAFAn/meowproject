@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T20:07:50.670Z",
+  "updatedAt": "2026-12-25T23:57:25.973Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3003,7 +3003,7 @@
       "url": "https://github.com/TensaCraft/GileaLauncher"
     },
     "grubielauncher": {
-      "count": 16,
+      "count": 17,
       "platform": "github",
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11483,
+      "count": 11486,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2629,
+      "count": 2630,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3153,7 +3153,7 @@
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
     "ae2": {
-      "count": 1862,
+      "count": 1863,
       "platform": "github",
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
@@ -3293,7 +3293,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1970,
+      "count": 1971,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
