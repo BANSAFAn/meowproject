@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T18:31:04.633Z",
+  "updatedAt": "2026-12-25T18:33:53.708Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -506,7 +506,7 @@
     "chunkwise": {
       "issueNumber": 379,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/379",
-      "codebergIssueUrl": null,
+      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1070",
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
@@ -2373,7 +2373,7 @@
     "ridnaworld": {
       "issueNumber": 357,
       "issueUrl": "https://github.com/BANSAFAn/meowproject/issues/357",
-      "codebergIssueUrl": "https://codeberg.org/Baneronetwo/meowlab/issues/1013",
+      "codebergIssueUrl": null,
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
