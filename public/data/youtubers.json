@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:57:59.745Z",
+  "updatedAt": "2026-12-25T14:31:32.326Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -12,7 +12,7 @@
         {
           "id": "qpuVYiVovSE",
           "title": "Перейшов на українську! - Чому видалив російські відео?",
-          "published": "2026-12-24"
+          "published": "2026-12-25"
         },
         {
           "id": "7Il-kK3Msd8",
@@ -280,14 +280,14 @@
           "published": "2026-12-19"
         },
         {
-          "id": "w1LhN89ZN2I",
-          "title": "GTA But I Feel Pain!",
-          "published": "2026-12-11"
-        },
-        {
           "id": "YJ6MBae2ODE",
           "title": "GTA 6 Without Breaking Any Laws!",
           "published": "2026-12-05"
+        },
+        {
+          "id": "Ra6sNe8s2Hc",
+          "title": "If You Steal a Car in GTA 6, I’ll Pay For It!",
+          "published": "2026-11-21"
         }
       ]
     },
@@ -415,19 +415,19 @@
       "liveTitle": null,
       "latestVideos": [
         {
-          "id": "0F8FXQdjXSs",
-          "title": "i lose hearts every second in minecraft",
-          "published": "2026-12-20"
-        },
-        {
-          "id": "wM1xg-TTu0A",
-          "title": "riding my homeboy",
-          "published": "2026-12-19"
-        },
-        {
-          "id": "DqnRIoH5JmM",
-          "title": "how to eat the right way in minecraft",
+          "id": "hLofeuhaO2s",
+          "title": "Minecraft But Health = Mob Size",
           "published": "2026-12-18"
+        },
+        {
+          "id": "qgj-CgDu1Pk",
+          "title": "Minecraft, But Every Swing Hits EVERYTHING",
+          "published": "2026-12-05"
+        },
+        {
+          "id": "Q2yOBzD7QqY",
+          "title": "I Survived 10,000 Days in Minecraft Hardcore [FULL MOVIE]",
+          "published": "2026-12-02"
         }
       ]
     },
@@ -465,6 +465,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "VcuqoMiLxJw",
+          "title": "YOU were TRAPPED by SANTA GIRLS",
+          "published": "2026-12-25"
+        },
+        {
           "id": "YeUwSmrl6XM",
           "title": "Nobody Can SAVE SANTA CLAUS in Minecraft",
           "published": "2026-12-23"
@@ -473,11 +478,6 @@
           "id": "uuWefUQJGgk",
           "title": "Every SANTA CLAUS GIRLS Wants to Marry YOU!",
           "published": "2026-12-21"
-        },
-        {
-          "id": "JOKwXmaq1WY",
-          "title": "YOU Adopted by ELEMENTAL SUPERHEROES in Minecraft!",
-          "published": "2026-12-20"
         }
       ]
     }

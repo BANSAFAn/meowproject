@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:58:59.068Z",
+  "updatedAt": "2026-12-25T14:32:32.383Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11299,
+      "count": 11303,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3028,7 +3028,7 @@
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1750,
+      "count": 1753,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3108,22 +3108,22 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5903,
+      "count": 5901,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2273,
+      "count": 2272,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6026,
+      "count": 6027,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12912,
+      "count": 12915,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3293,7 +3293,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1969,
+      "count": 1970,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
