@@ -7773,3 +7773,88 @@ html[data-theme='light'] .ml-more-sep {
   font-size: 0.68rem;
   opacity: 0.7;
 }
+
+
+/* ── Homepage Promo Strip (Tier List & Investigations, SVG icons) ── */
+.ml-promo-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+.ml-promo-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 12px;
+  background: var(--paper-surface, #171715);
+  border: 1.5px solid var(--border, rgba(243, 239, 224, 0.14));
+  color: var(--ink, #f3efe0);
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.ml-promo-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, #f59e0b);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.ml-promo-amber {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+.ml-promo-red {
+  border-color: rgba(239, 68, 68, 0.38);
+}
+.ml-promo-red:hover {
+  border-color: #ef4444;
+}
+.ml-promo-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--accent, #f59e0b);
+}
+.ml-promo-red .ml-promo-ico {
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+}
+.ml-promo-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.ml-promo-text strong {
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ml-promo-text span {
+  font-size: 0.69rem;
+  color: var(--muted, #a7a395);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ml-promo-arr {
+  flex-shrink: 0;
+  opacity: 0.55;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.ml-promo-card:hover .ml-promo-arr {
+  transform: translateX(3px);
+  opacity: 1;
+}
+@media (max-width: 820px) {
+  .ml-promo-strip {
+    grid-template-columns: 1fr;
+  }
+}

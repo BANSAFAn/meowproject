@@ -234,10 +234,41 @@ const canonicalUrl = selectedProject
     ? `${siteOrigin}${getCategoryHref(lang, initialCategory)}`
     : `${siteOrigin}${getLangHref(lang)}`;
 
-const seoPageTitle =
-  !selectedProject && (!initialCategory || initialCategory === 'all')
+const selectedProjectRating = selectedProject
+  ? ((reviewsData as any)?.projects?.[selectedProject.slug]?.averageRating ?? null)
+  : null;
+const isUkSeo = lang === 'uk';
+const projectSafetyBadge = selectedProject?.dangerReport
+  ? (isUkSeo ? 'УВАГА: Небезпечно' : 'Safety Warning')
+  : selectedProject?.verified
+    ? (isUkSeo ? 'Перевірено' : 'Verified')
+    : selectedProject?.isOpenSource
+      ? 'Open Source'
+      : '';
+const seoPageTitle = selectedProject
+  ? [
+      selectedProject.name,
+      projectSafetyBadge,
+      selectedProjectRating !== null ? `${selectedProjectRating}/100` : '',
+      isUkSeo ? 'Огляд та безпека' : 'Safety Check & Reviews',
+    ]
+      .filter(Boolean)
+      .join(' — ') + ' | MeowLab'
+  : !initialCategory || initialCategory === 'all'
     ? (pageTitle.includes('meowlab.fun') ? pageTitle : `MeowLab (meowlab.fun) — ${pageTitle.replace(/^MeowLab\s*[—–|-]\s*/i, '')}`)
     : (pageTitle.includes('MeowLab') ? pageTitle : `${pageTitle} | MeowLab (meowlab.fun)`);
+const seoPageDescription = selectedProject
+  ? [
+      projectSafetyBadge ? `[${projectSafetyBadge}]` : '',
+      selectedProjectRating !== null ? `(${selectedProjectRating}/100)` : '',
+      pageDescription,
+      isUkSeo
+        ? 'Перевірка безпеки, відгуки спільноти та офіційні посилання на MeowLab.'
+        : 'Security check, honest community ratings & official links on MeowLab.',
+    ]
+      .filter(Boolean)
+      .join(' ')
+  : pageDescription;
 const seoKeywords = `meowlab, meowl, meowlabs, baneronetwo, meowlab.fun, MeowProject, ${t.metaKeywords || ''}`;
 const seoCategoryMap: Record<string, string> = {
   launcher: t.catLauncher,
@@ -477,7 +508,7 @@ const clientConfig = {
       lang={lang}
       siteOrigin={siteOrigin}
       seoPageTitle={seoPageTitle}
-      pageDescription={pageDescription}
+      pageDescription={seoPageDescription}
       seoKeywords={seoKeywords}
       canonicalUrl={canonicalUrl}
       selectedProject={selectedProject}
@@ -867,6 +898,55 @@ const clientConfig = {
         <div id="empty-filter-state" class="reviews-status-box" style="display: none; margin-bottom: 2rem;">
           <p>{t.emptyFilterResult}</p>
         </div>
+
+        {!selectedProject && (!initialCategory || initialCategory === 'all') && (
+          <nav class="ml-promo-strip" aria-label="Featured Investigations and Tools">
+            <a href="/tierlist/" class="ml-promo-card ml-promo-amber">
+              <span class="ml-promo-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                  <rect x="1" y="2" width="14" height="3" />
+                  <rect x="1" y="6.5" width="10" height="3" />
+                  <rect x="1" y="11" width="6.5" height="3" />
+                </svg>
+              </span>
+              <span class="ml-promo-text">
+                <strong>{lang === 'uk' ? 'Конструктор Tier List' : 'Tier List Maker'}</strong>
+                <span>{lang === 'uk' ? 'Збережи PNG та поділись' : 'Export PNG & share'}</span>
+              </span>
+              <svg class="ml-promo-arr" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <polygon points="9,2 15,8 9,14 9,10 1,10 1,6 9,6" />
+              </svg>
+            </a>
+            <a href={lang === 'uk' ? '/guides/tlauncher-code-audit/' : `/${lang}/guides/tlauncher-code-audit/`} class="ml-promo-card ml-promo-red">
+              <span class="ml-promo-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M8 1L1 14h14L8 1zm1 10.5H7v-1.8h2v1.8zm0-3H7V5.2h2v3.3z" />
+                </svg>
+              </span>
+              <span class="ml-promo-text">
+                <strong>{lang === 'uk' ? 'Аудит коду TLauncher' : 'TLauncher Code Audit'}</strong>
+                <span>{lang === 'uk' ? '26 доказів + відео' : '26 code proofs + video'}</span>
+              </span>
+              <svg class="ml-promo-arr" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <polygon points="9,2 15,8 9,14 9,10 1,10 1,6 9,6" />
+              </svg>
+            </a>
+            <a href={lang === 'uk' ? '/guides/legacy-launcher-investigation/' : `/${lang}/guides/legacy-launcher-investigation/`} class="ml-promo-card">
+              <span class="ml-promo-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M8 1L2 3.5V8c0 3.7 2.6 6.7 6 7.5 3.4-.8 6-3.8 6-7.5V3.5L8 1zm1 10H7V9.2h2V11zm0-3H7V4.5h2V8z" />
+                </svg>
+              </span>
+              <span class="ml-promo-text">
+                <strong>{lang === 'uk' ? 'Розбір Legacy Launcher' : 'Legacy Launcher Audit'}</strong>
+                <span>{lang === 'uk' ? 'Чому йому не варто вірити' : 'Why not to trust it blindly'}</span>
+              </span>
+              <svg class="ml-promo-arr" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <polygon points="9,2 15,8 9,14 9,10 1,10 1,6 9,6" />
+              </svg>
+            </a>
+          </nav>
+        )}
 
                 <section class="projects-stack" aria-label="Projects Directory">
           {
@@ -1456,11 +1536,24 @@ const clientConfig = {
 
                     {project.dangerReport && project.category === 'launcher' && (
                       <aside class="safe-alternatives-box">
-                        <div class="safe-alt-title">
-                          🛡️ {(t as any).safeAltTitle || 'Чим безпечно замінити'} {project.name}
+                        <div class="safe-alt-title" style="display:flex;align-items:center;gap:0.4rem;">
+                          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="flex-shrink:0;">
+                            <path d="M8 1L2 3.5V8c0 3.7 2.6 6.7 6 7.5 3.4-.8 6-3.8 6-7.5V3.5L8 1zm-1 9.6L4.4 8l1.2-1.2L7 8.2l3.4-3.4L11.6 6 7 10.6z" />
+                          </svg>
+                          <span>{(t as any).safeAltTitle || 'Чим безпечно замінити'} {project.name}</span>
                         </div>
                         <p class="safe-alt-sub">{(t as any).safeAltSubtitle || 'Рекомендуємо перевірені відкриті (open-source) альтернативи:'}</p>
                         <div class="safe-alt-links">
+                          {project.slug === 'tlauncher' && (
+                            <a class="paper-btn" href={lang === 'uk' ? '/guides/tlauncher-code-audit/' : `/${lang}/guides/tlauncher-code-audit/`}>
+                              {lang === 'uk' ? 'Читати аудит коду (26 доказів)' : 'Read Code Audit (26 proofs)'}
+                            </a>
+                          )}
+                          {project.slug === 'legacy-launcher' && (
+                            <a class="paper-btn" href={lang === 'uk' ? '/guides/legacy-launcher-investigation/' : `/${lang}/guides/legacy-launcher-investigation/`}>
+                              {lang === 'uk' ? 'Читати розбір безпеки' : 'Read Security Breakdown'}
+                            </a>
+                          )}
                           <a class="paper-btn" href={getProjectHref(lang, 'prismlauncher')}>Prism Launcher (GPL-3.0)</a>
                           <a class="paper-btn" href={getProjectHref(lang, 'xmcl')}>XMCL (MIT)</a>
                           <a class="paper-btn" href={getProjectHref(lang, 'hmcl')}>HMCL (GPL-3.0)</a>

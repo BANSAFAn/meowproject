@@ -22,16 +22,29 @@ const origin = 'https://meowlab.fun';
 const canonical = `${origin}${guideArticleHref(lang, guide.slug)}`;
 const currentLangMeta = GUIDE_LANGS.find((l) => l.code === lang) || GUIDE_LANGS[0];
 
+const firstImgSrc = guide.sections.find((s) => s.images && s.images.length > 0)?.images?.[0]?.src;
+const ogImage = guide.youtubeId
+  ? `https://i.ytimg.com/vi/${guide.youtubeId}/hqdefault.jpg`
+  : firstImgSrc
+    ? `${origin}${firstImgSrc}`
+    : `${origin}/banner-mega-update.jpg`;
+
 const articleLd = {
   '@context': 'https://schema.org',
-  '@type': 'Article',
+  '@type': 'NewsArticle',
   inLanguage: currentLangMeta.hreflang,
   headline: guide.title,
   description: guide.summary,
+  image: [ogImage],
   datePublished: guide.publishedAt,
   dateModified: guide.publishedAt,
   author: { '@type': 'Organization', name: 'MeowLab', url: `${origin}/` },
-  publisher: { '@type': 'Organization', name: 'MeowLab', url: `${origin}/` },
+  publisher: {
+    '@type': 'Organization',
+    name: 'MeowLab',
+    url: `${origin}/`,
+    logo: { '@type': 'ImageObject', url: `${origin}/apple-touch-icon.png` },
+  },
   mainEntityOfPage: canonical,
 };
 ---
@@ -43,6 +56,17 @@ const articleLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{guide.title} | {ui.brandTitle}</title>
     <meta name="description" content={guide.summary} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="MeowLab" />
+    <meta property="og:title" content={guide.title} />
+    <meta property="og:description" content={guide.summary} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={guide.title} />
+    <meta name="twitter:description" content={guide.summary} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={`${origin}/en/guides/${guide.slug}/`} />
     {GUIDE_LANGS.map((l) => (
