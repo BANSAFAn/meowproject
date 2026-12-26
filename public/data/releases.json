@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T04:20:03.270Z",
+  "updatedAt": "2026-12-26T11:12:21.250Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11305,
+      "count": 11308,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11487,
+      "count": 11488,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3063,7 +3063,7 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1196,
+      "count": 1197,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2630,
+      "count": 2631,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3108,12 +3108,12 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5903,
+      "count": 5904,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2272,
+      "count": 2273,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
@@ -3198,7 +3198,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4690,
+      "count": 4691,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3233,7 +3233,7 @@
       "url": "https://github.com/vectorwing/FarmersDelight"
     },
     "fast-better-grass": {
-      "count": 1196,
+      "count": 1197,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -3308,7 +3308,7 @@
       "url": "https://github.com/gri573/rethinking-voxels"
     },
     "simple-voice-chat": {
-      "count": 758,
+      "count": 759,
       "platform": "github",
       "url": "https://github.com/henkelmax/simple-voice-chat"
     },

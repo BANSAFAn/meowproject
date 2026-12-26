@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T04:19:05.640Z",
+  "updatedAt": "2026-12-26T11:11:21.814Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -235,6 +235,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "mPntR8QJ6fs",
+          "title": "Майнкрафт, Але Все Задом Наперед?!",
+          "published": "2026-12-26"
+        },
+        {
           "id": "PCpgSiWkhVs",
           "title": "Майнкрафт, Але в Нас Один Інвентар?!",
           "published": "2026-10-25"
@@ -243,11 +248,6 @@
           "id": "vbGqc48jZsE",
           "title": "Я Видалив Всі Текстури в Майнкрафт?!",
           "published": "2026-09-19"
-        },
-        {
-          "id": "i0CsOzGlJto",
-          "title": "Я Видалив Всі Блоки Поверхні в Майнкрафт!",
-          "published": "2026-08-15"
         }
       ]
     },
@@ -280,14 +280,14 @@
           "published": "2026-12-19"
         },
         {
-          "id": "w1LhN89ZN2I",
-          "title": "GTA But I Feel Pain!",
-          "published": "2026-12-11"
-        },
-        {
           "id": "YJ6MBae2ODE",
           "title": "GTA 6 Without Breaking Any Laws!",
           "published": "2026-12-05"
+        },
+        {
+          "id": "Ra6sNe8s2Hc",
+          "title": "If You Steal a Car in GTA 6, I’ll Pay For It!",
+          "published": "2026-11-21"
         }
       ]
     },
@@ -465,6 +465,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "b-sgADp-wYM",
+          "title": "JJ GLITCH SNAPPED in Minecraft!",
+          "published": "2026-12-26"
+        },
+        {
           "id": "VcuqoMiLxJw",
           "title": "YOU were TRAPPED by SANTA GIRLS",
           "published": "2026-12-25"
@@ -473,11 +478,6 @@
           "id": "YeUwSmrl6XM",
           "title": "Nobody Can SAVE SANTA CLAUS in Minecraft",
           "published": "2026-12-23"
-        },
-        {
-          "id": "uuWefUQJGgk",
-          "title": "Every SANTA CLAUS GIRLS Wants to Marry YOU!",
-          "published": "2026-12-21"
         }
       ]
     }
