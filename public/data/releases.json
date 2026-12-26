@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T16:51:49.087Z",
+  "updatedAt": "2026-12-26T20:37:04.007Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3023,12 +3023,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11493,
+      "count": 11495,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1753,
+      "count": 1754,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2633,
+      "count": 2635,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3128,7 +3128,7 @@
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2448,
+      "count": 2447,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
@@ -3198,7 +3198,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4691,
+      "count": 4692,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3218,7 +3218,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3246,
+      "count": 3247,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
