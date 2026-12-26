@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T23:57:25.973Z",
+  "updatedAt": "2026-12-26T04:20:03.270Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11486,
+      "count": 11487,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3083,7 +3083,7 @@
       "url": "https://github.com/M0nkeyPr0grammer/Landscapes-Reimagined"
     },
     "minecraft-stronghold-triangulator": {
-      "count": 17,
+      "count": 18,
       "platform": "github",
       "url": "https://github.com/ens-gijs/minecraft-stronghold-locator"
     },
@@ -3143,7 +3143,7 @@
       "url": "https://github.com/VMRcompany/vmcraft"
     },
     "3d-default": {
-      "count": 460,
+      "count": 461,
       "platform": "github",
       "url": "https://github.com/GeForceLegend/Minecraft-3D-Default"
     },
@@ -3268,7 +3268,7 @@
       "url": "https://github.com/sakura-ryoko/litematica"
     },
     "lithium": {
-      "count": 2207,
+      "count": 2208,
       "platform": "github",
       "url": "https://github.com/caffeinemc/lithium-fabric"
     },
