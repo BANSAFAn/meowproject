@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:12:21.250Z",
+  "updatedAt": "2026-12-26T16:51:49.087Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -210,6 +210,15 @@
       "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.17.3.exe | `1e5141a1bf2385a5300d0229747cbd615c6cc76b10baedb4240caac752adb5a0` |\n| HMCL-3.17.3.jar | `81bbcb6004f751c139cffbef0eb3d641f5e82b4c402b07da3eb3e806fbe58a4a` |\n| HMCL-3.17.3.sh   | `71e5043b098d2bde41a9e00e610887f7903e4ace1a90ce4c2a2565578eff4e61` |\n| HMCL-3.17.3.deb | `f8135f8cbc01c2c0689ff9532a5e865ccde8e50c659b2f5627e505bf5a11ba12` |",
       "history": [
         {
+          "tag": "v3.18.0.371",
+          "name": "v3.18.0.371",
+          "publishedAt": "2026-12-26",
+          "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.18.0.371",
+          "prerelease": true,
+          "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.18.0.371.exe | `fcc7656ddbf0653f989db835fc00cb3dd865b998929b1237682d7bd154b521da` |\n| HMCL-3.18.0.371.jar | `0e51ce5fd9f7db3d021d7277a22c59e1b15a6f2a225fb0beb272ce8d94599773` |\n| HMCL-3.18.0.371.sh   | `1ad56314611bc76e2e69cd0266d043f681b683b5b24ca4eee918c2f3182b6057` |\n| HMCL-3.18.0.371.deb | `e293ee92c6c0e2c0c33226dad53a931ecd4b1cf50eebdfc9e40fcb65e137b56d` |\n| HMCL-3.18.0.371.rpm | `ef86494abf051943315b25f80a65767ddd16736f8d972103cd99c3c82adb0ec8` |",
+          "source": "github"
+        },
+        {
           "tag": "v3.18.0.370",
           "name": "v3.18.0.370",
           "publishedAt": "2026-12-09",
@@ -252,15 +261,6 @@
           "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.17.2",
           "prerelease": false,
           "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.17.2.exe | `43ad42f37519243b117c7430f3f4a193eacab84d4cb266090ca425a7a3c09847` |\n| HMCL-3.17.2.jar | `00f7a2d59ca06079c0afb44cbb46b49775d9ce255fa21f9a1e6ea3bde7301e29` |\n| HMCL-3.17.2.sh   | `111b438b85b6652e2707810fdc37ea222318d28823e54dd63f18b5f347a1e8ab` |\n| HMCL-3.17.2.deb | `395dbbdee65941bf54f991b1083e9f4664ecf73be750a3e4f63061cc0e6076c7` |",
-          "source": "github"
-        },
-        {
-          "tag": "v3.18.0.367",
-          "name": "v3.18.0.367",
-          "publishedAt": "2026-11-18",
-          "url": "https://github.com/HMCL-dev/HMCL/releases/tag/v3.18.0.367",
-          "prerelease": true,
-          "changelog": "&nbsp;**Changelog** (Chinese)\n\n| File | SHA-256 Checksum |\n| ---  | --- |\n| HMCL-3.18.0.367.exe | `6fd2902f135fe502827e8fdf66be22e9849a4b0eae33103d807b27caad42d496` |\n| HMCL-3.18.0.367.jar | `10f6cf30ea5dda7c50cfeef458e8348a618710c638e2d5ffa5c1f368222dd6bb` |\n| HMCL-3.18.0.367.sh   | `176a86a876af23b5dc574c208d4ac163ab17a1c9712d80f108f33480c341c46d` |\n| HMCL-3.18.0.367.deb | `b8a914574183f13505796e08cb259028b06e967a0aaf2e215046c1bed590519b` |",
           "source": "github"
         }
       ]
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11308,
+      "count": 11310,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11488,
+      "count": 11493,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3937,
+      "count": 3936,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2631,
+      "count": 2633,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12915,
+      "count": 12916,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3153,7 +3153,7 @@
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
     "ae2": {
-      "count": 1863,
+      "count": 1864,
       "platform": "github",
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
@@ -3163,7 +3163,7 @@
       "url": "https://github.com/squeek502/AppleSkin"
     },
     "biomes-o-plenty": {
-      "count": 911,
+      "count": 912,
       "platform": "github",
       "url": "https://github.com/Glitchfiend/BiomesOPlenty"
     },
@@ -3203,7 +3203,7 @@
       "url": "https://github.com/Creators-of-Create/Create"
     },
     "distant-horizons": {
-      "count": 428,
+      "count": 429,
       "platform": "gitlab",
       "url": "https://gitlab.com/distant-horizons-team/distant-horizons"
     },
@@ -3243,7 +3243,7 @@
       "url": "https://github.com/RaphiMC/ImmediatelyFast"
     },
     "jade": {
-      "count": 345,
+      "count": 346,
       "platform": "github",
       "url": "https://github.com/Snownee/Jade"
     },
