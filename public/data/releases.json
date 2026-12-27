@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:03:22.355Z",
+  "updatedAt": "2026-12-27T05:37:40.719Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11310,
+      "count": 11312,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3936,
+      "count": 3937,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3228,7 +3228,7 @@
       "url": "https://github.com/Faithful-Resource-Pack/Faithful-Java-32x"
     },
     "farmers-delight": {
-      "count": 502,
+      "count": 503,
       "platform": "github",
       "url": "https://github.com/vectorwing/FarmersDelight"
     },
@@ -3293,7 +3293,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1971,
+      "count": 1972,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
