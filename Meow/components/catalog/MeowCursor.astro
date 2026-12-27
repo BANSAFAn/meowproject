@@ -1,152 +1,35 @@
-<div class="mc-dot" data-mc-dot aria-hidden="true"></div>
-<div class="mc-ring" data-mc-ring aria-hidden="true"></div>
-
 <style is:global>
-  .mc-dot,
-  .mc-ring {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 99999;
-    will-change: transform;
-    opacity: 0;
-    transition: opacity 0.16s ease;
+  :root {
+    --mc-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l15 9-6.6 1.5L9.5 20 4 3z' fill='%23f59e0b' stroke='%2310100f' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
+    --mc-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M9 3a1.5 1.5 0 0 1 3 0v6.5h1.5V8a1.5 1.5 0 0 1 3 0v1.5H18a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-3a6 6 0 0 1-5.2-3l-2.7-4.7a1.5 1.5 0 0 1 2.4-1.8L9 13.5V3z' fill='%23f59e0b' stroke='%2310100f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 9 3, pointer;
   }
 
   @media (pointer: fine) and (hover: hover) {
-    html.mc-active,
-    html.mc-active * {
-      cursor: none !important;
+    html,
+    body {
+      cursor: var(--mc-arrow);
     }
-    html.mc-active input[type="text"],
-    html.mc-active input[type="search"],
-    html.mc-active textarea {
-      cursor: text !important;
-    }
-    .mc-dot,
-    .mc-ring {
-      display: block;
-    }
-    .mc-dot.is-visible,
-    .mc-ring.is-visible {
-      opacity: 1;
-    }
-  }
 
-  .mc-dot {
-    width: 7px;
-    height: 7px;
-    margin: -3.5px 0 0 -3.5px;
-    background: #f59e0b;
-    border-radius: 2px;
-    box-shadow: 0 0 0 1px rgba(16, 16, 15, 0.85);
-    transition: opacity 0.16s ease, background 0.15s ease, scale 0.15s ease;
-  }
-
-  .mc-ring {
-    width: 28px;
-    height: 28px;
-    margin: -14px 0 0 -14px;
-    border: 1.5px solid rgba(245, 158, 11, 0.65);
-    border-radius: 7px;
-    transition: opacity 0.16s ease, border-color 0.15s ease, scale 0.18s ease, background 0.15s ease;
-  }
-
-  .mc-ring.is-hover {
-    scale: 1.42;
-    border-color: #f59e0b;
-    background: rgba(245, 158, 11, 0.1);
-  }
-  .mc-dot.is-hover {
-    scale: 0.72;
-    background: #f3efe0;
-  }
-  .mc-ring.is-down {
-    scale: 0.92;
-    background: rgba(245, 158, 11, 0.22);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html.mc-active,
-    html.mc-active * {
-      cursor: auto !important;
+    a,
+    button,
+    select,
+    summary,
+    label,
+    [role="button"],
+    .project-card,
+    .hero-stat-tile,
+    .tool-tab,
+    .chip {
+      cursor: var(--mc-pointer);
     }
-    .mc-dot,
-    .mc-ring {
-      display: none !important;
+
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="number"],
+    input[type="url"],
+    textarea {
+      cursor: text;
     }
   }
 </style>
-
-<script is:inline>
-  (function () {
-    const canHover = window.matchMedia && window.matchMedia('(pointer: fine) and (hover: hover)').matches;
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!canHover || reduced) return;
-
-    const dot = document.querySelector('[data-mc-dot]');
-    const ring = document.querySelector('[data-mc-ring]');
-    if (!dot || !ring) return;
-
-    const INTERACTIVE = 'a, button, select, label, summary, [role="button"], .project-card, .hero-stat-tile, .tool-tab, .chip';
-    let tx = -100, ty = -100;
-    let rx = -100, ry = -100;
-    let raf = 0;
-    let visible = false;
-
-    document.documentElement.classList.add('mc-active');
-
-    function frame() {
-      const dx = tx - rx;
-      const dy = ty - ry;
-      if (Math.abs(dx) < 0.2 && Math.abs(dy) < 0.2) {
-        rx = tx;
-        ry = ty;
-        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-        raf = 0;
-        return;
-      }
-      rx += dx * 0.22;
-      ry += dy * 0.22;
-      ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-      raf = requestAnimationFrame(frame);
-    }
-
-    function wake() {
-      if (!raf) raf = requestAnimationFrame(frame);
-    }
-
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      tx = e.clientX;
-      ty = e.clientY;
-      dot.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-      if (!visible) {
-        visible = true;
-        rx = tx;
-        ry = ty;
-        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-        dot.classList.add('is-visible');
-        ring.classList.add('is-visible');
-      }
-      wake();
-    }, { passive: true });
-
-    document.addEventListener('pointerover', (e) => {
-      const isHit = Boolean(e.target && e.target.closest && e.target.closest(INTERACTIVE));
-      dot.classList.toggle('is-hover', isHit);
-      ring.classList.toggle('is-hover', isHit);
-    }, { passive: true });
-
-    document.addEventListener('pointerdown', () => ring.classList.add('is-down'), { passive: true });
-    document.addEventListener('pointerup', () => ring.classList.remove('is-down'), { passive: true });
-
-    document.addEventListener('mouseleave', () => {
-      visible = false;
-      dot.classList.remove('is-visible');
-      ring.classList.remove('is-visible');
-    }, { passive: true });
-  })();
-</script>
