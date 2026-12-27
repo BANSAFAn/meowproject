@@ -1,0 +1,859 @@
+---
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D/2D Редактор скінів Minecraft та пошук гравця — MeowLab</title>
+    <meta
+      name="description"
+      content="Безплатний браузерний 3D і 2D редактор скінів Minecraft на MeowLab: анімації ходьби/бігу, шаблони одягу, дзеркало, заливка, undo/redo та пошук ліцензійного гравця за ніком (UUID, скіни, плащі)."
+    />
+    <link rel="canonical" href="https://meowlab.fun/skin-editor/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style is:global>
+      @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'e-UkraineHead'; src: url('/fonts/e-UkraineHead-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+
+      :root {
+        --bg: #10100f;
+        --surface: #171715;
+        --surface-2: #1f1f1c;
+        --ink: #f3efe0;
+        --muted: #a7a395;
+        --accent: #f59e0b;
+        --green: #22c55e;
+        --red: #ef4444;
+        --border: rgba(243, 239, 224, 0.14);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --font-body: 'e-Ukraine', system-ui, -apple-system, sans-serif;
+        --font-head: 'e-UkraineHead', 'e-Ukraine', sans-serif;
+      }
+      html[lang="en"] {
+        --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+        --font-head: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      }
+      * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: rgba(245, 158, 11, 0.45) #141412; }
+      *::-webkit-scrollbar { width: 6px; height: 6px; }
+      *::-webkit-scrollbar-track { background: #141412; }
+      *::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.45); border-radius: 999px; }
+
+      body {
+        margin: 0; font-family: var(--font-body); background: var(--bg); color: var(--ink);
+        background-image: linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      a { color: inherit; text-decoration: none; }
+      button, input, select { font-family: inherit; }
+
+      .wrap { max-width: 1320px; margin: 0 auto; padding: 1.1rem 1.1rem 3.5rem; }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.7rem;
+        padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 800; font-size: 1rem; }
+      .nav { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem;
+        height: 33px; padding: 0 0.78rem; border-radius: 8px;
+        border: 1px solid var(--border); background: var(--surface);
+        color: var(--ink); font-size: 0.77rem; font-weight: 700; cursor: pointer;
+        transition: border-color 0.14s, color 0.14s, background 0.14s;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent); }
+      .btn-accent, .btn.is-active { background: var(--accent); color: #11110f; border-color: var(--accent); }
+      .btn-accent:hover, .btn.is-active:hover { color: #11110f; filter: brightness(1.06); }
+      .btn-sm { height: 29px; padding: 0 0.6rem; font-size: 0.72rem; }
+
+      .mode-tabs { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+      .studio-grid {
+        margin-top: 0.9rem; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 1rem;
+      }
+      @media (max-width: 980px) {
+        .studio-grid { grid-template-columns: 1fr; }
+      }
+      .card {
+        background: var(--surface); border: 1.5px solid var(--border); border-radius: 15px;
+        padding: 1rem; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.48);
+      }
+      .card-title {
+        font-family: var(--mono); font-size: 0.7rem; font-weight: 800; color: var(--accent);
+        letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.7rem;
+      }
+
+      /* 3D Viewer Stage */
+      .stage-3d {
+        height: 360px; border-radius: 12px; background: radial-gradient(circle at 50% 42%, #23221c 0%, #10100f 75%);
+        border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+        overflow: hidden; perspective: 900px; cursor: grab; user-select: none; position: relative;
+        touch-action: none;
+      }
+      .stage-3d:active { cursor: grabbing; }
+      .stage-hint {
+        position: absolute; left: 10px; bottom: 8px; font-family: var(--mono); font-size: 0.64rem;
+        color: rgba(243,239,224,0.45); pointer-events: none;
+      }
+
+      /* Pure CSS 3D Articulated Minecraft Character */
+      .mc-rig {
+        position: relative; width: 0; height: 0; transform-style: preserve-3d;
+        transform: scale(1) rotateX(-12deg) rotateY(28deg);
+      }
+      .mc-part {
+        position: absolute; transform-style: preserve-3d;
+      }
+      .mc-face {
+        position: absolute; background-repeat: no-repeat;
+        image-rendering: pixelated; image-rendering: crisp-edges;
+        backface-visibility: visible;
+      }
+      .mc-head { left: -32px; top: -120px; width: 64px; height: 64px; transform-origin: 32px 64px 0; }
+      .mc-body { left: -32px; top: -56px; width: 64px; height: 96px; transform-origin: 32px 48px 0; }
+      .mc-arm-r { left: -64px; top: -56px; width: 32px; height: 96px; transform-origin: 16px 8px 0; }
+      .mc-arm-l { left: 32px; top: -56px; width: 32px; height: 96px; transform-origin: 16px 8px 0; }
+      .mc-leg-r { left: -32px; top: 40px; width: 32px; height: 96px; transform-origin: 16px 0 0; }
+      .mc-leg-l { left: 0px; top: 40px; width: 32px; height: 96px; transform-origin: 16px 0 0; }
+      .mc-cape { left: -40px; top: -56px; width: 80px; height: 128px; transform-origin: 40px 0 -16px; transform: translateZ(-18px) rotateX(10deg); }
+
+      @keyframes animIdle {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-2px); }
+      }
+      @keyframes animSwingA {
+        0%, 100% { transform: rotateX(28deg); }
+        50% { transform: rotateX(-28deg); }
+      }
+      @keyframes animSwingB {
+        0%, 100% { transform: rotateX(-28deg); }
+        50% { transform: rotateX(28deg); }
+      }
+      @keyframes animRunA {
+        0%, 100% { transform: rotateX(55deg); }
+        50% { transform: rotateX(-55deg); }
+      }
+      @keyframes animRunB {
+        0%, 100% { transform: rotateX(-55deg); }
+        50% { transform: rotateX(55deg); }
+      }
+      @keyframes animWave {
+        0%, 100% { transform: rotateZ(-148deg) rotateX(8deg); }
+        50% { transform: rotateZ(-122deg) rotateX(-8deg); }
+      }
+      @keyframes animJump {
+        0%, 100% { transform: translateY(0px); }
+        45% { transform: translateY(-24px); }
+      }
+
+      .rig-idle .mc-head { animation: animIdle 2.6s ease-in-out infinite; }
+      .rig-walk .mc-arm-r, .rig-walk .mc-leg-l { animation: animSwingA 0.85s ease-in-out infinite; }
+      .rig-walk .mc-arm-l, .rig-walk .mc-leg-r { animation: animSwingB 0.85s ease-in-out infinite; }
+      .rig-run .mc-arm-r, .rig-run .mc-leg-l { animation: animRunA 0.42s ease-in-out infinite; }
+      .rig-run .mc-arm-l, .rig-run .mc-leg-r { animation: animRunB 0.42s ease-in-out infinite; }
+      .rig-wave .mc-arm-l { animation: animWave 0.65s ease-in-out infinite; }
+      .rig-jump { animation: animJump 0.72s ease-in-out infinite; }
+
+      .ctrl-group { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.65rem; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.7rem; align-items: center; }
+
+      .editor-layout {
+        display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 0.9rem; align-items: start;
+      }
+      @media (max-width: 780px) {
+        .editor-layout { grid-template-columns: 1fr; }
+      }
+      .canvas-wrap {
+        background: repeating-conic-gradient(#1d1d1a 0% 25%, #151513 0% 50%) 50% / 16px 16px;
+        border: 1.5px solid var(--border); border-radius: 12px; padding: 0.5rem;
+        display: flex; justify-content: center; align-items: center; overflow: auto;
+      }
+      #skin-canvas {
+        width: 512px; max-width: 100%; aspect-ratio: 1 / 1; height: auto;
+        image-rendering: pixelated; image-rendering: crisp-edges;
+        cursor: crosshair; touch-action: none;
+      }
+      .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.3rem; margin-top: 0.5rem; }
+      .swatch {
+        aspect-ratio: 1; border-radius: 6px; border: 1.5px solid rgba(255,255,255,0.2);
+        cursor: pointer; padding: 0;
+      }
+      .swatch:hover { border-color: #fff; transform: scale(1.08); }
+      .tmpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.38rem; margin-top: 0.45rem; }
+
+      .lookup-panel { display: none; margin-top: 0.9rem; }
+      .lookup-panel.is-open { display: block; }
+      .editor-panel.is-hidden { display: none; }
+      .lookup-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+      .lookup-input {
+        flex: 1; min-width: 220px; height: 40px; padding: 0 0.9rem; border-radius: 9px;
+        border: 1.5px solid var(--border); background: #121210; color: var(--ink); font-size: 0.92rem;
+      }
+      .lookup-input:focus { outline: none; border-color: var(--accent); }
+      .profile-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem;
+      }
+      .profile-stat {
+        padding: 0.9rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+      }
+      .profile-stat img { image-rendering: pixelated; border-radius: 8px; background: #0e0e0d; border: 1px solid var(--border); }
+      .toast { font-family: var(--mono); font-size: 0.74rem; color: var(--green); margin-top: 0.5rem; min-height: 1.1em; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
+          <span>MeowLab Skin Studio</span>
+        </a>
+        <nav class="nav">
+          <a href="/" class="btn">Каталог</a>
+          <a href="/tools/" class="btn">Інструменти</a>
+          <a href="/tierlist/" class="btn">Tier List</a>
+          <a href="/guides/" class="btn">News &amp; Articles</a>
+          <a href="/api/" class="btn">Open API</a>
+          <button type="button" id="se-lang-btn" class="btn">EN / UA</button>
+        </nav>
+      </header>
+
+      <div class="mode-tabs">
+        <button type="button" class="btn is-active" id="tab-editor-btn">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M12.1 1.5l2.4 2.4L5 13.4l-3.4.9.9-3.4 9.6-9.4z"/></svg>
+          <span>3D / 2D Редактор скінів</span>
+        </button>
+        <button type="button" class="btn" id="tab-lookup-btn">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7 1a6 6 0 1 0 3.8 10.6l3.3 3.3 1.4-1.4-3.3-3.3A6 6 0 0 0 7 1zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+          <span>Пошук гравця (ліцензія, скіни, плащі)</span>
+        </button>
+      </div>
+
+      <!-- EDITOR PANEL -->
+      <section class="editor-panel" id="editor-panel">
+        <div class="studio-grid">
+          <!-- 3D PREVIEW -->
+          <div class="card">
+            <h2 class="card-title">3D Preview // Live Rig</h2>
+            <div class="stage-3d" id="stage-3d">
+              <div class="mc-rig rig-idle" id="mc-rig"></div>
+              <span class="stage-hint">Drag to rotate · Scroll to zoom</span>
+            </div>
+
+            <div class="card-title" style="margin-top:0.85rem;">Animations</div>
+            <div class="ctrl-group" id="anim-btns">
+              <button type="button" class="btn btn-sm is-active" data-anim="idle">Idle</button>
+              <button type="button" class="btn btn-sm" data-anim="walk">Walk</button>
+              <button type="button" class="btn btn-sm" data-anim="run">Run</button>
+              <button type="button" class="btn btn-sm" data-anim="wave">Wave</button>
+              <button type="button" class="btn btn-sm" data-anim="jump">Jump</button>
+            </div>
+
+            <div class="card-title" style="margin-top:0.85rem;">Model &amp; Layers</div>
+            <div class="ctrl-group">
+              <button type="button" class="btn btn-sm is-active" id="toggle-outer">Outer Layer</button>
+              <button type="button" class="btn btn-sm" id="toggle-slim">Classic (4px)</button>
+              <button type="button" class="btn btn-sm is-active" id="toggle-cape">Cape</button>
+            </div>
+
+            <div class="card-title" style="margin-top:0.85rem;">Body Parts</div>
+            <div class="ctrl-group" id="part-toggles">
+              <button type="button" class="btn btn-sm is-active" data-part="head">Head</button>
+              <button type="button" class="btn btn-sm is-active" data-part="body">Body</button>
+              <button type="button" class="btn btn-sm is-active" data-part="armR">R-Arm</button>
+              <button type="button" class="btn btn-sm is-active" data-part="armL">L-Arm</button>
+              <button type="button" class="btn btn-sm is-active" data-part="legR">R-Leg</button>
+              <button type="button" class="btn btn-sm is-active" data-part="legL">L-Leg</button>
+            </div>
+
+            <div class="card-title" style="margin-top:0.85rem;">Zoom</div>
+            <input type="range" id="zoom-slider" min="0.65" max="1.6" step="0.05" value="1" style="width:100%;" />
+          </div>
+
+          <!-- 2D EDITOR -->
+          <div class="card">
+            <h2 class="card-title">2D Pixel Editor // 64×64 UV</h2>
+            <div class="toolbar">
+              <button type="button" class="btn btn-sm is-active" data-tool="pencil">Pencil</button>
+              <button type="button" class="btn btn-sm" data-tool="eraser">Eraser</button>
+              <button type="button" class="btn btn-sm" data-tool="fill">Bucket</button>
+              <button type="button" class="btn btn-sm" data-tool="picker">Picker</button>
+              <button type="button" class="btn btn-sm" id="toggle-mirror">Mirror X</button>
+              <button type="button" class="btn btn-sm is-active" id="toggle-grid">Grid</button>
+              <button type="button" class="btn btn-sm" id="btn-undo">Undo</button>
+              <button type="button" class="btn btn-sm" id="btn-redo">Redo</button>
+            </div>
+
+            <div class="editor-layout">
+              <div class="canvas-wrap">
+                <canvas id="skin-canvas" width="64" height="64"></canvas>
+              </div>
+
+              <div>
+                <div class="card-title">Color</div>
+                <input type="color" id="color-pick" value="#f59e0b" style="width:100%;height:38px;border:1px solid var(--border);border-radius:8px;background:#10100f;cursor:pointer;" />
+                <div class="swatches" id="swatches"></div>
+
+                <div class="card-title" style="margin-top:0.9rem;">Clothing Templates (Overlay)</div>
+                <div class="tmpl-grid">
+                  <button type="button" class="btn btn-sm" data-tmpl="hoodie">Amber Hoodie</button>
+                  <button type="button" class="btn btn-sm" data-tmpl="jacket">Dark Jacket</button>
+                  <button type="button" class="btn btn-sm" data-tmpl="glasses">Glasses</button>
+                  <button type="button" class="btn btn-sm" data-tmpl="crown">Gold Crown</button>
+                  <button type="button" class="btn btn-sm" data-tmpl="scarf">Red Scarf</button>
+                  <button type="button" class="btn btn-sm" data-tmpl="headphones">Headphones</button>
+                  <button type="button" class="btn btn-sm" data-tmpl="clearOuter" style="grid-column:span 2;">Clear Outer Layer</button>
+                </div>
+
+                <div class="card-title" style="margin-top:0.9rem;">File &amp; Base</div>
+                <div class="tmpl-grid">
+                  <button type="button" class="btn btn-sm" id="btn-preset-steve">Base Steve</button>
+                  <button type="button" class="btn btn-sm" id="btn-preset-alex">Base Dark</button>
+                  <label class="btn btn-sm" style="cursor:pointer;">
+                    Import PNG
+                    <input type="file" id="import-png" accept="image/png" hidden />
+                  </label>
+                  <button type="button" class="btn btn-sm btn-accent" id="btn-export-png">Export PNG</button>
+                </div>
+                <div class="toast" id="se-toast"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAYER LOOKUP PANEL -->
+      <section class="lookup-panel card" id="lookup-panel">
+        <h2 class="card-title">Licensed Minecraft Player Lookup (Mojang / PlayerDB / Crafatar)</h2>
+        <div class="lookup-row">
+          <input type="text" id="lookup-nick" class="lookup-input" placeholder="Enter licensed nickname (e.g. Notch, Dream, jeb_)..." maxlength="24" />
+          <button type="button" class="btn btn-accent" id="lookup-go" style="height:40px;padding:0 1.2rem;">Search Player</button>
+        </div>
+        <div class="ctrl-group" style="margin-bottom:0.9rem;">
+          <button type="button" class="btn btn-sm" data-nick="Notch">Notch</button>
+          <button type="button" class="btn btn-sm" data-nick="jeb_">jeb_</button>
+          <button type="button" class="btn btn-sm" data-nick="Dream">Dream</button>
+          <button type="button" class="btn btn-sm" data-nick="Technoblade">Technoblade</button>
+        </div>
+        <div id="lookup-result"></div>
+      </section>
+    </div>
+
+    <script is:inline>
+      (function () {
+        const texCanvas = document.createElement('canvas');
+        texCanvas.width = 64; texCanvas.height = 64;
+        const texCtx = texCanvas.getContext('2d', { willReadFrequently: true });
+
+        const viewCanvas = document.getElementById('skin-canvas');
+        const viewCtx = viewCanvas.getContext('2d');
+        viewCtx.imageSmoothingEnabled = false;
+
+        let tool = 'pencil';
+        let mirrorX = false;
+        let showGrid = true;
+        let showOuter = true;
+        let showCape = true;
+        let isSlim = false;
+        let currentColor = '#f59e0b';
+        let undoStack = [];
+        let redoStack = [];
+        let partVis = { head: true, body: true, armR: true, armL: true, legR: true, legL: true };
+
+        const PALETTE = [
+          '#f3efe0','#181615','#f59e0b','#d97706','#ef4444','#22c55e',
+          '#3b82f6','#a855f7','#ec4899','#14b8a6','#e0b08a','#c68652',
+          '#8d5524','#5c3818','#3b2410','#cbd5e1','#64748b','#1e293b',
+        ];
+        const swEl = document.getElementById('swatches');
+        PALETTE.forEach((hex) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'swatch'; b.style.background = hex;
+          b.addEventListener('click', () => {
+            currentColor = hex;
+            document.getElementById('color-pick').value = hex;
+          });
+          swEl.appendChild(b);
+        });
+
+        function toast(msg) {
+          const el = document.getElementById('se-toast');
+          el.textContent = msg;
+          clearTimeout(el._t);
+          el._t = setTimeout(() => { el.textContent = ''; }, 3200);
+        }
+
+        function pushUndo() {
+          undoStack.push(texCtx.getImageData(0, 0, 64, 64));
+          if (undoStack.length > 30) undoStack.shift();
+          redoStack = [];
+        }
+
+        function fillRect(x, y, w, h, col) {
+          texCtx.fillStyle = col;
+          texCtx.fillRect(x, y, w, h);
+        }
+
+        function drawBaseSkin(variant) {
+          texCtx.clearRect(0, 0, 64, 64);
+          const skin = variant === 'dark' ? '#c68652' : '#d8a47f';
+          const hair = variant === 'dark' ? '#181615' : '#4a3121';
+          const shirt = variant === 'dark' ? '#1f1f1c' : '#2563eb';
+          const pants = variant === 'dark' ? '#10100f' : '#1e3a8a';
+          const accent = '#f59e0b';
+
+          // Head (8,8 front; 0,8 right; 16,8 left; 24,8 back; 8,0 top; 16,0 bottom)
+          fillRect(0, 8, 32, 8, skin);
+          fillRect(8, 0, 8, 8, hair);
+          fillRect(16, 0, 8, 8, skin);
+          fillRect(0, 8, 32, 3, hair);
+          fillRect(24, 8, 8, 8, hair);
+          // Eyes
+          fillRect(9, 12, 2, 1, '#f3efe0'); fillRect(10, 12, 1, 1, '#1e293b');
+          fillRect(13, 12, 2, 1, '#f3efe0'); fillRect(13, 12, 1, 1, '#1e293b');
+          fillRect(11, 14, 2, 1, '#a9704f');
+
+          // Body
+          fillRect(16, 20, 24, 12, shirt);
+          fillRect(20, 16, 8, 4, shirt);
+          fillRect(28, 16, 8, 4, shirt);
+          fillRect(22, 20, 4, 2, accent);
+
+          // Right Arm & Left Arm
+          fillRect(40, 20, 16, 12, skin);
+          fillRect(40, 20, 16, 5, shirt);
+          fillRect(44, 16, 8, 4, shirt);
+          fillRect(32, 52, 16, 12, skin);
+          fillRect(32, 52, 16, 5, shirt);
+          fillRect(36, 48, 8, 4, shirt);
+
+          // Right Leg & Left Leg
+          fillRect(0, 20, 16, 12, pants);
+          fillRect(4, 16, 8, 4, pants);
+          fillRect(0, 30, 16, 2, '#181615');
+          fillRect(16, 52, 16, 12, pants);
+          fillRect(20, 48, 8, 4, pants);
+          fillRect(16, 62, 16, 2, '#181615');
+
+          renderAll();
+        }
+
+        function applyTemplate(name) {
+          pushUndo();
+          if (name === 'clearOuter') {
+            texCtx.clearRect(32, 0, 32, 16);
+            texCtx.clearRect(16, 32, 24, 16);
+            texCtx.clearRect(40, 32, 16, 16);
+            texCtx.clearRect(48, 48, 16, 16);
+            texCtx.clearRect(0, 32, 16, 16);
+            texCtx.clearRect(0, 48, 16, 16);
+          } else if (name === 'hoodie') {
+            fillRect(16, 36, 24, 12, '#f59e0b');
+            fillRect(22, 36, 4, 6, '#d97706');
+            fillRect(23, 38, 2, 10, '#181615');
+            fillRect(40, 36, 16, 8, '#f59e0b');
+            fillRect(48, 52, 16, 8, '#f59e0b');
+          } else if (name === 'jacket') {
+            fillRect(16, 36, 24, 12, '#181615');
+            texCtx.clearRect(22, 36, 4, 12);
+            fillRect(40, 36, 16, 9, '#181615');
+            fillRect(48, 52, 16, 9, '#181615');
+          } else if (name === 'glasses') {
+            fillRect(40, 11, 8, 2, '#181615');
+            fillRect(41, 12, 2, 1, '#38bdf8');
+            fillRect(45, 12, 2, 1, '#38bdf8');
+            fillRect(34, 11, 6, 1, '#181615');
+            fillRect(48, 11, 6, 1, '#181615');
+          } else if (name === 'crown') {
+            fillRect(32, 8, 32, 2, '#f59e0b');
+            for (let x = 32; x < 64; x += 4) fillRect(x, 6, 2, 2, '#fbbf24');
+            fillRect(43, 8, 2, 1, '#ef4444');
+          } else if (name === 'scarf') {
+            fillRect(16, 36, 24, 3, '#ef4444');
+            fillRect(24, 39, 2, 6, '#dc2626');
+          } else if (name === 'headphones') {
+            fillRect(40, 0, 8, 2, '#181615');
+            fillRect(35, 10, 4, 4, '#f59e0b');
+            fillRect(49, 10, 4, 4, '#f59e0b');
+            fillRect(32, 8, 8, 2, '#181615');
+            fillRect(48, 8, 8, 2, '#181615');
+          }
+          renderAll();
+          toast('Template applied: ' + name);
+        }
+
+        function render2D() {
+          viewCtx.clearRect(0, 0, 64, 64);
+          viewCtx.drawImage(texCanvas, 0, 0);
+        }
+
+        // Build pure CSS 3D face helper
+        function makeBox(partClass, w, h, d, uv, scale, dataUrl, outerUv) {
+          const box = document.createElement('div');
+          box.className = 'mc-part ' + partClass;
+          const faces = [
+            { t: `translateZ(${d / 2}px)`, fw: w, fh: h, u: uv.f },
+            { t: `rotateY(180deg) translateZ(${d / 2}px)`, fw: w, fh: h, u: uv.b },
+            { t: `rotateY(-90deg) translateZ(${w / 2}px)`, fw: d, fh: h, u: uv.r, ox: (w - d) / 2 },
+            { t: `rotateY(90deg) translateZ(${w / 2}px)`, fw: d, fh: h, u: uv.l, ox: (w - d) / 2 },
+            { t: `rotateX(90deg) translateZ(${h / 2}px)`, fw: w, fh: d, u: uv.t, oy: (h - d) / 2 },
+            { t: `rotateX(-90deg) translateZ(${h / 2}px)`, fw: w, fh: d, u: uv.bt, oy: (h - d) / 2 },
+          ];
+          faces.forEach((f) => {
+            const el = document.createElement('div');
+            el.className = 'mc-face';
+            el.style.width = f.fw + 'px';
+            el.style.height = f.fh + 'px';
+            el.style.left = (f.ox || 0) + 'px';
+            el.style.top = (f.oy || 0) + 'px';
+            el.style.transform = f.t;
+            el.style.backgroundImage = `url(${dataUrl})`;
+            el.style.backgroundSize = `${64 * scale}px ${64 * scale}px`;
+            el.style.backgroundPosition = `${-f.u[0] * scale}px ${-f.u[1] * scale}px`;
+            box.appendChild(el);
+          });
+          if (showOuter && outerUv) {
+            const pad = 4;
+            const oFaces = [
+              { t: `translateZ(${(d + pad) / 2}px)`, fw: w + pad, fh: h + pad, u: outerUv.f },
+              { t: `rotateY(180deg) translateZ(${(d + pad) / 2}px)`, fw: w + pad, fh: h + pad, u: outerUv.b },
+              { t: `rotateY(-90deg) translateZ(${(w + pad) / 2}px)`, fw: d + pad, fh: h + pad, u: outerUv.r, ox: (w - d) / 2 },
+              { t: `rotateY(90deg) translateZ(${(w + pad) / 2}px)`, fw: d + pad, fh: h + pad, u: outerUv.l, ox: (w - d) / 2 },
+              { t: `rotateX(90deg) translateZ(${(h + pad) / 2}px)`, fw: w + pad, fh: d + pad, u: outerUv.t, oy: (h - d) / 2 },
+              { t: `rotateX(-90deg) translateZ(${(h + pad) / 2}px)`, fw: w + pad, fh: d + pad, u: outerUv.bt, oy: (h - d) / 2 },
+            ];
+            oFaces.forEach((f) => {
+              const el = document.createElement('div');
+              el.className = 'mc-face';
+              el.style.width = f.fw + 'px';
+              el.style.height = f.fh + 'px';
+              el.style.left = ((f.ox || 0) - pad / 2) + 'px';
+              el.style.top = ((f.oy || 0) - pad / 2) + 'px';
+              el.style.transform = f.t;
+              el.style.backgroundImage = `url(${dataUrl})`;
+              el.style.backgroundSize = `${64 * scale}px ${64 * scale}px`;
+              el.style.backgroundPosition = `${-f.u[0] * scale}px ${-f.u[1] * scale}px`;
+              box.appendChild(el);
+            });
+          }
+          return box;
+        }
+
+        function render3D() {
+          const rig = document.getElementById('mc-rig');
+          const url = texCanvas.toDataURL('image/png');
+          const s = 8;
+          rig.innerHTML = '';
+
+          if (partVis.head) {
+            rig.appendChild(makeBox('mc-head', 64, 64, 64,
+              { f: [8, 8], b: [24, 8], r: [0, 8], l: [16, 8], t: [8, 0], bt: [16, 0] }, s, url,
+              { f: [40, 8], b: [56, 8], r: [32, 8], l: [48, 8], t: [40, 0], bt: [48, 0] }
+            ));
+          }
+          if (partVis.body) {
+            rig.appendChild(makeBox('mc-body', 64, 96, 32,
+              { f: [20, 20], b: [32, 20], r: [16, 20], l: [28, 20], t: [20, 16], bt: [28, 16] }, s, url,
+              { f: [20, 36], b: [32, 36], r: [16, 36], l: [28, 36], t: [20, 32], bt: [28, 32] }
+            ));
+          }
+          const aw = isSlim ? 24 : 32;
+          if (partVis.armR) {
+            const box = makeBox('mc-arm-r', aw, 96, 32,
+              { f: [44, 20], b: [52, 20], r: [40, 20], l: [48, 20], t: [44, 16], bt: [48, 16] }, s, url,
+              { f: [44, 36], b: [52, 36], r: [40, 36], l: [48, 36], t: [44, 32], bt: [48, 32] }
+            );
+            box.style.left = isSlim ? '-56px' : '-64px';
+            rig.appendChild(box);
+          }
+          if (partVis.armL) {
+            rig.appendChild(makeBox('mc-arm-l', aw, 96, 32,
+              { f: [36, 52], b: [44, 52], r: [32, 52], l: [40, 52], t: [36, 48], bt: [40, 48] }, s, url,
+              { f: [52, 52], b: [60, 52], r: [48, 52], l: [56, 52], t: [52, 48], bt: [56, 48] }
+            ));
+          }
+          if (partVis.legR) {
+            rig.appendChild(makeBox('mc-leg-r', 32, 96, 32,
+              { f: [4, 20], b: [12, 20], r: [0, 20], l: [8, 20], t: [4, 16], bt: [8, 16] }, s, url,
+              { f: [4, 36], b: [12, 36], r: [0, 36], l: [8, 36], t: [4, 32], bt: [8, 32] }
+            ));
+          }
+          if (partVis.legL) {
+            rig.appendChild(makeBox('mc-leg-l', 32, 96, 32,
+              { f: [20, 52], b: [28, 52], r: [16, 52], l: [24, 52], t: [20, 48], bt: [24, 48] }, s, url,
+              { f: [4, 52], b: [12, 52], r: [0, 52], l: [8, 52], t: [4, 48], bt: [8, 48] }
+            ));
+          }
+          if (showCape && partVis.body) {
+            const cape = document.createElement('div');
+            cape.className = 'mc-part mc-cape';
+            const f = document.createElement('div');
+            f.className = 'mc-face';
+            f.style.width = '80px'; f.style.height = '128px';
+            f.style.background = 'linear-gradient(180deg, #f59e0b 0%, #b45309 65%, #181615 100%)';
+            f.style.border = '3px solid #181615';
+            cape.appendChild(f);
+            rig.appendChild(cape);
+          }
+        }
+
+        function renderAll() {
+          render2D();
+          render3D();
+        }
+
+        function getPixelCoords(e) {
+          const rect = viewCanvas.getBoundingClientRect();
+          const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+          const cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+          return [Math.max(0, Math.min(63, Math.floor((cx / rect.width) * 64))), Math.max(0, Math.min(63, Math.floor((cy / rect.height) * 64)))];
+        }
+
+        function floodFill(sx, sy, hex) {
+          const img = texCtx.getImageData(0, 0, 64, 64);
+          const d = img.data;
+          const idx0 = (sy * 64 + sx) * 4;
+          const tr = d[idx0], tg = d[idx0 + 1], tb = d[idx0 + 2], ta = d[idx0 + 3];
+          const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+          if (tr === r && tg === g && tb === b && ta === 255) return;
+          const stack = [[sx, sy]];
+          while (stack.length) {
+            const [x, y] = stack.pop();
+            if (x < 0 || x >= 64 || y < 0 || y >= 64) continue;
+            const i = (y * 64 + x) * 4;
+            if (d[i] !== tr || d[i + 1] !== tg || d[i + 2] !== tb || d[i + 3] !== ta) continue;
+            d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = 255;
+            stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+          }
+          texCtx.putImageData(img, 0, 0);
+        }
+
+        function applyTool(x, y) {
+          if (tool === 'pencil') {
+            texCtx.fillStyle = currentColor;
+            texCtx.fillRect(x, y, 1, 1);
+            if (mirrorX) texCtx.fillRect(63 - x, y, 1, 1);
+          } else if (tool === 'eraser') {
+            texCtx.clearRect(x, y, 1, 1);
+            if (mirrorX) texCtx.clearRect(63 - x, y, 1, 1);
+          } else if (tool === 'fill') {
+            floodFill(x, y, currentColor);
+          } else if (tool === 'picker') {
+            const px = texCtx.getImageData(x, y, 1, 1).data;
+            if (px[3] > 0) {
+              currentColor = '#' + [px[0], px[1], px[2]].map((v) => v.toString(16).padStart(2, '0')).join('');
+              document.getElementById('color-pick').value = currentColor;
+              tool = 'pencil';
+              document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('is-active', b.dataset.tool === 'pencil'));
+            }
+          }
+          render2D();
+        }
+
+        let painting = false;
+        viewCanvas.addEventListener('mousedown', (e) => { painting = true; pushUndo(); const [x, y] = getPixelCoords(e); applyTool(x, y); });
+        viewCanvas.addEventListener('mousemove', (e) => { if (!painting) return; const [x, y] = getPixelCoords(e); applyTool(x, y); });
+        window.addEventListener('mouseup', () => { if (painting) { painting = false; render3D(); } });
+
+        // 3D Orbit Drag
+        let rotX = -12, rotY = 28, zoom = 1, dragging3d = false, lastX = 0, lastY = 0;
+        const stage = document.getElementById('stage-3d');
+        function updateRigTransform() {
+          document.getElementById('mc-rig').style.transform = `scale(${zoom}) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        }
+        stage.addEventListener('mousedown', (e) => { dragging3d = true; lastX = e.clientX; lastY = e.clientY; });
+        window.addEventListener('mousemove', (e) => {
+          if (!dragging3d) return;
+          rotY += (e.clientX - lastX) * 0.65;
+          rotX = Math.max(-70, Math.min(70, rotX - (e.clientY - lastY) * 0.5));
+          lastX = e.clientX; lastY = e.clientY;
+          updateRigTransform();
+        });
+        window.addEventListener('mouseup', () => { dragging3d = false; });
+        stage.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          zoom = Math.max(0.65, Math.min(1.6, zoom - e.deltaY * 0.001));
+          document.getElementById('zoom-slider').value = String(zoom);
+          updateRigTransform();
+        }, { passive: false });
+        document.getElementById('zoom-slider').addEventListener('input', (e) => {
+          zoom = Number(e.target.value); updateRigTransform();
+        });
+
+        // Controls
+        document.getElementById('color-pick').addEventListener('input', (e) => { currentColor = e.target.value; });
+        document.querySelectorAll('[data-tool]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            tool = btn.dataset.tool;
+            document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          });
+        });
+        document.getElementById('toggle-mirror').addEventListener('click', (e) => {
+          mirrorX = !mirrorX; e.currentTarget.classList.toggle('is-active', mirrorX);
+        });
+        document.getElementById('toggle-grid').addEventListener('click', (e) => {
+          showGrid = !showGrid; e.currentTarget.classList.toggle('is-active', showGrid);
+          viewCanvas.parentElement.style.backgroundImage = showGrid ? '' : 'none';
+        });
+        document.getElementById('btn-undo').addEventListener('click', () => {
+          if (!undoStack.length) return;
+          redoStack.push(texCtx.getImageData(0, 0, 64, 64));
+          texCtx.putImageData(undoStack.pop(), 0, 0);
+          renderAll();
+        });
+        document.getElementById('btn-redo').addEventListener('click', () => {
+          if (!redoStack.length) return;
+          undoStack.push(texCtx.getImageData(0, 0, 64, 64));
+          texCtx.putImageData(redoStack.pop(), 0, 0);
+          renderAll();
+        });
+        document.querySelectorAll('[data-anim]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const rig = document.getElementById('mc-rig');
+            rig.className = 'mc-rig rig-' + btn.dataset.anim;
+            document.querySelectorAll('[data-anim]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          });
+        });
+        document.getElementById('toggle-outer').addEventListener('click', (e) => {
+          showOuter = !showOuter; e.currentTarget.classList.toggle('is-active', showOuter); render3D();
+        });
+        document.getElementById('toggle-slim').addEventListener('click', (e) => {
+          isSlim = !isSlim; e.currentTarget.textContent = isSlim ? 'Slim (3px)' : 'Classic (4px)';
+          e.currentTarget.classList.toggle('is-active', isSlim); render3D();
+        });
+        document.getElementById('toggle-cape').addEventListener('click', (e) => {
+          showCape = !showCape; e.currentTarget.classList.toggle('is-active', showCape); render3D();
+        });
+        document.querySelectorAll('[data-part]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = btn.dataset.part;
+            partVis[p] = !partVis[p];
+            btn.classList.toggle('is-active', partVis[p]);
+            render3D();
+          });
+        });
+        document.querySelectorAll('[data-tmpl]').forEach((btn) => {
+          btn.addEventListener('click', () => applyTemplate(btn.dataset.tmpl));
+        });
+        document.getElementById('btn-preset-steve').addEventListener('click', () => { pushUndo(); drawBaseSkin('steve'); });
+        document.getElementById('btn-preset-alex').addEventListener('click', () => { pushUndo(); drawBaseSkin('dark'); });
+        document.getElementById('btn-export-png').addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.download = 'meowlab-skin.png';
+          a.href = texCanvas.toDataURL('image/png');
+          a.click();
+          toast('Skin PNG downloaded!');
+        });
+        document.getElementById('import-png').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const img = new Image();
+          img.onload = () => {
+            pushUndo();
+            texCtx.clearRect(0, 0, 64, 64);
+            texCtx.drawImage(img, 0, 0, 64, 64);
+            renderAll();
+            toast('Skin imported!');
+          };
+          img.src = URL.createObjectURL(file);
+        });
+
+        // Mode Tabs
+        const edPanel = document.getElementById('editor-panel');
+        const lkPanel = document.getElementById('lookup-panel');
+        document.getElementById('tab-editor-btn').addEventListener('click', (e) => {
+          edPanel.classList.remove('is-hidden'); lkPanel.classList.remove('is-open');
+          e.currentTarget.classList.add('is-active');
+          document.getElementById('tab-lookup-btn').classList.remove('is-active');
+        });
+        document.getElementById('tab-lookup-btn').addEventListener('click', (e) => {
+          edPanel.classList.add('is-hidden'); lkPanel.classList.add('is-open');
+          e.currentTarget.classList.add('is-active');
+          document.getElementById('tab-editor-btn').classList.remove('is-active');
+        });
+
+        // Licensed Player Lookup (PlayerDB + Ashcon + Crafatar)
+        async function lookupPlayer(nick) {
+          const clean = String(nick || '').trim().replace(/[^a-zA-Z0-9_]/g, '');
+          const out = document.getElementById('lookup-result');
+          if (!clean) return;
+          out.innerHTML = '<div style="color:var(--muted);font-family:var(--mono);font-size:0.82rem;">Searching licensed player...</div>';
+          try {
+            const res = await fetch(`https://playerdb.co/api/player/minecraft/${encodeURIComponent(clean)}`);
+            const data = await res.json();
+            if (!data?.success || !data?.data?.player) {
+              out.innerHTML = '<div style="color:var(--red);font-size:0.88rem;">Player not found or not a licensed Java account.</div>';
+              return;
+            }
+            const p = data.data.player;
+            const uuid = p.id;
+            const rawId = p.raw_id || uuid.replace(/-/g, '');
+            const skinUrl = `https://mc-heads.net/skin/${encodeURIComponent(clean)}`;
+            const bodyUrl = `https://mc-heads.net/body/${encodeURIComponent(clean)}/right`;
+            const headUrl = `https://mc-heads.net/avatar/${encodeURIComponent(clean)}/96`;
+            const capeUrl = `https://crafatar.com/capes/${encodeURIComponent(rawId)}`;
+
+            out.innerHTML = `
+              <div class="profile-grid">
+                <div class="profile-stat" style="display:flex;align-items:center;gap:0.9rem;">
+                  <img src="${headUrl}" width="72" height="72" alt="${p.username}" />
+                  <div>
+                    <div style="font-size:1.2rem;font-weight:900;">${p.username}</div>
+                    <div style="font-family:var(--mono);font-size:0.68rem;color:var(--muted);word-break:break-all;">UUID: ${uuid}</div>
+                    <div style="margin-top:0.45rem;display:flex;gap:0.35rem;flex-wrap:wrap;">
+                      <a href="https://namemc.com/profile/${encodeURIComponent(p.username)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Skin &amp; Name History ↗</a>
+                      <a href="https://laby.net/@${encodeURIComponent(uuid)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Laby.net ↗</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="profile-stat" style="text-align:center;">
+                  <div class="card-title">Current Skin</div>
+                  <img src="${bodyUrl}" height="180" alt="Body" />
+                  <div style="margin-top:0.6rem;">
+                    <button type="button" class="btn btn-accent btn-sm" id="load-looked-skin">Load into 3D/2D Editor</button>
+                  </div>
+                </div>
+                <div class="profile-stat" style="text-align:center;">
+                  <div class="card-title">Cape Preview</div>
+                  <img src="${capeUrl}" height="140" alt="No cape" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+                  <div style="display:none;color:var(--muted);font-size:0.8rem;padding:1.5rem 0;">No active cape found</div>
+                </div>
+              </div>
+            `;
+            document.getElementById('load-looked-skin')?.addEventListener('click', () => {
+              const img = new Image();
+              img.crossOrigin = 'anonymous';
+              img.onload = () => {
+                pushUndo();
+                texCtx.clearRect(0, 0, 64, 64);
+                texCtx.drawImage(img, 0, 0, 64, 64);
+                renderAll();
+                document.getElementById('tab-editor-btn').click();
+                toast(`Loaded ${p.username}'s skin!`);
+              };
+              img.onerror = () => toast('CORS prevented loading texture directly — download from NameMC & Import PNG.');
+              img.src = skinUrl;
+            });
+          } catch (err) {
+            out.innerHTML = '<div style="color:var(--red);font-size:0.86rem;">Lookup failed. Try again in a moment.</div>';
+          }
+        }
+
+        document.getElementById('lookup-go').addEventListener('click', () => lookupPlayer(document.getElementById('lookup-nick').value));
+        document.getElementById('lookup-nick').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') lookupPlayer(e.target.value);
+        });
+        document.querySelectorAll('[data-nick]').forEach((b) => {
+          b.addEventListener('click', () => {
+            document.getElementById('lookup-nick').value = b.dataset.nick;
+            lookupPlayer(b.dataset.nick);
+          });
+        });
+
+        drawBaseSkin('steve');
+      })();
+    </script>
+  </body>
+</html>

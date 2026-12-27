@@ -1,0 +1,17 @@
+{
+  "links": {
+    "kofi": "https://ko-fi.com/meowlab",
+    "monobank": "https://send.monobank.ua/jar/7cQ5hJtFDy",
+    "youtube": "https://www.youtube.com/@Baneronetwo/join",
+    "githubSponsors": "https://github.com/sponsors/BANSAFAn"
+  },
+  "supporters": [
+    {
+      "name": "BANSAFAn",
+      "platform": "founder",
+      "tier": "Founder & Maintainer",
+      "note": "Domain, Cloudflare Workers & MeowLab infrastructure",
+      "url": "https://github.com/BANSAFAn"
+    }
+  ]
+}

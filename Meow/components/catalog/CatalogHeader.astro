@@ -14,22 +14,22 @@ const { lang, t, brandDisplay, initialFluffies } = Astro.props;
 const langList = Object.values(LANGUAGES);
 const currentLangMeta = LANGUAGES[lang];
 
-const MORE_LABEL: Record<LangCode, { more: string; tools: string; compare: string }> = {
-  uk: { more: 'Ще', tools: 'Інструменти', compare: 'Порівняння' },
-  en: { more: 'More', tools: 'Tools', compare: 'Compare' },
-  de: { more: 'Mehr', tools: 'Tools', compare: 'Vergleich' },
-  pl: { more: 'Więcej', tools: 'Narzędzia', compare: 'Porównaj' },
-  be: { more: 'Яшчэ', tools: 'Інструменты', compare: 'Параўнанне' },
-  kk: { more: 'Тағы', tools: 'Құралдар', compare: 'Салыстыру' },
-  cs: { more: 'Více', tools: 'Nástroje', compare: 'Porovnání' },
-  ro: { more: 'Mai mult', tools: 'Unelte', compare: 'Comparație' },
-  mo: { more: 'Mai mult', tools: 'Unelte', compare: 'Comparație' },
-  hu: { more: 'Továbbiak', tools: 'Eszközök', compare: 'Összehasonlítás' },
-  fr: { more: 'Plus', tools: 'Outils', compare: 'Comparer' },
-  es: { more: 'Más', tools: 'Herramientas', compare: 'Comparar' },
-  tr: { more: 'Diğer', tools: 'Araçlar', compare: 'Karşılaştır' },
-  zh: { more: '更多', tools: '工具箱', compare: '对比' },
-  ja: { more: 'その他', tools: 'ツール', compare: '比較' },
+const MORE_LABEL: Record<LangCode, { more: string; tools: string; compare: string; news: string; tierlist: string; team: string; supporters: string }> = {
+  uk: { more: 'Ще', tools: 'Інструменти', compare: 'Порівняння', news: 'Новини та статті', tierlist: 'Tier List', team: 'Команда і моди', supporters: 'Донатери' },
+  en: { more: 'More', tools: 'Tools', compare: 'Compare', news: 'News & Articles', tierlist: 'Tier List', team: 'Team & Mods', supporters: 'Supporters' },
+  de: { more: 'Mehr', tools: 'Tools', compare: 'Vergleich', news: 'News & Artikel', tierlist: 'Tier List', team: 'Team & Mods', supporters: 'Unterstützer' },
+  pl: { more: 'Więcej', tools: 'Narzędzia', compare: 'Porównaj', news: 'Wiadomości i artykuły', tierlist: 'Tier List', team: 'Zespół i modzi', supporters: 'Wspierający' },
+  be: { more: 'Яшчэ', tools: 'Інструменты', compare: 'Параўнанне', news: 'Навіны і артыкулы', tierlist: 'Tier List', team: 'Каманда і моды', supporters: 'Донатары' },
+  kk: { more: 'Тағы', tools: 'Құралдар', compare: 'Салыстыру', news: 'Жаңалықтар мен мақалалар', tierlist: 'Tier List', team: 'Команда және модтар', supporters: 'Қолдаушылар' },
+  cs: { more: 'Více', tools: 'Nástroje', compare: 'Porovnání', news: 'Novinky a články', tierlist: 'Tier List', team: 'Tým a modi', supporters: 'Podporovatelé' },
+  ro: { more: 'Mai mult', tools: 'Unelte', compare: 'Comparație', news: 'Știri și articole', tierlist: 'Tier List', team: 'Echipă și mozi', supporters: 'Susținători' },
+  mo: { more: 'Mai mult', tools: 'Unelte', compare: 'Comparație', news: 'Știri și articole', tierlist: 'Tier List', team: 'Echipă și mozi', supporters: 'Susținători' },
+  hu: { more: 'Továbbiak', tools: 'Eszközök', compare: 'Összehasonlítás', news: 'Hírek és cikkek', tierlist: 'Tier List', team: 'Csapat és modok', supporters: 'Támogatók' },
+  fr: { more: 'Plus', tools: 'Outils', compare: 'Comparer', news: 'Actualités et articles', tierlist: 'Tier List', team: 'Équipe et mods', supporters: 'Soutiens' },
+  es: { more: 'Más', tools: 'Herramientas', compare: 'Comparar', news: 'Noticias y artículos', tierlist: 'Tier List', team: 'Equipo y mods', supporters: 'Donadores' },
+  tr: { more: 'Diğer', tools: 'Araçlar', compare: 'Karşılaştır', news: 'Haberler ve makaleler', tierlist: 'Tier List', team: 'Ekip ve modlar', supporters: 'Destekçiler' },
+  zh: { more: '更多', tools: '工具箱', compare: '对比', news: '新闻与文章', tierlist: '排行榜', team: '团队与版主', supporters: '赞助者' },
+  ja: { more: 'その他', tools: 'ツール', compare: '比較', news: 'ニュース・記事', tierlist: 'ティアリスト', team: 'チーム・管理人', supporters: '支援者' },
 };
 const ml = MORE_LABEL[lang] || MORE_LABEL.en;
 
@@ -223,17 +223,21 @@ function getLangHref(targetLang: LangCode) {
             <span>{t.navReport}</span>
           </button>
           <div class="ml-more-sep" role="separator"></div>
-          <a href="/guides/" class="ml-more-item" role="menuitem">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            <span>News &amp; Articles</span>
+          <a href={lang === 'uk' ? '/guides/' : `/${lang}/guides/`} class="ml-more-item" role="menuitem">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h12v12H2V2zm2 2v8h8V4H4zm1 1h6v1.5H5V5zm0 3h6v1.2H5V8zm0 2.5h4v1.2H5v-1.2z"/></svg>
+            <span>{ml.news}</span>
           </a>
           <a href="/tierlist/" class="ml-more-item" role="menuitem">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>
-            <span>Tier List</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="14" height="3"/><rect x="1" y="6.5" width="10" height="3"/><rect x="1" y="11" width="6.5" height="3"/></svg>
+            <span>{ml.tierlist}</span>
           </a>
           <a href="/team/" class="ml-more-item" role="menuitem">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span>Team &amp; Mods</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><path d="M1.5 13c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4H1.5z"/><circle cx="11.5" cy="6" r="2"/><path d="M11 9.5c2 0 3.5 1.2 3.5 3.5h-2.5c0-1.4-.4-2.6-1-3.5z"/></svg>
+            <span>{ml.team}</span>
+          </a>
+          <a href="/supporters/" class="ml-more-item" role="menuitem">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 14s-6-3.7-6-8a3.4 3.4 0 0 1 6-2.2A3.4 3.4 0 0 1 14 6c0 4.3-6 8-6 8z"/></svg>
+            <span>{ml.supporters}</span>
           </a>
           <a href="/tools/" class="ml-more-item" role="menuitem">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>

@@ -383,41 +383,15 @@ function buildGuidePost(slug) {
   const g = enBundle?.guides?.[slug];
   if (!g || !g.title) return null;
 
-  const isSecurity = /security|danger|unsafe|audit|investigation|tlauncher|legacy/i.test(`${g.category || ''} ${g.title || ''} ${slug}`);
-  const prefix = isSecurity ? '[News]' : '[News]';
-  let title = `${prefix} ${g.title}`.trim();
+  let title = `[News] ${g.title}`.trim();
   if (title.length > 295) title = title.slice(0, 292).trimEnd() + '...';
 
   const articleUrl = `https://meowlab.fun/en/guides/${slug}/`;
-  const lines = [];
-  if (g.summary) lines.push(`**${g.summary}**`, '');
-  if (isSecurity) {
-    lines.push('⚠️ **Security Note:** Read the full investigation and safety alternatives on MeowLab.', '');
-  }
-
-  const guidesTs = fs.existsSync('Meow/data/guides.ts') ? fs.readFileSync('Meow/data/guides.ts', 'utf8') : '';
-  const blockRe = new RegExp(`slug:\\s*['"]${slug}['"][\\s\\S]{0,600}?youtubeId:\\s*['"]([A-Za-z0-9_-]{6,})['"]`);
-  const ytMatch = guidesTs.match(blockRe);
-  if (ytMatch && ytMatch[1]) {
-    lines.push(`▶️ **Video Breakdown:** https://www.youtube.com/watch?v=${ytMatch[1]}`, '');
-  }
-
-  if (Array.isArray(g.sections) && g.sections.length > 0) {
-    lines.push('**What is inside:**');
-    for (const sec of g.sections.slice(0, 5)) {
-      if (sec.heading) lines.push(`- ${sec.heading}`);
-    }
-    lines.push('');
-  }
-
-  lines.push('---', '');
-  lines.push(`📰 **[Read Full Article in 15 Languages on MeowLab](${articleUrl})**`);
-  lines.push(`🛡️ **[Browse Verified Open-Source Launchers](https://meowlab.fun/en/category/launcher/)**`);
 
   return {
     slug: `guide:${slug}`,
     title,
-    text: lines.join('\n').trim(),
+    text: articleUrl,
   };
 }
 

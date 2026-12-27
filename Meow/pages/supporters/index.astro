@@ -1,0 +1,301 @@
+---
+import supportersData from '../../data/supporters.json';
+
+const { links, supporters } = supportersData;
+const kofiList = supporters.filter((s) => s.platform === 'kofi');
+const monoList = supporters.filter((s) => s.platform === 'monobank');
+const ytList = supporters.filter((s) => s.platform === 'youtube');
+const founderList = supporters.filter((s) => s.platform === 'founder');
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Донатери та підтримка — MeowLab (meowlab.fun)</title>
+    <meta
+      name="description"
+      content="Люди та спільнота, які підтримують відкритий каталог MeowLab через Ko-fi, Monobank, YouTube-спонсорство та GitHub Sponsors."
+    />
+    <link rel="canonical" href="https://meowlab.fun/supporters/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1971537508108235"
+      crossorigin="anonymous"
+    ></script>
+    <style is:global>
+      @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'e-UkraineHead'; src: url('/fonts/e-UkraineHead-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Literata'; src: url('/fonts/Literata-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+
+      :root {
+        --bg: #10100f;
+        --surface: #171715;
+        --surface-2: #1f1f1c;
+        --ink: #f3efe0;
+        --muted: #a7a395;
+        --accent: #f59e0b;
+        --kofi: #ff5e5b;
+        --mono-bank: #22c55e;
+        --yt: #ef4444;
+        --border: rgba(243, 239, 224, 0.14);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --font-body: 'e-Ukraine', system-ui, -apple-system, sans-serif;
+        --font-head: 'e-UkraineHead', 'e-Ukraine', sans-serif;
+      }
+      html[lang="en"] {
+        --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+        --font-head: 'Literata', Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; font-family: var(--font-body); background: var(--bg); color: var(--ink); line-height: 1.55;
+        background-image: linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 1.35rem 1.25rem 4rem; }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        padding-bottom: 1rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1rem; }
+      .nav { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 0.4rem; height: 34px; padding: 0 0.85rem;
+        border-radius: 9px; border: 1px solid var(--border); background: var(--surface);
+        color: var(--ink); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+        transition: border-color 0.15s, color 0.15s, transform 0.14s;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+      .btn-accent { background: var(--accent); color: #11110f; border-color: var(--accent); }
+      .btn-accent:hover { color: #11110f; filter: brightness(1.06); }
+
+      .hero {
+        margin-top: 1.4rem; padding: 1.65rem; border-radius: 16px;
+        background: var(--surface); border: 1.5px solid rgba(243, 239, 224, 0.18);
+        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+      }
+      .kicker { font-family: var(--mono); font-size: 0.72rem; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; }
+      h1 { font-family: var(--font-head); margin: 0.35rem 0 0.5rem; font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.18; }
+      .sub { margin: 0; color: var(--muted); max-width: 720px; font-size: 0.92rem; }
+
+      .donate-grid {
+        margin-top: 1.35rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 0.9rem;
+      }
+      .donate-card {
+        display: flex; flex-direction: column; gap: 0.65rem; padding: 1.2rem;
+        border-radius: 14px; background: var(--surface); border: 1.5px solid var(--border);
+        box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.42); transition: transform 0.16s, border-color 0.16s;
+      }
+      .donate-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+      .donate-ico {
+        width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      }
+      .donate-card h2 { font-family: var(--font-head); margin: 0; font-size: 1.05rem; }
+      .donate-card p { margin: 0; color: var(--muted); font-size: 0.82rem; flex: 1; }
+
+      .wall-grid { margin-top: 1.8rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+      .wall-box {
+        padding: 1.25rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
+      }
+      .wall-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+        margin-bottom: 0.85rem; padding-bottom: 0.65rem; border-bottom: 1px dashed var(--border);
+      }
+      .wall-head h3 { font-family: var(--font-head); margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 0.45rem; }
+      .pill {
+        font-family: var(--mono); font-size: 0.68rem; font-weight: 800; padding: 0.15rem 0.5rem;
+        border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      }
+      .sup-item {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+        padding: 0.6rem 0.72rem; border-radius: 10px; background: var(--surface-2);
+        border: 1px solid var(--border); margin-bottom: 0.5rem;
+      }
+      .sup-item:last-child { margin-bottom: 0; }
+      .sup-name { font-weight: 800; font-size: 0.88rem; }
+      .sup-meta { font-size: 0.74rem; color: var(--muted); }
+      .empty-slot {
+        padding: 0.9rem; border-radius: 10px; border: 1px dashed rgba(243, 239, 224, 0.2);
+        font-size: 0.8rem; color: var(--muted); text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
+          <span>MeowLab</span>
+        </a>
+        <nav class="nav">
+          <a href="/" class="btn" data-i18n="navCatalog">Каталог</a>
+          <a href="/tierlist/" class="btn">Tier List</a>
+          <a href="/guides/" class="btn">News &amp; Articles</a>
+          <a href="/api/" class="btn">Open API</a>
+          <a href="/supporters/" class="btn btn-accent" data-i18n="navSupporters">Донатери</a>
+          <button type="button" id="sup-lang-toggle" class="btn">EN / UA</button>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="kicker">SUPPORTERS WALL // MEOWLAB</div>
+        <h1 data-i18n="heroTitle">Люди, які підтримують MeowLab</h1>
+        <p class="sub" data-i18n="heroSub">
+          MeowLab залишається відкритим, безплатним і незалежним завдяки підтримці спільноти. Обери зручну платформу, щоб допомогти з доменом, серверами та розслідуваннями безпеки — твоє ім’я з’явиться на цій стіні!
+        </p>
+      </section>
+
+      <section class="donate-grid">
+        <div class="donate-card" style="border-color: rgba(255, 94, 91, 0.4);">
+          <div class="donate-ico" style="background: rgba(255, 94, 91, 0.16); color: #ff5e5b;">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M2 4h9v4.5A3.5 3.5 0 0 1 7.5 12h-2A3.5 3.5 0 0 1 2 8.5V4zm9 1h1.5a2 2 0 0 1 0 4H11V5zM2 13h10v1.5H2V13z"/></svg>
+          </div>
+          <h2>Ko-fi</h2>
+          <p data-i18n="kofiDesc">Зручна підтримка з будь-якої країни світу (Visa, Mastercard, Apple Pay, PayPal).</p>
+          <a href={links.kofi} target="_blank" rel="noopener noreferrer" class="btn" style="border-color:#ff5e5b;color:#ff8a87;" data-i18n="supportBtn">Підтримати ↗</a>
+        </div>
+
+        <div class="donate-card" style="border-color: rgba(34, 197, 94, 0.4);">
+          <div class="donate-ico" style="background: rgba(34, 197, 94, 0.16); color: #4ade80;">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><rect x="1.5" y="6" width="13" height="2" fill="#10100f"/><rect x="3.5" y="9.5" width="4" height="1.5" fill="#10100f"/></svg>
+          </div>
+          <h2>Monobank</h2>
+          <p data-i18n="monoDesc">Миттєва підтримка з України та більшості міжнародних карток без посередників.</p>
+          <a href={links.monobank} target="_blank" rel="noopener noreferrer" class="btn" style="border-color:#22c55e;color:#4ade80;" data-i18n="supportBtn">Підтримати ↗</a>
+        </div>
+
+        <div class="donate-card" style="border-color: rgba(239, 68, 68, 0.4);">
+          <div class="donate-ico" style="background: rgba(239, 68, 68, 0.16); color: #f87171;">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 4.2a1.8 1.8 0 0 0-1.3-1.3C12 2.5 8 2.5 8 2.5s-4 0-5.2.4A1.8 1.8 0 0 0 1.5 4.2 19 19 0 0 0 1.2 8a19 19 0 0 0 .3 3.8 1.8 1.8 0 0 0 1.3 1.3c1.2.4 5.2.4 5.2.4s4 0 5.2-.4a1.8 1.8 0 0 0 1.3-1.3A19 19 0 0 0 14.8 8a19 19 0 0 0-.3-3.8zM6.6 10.3V5.7L10.6 8l-4 2.3z"/></svg>
+          </div>
+          <h2>YouTube</h2>
+          <p data-i18n="ytDesc">Спонсорство каналу @Baneronetwo із доступом до ексклюзивних розборів і знахідкам.</p>
+          <a href={links.youtube} target="_blank" rel="noopener noreferrer" class="btn" style="border-color:#ef4444;color:#f87171;" data-i18n="joinBtn">Стати спонсором ↗</a>
+        </div>
+
+        <div class="donate-card" style="border-color: rgba(245, 158, 11, 0.4);">
+          <div class="donate-ico" style="background: rgba(245, 158, 11, 0.16); color: #f59e0b;">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 0 0-2.2 13.6c.35.06.48-.15.48-.34v-1.2c-1.95.42-2.36-.94-2.36-.94-.32-.8-.78-1.02-.78-1.02-.64-.43.05-.42.05-.42.7.05 1.07.72 1.07.72.63 1.07 1.64.76 2.04.58.06-.45.25-.76.45-.94-1.56-.18-3.2-.78-3.2-3.47 0-.77.27-1.4.72-1.89-.07-.18-.31-.89.07-1.86 0 0 .59-.19 1.93.72a6.7 6.7 0 0 1 3.5 0c1.34-.91 1.93-.72 1.93-.72.38.97.14 1.68.07 1.86.45.49.72 1.12.72 1.89 0 2.7-1.64 3.29-3.21 3.46.25.22.48.65.48 1.31v1.94c0 .19.13.41.48.34A7 7 0 0 0 8 1z"/></svg>
+          </div>
+          <h2>GitHub Sponsors</h2>
+          <p data-i18n="ghDesc">Підтримка open-source розробки напряму через GitHub Sponsors.</p>
+          <a href={links.githubSponsors} target="_blank" rel="noopener noreferrer" class="btn" style="border-color:#f59e0b;color:#f59e0b;" data-i18n="supportBtn">Підтримати ↗</a>
+        </div>
+      </section>
+
+      <section class="wall-grid">
+        <div class="wall-box">
+          <div class="wall-head">
+            <h3>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="#ff5e5b"><path d="M2 4h9v4.5A3.5 3.5 0 0 1 7.5 12h-2A3.5 3.5 0 0 1 2 8.5V4zm9 1h1.5a2 2 0 0 1 0 4H11V5z"/></svg>
+              <span>Ko-fi</span>
+            </h3>
+            <span class="pill">{kofiList.length}</span>
+          </div>
+          {kofiList.length > 0 ? kofiList.map((s) => (
+            <div class="sup-item"><div><div class="sup-name">{s.name}</div><div class="sup-meta">{s.note || s.tier}</div></div><span class="pill">{s.tier}</span></div>
+          )) : <div class="empty-slot" data-i18n="emptySlot">Стань першим на Ko-fi — твоє ім’я буде тут!</div>}
+        </div>
+
+        <div class="wall-box">
+          <div class="wall-head">
+            <h3>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="#4ade80"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/></svg>
+              <span>Monobank</span>
+            </h3>
+            <span class="pill">{monoList.length}</span>
+          </div>
+          {monoList.length > 0 ? monoList.map((s) => (
+            <div class="sup-item"><div><div class="sup-name">{s.name}</div><div class="sup-meta">{s.note || s.tier}</div></div><span class="pill">{s.tier}</span></div>
+          )) : <div class="empty-slot" data-i18n="emptyMono">Вкажи свій нік у коментарі до Банки Monobank — додамо на стіну!</div>}
+        </div>
+
+        <div class="wall-box">
+          <div class="wall-head">
+            <h3>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="#f87171"><path d="M14.5 4.2a1.8 1.8 0 0 0-1.3-1.3C12 2.5 8 2.5 8 2.5s-4 0-5.2.4A1.8 1.8 0 0 0 1.5 4.2 19 19 0 0 0 1.2 8a19 19 0 0 0 .3 3.8 1.8 1.8 0 0 0 1.3 1.3c1.2.4 5.2.4 5.2.4s4 0 5.2-.4a1.8 1.8 0 0 0 1.3-1.3A19 19 0 0 0 14.8 8a19 19 0 0 0-.3-3.8zM6.6 10.3V5.7L10.6 8l-4 2.3z"/></svg>
+              <span data-i18n="ytWall">YouTube-спонсори</span>
+            </h3>
+            <span class="pill">{ytList.length}</span>
+          </div>
+          {ytList.length > 0 ? ytList.map((s) => (
+            <div class="sup-item"><div><div class="sup-name">{s.name}</div><div class="sup-meta">{s.note || s.tier}</div></div><span class="pill">{s.tier}</span></div>
+          )) : <div class="empty-slot" data-i18n="emptyYt">Оформи спонсорство на @Baneronetwo — додамо на стіну!</div>}
+        </div>
+      </section>
+
+      {founderList.length > 0 && (
+        <div class="wall-box" style="margin-top: 1rem;">
+          <div class="wall-head">
+            <h3 data-i18n="infraHeading">Інфраструктура та підтримка проєкту</h3>
+            <span class="pill">{founderList.length}</span>
+          </div>
+          {founderList.map((s) => (
+            <div class="sup-item">
+              <div><div class="sup-name">{s.name}</div><div class="sup-meta">{s.note}</div></div>
+              <span class="pill" style="color:var(--accent);border-color:rgba(245,158,11,0.4);">{s.tier}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <script is:inline>
+      (function () {
+        const I18N = {
+          uk: {
+            navCatalog: 'Каталог', navSupporters: 'Донатери',
+            heroTitle: 'Люди, які підтримують MeowLab',
+            heroSub: 'MeowLab залишається відкритим, безплатним і незалежним завдяки підтримці спільноти. Обери зручну платформу, щоб допомогти з доменом, серверами та розслідуваннями безпеки — твоє ім’я з’явиться на цій стіні.',
+            kofiDesc: 'Зручна підтримка з будь-якої країни світу (Visa, Mastercard, Apple Pay, PayPal).',
+            monoDesc: 'Миттєва підтримка з України та більшості міжнародних карток без посередників.',
+            ytDesc: 'Спонсорство каналу @Baneronetwo із доступом до ексклюзивних розборів і знахідок.',
+            ghDesc: 'Підтримка open-source розробки напряму через GitHub Sponsors.',
+            supportBtn: 'Підтримати ↗', joinBtn: 'Стати спонсором ↗',
+            ytWall: 'YouTube-спонсори',
+            emptySlot: 'Стань першим на Ko-fi — твоє ім’я буде тут.',
+            emptyMono: 'Вкажи свій нік у коментарі до Банки Monobank — додамо на стіну.',
+            emptyYt: 'Оформи спонсорство на @Baneronetwo — додамо на стіну.',
+            infraHeading: 'Інфраструктура та підтримка проєкту',
+          },
+          en: {
+            navCatalog: 'Catalog', navSupporters: 'Supporters',
+            heroTitle: 'People Supporting MeowLab',
+            heroSub: 'MeowLab stays open, free, and independent thanks to community support. Pick a platform below to help cover domain, servers, and security audits — your name will appear on this wall.',
+            kofiDesc: 'Easy worldwide support via Visa, Mastercard, Apple Pay, or PayPal.',
+            monoDesc: 'Direct support from Ukraine and most international bank cards.',
+            ytDesc: 'Become a channel member on @Baneronetwo for exclusive investigations.',
+            ghDesc: 'Support open-source development directly on GitHub Sponsors.',
+            supportBtn: 'Support ↗', joinBtn: 'Join ↗',
+            ytWall: 'YouTube Members',
+            emptySlot: 'Be the first Ko-fi supporter — your name will appear here.',
+            emptyMono: 'Add your nickname in the Monobank Jar comment to be listed here.',
+            emptyYt: 'Become a YouTube member on @Baneronetwo to be listed here.',
+            infraHeading: 'Infrastructure & Maintainer',
+          },
+        };
+        let lang = (navigator.language || '').toLowerCase().startsWith('uk') ? 'uk' : 'en';
+        function apply() {
+          document.documentElement.lang = lang;
+          const tr = I18N[lang];
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const k = el.getAttribute('data-i18n');
+            if (tr[k]) el.textContent = tr[k];
+          });
+        }
+        document.getElementById('sup-lang-toggle').addEventListener('click', () => {
+          lang = lang === 'uk' ? 'en' : 'uk';
+          apply();
+        });
+        apply();
+      })();
+    </script>
+  </body>
+</html>

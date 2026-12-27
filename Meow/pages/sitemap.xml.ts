@@ -65,6 +65,8 @@ export const GET: APIRoute = ({ site, url }) => {
   });
 
   urls.push({ loc: `${origin}/tierlist/`, priority: '0.85', pathSuffix: '/tierlist/' });
+  urls.push({ loc: `${origin}/skin-editor/`, priority: '0.85', pathSuffix: '/skin-editor/' });
+  urls.push({ loc: `${origin}/supporters/`, priority: '0.75', pathSuffix: '/supporters/' });
   urls.push({ loc: `${origin}/team/`, priority: '0.75', pathSuffix: '/team/' });
   urls.push({ loc: `${origin}/tools/`, priority: '0.85', pathSuffix: '/tools/' });
   urls.push({ loc: `${origin}/api/`, priority: '0.8', pathSuffix: '/api/' });

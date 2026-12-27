@@ -270,12 +270,13 @@ const c = COPY[lang] || COPY.en;
   .ml-star-actions {
     display: flex;
     gap: 0.5rem;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
   .ml-star-btn {
-    flex: 1 1 130px;
-    height: 34px;
-    padding: 0 0.75rem;
+    flex: 1 0 auto;
+    white-space: nowrap;
+    height: 36px;
+    padding: 0 0.9rem;
     border-radius: 9px;
     font-size: 0.78rem;
     font-weight: 800;
