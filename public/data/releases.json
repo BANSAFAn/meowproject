@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T20:37:04.007Z",
+  "updatedAt": "2026-12-27T00:03:22.355Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11495,
+      "count": 11496,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2635,
+      "count": 2636,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5904,
+      "count": 5905,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3263,12 +3263,12 @@
       "url": "https://github.com/LambdAurora/LambDynamicLights"
     },
     "litematica": {
-      "count": 892,
+      "count": 893,
       "platform": "github",
       "url": "https://github.com/sakura-ryoko/litematica"
     },
     "lithium": {
-      "count": 2208,
+      "count": 2209,
       "platform": "github",
       "url": "https://github.com/caffeinemc/lithium-fabric"
     },
@@ -3298,7 +3298,7 @@
       "url": "https://github.com/sixthsurge/photon"
     },
     "replaymod": {
-      "count": 1033,
+      "count": 1034,
       "platform": "github",
       "url": "https://github.com/ReplayMod/ReplayMod"
     },
