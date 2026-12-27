@@ -53,6 +53,9 @@
         },
         {
           "heading": "4. New Tools, Sponsors & Global SEO",
+          "paragraphs": [
+            "Alongside the mods archive and redesign, we shipped new interactive pages and unlocked global search visibility:"
+          ],
           "bullets": [
             "Tier List Maker (/tierlist/) — rank launchers, mods, and shaders, export crisp PNGs, and share directly to Reddit, X, Discord, and Telegram.",
             "Minecraft Player Lookup (/skin-editor/) — instant UUID, current skin, cape, PNG download, and NameMC history.",
