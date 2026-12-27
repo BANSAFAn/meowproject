@@ -7,6 +7,13 @@
   },
   "supporters": [
     {
+      "name": "LifeScreen",
+      "platform": "sponsor",
+      "tier": "Project Sponsor",
+      "note": "Screen recording app built with Zig",
+      "url": "https://lifescreen.vercel.app"
+    },
+    {
       "name": "BANSAFAn",
       "platform": "founder",
       "tier": "Founder & Maintainer",

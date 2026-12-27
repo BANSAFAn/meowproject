@@ -1,31 +1,30 @@
 # MeowLab
 
-[![EN](https://img.shields.io/badge/EN-English-2ea44f?style=flat-square)](./README.md)
-[![UK](https://img.shields.io/badge/UK-Українська-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.uk.md)
-[![DE](https://img.shields.io/badge/DE-Deutsch-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.de.md)
-[![PL](https://img.shields.io/badge/PL-Polski-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.pl.md)
-[![BE](https://img.shields.io/badge/BE-Беларуская-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.be.md)
-[![KK](https://img.shields.io/badge/KK-Қазақша-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.kk.md)
-[![CS](https://img.shields.io/badge/CS-Čeština-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.cs.md)
-[![RO](https://img.shields.io/badge/RO-Română-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.ro.md)
-[![MO](https://img.shields.io/badge/MO-Moldovenească-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.mo.md)
-[![HU](https://img.shields.io/badge/HU-Magyar-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.hu.md)
-[![FR](https://img.shields.io/badge/FR-Français-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.fr.md)
-[![ES](https://img.shields.io/badge/ES-Español-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.es.md)
-[![TR](https://img.shields.io/badge/TR-Türkçe-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.tr.md)
-[![ZH](https://img.shields.io/badge/ZH-简体中文-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.zh.md)
-[![JA](https://img.shields.io/badge/JA-日本語-0ea5e9?style=flat-square)](./RIDMI-MEOW-I18N/README.ja.md)
+<p align="center">
+  <a href="https://meowlab.fun"><img src="https://img.shields.io/badge/meowlab.fun-f59e0b?style=flat-square&logo=googlechrome&logoColor=white" alt="Website" /></a>
+  <a href="https://meowlab.fun/api/"><img src="https://img.shields.io/badge/Open_API-22c55e?style=flat-square" alt="Open API" /></a>
+  <a href="https://discord.com/invite/FEyMjn3mtA"><img src="https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
+  <a href="https://github.com/BANSAFAn/meowproject/stargazers"><img src="https://img.shields.io/github/stars/BANSAFAn/meowproject?style=flat-square&logo=github&color=f59e0b&label=Stars" alt="GitHub Stars" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-181717?style=flat-square" alt="GPL-3.0" /></a>
+</p>
 
-[![Website](https://img.shields.io/badge/Website-meowlab.fun-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://meowlab.fun)
-[![MeowLab Tech](https://img.shields.io/badge/Catalog-tech.meowlab.fun-3b82f6?style=for-the-badge)](https://tech.meowlab.fun)
-[![Open API](https://img.shields.io/badge/Open_API-meowlab.fun%2Fapi-22c55e?style=for-the-badge)](https://meowlab.fun/api/)
-[![Discord](https://img.shields.io/badge/Community-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/FEyMjn3mtA)
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-181717?style=for-the-badge)](./LICENSE)
-[![GitHub Stars](https://img.shields.io/github/stars/BANSAFAn/meowproject?style=for-the-badge&logo=github&color=f59e0b&label=Star%20MeowLab)](https://github.com/BANSAFAn/meowproject/stargazers)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support_MeowLab-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/meowlab)
-[![Monobank](https://img.shields.io/badge/Monobank-Jar-181717?style=for-the-badge&logo=creditcard&logoColor=white)](https://send.monobank.ua/jar/7cQ5hJtFDy)
-[![YouTube Members](https://img.shields.io/badge/YouTube-Memberships-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Baneronetwo/join)
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-BANSAFAn-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/BANSAFAn)
+<p align="center">
+  <strong>EN</strong> ·
+  <a href="./RIDMI-MEOW-I18N/README.uk.md">UK</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.de.md">DE</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.pl.md">PL</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.be.md">BE</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.kk.md">KK</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.cs.md">CS</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.ro.md">RO</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.mo.md">MO</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.hu.md">HU</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.fr.md">FR</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.es.md">ES</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.tr.md">TR</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.zh.md">ZH</a> ·
+  <a href="./RIDMI-MEOW-I18N/README.ja.md">JA</a>
+</p>
 
 > [!IMPORTANT]
 > ### ⭐ Support MeowLab — Give This Repository a Star!

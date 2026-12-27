@@ -5,6 +5,7 @@ const { links, supporters } = supportersData;
 const kofiList = supporters.filter((s) => s.platform === 'kofi');
 const monoList = supporters.filter((s) => s.platform === 'monobank');
 const ytList = supporters.filter((s) => s.platform === 'youtube');
+const sponsorList = supporters.filter((s) => s.platform === 'sponsor');
 const founderList = supporters.filter((s) => s.platform === 'founder');
 ---
 
@@ -190,6 +191,24 @@ const founderList = supporters.filter((s) => s.platform === 'founder');
         </div>
       </section>
 
+      {sponsorList.length > 0 && (
+        <div class="wall-box" style="margin-top: 1.4rem; border-color: rgba(245, 158, 11, 0.45); box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);">
+          <div class="wall-head">
+            <h3 data-i18n="sponsorHeading">Спонсорські проєкти</h3>
+            <span class="pill" style="color:var(--accent);border-color:rgba(245,158,11,0.4);">{sponsorList.length}</span>
+          </div>
+          {sponsorList.map((s) => (
+            <a href={s.url} target="_blank" rel="noopener noreferrer" class="sup-item" style="border-color: rgba(245, 158, 11, 0.35);">
+              <div>
+                <div class="sup-name" style="color: var(--accent);">{s.name} ↗</div>
+                <div class="sup-meta">{s.note}</div>
+              </div>
+              <span class="pill" style="color:var(--accent);border-color:rgba(245,158,11,0.4);">{s.tier}</span>
+            </a>
+          ))}
+        </div>
+      )}
+
       <section class="wall-grid">
         <div class="wall-box">
           <div class="wall-head">
@@ -260,6 +279,7 @@ const founderList = supporters.filter((s) => s.platform === 'founder');
             ghDesc: 'Підтримка open-source розробки напряму через GitHub Sponsors.',
             supportBtn: 'Підтримати ↗', joinBtn: 'Стати спонсором ↗',
             ytWall: 'YouTube-спонсори',
+            sponsorHeading: 'Спонсорські проєкти',
             emptySlot: 'Стань першим на Ko-fi — твоє ім’я буде тут.',
             emptyMono: 'Вкажи свій нік у коментарі до Банки Monobank — додамо на стіну.',
             emptyYt: 'Оформи спонсорство на @Baneronetwo — додамо на стіну.',
@@ -275,6 +295,7 @@ const founderList = supporters.filter((s) => s.platform === 'founder');
             ghDesc: 'Support open-source development directly on GitHub Sponsors.',
             supportBtn: 'Support ↗', joinBtn: 'Join ↗',
             ytWall: 'YouTube Members',
+            sponsorHeading: 'Project Sponsors',
             emptySlot: 'Be the first Ko-fi supporter — your name will appear here.',
             emptyMono: 'Add your nickname in the Monobank Jar comment to be listed here.',
             emptyYt: 'Become a YouTube member on @Baneronetwo to be listed here.',
