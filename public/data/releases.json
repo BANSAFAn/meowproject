@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T05:37:40.719Z",
+  "updatedAt": "2026-12-27T12:06:01.507Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2450,13 +2450,22 @@
     "mouse-tweaks": {
       "repo": "modrinth:mouse-tweaks",
       "source": "modrinth",
-      "tag": "26.4-2.32-forge",
-      "name": "[26.4 Forge] Mouse Tweaks 2.32",
-      "publishedAt": "2026-12-10",
-      "url": "https://modrinth.com/mod/mouse-tweaks/version/6SvIXPoV",
+      "tag": "26.4-2.32.1-forge",
+      "name": "[26.4 Forge] Mouse Tweaks 2.32.1",
+      "publishedAt": "2026-12-27",
+      "url": "https://modrinth.com/mod/mouse-tweaks/version/mV1Z8wY7",
       "prerelease": false,
-      "changelog": "Updated to Minecraft 26.4.",
+      "changelog": "Fixed compatibility with Forge 67.0.6+",
       "history": [
+        {
+          "tag": "26.4-2.32.1-forge",
+          "name": "[26.4 Forge] Mouse Tweaks 2.32.1",
+          "publishedAt": "2026-12-27",
+          "url": "https://modrinth.com/mod/mouse-tweaks/version/mV1Z8wY7",
+          "prerelease": false,
+          "changelog": "Fixed compatibility with Forge 67.0.6+",
+          "source": "modrinth"
+        },
         {
           "tag": "26.4-2.32-forge",
           "name": "[26.4 Forge] Mouse Tweaks 2.32",
@@ -2498,15 +2507,6 @@
           "name": "[26.3 NeoForge] Mouse Tweaks 2.31",
           "publishedAt": "2026-09-15",
           "url": "https://modrinth.com/mod/mouse-tweaks/version/f4tPRGDq",
-          "prerelease": false,
-          "changelog": "Updated to Minecraft 26.3.",
-          "source": "modrinth"
-        },
-        {
-          "tag": "26.3-2.31-fabric",
-          "name": "[26.3 Fabric] Mouse Tweaks 2.31",
-          "publishedAt": "2026-09-15",
-          "url": "https://modrinth.com/mod/mouse-tweaks/version/LeMuMhLv",
           "prerelease": false,
           "changelog": "Updated to Minecraft 26.3.",
           "source": "modrinth"
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11312,
+      "count": 11315,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11496,
+      "count": 11501,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3937,
+      "count": 3935,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2636,
+      "count": 2637,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5905,
+      "count": 5906,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12916,
+      "count": 12917,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
