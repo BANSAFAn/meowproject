@@ -16,6 +16,53 @@
     "moreGuides": "Read also"
   },
   "guides": {
+    "meowlab-v2-mega-update": {
+      "category": "MeowLab Update",
+      "title": "MeowLab v2.0 — Mega Update: 3,100+ Mods Library, Mod API, Paper Cat Redesign & Ko-fi/Monobank Sync",
+      "summary": "The biggest release in meowlab.fun history: a 3,100+ Modrinth library (mods, shaders, resource packs), dedicated mod-meowlab-api (1,102 mods), 2,493 deduplicated live servers, tactile Paper Cat redesign, GridMotion background, Tier List Maker, Player Lookup, and automated Ko-fi & Monobank supporters sync.",
+      "sections": [
+        {
+          "heading": "What Is New in MeowLab v2.0",
+          "paragraphs": [
+            "We upgraded the entire MeowLab ecosystem to be faster, cleaner, globally indexed, and far more useful for Minecraft players and developers — with zero forced logins and zero clutter."
+          ]
+        },
+        {
+          "heading": "1. New /library/ Archive — 3,100+ Mods, Shaders & Resource Packs",
+          "paragraphs": [
+            "Synced from Modrinth Public API v2 with instant search, sorting (Downloads / Followers / Updated), and 24-card pagination for smooth performance:"
+          ],
+          "bullets": [
+            "1,100+ Mods (mods.json) — optimization engines, libraries, and content mods.",
+            "1,000+ Shaders (shaders.json) — Iris, Complementary, BSL, Bliss, Solas, and more.",
+            "1,000+ Resource Packs (resourcepacks.json) — textures, UI packs, fonts, and 3D models."
+          ]
+        },
+        {
+          "heading": "2. Dedicated mod-meowlab-api Repository (1,102 Mods)",
+          "paragraphs": [
+            "Alongside mewolab-server-api (2,642 live-pinged Minecraft servers), we launched a dedicated zero-auth Mods API at github.com/BANSAFAn/mod-meowlab-api with a JS/TS SDK, jsDelivr CDN, and Raw JSON endpoints.",
+            "Submit or update mods via BANSAFAn/meowproject — GitHub Actions automatically syncs changes into mod-meowlab-api."
+          ]
+        },
+        {
+          "heading": "3. Paper Cat Editorial Redesign & GridMotion Background",
+          "paragraphs": [
+            "We replaced generic SaaS gradients and emojis with crisp Paper Cat Editorial design: hard-offset ink shadows, sharp paper corners, tactile press-down buttons, flat geometric SVG icons, and an optimized GridMotion background powered by real TOP and NEW projects from the catalog."
+          ]
+        },
+        {
+          "heading": "4. New Tools, Sponsors & Global SEO",
+          "bullets": [
+            "Tier List Maker (/tierlist/) — rank launchers, mods, and shaders, export crisp PNGs, and share directly to Reddit, X, Discord, and Telegram.",
+            "Minecraft Player Lookup (/skin-editor/) — instant UUID, current skin, cape, PNG download, and NameMC history.",
+            "Supporters Wall (/supporters/) — Ko-fi (ko-fi.com/meowlab), Monobank Jar (automated API sync), YouTube Memberships, and GitHub Sponsors.",
+            "Project Sponsor: LifeScreen (lifescreen.vercel.app) — screen recording app built with Zig.",
+            "Global SEO: /en/ prioritized in sitemap.xml, indexing unlocked across localized pages, and English-only news posts on r/Meowlabs."
+          ]
+        }
+      ]
+    },
     "millida-launcher-investigation": {
       "category": "Security Investigation",
       "title": "Millida Launcher — The New TLauncher? Code Breakdown & Russian Ties",

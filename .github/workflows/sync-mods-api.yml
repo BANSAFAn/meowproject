@@ -1,0 +1,96 @@
+name: Sync Mods to mod-meowlab-api
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/data/modrinth/mods.json'
+      - 'Meow/projects/*/project.json'
+  schedule:
+    - cron: '30 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync-mods-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout meowproject
+        uses: actions/checkout@v4
+
+      - name: Merge Modrinth & curated MeowLab mods
+        id: build
+        run: |
+          node - <<'EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const base = JSON.parse(fs.readFileSync('public/data/modrinth/mods.json', 'utf8'));
+          const bySlug = new Map(base.map((m) => [String(m.slug).toLowerCase(), { ...m, source: m.source || 'modrinth' }]));
+
+          const projectsDir = path.join('Meow', 'projects');
+          if (fs.existsSync(projectsDir)) {
+            for (const dir of fs.readdirSync(projectsDir)) {
+              const pFile = path.join(projectsDir, dir, 'project.json');
+              if (!fs.existsSync(pFile)) continue;
+              const p = JSON.parse(fs.readFileSync(pFile, 'utf8'));
+              if (String(p.category || '').toLowerCase() !== 'mod') continue;
+              const slug = String(p.slug || dir).toLowerCase();
+              const prev = bySlug.get(slug) || {};
+              bySlug.set(slug, {
+                slug: p.slug || dir,
+                name: p.name || prev.name || dir,
+                desc: prev.desc || '',
+                author: p.developer || prev.author || '',
+                icon: p.icon ? (p.icon.startsWith('http') ? p.icon : `https://meowlab.fun${p.icon}`) : (prev.icon || ''),
+                downloads: prev.downloads || 0,
+                follows: prev.follows || 0,
+                license: p.license || prev.license || '',
+                categories: Array.isArray(p.tags) ? p.tags.slice(0, 6) : (prev.categories || []),
+                versions: prev.versions || [],
+                clientSide: prev.clientSide || '',
+                serverSide: prev.serverSide || '',
+                url: p.website || prev.url || `https://meowlab.fun/en/project/${p.slug || dir}/`,
+                updated: new Date().toISOString().slice(0, 10),
+                source: 'meowlab',
+              });
+            }
+          }
+
+          const out = Array.from(bySlug.values()).sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+          fs.mkdirSync('mod-api-out/data', { recursive: true });
+          fs.writeFileSync('mod-api-out/data/mods.json', JSON.stringify(out), 'utf8');
+          fs.writeFileSync('mod-api-out/data/meta.json', JSON.stringify({
+            source: 'MeowLab (meowproject + Modrinth Public API v2)',
+            updatedAt: new Date().toISOString(),
+            total: out.length,
+            submitUrl: 'https://github.com/BANSAFAn/meowproject/issues/new/choose',
+            website: 'https://meowlab.fun/library/?cat=mod',
+          }, null, 2) + '\n', 'utf8');
+          console.log(`Prepared ${out.length} mods for mod-meowlab-api.`);
+          EOF
+
+      - name: Push to BANSAFAn/mod-meowlab-api
+        env:
+          MOD_API_TOKEN: ${{ secrets.MOD_API_TOKEN }}
+        run: |
+          if [ -z "$MOD_API_TOKEN" ]; then
+            echo "::warning::MOD_API_TOKEN secret is not set. Skipping push to mod-meowlab-api."
+            exit 0
+          fi
+          git clone "https://x-access-token:${MOD_API_TOKEN}@github.com/BANSAFAn/mod-meowlab-api.git" target-repo
+          mkdir -p target-repo/data
+          cp mod-api-out/data/mods.json target-repo/data/mods.json
+          cp mod-api-out/data/meta.json target-repo/data/meta.json
+          cd target-repo
+          if [ -z "$(git status --porcelain data/)" ]; then
+            echo "mod-meowlab-api is already up to date."
+            exit 0
+          fi
+          git config user.name "meowlab-bot"
+          git config user.email "bot@meowlab.fun"
+          git add data/mods.json data/meta.json
+          git commit -m "chore: sync mods dataset from meowproject"
+          git push origin main
