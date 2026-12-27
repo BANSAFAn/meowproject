@@ -1,0 +1,261 @@
+---
+import { PROJECTS } from '../../data/projects';
+import addedDates from '../../data/added-dates.json';
+import reviewsData from '../../../public/data/reviews.json';
+
+interface TileItem {
+  slug: string;
+  name: string;
+  img: string;
+  isBanner: boolean;
+  badge: 'NEW' | 'TOP';
+  category: string;
+}
+
+const dateMap = addedDates as Record<string, number>;
+const revMap = ((reviewsData as any)?.projects || {}) as Record<string, { averageRating?: number; totalRatings?: number }>;
+
+const usable = PROJECTS.filter((p) => {
+  if (p.dangerReport) return false;
+  const img = p.banner || (p.screenshots && p.screenshots[0]) || p.icon;
+  return Boolean(img && img !== '/favicon.svg');
+});
+
+const byRecent = [...usable]
+  .sort((a, b) => Number(dateMap[b.slug] || 0) - Number(dateMap[a.slug] || 0))
+  .slice(0, 16);
+
+const byReputation = [...usable]
+  .sort((a, b) => {
+    const rA = Number(revMap[a.slug]?.averageRating || 0);
+    const rB = Number(revMap[b.slug]?.averageRating || 0);
+    if (rB !== rA) return rB - rA;
+    const cA = Number(revMap[a.slug]?.totalRatings || 0);
+    const cB = Number(revMap[b.slug]?.totalRatings || 0);
+    if (cB !== cA) return cB - cA;
+    if (Boolean(b.verified) !== Boolean(a.verified)) return b.verified ? 1 : -1;
+    return a.name.localeCompare(b.name);
+  })
+  .slice(0, 20);
+
+const picked: TileItem[] = [];
+const seen = new Set<string>();
+
+function pushProject(p: (typeof PROJECTS)[number], badge: 'NEW' | 'TOP') {
+  if (seen.has(p.slug)) return;
+  seen.add(p.slug);
+  const bannerOrShot = p.banner || (p.screenshots && p.screenshots[0]) || '';
+  const img = bannerOrShot || p.icon;
+  if (!img) return;
+  picked.push({
+    slug: p.slug,
+    name: p.shortName || p.name,
+    img,
+    isBanner: Boolean(bannerOrShot),
+    badge,
+    category: p.category,
+  });
+}
+
+// Interleave high-reputation and recently added projects so every row has both
+for (let i = 0; i < Math.max(byReputation.length, byRecent.length) && picked.length < 28; i++) {
+  if (byReputation[i]) pushProject(byReputation[i], 'TOP');
+  if (byRecent[i] && picked.length < 28) pushProject(byRecent[i], 'NEW');
+}
+
+// Fill up to 28 tiles (4 rows × 7 cols) if needed
+while (picked.length > 0 && picked.length < 28) {
+  picked.push(picked[picked.length % picked.length]);
+}
+
+const rows: TileItem[][] = [0, 1, 2, 3].map((r) => picked.slice(r * 7, r * 7 + 7));
+---
+
+<div class="gm-bg" aria-hidden="true" data-gm-bg>
+  <div class="gm-tilt">
+    {rows.map((row, rowIdx) => (
+      <div class="gm-row" data-gm-row={rowIdx}>
+        {row.map((item) => (
+          <div class={`gm-tile ${item.isBanner ? 'gm-tile-banner' : 'gm-tile-icon'}`}>
+            <img
+              src={item.img}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class={item.isBanner ? 'gm-img-cover' : 'gm-img-icon'}
+            />
+            <div class="gm-tile-overlay">
+              <span class={`gm-dot ${item.badge === 'NEW' ? 'gm-dot-new' : 'gm-dot-top'}`}></span>
+              <span class="gm-name">{item.name}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+  <div class="gm-vignette"></div>
+</div>
+
+<style is:global>
+  .gm-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    contain: strict;
+    background: var(--bg, #10100f);
+  }
+  .gm-tilt {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150vw;
+    height: 150vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    transform: translate3d(-50%, -50%, 0) rotate(-15deg);
+    opacity: 0.26;
+    backface-visibility: hidden;
+  }
+  .gm-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(170px, 1fr));
+    gap: 1rem;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .gm-tile {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    contain: layout paint style;
+    background: #171715;
+    border: 1px solid rgba(243, 239, 224, 0.14);
+  }
+  .gm-tile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #181816;
+  }
+  .gm-img-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gm-img-icon {
+    width: 44%;
+    height: 44%;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+  }
+  .gm-tile-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.6rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(12, 12, 11, 0.88) 100%);
+  }
+  .gm-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .gm-dot-top { background: #f59e0b; }
+  .gm-dot-new { background: #22c55e; }
+  .gm-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: rgba(243, 239, 224, 0.9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gm-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 75% 70% at 50% 38%, rgba(16, 16, 15, 0.25) 0%, rgba(16, 16, 15, 0.8) 68%, rgba(16, 16, 15, 0.96) 100%),
+      radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.08), transparent 48%);
+  }
+  @keyframes gm-drift-a {
+    0%, 100% { translate: -24px 0; }
+    50% { translate: 24px 0; }
+  }
+  @keyframes gm-drift-b {
+    0%, 100% { translate: 24px 0; }
+    50% { translate: -24px 0; }
+  }
+  .gm-row:nth-child(odd) { animation: gm-drift-a 26s ease-in-out infinite; }
+  .gm-row:nth-child(even) { animation: gm-drift-b 30s ease-in-out infinite; }
+  @media (max-width: 900px) {
+    .gm-tilt {
+      width: 215vw;
+      gap: 0.7rem;
+      opacity: 0.16;
+    }
+    .gm-row {
+      grid-template-columns: repeat(7, minmax(115px, 1fr));
+      gap: 0.7rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gm-row { animation: none !important; transform: none !important; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector('[data-gm-bg]');
+    if (!root) return;
+    const fine = window.matchMedia && window.matchMedia('(pointer: fine) and (hover: hover)').matches;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fine || reduced) return;
+
+    const rows = Array.from(root.querySelectorAll('[data-gm-row]'));
+    if (!rows.length) return;
+
+    const curX = rows.map(() => 0);
+    const maxMove = 140;
+    const inertia = [0.065, 0.048, 0.04, 0.055];
+    let targetNorm = 0;
+    let raf = 0;
+
+    function tick() {
+      let moving = false;
+      for (let i = 0; i < rows.length; i++) {
+        const dir = i % 2 === 0 ? 1 : -1;
+        const target = targetNorm * maxMove * dir;
+        const delta = target - curX[i];
+        if (Math.abs(delta) > 0.25) {
+          curX[i] += delta * (inertia[i] || 0.05);
+          rows[i].style.transform = `translate3d(${curX[i].toFixed(1)}px, 0, 0)`;
+          moving = true;
+        } else if (curX[i] !== target) {
+          curX[i] = target;
+          rows[i].style.transform = `translate3d(${target.toFixed(1)}px, 0, 0)`;
+        }
+      }
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || document.hidden) return;
+      targetNorm = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+  })();
+</script>

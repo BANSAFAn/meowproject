@@ -24,6 +24,8 @@ import CatalogHeader from './catalog/CatalogHeader.astro';
 import CatalogFooter from './catalog/CatalogFooter.astro';
 import CatalogModals from './catalog/CatalogModals.astro';
 import StarPromptToast from './catalog/StarPromptToast.astro';
+import GridMotionBg from './catalog/GridMotionBg.astro';
+import MeowCursor from './catalog/MeowCursor.astro';
 import '../styles/catalog.css';
 import reviewsData from '../../public/data/reviews.json';
 import discussionsData from '../../public/data/discussions.json';
@@ -538,6 +540,8 @@ const clientConfig = {
     <ClientRouter />
   </head>
   <body>
+    <GridMotionBg />
+    <MeowCursor />
     <CatalogHeader
       lang={lang}
       t={t}
