@@ -10,3 +10,6 @@
 [submodule "mewolab-server-api"]
 	path = mewolab-server-api
 	url = https://github.com/BANSAFAn/mewolab-server-api.git
+[submodule "mod-meowlab-api"]
+	path = mod-meowlab-api
+	url = https://github.com/BANSAFAn/mod-meowlab-api.git
