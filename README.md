@@ -22,6 +22,10 @@
 [![Discord](https://img.shields.io/badge/Community-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/FEyMjn3mtA)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-181717?style=for-the-badge)](./LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/BANSAFAn/meowproject?style=for-the-badge&logo=github&color=f59e0b&label=Star%20MeowLab)](https://github.com/BANSAFAn/meowproject/stargazers)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support_MeowLab-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/meowlab)
+[![Monobank](https://img.shields.io/badge/Monobank-Jar-181717?style=for-the-badge&logo=creditcard&logoColor=white)](https://send.monobank.ua/jar/7cQ5hJtFDy)
+[![YouTube Members](https://img.shields.io/badge/YouTube-Memberships-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Baneronetwo/join)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-BANSAFAn-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/BANSAFAn)
 
 > [!IMPORTANT]
 > ### ⭐ Support MeowLab — Give This Repository a Star!
@@ -114,6 +118,18 @@ npm run build
 - **Submit a Project:** Open a [GitHub Issue](https://github.com/BANSAFAn/meowproject/issues/new/choose) or Pull Request adding a folder under `Meow/projects/<slug>/`.
 - **Report Dangerous Software:** Submit an evidence-backed report via GitHub Issues so we can warn the community.
 - **Improve Translations:** Submit PRs directly to [BanikikikikiAI/meowlab-lang-web](https://github.com/BanikikikikiAI/meowlab-lang-web).
+
+---
+
+## Support & Donations
+
+If you find MeowLab useful, you can support hosting, Cloudflare Workers infrastructure, and ongoing security investigations:
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-meowlab-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/meowlab)
+[![Monobank](https://img.shields.io/badge/Monobank-Jar-181717?style=for-the-badge&logo=creditcard&logoColor=white)](https://send.monobank.ua/jar/7cQ5hJtFDy)
+[![YouTube Members](https://img.shields.io/badge/YouTube-Memberships-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Baneronetwo/join)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-BANSAFAn-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/BANSAFAn)
+[![Supporters Wall](https://img.shields.io/badge/Supporters-meowlab.fun%2Fsupporters-f59e0b?style=for-the-badge)](https://meowlab.fun/supporters/)
 
 ---
 
