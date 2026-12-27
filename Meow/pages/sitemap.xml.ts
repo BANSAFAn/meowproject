@@ -23,7 +23,7 @@ export const GET: APIRoute = ({ site, url }) => {
     { loc: `${origin}/`, priority: '1.0', pathSuffix: '/', allowedLangs: langs },
     ...langs
       .filter((l) => l !== 'uk')
-      .map((l) => ({ loc: `${origin}/${l}/`, priority: '0.95', pathSuffix: '/', allowedLangs: langs })),
+      .map((l) => ({ loc: `${origin}/${l}/`, priority: l === 'en' ? '1.0' : '0.95', pathSuffix: '/', allowedLangs: langs })),
   ];
 
   PREFIXES.forEach((cat) => {
@@ -32,7 +32,7 @@ export const GET: APIRoute = ({ site, url }) => {
     langs
       .filter((l) => l !== 'uk')
       .forEach((l) => {
-        urls.push({ loc: `${origin}/${l}${suffix}`, priority: '0.8', pathSuffix: suffix, allowedLangs: langs });
+        urls.push({ loc: `${origin}/${l}${suffix}`, priority: l === 'en' ? '0.9' : '0.8', pathSuffix: suffix, allowedLangs: langs });
       });
   });
 
@@ -40,14 +40,14 @@ export const GET: APIRoute = ({ site, url }) => {
     const suffix = `/project/${p.slug}/`;
     const staticLangs = ['uk', 'en'];
     urls.push({ loc: `${origin}${suffix}`, priority: '0.85', pathSuffix: suffix, allowedLangs: staticLangs });
-    urls.push({ loc: `${origin}/en${suffix}`, priority: '0.8', pathSuffix: suffix, allowedLangs: staticLangs });
+    urls.push({ loc: `${origin}/en${suffix}`, priority: '0.9', pathSuffix: suffix, allowedLangs: staticLangs });
   });
 
   urls.push({ loc: `${origin}/guides/`, priority: '0.9', pathSuffix: '/guides/', allowedLangs: langs });
   langs
     .filter((l) => l !== 'uk')
     .forEach((l) => {
-      urls.push({ loc: `${origin}/${l}/guides/`, priority: '0.85', pathSuffix: '/guides/', allowedLangs: langs });
+      urls.push({ loc: `${origin}/${l}/guides/`, priority: l === 'en' ? '0.95' : '0.85', pathSuffix: '/guides/', allowedLangs: langs });
     });
   GUIDES.forEach((g) => {
     const suffix = `/guides/${g.slug}/`;
@@ -55,7 +55,7 @@ export const GET: APIRoute = ({ site, url }) => {
     langs
       .filter((l) => l !== 'uk')
       .forEach((l) => {
-        urls.push({ loc: `${origin}/${l}${suffix}`, priority: '0.8', pathSuffix: suffix, allowedLangs: langs });
+        urls.push({ loc: `${origin}/${l}${suffix}`, priority: l === 'en' ? '0.95' : '0.8', pathSuffix: suffix, allowedLangs: langs });
       });
   });
 
