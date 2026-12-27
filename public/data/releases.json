@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:06:01.507Z",
+  "updatedAt": "2026-12-27T18:02:25.087Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11315,
+      "count": 11316,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,12 +3023,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11501,
+      "count": 11502,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1754,
+      "count": 1757,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3088,12 +3088,12 @@
       "url": "https://github.com/ens-gijs/minecraft-stronghold-locator"
     },
     "modmenu": {
-      "count": 688,
+      "count": 690,
       "platform": "github",
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2637,
+      "count": 2639,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3153,7 +3153,7 @@
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
     "ae2": {
-      "count": 1864,
+      "count": 1863,
       "platform": "github",
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
@@ -3198,7 +3198,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4692,
+      "count": 4693,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3293,7 +3293,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1972,
+      "count": 1971,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
