@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T20:41:57.711Z",
+  "updatedAt": "2026-12-27T20:48:46.140Z",
   "projects": {
     "xmcl": {
       "issueNumber": 11,
@@ -480,8 +480,21 @@
       "gitlabIssueUrl": null,
       "averageRating": null,
       "totalRatings": 0,
-      "commentsCount": 0,
-      "reviews": []
+      "commentsCount": 1,
+      "reviews": [
+        {
+          "id": 8129990030,
+          "source": "github",
+          "author": "BANSAFAn",
+          "avatar": "https://avatars.githubusercontent.com/u/86590991?v=4",
+          "date": "2026-12-27",
+          "body": "经常无缘无故封号",
+          "score": null,
+          "reactions": {},
+          "url": "https://github.com/BANSAFAn/meowproject/issues/187#issuecomment-8129990030",
+          "issueNum": 187
+        }
+      ]
     },
     "catcraft": {
       "issueNumber": 188,
