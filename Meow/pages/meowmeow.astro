@@ -190,17 +190,17 @@ const projectIndex = Object.fromEntries(
           <span class="kpi-sub">Активні сесії за останні 45 с</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label mono">👤 За сьогодні</span>
+          <span class="kpi-label mono">За сьогодні</span>
           <span id="kpi-today-visitors" class="kpi-val mono">—</span>
           <span class="kpi-sub">Унікальних відвідувачів сьогодні</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label mono">👁 Показів сьогодні</span>
+          <span class="kpi-label mono">Показів сьогодні</span>
           <span id="kpi-today-pv" class="kpi-val mono">—</span>
           <span class="kpi-sub">Усього відкриттів сторінок за день</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label mono">📊 Усього показів</span>
+          <span class="kpi-label mono">Усього показів</span>
           <span id="kpi-total-pv" class="kpi-val mono">—</span>
           <span id="kpi-proj-pv" class="kpi-sub">Проєктів переглянуто: —</span>
         </div>
@@ -219,7 +219,7 @@ const projectIndex = Object.fromEntries(
       <section class="cols-2">
         <div class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">🟢 Зараз дивляться проєкти</h2>
+            <h2 class="panel-title">Зараз дивляться проєкти</h2>
             <span id="mm-live-count" class="panel-badge mono">0 активних</span>
           </div>
           <div id="mm-live-list" class="proj-list">
@@ -229,7 +229,7 @@ const projectIndex = Object.fromEntries(
 
         <div class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">🔥 Топ проєктів за переглядами</h2>
+            <h2 class="panel-title">Топ проєктів за переглядами</h2>
             <span id="mm-top-count" class="panel-badge mono">TOP 20</span>
           </div>
           <div id="mm-top-list" class="proj-list">
@@ -256,7 +256,7 @@ const projectIndex = Object.fromEntries(
           const liveChip = item.watching > 0
             ? `<span class="stat-chip live mono"><span class="live-dot" style="width:6px;height:6px;"></span>${item.watching}</span>`
             : '';
-          const viewsChip = `<span class="stat-chip mono">👁 ${(item.views || 0).toLocaleString()}</span>`;
+          const viewsChip = `<span class="stat-chip mono">${(item.views || 0).toLocaleString()}</span>`;
           return `
             <a href="/project/${encodeURIComponent(item.slug)}/" class="proj-row">
               <div class="proj-left">

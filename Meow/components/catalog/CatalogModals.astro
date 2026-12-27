@@ -574,7 +574,7 @@ const isUk = /новини/i.test(t.newsModalTitle || '');
               {t.cancelBtn}
             </button>
             <button type="submit" class="paper-btn paper-btn-ink" style="font-weight: 800;">
-              🚀 {t.suggestSubmitBtn}
+              {t.suggestSubmitBtn}
             </button>
           </div>
         </form>
@@ -613,7 +613,7 @@ const isUk = /новини/i.test(t.newsModalTitle || '');
             </svg>
             <h3 style="margin:0; font-size:1.05rem;">{(t as any).compareModalTitle || 'Порівняння та аналіз проєктів'}</h3>
           </div>
-          <button type="button" class="modal-close" data-close-compare aria-label={t.closeModal}>✕</button>
+          <button type="button" class="modal-close" data-close-compare aria-label={t.closeModal}><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10"/></svg></button>
         </div>
 
         
@@ -641,7 +641,7 @@ const isUk = /новини/i.test(t.newsModalTitle || '');
                 {(t as any).compareClearBtn || 'Очистити'}
               </button>
               <button type="button" id="compare-run-btn" class="paper-btn paper-btn-accent" disabled>
-                ⚖️ {(t as any).compareRunBtn || 'Порівняти обрані'}
+                {(t as any).compareRunBtn || 'Порівняти обрані'}
               </button>
             </div>
           </div>
@@ -723,7 +723,7 @@ const isUk = /новини/i.test(t.newsModalTitle || '');
           <div id="dr-error-box" class="dr-alert-box dr-alert-error" style="display:none;"></div>
 
           <p class="dr-privacy-note">
-            🔒 {(t as any).drPrivacy || 'Ми запитуємо лише публічний нікнейм, аватар та ID Discord (1 акаунт = 1 відгук на проєкт). Сесії та паролі не зберігаються.'}
+            {(t as any).drPrivacy || 'Ми запитуємо лише публічний нікнейм, аватар та ID Discord (1 акаунт = 1 відгук на проєкт). Сесії та паролі не зберігаються.'}
           </p>
 
           <div style="display:flex; justify-content:flex-end; gap:0.6rem; flex-wrap:wrap; margin-top: 0.9rem;">

@@ -1,0 +1,10 @@
+{
+  "source": "Modrinth Public API v2",
+  "updatedAt": "2026-12-27T20:14:36.943Z",
+  "counts": {
+    "mod": 1100,
+    "shader": 1000,
+    "resourcepack": 1000
+  },
+  "total": 3100
+}

@@ -1,7 +1,9 @@
 ---
 import supportersData from '../../data/supporters.json';
+import kofiPostsData from '../../../public/data/kofi-posts.json';
 
 const { links, supporters } = supportersData;
+const kofiPosts = Array.isArray(kofiPostsData?.posts) ? kofiPostsData.posts : [];
 const kofiList = supporters.filter((s) => s.platform === 'kofi');
 const monoList = supporters.filter((s) => s.platform === 'monobank');
 const ytList = supporters.filter((s) => s.platform === 'youtube');
@@ -250,6 +252,27 @@ const founderList = supporters.filter((s) => s.platform === 'founder');
         </div>
       </section>
 
+      {kofiPosts.length > 0 && (
+        <div class="wall-box" style="margin-top: 1.4rem;">
+          <div class="wall-head">
+            <h3>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="#ff5e5b" aria-hidden="true"><path d="M2 4h9v4.5A3.5 3.5 0 0 1 7.5 12h-2A3.5 3.5 0 0 1 2 8.5V4zm9 1h1.5a2 2 0 0 1 0 4H11V5z"/></svg>
+              <span data-i18n="kofiFeedHeading">Latest Ko-fi Posts</span>
+            </h3>
+            <a href="https://ko-fi.com/meowlab/posts" target="_blank" rel="noopener noreferrer" class="pill" style="color:#ff8a87;border-color:rgba(255,94,91,0.4);">ko-fi.com/meowlab ↗</a>
+          </div>
+          {kofiPosts.map((post) => (
+            <a href={post.url} target="_blank" rel="noopener noreferrer" class="sup-item" style="align-items:flex-start;">
+              <div>
+                <div class="sup-name">{post.title} ↗</div>
+                <div class="sup-meta">{post.summary}</div>
+              </div>
+              <span class="pill">{post.date}</span>
+            </a>
+          ))}
+        </div>
+      )}
+
       {founderList.length > 0 && (
         <div class="wall-box" style="margin-top: 1rem;">
           <div class="wall-head">
@@ -284,6 +307,7 @@ const founderList = supporters.filter((s) => s.platform === 'founder');
             emptyMono: 'Вкажи свій нік у коментарі до Банки Monobank — додамо на стіну.',
             emptyYt: 'Оформи спонсорство на @Baneronetwo — додамо на стіну.',
             infraHeading: 'Інфраструктура та підтримка проєкту',
+            kofiFeedHeading: 'Останні пости з Ko-fi',
           },
           en: {
             navCatalog: 'Catalog', navSupporters: 'Supporters',
@@ -300,6 +324,7 @@ const founderList = supporters.filter((s) => s.platform === 'founder');
             emptyMono: 'Add your nickname in the Monobank Jar comment to be listed here.',
             emptyYt: 'Become a YouTube member on @Baneronetwo to be listed here.',
             infraHeading: 'Infrastructure & Maintainer',
+            kofiFeedHeading: 'Latest Ko-fi Posts',
           },
         };
         let lang = (navigator.language || '').toLowerCase().startsWith('uk') ? 'uk' : 'en';

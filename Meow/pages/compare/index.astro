@@ -103,8 +103,8 @@ const breadcrumbLd = {
                 <span class="side">{right.shortName}<img src={right.icon} alt={right.name} loading="lazy" /></span>
               </div>
               <div class="meta mono">
-                <span>{left.dangerReport ? '⚠ НЕБЕЗПЕЧНИЙ' : (left.isOpenSource ? 'Open-Source' : 'Closed')}{rL ? ` · ★${rL}` : ''}</span>
-                <span>{right.dangerReport ? '⚠ НЕБЕЗПЕЧНИЙ' : (right.isOpenSource ? 'Open-Source' : 'Closed')}{rR ? ` · ★${rR}` : ''}</span>
+                <span>{left.dangerReport ? 'UNSAFE' : (left.isOpenSource ? 'Open-Source' : 'Closed')}{rL ? ` · ${rL}` : ''}</span>
+                <span>{right.dangerReport ? 'UNSAFE' : (right.isOpenSource ? 'Open-Source' : 'Closed')}{rR ? ` · ${rR}` : ''}</span>
               </div>
             </a>
           );

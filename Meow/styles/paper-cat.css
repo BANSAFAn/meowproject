@@ -1,0 +1,185 @@
+/* MeowLab — Paper Cat Editorial Theme Override
+ * Tactile zine sheets, hard-offset ink shadows, crisp corners, press-down buttons.
+ * Zero generic SaaS glows or bubbly pills.
+ */
+
+:root {
+  --pc-bg: #11100d;
+  --pc-paper: #191813;
+  --pc-paper-2: #222019;
+  --pc-ink: #f4efe1;
+  --pc-muted: #aaa290;
+  --pc-accent: #f59e0b;
+  --pc-line: #3d392e;
+  --pc-line-strong: #555041;
+  --pc-shadow: #050504;
+}
+
+body {
+  background-color: var(--pc-bg);
+  color: var(--pc-ink);
+}
+
+/* Remove generic AI radial hero glow */
+.hero-glow {
+  display: none !important;
+}
+
+/* Tactile paper dossier hero */
+.paper-sheet-box.hero-dossier.hero-v2 {
+  background: var(--pc-paper) !important;
+  border: 2px solid var(--pc-line-strong) !important;
+  border-top: 4px solid var(--pc-accent) !important;
+  border-radius: 6px !important;
+  box-shadow: 6px 6px 0 var(--pc-shadow) !important;
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(244, 239, 225, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 239, 225, 0.035) 1px, transparent 1px) !important;
+  background-size: 26px 26px !important;
+  opacity: 0.9 !important;
+}
+
+.hero-kicker-v2 {
+  border: 1.5px solid rgba(245, 158, 11, 0.55) !important;
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-radius: 3px !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+}
+
+/* Letterpress tactile buttons (also fixes dark-on-dark secondary button!) */
+.paper-btn,
+.hero-btn-primary,
+.hero-btn-secondary {
+  border-radius: 4px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: 3px 3px 0 var(--pc-shadow) !important;
+  transition: transform 0.09s ease, box-shadow 0.09s ease, border-color 0.12s ease, background 0.12s ease !important;
+}
+
+.paper-btn:active,
+.hero-btn-primary:active,
+.hero-btn-secondary:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 var(--pc-shadow) !important;
+}
+
+.paper-btn-accent,
+.hero-btn-primary {
+  background: var(--pc-accent) !important;
+  color: #11100d !important;
+  border: 2px solid #b47306 !important;
+}
+
+.paper-btn-accent:hover,
+.hero-btn-primary:hover {
+  background: #fbbf24 !important;
+  color: #11100d !important;
+}
+
+.paper-btn-ink,
+.hero-btn-secondary {
+  background: var(--pc-paper-2) !important;
+  color: var(--pc-ink) !important;
+  border: 2px solid var(--pc-line-strong) !important;
+}
+
+.paper-btn-ink:hover,
+.hero-btn-secondary:hover {
+  background: #2b2920 !important;
+  color: var(--pc-accent) !important;
+  border-color: var(--pc-accent) !important;
+}
+
+/* Hero sub-action pills as crisp paper index tabs */
+.hero-pill-link {
+  border-radius: 4px !important;
+  border: 1.5px solid var(--pc-line) !important;
+  background: var(--pc-paper-2) !important;
+  color: var(--pc-ink) !important;
+  box-shadow: 2px 2px 0 var(--pc-shadow) !important;
+  transition: transform 0.09s ease, border-color 0.12s ease, box-shadow 0.09s ease !important;
+}
+.hero-pill-link:hover {
+  border-color: var(--pc-accent) !important;
+  color: var(--pc-accent) !important;
+}
+.hero-pill-link:active {
+  transform: translate(1px, 1px) !important;
+  box-shadow: 1px 1px 0 var(--pc-shadow) !important;
+}
+
+/* Stat tiles styled like stamped catalog index cards */
+.hero-stat-tile {
+  border-radius: 5px !important;
+  border: 2px solid var(--pc-line) !important;
+  background: var(--pc-paper-2) !important;
+  box-shadow: 3px 3px 0 var(--pc-shadow) !important;
+}
+.hero-stat-num {
+  color: var(--pc-accent) !important;
+}
+
+/* Project cards: crisp paper-cut cards with hard ink offset shadow */
+.project-card,
+.catalog-panel,
+.sidebar-box,
+.filter-bar,
+.paper-sheet-box {
+  border-radius: 6px !important;
+  border-color: var(--pc-line) !important;
+  box-shadow: 4px 4px 0 var(--pc-shadow) !important;
+}
+
+.project-card {
+  background: var(--pc-paper) !important;
+  border-width: 1.5px !important;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+.project-card:hover {
+  border-color: var(--pc-accent) !important;
+  transform: translate(-1px, -2px) !important;
+  box-shadow: 5px 6px 0 var(--pc-shadow) !important;
+}
+
+/* Stamped status badges */
+.badge,
+.status-badge,
+.cat-pill,
+.tag-chip {
+  border-radius: 3px !important;
+  letter-spacing: 0.03em !important;
+}
+
+/* Sticky paper header with sharp ink rule */
+.site-header {
+  background: rgba(20, 19, 15, 0.96) !important;
+  border-bottom: 2px solid var(--pc-line-strong) !important;
+  backdrop-filter: none !important;
+}
+
+/* Footer paper rule */
+.site-footer {
+  border-top: 2px solid var(--pc-line) !important;
+  background: var(--pc-paper) !important;
+}
+
+/* Crisp dark inputs & dropdowns */
+input[type="text"],
+input[type="search"],
+select {
+  border-radius: 4px !important;
+  border: 1.5px solid var(--pc-line-strong) !important;
+  background: var(--pc-paper-2) !important;
+}
+input[type="text"]:focus,
+input[type="search"]:focus,
+select:focus {
+  border-color: var(--pc-accent) !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2) !important;
+}

@@ -25,13 +25,14 @@ import CatalogFooter from './catalog/CatalogFooter.astro';
 import CatalogModals from './catalog/CatalogModals.astro';
 import StarPromptToast from './catalog/StarPromptToast.astro';
 import GridMotionBg from './catalog/GridMotionBg.astro';
-import MeowCursor from './catalog/MeowCursor.astro';
 import '../styles/catalog.css';
+import '../styles/paper-cat.css';
 import reviewsData from '../../public/data/reviews.json';
 import discussionsData from '../../public/data/discussions.json';
 import repoStatsData from '../../public/data/repo-stats.json';
 import youtubersData from '../../public/data/youtubers.json';
 import serverApiMeta from '../../mewolab-server-api/data/meta.json';
+import modrinthMeta from '../../public/data/modrinth/meta.json';
 import releasesData from '../../public/data/releases.json';
 
 const initialFluffies = typeof repoStatsData?.stars === 'number' ? repoStatsData.stars : 0;
@@ -128,6 +129,12 @@ const categoryCounts: Record<string, number> = Object.fromEntries(
 );
 if ((serverApiMeta as any)?.total) {
   categoryCounts['server'] = Math.max(categoryCounts['server'] || 0, Number((serverApiMeta as any).total));
+}
+if ((modrinthMeta as any)?.counts) {
+  const mc = (modrinthMeta as any).counts;
+  if (mc.mod) categoryCounts['mod'] = Math.max(categoryCounts['mod'] || 0, Number(mc.mod));
+  if (mc.shader) categoryCounts['shader'] = Math.max(categoryCounts['shader'] || 0, Number(mc.shader));
+  if (mc.resourcepack) categoryCounts['resourcepack'] = Math.max(categoryCounts['resourcepack'] || 0, Number(mc.resourcepack));
 }
 
 const allUniqueTags = Array.from(
@@ -541,7 +548,6 @@ const clientConfig = {
   </head>
   <body>
     <GridMotionBg />
-    <MeowCursor />
     <CatalogHeader
       lang={lang}
       t={t}
@@ -603,6 +609,10 @@ const clientConfig = {
                     </svg>
                     <span>{t.heroGuideBtn}</span>
                   </button>
+                  <a href="/library/" class="hero-pill-link">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="var(--accent)" aria-hidden="true"><rect x="1" y="2" width="4" height="12"/><rect x="6" y="2" width="4" height="12"/><rect x="11" y="4" width="4" height="10"/></svg>
+                    <span>Library (3,100+)</span>
+                  </a>
                   <a href={KOFI_URL} target="_blank" rel="noopener noreferrer" class="hero-pill-link">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="#ff5e5b" aria-hidden="true"><path d="M20 7h-2V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v7a6 6 0 0 0 6 6h4a6 6 0 0 0 5.91-5H20a3.5 3.5 0 0 0 0-7zm0 5h-1V9h1a1.5 1.5 0 0 1 0 3zm-8.95 2.45a.75.75 0 0 1-1.06 0l-2.18-2.17a1.88 1.88 0 0 1 2.66-2.66l.05.05.05-.05a1.88 1.88 0 1 1 2.66 2.66l-2.18 2.17z"/></svg>
                     <span>Ko-fi</span>
@@ -695,7 +705,7 @@ const clientConfig = {
               <div class="sidebar-recommended-box" id="sidebar-recommended-box">
                 <div class="sidebar-section-title" style="margin-bottom: 0.5rem;">
                   <span>{t.recommendedSidebarTitle}</span>
-                  <span>★</span>
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="8,1 10.2,5.6 15.2,6.2 11.5,9.6 12.5,14.6 8,12.1 3.5,14.6 4.5,9.6 0.8,6.2 5.8,5.6"/></svg>
                 </div>
                 <div class="rec-mini-list">
                   {allRecSorted.map((rec) => {
@@ -1357,7 +1367,7 @@ const clientConfig = {
                               rel="noopener noreferrer"
                               class="stamp stamp-repo-stars mono"
                               data-repo-stars={project.slug}
-                              title={`${repoStars.count.toLocaleString('en-US')} ★ (${repoStars.platform})`}
+                              title={`${repoStars.count.toLocaleString('en-US')} stars (${repoStars.platform})`}
                             >
                               <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                                 <polygon points="8,1 10.1,5.6 15.2,6.2 11.4,9.6 12.4,14.6 8,12 3.6,14.6 4.6,9.6 0.8,6.2 5.9,5.6"></polygon>
@@ -1580,7 +1590,7 @@ const clientConfig = {
 
                     {initialProjectSlug === project.slug && !project.dangerReport && (
                       <details class="readme-badge-box">
-                        <summary class="mono">🏷️ {(t as any).badgeBtnLabel || 'Бейдж для README'}</summary>
+                        <summary class="mono">{(t as any).badgeBtnLabel || 'Бейдж для README'}</summary>
                         <div class="readme-badge-body">
                           <p class="readme-badge-hint">{(t as any).badgeHint}</p>
                           <div class="readme-badge-preview">
@@ -2033,7 +2043,7 @@ const clientConfig = {
                 <div id="active-tag-chip" class="active-tag-chip" style="display: none;">
                   <span class="active-tag-name" id="active-tag-display"></span>
                   <button type="button" id="btn-clear-tag" class="btn-clear-tag" title={t.clearTagBtn}>
-                    ✕
+                    <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10"/></svg>
                   </button>
                 </div>
 
@@ -2100,7 +2110,7 @@ const clientConfig = {
                 <div class="paper-sheet-box" style="padding: 0.95rem;">
                   <div class="sidebar-section-title">
                     <span>{t.recommendedSidebarTitle}</span>
-                    <span>★</span>
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="8,1 10.2,5.6 15.2,6.2 11.5,9.6 12.5,14.6 8,12.1 3.5,14.6 4.5,9.6 0.8,6.2 5.8,5.6"/></svg>
                   </div>
                   <div class="rec-mini-list">
                     {singleRecList.map((rec) => {
@@ -2497,7 +2507,7 @@ const clientConfig = {
             <div class="exp-kpi-strip">
               <div class="exp-kpi-box is-done">
                 <span class="exp-kpi-label mono">{(t as any).expKpiDomainLabel || 'ДОМЕН MEOWLAB.FUN'}</span>
-                <strong class="exp-kpi-val">✓ {(t as any).expKpiDomainVal || 'Збір закрито'}</strong>
+                <strong class="exp-kpi-val">{(t as any).expKpiDomainVal || 'Збір закрито'}</strong>
               </div>
               <div class="exp-kpi-box is-active">
                 <span class="exp-kpi-label mono">{(t as any).expKpiActiveLabel || 'АКТИВНИЙ ЗБІР: i10n'}</span>
@@ -2517,10 +2527,10 @@ const clientConfig = {
               <p class="exp-featured-desc">{t.nextGoalDesc}</p>
 
               <div class="exp-scope-list">
-                <span class="exp-scope-pill">⚡ {(t as any).expScopeZig || 'Відкрита програма на Zig'}</span>
-                <span class="exp-scope-pill">🌍 {(t as any).expScopeTrans || 'Переклади ігор, модів та лаунчерів'}</span>
-                <span class="exp-scope-pill">🛠️ {(t as any).expScopeTools || 'Інструменти вкладки i10n та інше'}</span>
-                <span class="exp-scope-pill">📖 {(t as any).expScopeOss || '100% Open Source'}</span>
+                <span class="exp-scope-pill">{(t as any).expScopeZig || 'Відкрита програма на Zig'}</span>
+                <span class="exp-scope-pill">{(t as any).expScopeTrans || 'Переклади ігор, модів та лаунчерів'}</span>
+                <span class="exp-scope-pill">{(t as any).expScopeTools || 'Інструменти вкладки i10n та інше'}</span>
+                <span class="exp-scope-pill">{(t as any).expScopeOss || '100% Open Source'}</span>
               </div>
             </div>
 
@@ -2575,7 +2585,7 @@ const clientConfig = {
             <div class="expense-card done exp-milestone-card">
               <div class="expense-card-top">
                 <span class="stamp stamp-open">{t.expStatusCovered}</span>
-                <span class="expense-sum mono">✓ {(t as any).expDomainClosedSum || 'Збір закрито'}</span>
+                <span class="expense-sum mono">{(t as any).expDomainClosedSum || 'Збір закрито'}</span>
               </div>
               <h3 class="expense-title">{(t as any).expDomainClosedTitle || 'Новий домен meowlab.fun оплачено!'}</h3>
               <p class="expense-desc">{(t as any).expDomainClosedDesc || 'Попередній збір на домен успішно завершено: зареєстровано й запущено meowlab.fun. Також покрито початкові витрати на запуск та CDN-інфраструктуру (400 ₴).'}</p>
@@ -2738,7 +2748,7 @@ const clientConfig = {
           <div class="ml-disc-actions">
             <a href={`${SITE_REPO_URL}/discussions/new?category=ideas`} target="_blank" rel="noopener noreferrer" class="ml-disc-action-card ml-disc-action-accent">
               <div class="ml-disc-action-top">
-                <strong>💡 {t.discussionsIdeaTitle}</strong>
+                <strong>{t.discussionsIdeaTitle}</strong>
                 <span class="mono">↗</span>
               </div>
               <p>{t.discussionsIdeaDesc}</p>
@@ -2747,7 +2757,7 @@ const clientConfig = {
 
             <a href={`${SITE_REPO_URL}/issues/new`} target="_blank" rel="noopener noreferrer" class="ml-disc-action-card">
               <div class="ml-disc-action-top">
-                <strong>🐛 {t.discussionsBugTitle}</strong>
+                <strong>{t.discussionsBugTitle}</strong>
                 <span class="mono">↗</span>
               </div>
               <p>{t.discussionsBugDesc}</p>
@@ -2756,7 +2766,7 @@ const clientConfig = {
 
             <a href={`${SITE_REPO_URL}/discussions/new?category=q-a`} target="_blank" rel="noopener noreferrer" class="ml-disc-action-card">
               <div class="ml-disc-action-top">
-                <strong>❓ {t.discussionsQaTitle}</strong>
+                <strong>{t.discussionsQaTitle}</strong>
                 <span class="mono">↗</span>
               </div>
               <p>{t.discussionsQaDesc}</p>
@@ -2765,7 +2775,7 @@ const clientConfig = {
 
             <a href={`${SITE_REPO_URL}/discussions/new?category=general`} target="_blank" rel="noopener noreferrer" class="ml-disc-action-card">
               <div class="ml-disc-action-top">
-                <strong>💬 {t.discussionsGeneralTitle}</strong>
+                <strong>{t.discussionsGeneralTitle}</strong>
                 <span class="mono">↗</span>
               </div>
               <p>{t.discussionsGeneralDesc}</p>

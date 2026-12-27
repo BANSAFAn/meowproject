@@ -158,7 +158,7 @@ const otherPairs = COMPARE_PAIRS.filter((p) => p.pair !== pair).slice(0, 8);
               </div>
             </div>
             <div>
-              {left.dangerReport ? <span class="pill-bad mono">⚠ НЕБЕЗПЕЧНИЙ</span> : <span class="pill-ok mono">{left.isOpenSource ? '✓ Open-Source' : 'Proprietary'}</span>}
+              {left.dangerReport ? <span class="pill-bad mono">UNSAFE</span> : <span class="pill-ok mono">{left.isOpenSource ? 'Open-Source' : 'Proprietary'}</span>}
             </div>
             <a class="btn btn-accent" href={`/project/${left.slug}/`}>Відкрити {left.shortName} →</a>
           </div>
@@ -174,7 +174,7 @@ const otherPairs = COMPARE_PAIRS.filter((p) => p.pair !== pair).slice(0, 8);
               </div>
             </div>
             <div>
-              {right.dangerReport ? <span class="pill-bad mono">⚠ НЕБЕЗПЕЧНИЙ</span> : <span class="pill-ok mono">{right.isOpenSource ? '✓ Open-Source' : 'Proprietary'}</span>}
+              {right.dangerReport ? <span class="pill-bad mono">UNSAFE</span> : <span class="pill-ok mono">{right.isOpenSource ? 'Open-Source' : 'Proprietary'}</span>}
             </div>
             <a class="btn btn-accent" href={`/project/${right.slug}/`}>Відкрити {right.shortName} →</a>
           </div>
@@ -184,8 +184,8 @@ const otherPairs = COMPARE_PAIRS.filter((p) => p.pair !== pair).slice(0, 8);
           <tbody>
             <tr>
               <th class="mono">Безпека</th>
-              <td>{left.dangerReport ? `⚠ НЕБЕЗПЕЧНИЙ (${left.dangerReport.summary || ''})` : (left.verified ? '✅ Перевірено MeowLab' : 'Без зафіксованих загроз')}</td>
-              <td>{right.dangerReport ? `⚠ НЕБЕЗПЕЧНИЙ (${right.dangerReport.summary || ''})` : (right.verified ? '✅ Перевірено MeowLab' : 'Без зафіксованих загроз')}</td>
+              <td>{left.dangerReport ? `UNSAFE (${left.dangerReport.summary || ''})` : (left.verified ? 'Verified by MeowLab' : 'Без зафіксованих загроз')}</td>
+              <td>{right.dangerReport ? `UNSAFE (${right.dangerReport.summary || ''})` : (right.verified ? 'Verified by MeowLab' : 'Без зафіксованих загроз')}</td>
             </tr>
             <tr>
               <th class="mono">Вихідний код / Ліцензія</th>
@@ -206,8 +206,8 @@ const otherPairs = COMPARE_PAIRS.filter((p) => p.pair !== pair).slice(0, 8);
             </tr>
             <tr>
               <th class="mono">Рейтинг спільноти</th>
-              <td class="mono">{revL?.totalRatings ? `★ ${revL.averageRating} / 100 (${revL.totalRatings})` : 'Ще немає оцінок'}</td>
-              <td class="mono">{revR?.totalRatings ? `★ ${revR.averageRating} / 100 (${revR.totalRatings})` : 'Ще немає оцінок'}</td>
+              <td class="mono">{revL?.totalRatings ? `${revL.averageRating} / 100 (${revL.totalRatings})` : 'Ще немає оцінок'}</td>
+              <td class="mono">{revR?.totalRatings ? `${revR.averageRating} / 100 (${revR.totalRatings})` : 'Ще немає оцінок'}</td>
             </tr>
             <tr>
               <th class="mono">Остання версія</th>
