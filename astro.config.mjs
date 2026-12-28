@@ -5,4 +5,5 @@ export default defineConfig({
   site: 'https://meowlab.fun',
   srcDir: './Meow',
   trailingSlash: 'always',
+  prefetch: false,
 });
