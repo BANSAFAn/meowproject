@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T09:44:40.518Z",
+  "updatedAt": "2026-12-28T20:22:15.192Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2709,13 +2709,22 @@
     "xaeros-minimap": {
       "repo": "modrinth:xaeros-minimap",
       "source": "modrinth",
-      "tag": "forge-26.4-26.6.7",
+      "tag": "neoforge-26.4.1-26.6.7",
       "name": "Xaero's Minimap 26.6.7",
-      "publishedAt": "2026-12-17",
-      "url": "https://modrinth.com/mod/xaeros-minimap/version/4Ud4dilo",
+      "publishedAt": "2026-12-28",
+      "url": "https://modrinth.com/mod/xaeros-minimap/version/JGYu2r9B",
       "prerelease": false,
       "changelog": "Read changelogs",
       "history": [
+        {
+          "tag": "neoforge-26.4.1-26.6.7",
+          "name": "Xaero's Minimap 26.6.7",
+          "publishedAt": "2026-12-28",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/JGYu2r9B",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
         {
           "tag": "forge-26.4-26.6.7",
           "name": "Xaero's Minimap 26.6.7",
@@ -2760,28 +2769,28 @@
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
-        },
-        {
-          "tag": "forge-26.3-26.6.5",
-          "name": "Xaero's Minimap 26.6.5",
-          "publishedAt": "2026-12-13",
-          "url": "https://modrinth.com/mod/xaeros-minimap/version/laiSOREa",
-          "prerelease": false,
-          "changelog": "Read changelogs",
-          "source": "modrinth"
         }
       ]
     },
     "xaeros-world-map": {
       "repo": "modrinth:xaeros-world-map",
       "source": "modrinth",
-      "tag": "forge-26.4-1.47.8",
-      "name": "Xaero's World Map 1.47.8",
-      "publishedAt": "2026-12-17",
-      "url": "https://modrinth.com/mod/xaeros-world-map/version/7rjpkVme",
+      "tag": "neoforge-26.4.1-1.47.9",
+      "name": "Xaero's World Map 1.47.9",
+      "publishedAt": "2026-12-28",
+      "url": "https://modrinth.com/mod/xaeros-world-map/version/p8SlSDN6",
       "prerelease": false,
       "changelog": "Read changelogs",
       "history": [
+        {
+          "tag": "neoforge-26.4.1-1.47.9",
+          "name": "Xaero's World Map 1.47.9",
+          "publishedAt": "2026-12-28",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/p8SlSDN6",
+          "prerelease": false,
+          "changelog": "Read changelogs",
+          "source": "modrinth"
+        },
         {
           "tag": "forge-26.4-1.47.8",
           "name": "Xaero's World Map 1.47.8",
@@ -2823,15 +2832,6 @@
           "name": "Xaero's World Map 1.47.6",
           "publishedAt": "2026-12-13",
           "url": "https://modrinth.com/mod/xaeros-world-map/version/CDK4IO2A",
-          "prerelease": false,
-          "changelog": "Read changelogs",
-          "source": "modrinth"
-        },
-        {
-          "tag": "forge-26.3-1.47.6",
-          "name": "Xaero's World Map 1.47.6",
-          "publishedAt": "2026-12-13",
-          "url": "https://modrinth.com/mod/xaeros-world-map/version/O2GupzH8",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
@@ -3008,12 +3008,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11325,
+      "count": 11330,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4713,
+      "count": 4712,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11507,
+      "count": 11513,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3063,7 +3063,7 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1197,
+      "count": 1196,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5907,
+      "count": 5908,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12919,
+      "count": 12918,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3163,7 +3163,7 @@
       "url": "https://github.com/squeek502/AppleSkin"
     },
     "biomes-o-plenty": {
-      "count": 912,
+      "count": 913,
       "platform": "github",
       "url": "https://github.com/Glitchfiend/BiomesOPlenty"
     },
@@ -3198,7 +3198,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4693,
+      "count": 4694,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3218,7 +3218,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3246,
+      "count": 3247,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
@@ -3233,7 +3233,7 @@
       "url": "https://github.com/vectorwing/FarmersDelight"
     },
     "fast-better-grass": {
-      "count": 1197,
+      "count": 1196,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -3248,7 +3248,7 @@
       "url": "https://github.com/Snownee/Jade"
     },
     "jei": {
-      "count": 1071,
+      "count": 1072,
       "platform": "github",
       "url": "https://github.com/mezz/JustEnoughItems"
     },
@@ -3293,7 +3293,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1973,
+      "count": 1974,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },

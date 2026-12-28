@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:10:34.858Z",
+  "updatedAt": "2026-12-28T20:21:12.442Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -340,6 +340,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "XGfpNJFqJWE",
+          "title": "Minecraft But Your XP = Wealth!",
+          "published": "2026-12-28"
+        },
+        {
           "id": "UYgml7DjE1g",
           "title": "Testing Secret Minecraft Abandoned Myths That Are Actually Real...",
           "published": "2026-12-16"
@@ -348,11 +353,6 @@
           "id": "y8ccGvuywug",
           "title": "DARKHEROES: SHENG HAS ARRIVED!! [Season 4 Episode 1]",
           "published": "2026-11-14"
-        },
-        {
-          "id": "L08ty_UG1Xo",
-          "title": "I Can Turn Any BLOCK into GUN in Minecraft!",
-          "published": "2026-11-08"
         }
       ]
     },
@@ -465,6 +465,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "jmyBkdhDVew",
+          "title": "A BULLY GIRL Fell in LOVE with JJ!",
+          "published": "2026-12-28"
+        },
+        {
           "id": "495SREA9ynk",
           "title": "JJ's Body Became REALISTIC in Minecraft!",
           "published": "2026-12-27"
@@ -473,11 +478,6 @@
           "id": "b-sgADp-wYM",
           "title": "JJ GLITCH SNAPPED in Minecraft!",
           "published": "2026-12-26"
-        },
-        {
-          "id": "VcuqoMiLxJw",
-          "title": "YOU were TRAPPED by SANTA GIRLS",
-          "published": "2026-12-25"
         }
       ]
     }
