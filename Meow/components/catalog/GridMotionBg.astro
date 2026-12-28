@@ -17,7 +17,7 @@ const revMap = ((reviewsData as any)?.projects || {}) as Record<string, { averag
 
 const usable = PROJECTS.filter((p) => {
   if (p.dangerReport) return false;
-  const img = p.banner || (p.screenshots && p.screenshots[0]) || p.icon;
+  const img = String(p.banner || (p.screenshots && p.screenshots[0]) || p.icon || '').trim();
   return Boolean(img && img !== '/favicon.svg');
 });
 

@@ -1493,14 +1493,21 @@
                 .map((el) => (el.getAttribute('data-slug') || '').toLowerCase())
                 .filter(Boolean)
             );
+            const existingNames = new Set(
+              Array.from(document.querySelectorAll(`.project-dossier[data-category="${cat}"]`))
+                .map((el) => (el.getAttribute('data-project-name') || '').toLowerCase().replace(/[^a-z0-9]+/g, '').trim())
+                .filter(Boolean)
+            );
             const frag = document.createDocumentFragment();
             let baseIdx = document.querySelectorAll('.project-dossier').length;
             const isUk = document.documentElement.lang === 'uk';
             const catLabel = cat.toUpperCase();
             for (const item of list) {
               const sl = String(item.slug || '').toLowerCase();
-              if (!sl || existingSlugs.has(sl)) continue;
+              const nm = String(item.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '').trim();
+              if (!sl || existingSlugs.has(sl) || (nm && existingNames.has(nm))) continue;
               existingSlugs.add(sl);
+              if (nm) existingNames.add(nm);
               const art = document.createElement('article');
               art.className = 'project-dossier paper-panel';
               art.setAttribute('data-slug', sl);

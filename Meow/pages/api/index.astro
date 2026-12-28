@@ -74,6 +74,7 @@ const totalProjects = PROJECTS.length;
       .topbar {
         display: flex; align-items: center; justify-content: space-between; gap: 0.85rem;
         padding-bottom: 1rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+        position: relative; z-index: 60;
       }
       .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 900; font-size: 1.05rem; color: var(--ink); }
       .brand:hover { text-decoration: none; }
@@ -103,7 +104,7 @@ const totalProjects = PROJECTS.length;
         padding: 0.38rem; border-radius: 13px; background: #141412;
         border: 1.5px solid rgba(245, 158, 11, 0.38);
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
-        display: none; flex-direction: column; gap: 0.14rem; z-index: 9999;
+        display: none; flex-direction: column; gap: 0.14rem; z-index: 99999;
         scrollbar-width: thin; scrollbar-color: rgba(245, 158, 11, 0.5) #141412;
       }
       .lang-menu::-webkit-scrollbar { width: 6px; }
