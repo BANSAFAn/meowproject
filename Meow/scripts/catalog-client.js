@@ -1368,6 +1368,7 @@
             const frag = document.createDocumentFragment();
             let baseIdx = document.querySelectorAll('.project-dossier').length;
             const isUk = document.documentElement.lang === 'uk';
+            const ct = getCardT();
             for (const s of list) {
               const sl = String(s.slug || '').toLowerCase();
               if (!sl || existingSlugs.has(sl)) continue;
@@ -1395,12 +1396,10 @@
               );
               art.style.display = 'none';
 
-              const modeBadge = s.accessMode === 'offline'
-                ? (isUk ? 'Піратка' : 'Cracked')
-                : (isUk ? 'Ліцензія' : 'Licensed');
+              const modeBadge = s.accessMode === 'offline' ? ct.crack : ct.lic;
               const modeColor = s.accessMode === 'offline' ? '#f59e0b' : '#22c55e';
               const onlineBadge = s.onlineHint > 0
-                ? `<span class="meta-pill mono" style="color:#4ade80;border-color:rgba(34,197,94,0.35);">● ${Number(s.onlineHint).toLocaleString()} ${isUk ? 'онлайн' : 'online'}</span>`
+                ? `<span class="meta-pill mono" style="color:#4ade80;border-color:rgba(34,197,94,0.35);">● ${Number(s.onlineHint).toLocaleString()} ${ct.online}</span>`
                 : '';
               const reviewHref = `https://github.com/BANSAFAn/meowproject/issues/new?title=${encodeURIComponent(`server: ${s.name}`)}&body=${encodeURIComponent(`### Server\n${s.name} (${s.ip})\n\n[rating](90)\n\n`)}`;
               const serverIp = String(s.ip || s.host || '').trim();
@@ -1408,11 +1407,11 @@
                 ? s.icon
                 : (serverIp ? `https://api.mcstatus.io/v2/icon/${encodeURIComponent(serverIp)}` : '/favicon.svg');
               const cleanDesc = String(s.description || s.tagline || '').trim()
-                || (isUk ? `${s.name} — онлайн Minecraft-сервер (${serverIp}).` : `${s.name} — online Minecraft server (${serverIp}).`);
+                || `${s.name} — Minecraft (${serverIp}).`;
               const displayTags = (s.tags || []).filter((tg) => !/^(server|minecraft server)$/i.test(String(tg)));
               const tagsHtml = (displayTags.length ? displayTags : [s.accessMode === 'offline' ? 'Cracked' : 'Java', 'Multiplayer']).slice(0, 6).map((tg) => `<span class="tag-chip">#${escHtml(tg)}</span>`).join('');
-              const copyLabel = isUk ? 'Копіювати IP' : 'Copy IP';
-              const reviewLabel = isUk ? 'Відгук (GitHub Issue)' : 'Review (GitHub Issue)';
+              const copyLabel = ct.copyIp;
+              const reviewLabel = ct.review;
 
               art.innerHTML = `
                 <div class="dossier-top-bar">
@@ -1435,7 +1434,7 @@
                       <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.65rem;">
                         <code class="mono" style="padding:0.28rem 0.58rem;border-radius:7px;background:var(--paper-inset);border:1px solid var(--border);font-size:0.8rem;color:var(--accent);">${escHtml(s.ip)}</code>
                         <button type="button" class="paper-btn ml-copy-ip-btn" data-copy-ip="${escHtml(s.ip)}" style="height:30px;padding:0 0.68rem;font-size:0.76rem;">${copyLabel}</button>
-                        ${s.website ? `<a href="${escHtml(s.website)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;text-decoration:none;">${isUk ? 'Сайт ↗' : 'Website ↗'}</a>` : ''}
+                        ${s.website ? `<a href="${escHtml(s.website)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;text-decoration:none;">${ct.site}</a>` : ''}
                         <a href="${reviewHref}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;">${reviewLabel}</a>
                       </div>
                       ${tagsHtml ? `<div class="tag-list" style="display:flex;gap:0.35rem;flex-wrap:wrap;">${tagsHtml}</div>` : ''}
@@ -1453,7 +1452,7 @@
                 const ipVal = btn.getAttribute('data-copy-ip') || '';
                 navigator.clipboard?.writeText(ipVal);
                 const prev = btn.textContent;
-                btn.textContent = isUk ? 'Скопійовано!' : 'Copied!';
+                btn.textContent = ct.copied;
                 setTimeout(() => { btn.textContent = prev; }, 1600);
               });
             });
@@ -1472,6 +1471,27 @@
           shader: '/data/modrinth/shaders.json',
           resourcepack: '/data/modrinth/resourcepacks.json',
         };
+        const CARD_I18N = {
+          uk: { dlNow: 'Завантажити зараз', src: 'Код ↗', site: 'Сайт ↗', copyIp: 'Копіювати IP', copied: 'Скопійовано!', review: 'Відгук (GitHub Issue)', lic: 'Ліцензія', crack: 'Піратка', online: 'онлайн', today: 'Сьогодні', dAgo: 'дн. тому', by: 'від', dl: 'зав.' },
+          en: { dlNow: 'Download Now', src: 'Source ↗', site: 'Website ↗', copyIp: 'Copy IP', copied: 'Copied!', review: 'Review (GitHub Issue)', lic: 'Licensed', crack: 'Cracked', online: 'online', today: 'Today', dAgo: 'd ago', by: 'by', dl: 'dl' },
+          de: { dlNow: 'Jetzt laden', src: 'Quellcode ↗', site: 'Website ↗', copyIp: 'IP kopieren', copied: 'Kopiert!', review: 'Bewerten (GitHub)', lic: 'Lizenziert', crack: 'Cracked', online: 'online', today: 'Heute', dAgo: 'T. her', by: 'von', dl: 'DL' },
+          pl: { dlNow: 'Pobierz teraz', src: 'Kod ↗', site: 'Strona ↗', copyIp: 'Kopiuj IP', copied: 'Skopiowano!', review: 'Recenzja (GitHub)', lic: 'Licencja', crack: 'Cracked', online: 'online', today: 'Dziś', dAgo: 'dni temu', by: 'od', dl: 'pob.' },
+          be: { dlNow: 'Спампаваць зараз', src: 'Код ↗', site: 'Сайт ↗', copyIp: 'Капіяваць IP', copied: 'Скапіявана!', review: 'Водгук (GitHub)', lic: 'Ліцэнзія', crack: 'Піратка', online: 'онлайн', today: 'Сёння', dAgo: 'дн. таму', by: 'ад', dl: 'спамп.' },
+          kk: { dlNow: 'Қазір жүктеу', src: 'Код ↗', site: 'Сайт ↗', copyIp: 'IP көшіру', copied: 'Көшірілді!', review: 'Пікір (GitHub)', lic: 'Лицензия', crack: 'Лицензиясыз', online: 'онлайн', today: 'Бүгін', dAgo: 'күн бұрын', by: 'авторы', dl: 'жүкт.' },
+          cs: { dlNow: 'Stáhnout nyní', src: 'Kód ↗', site: 'Web ↗', copyIp: 'Kopírovat IP', copied: 'Zkopírováno!', review: 'Recenze (GitHub)', lic: 'Licence', crack: 'Cracked', online: 'online', today: 'Dnes', dAgo: 'dní zpět', by: 'od', dl: 'st.' },
+          ro: { dlNow: 'Descarcă acum', src: 'Sursă ↗', site: 'Site ↗', copyIp: 'Copiază IP', copied: 'Copiat!', review: 'Recenzie (GitHub)', lic: 'Licență', crack: 'Cracked', online: 'online', today: 'Astăzi', dAgo: 'zile în urmă', by: 'de', dl: 'desc.' },
+          mo: { dlNow: 'Descarcă acum', src: 'Sursă ↗', site: 'Site ↗', copyIp: 'Copiază IP', copied: 'Copiat!', review: 'Recenzie (GitHub)', lic: 'Licență', crack: 'Cracked', online: 'online', today: 'Astăzi', dAgo: 'zile în urmă', by: 'de', dl: 'desc.' },
+          hu: { dlNow: 'Letöltés most', src: 'Forrás ↗', site: 'Weboldal ↗', copyIp: 'IP másolása', copied: 'Másolva!', review: 'Vélemény (GitHub)', lic: 'Eredeti', crack: 'Cracked', online: 'online', today: 'Ma', dAgo: 'napja', by: 'készítette', dl: 'let.' },
+          fr: { dlNow: 'Télécharger', src: 'Code ↗', site: 'Site ↗', copyIp: 'Copier IP', copied: 'Copié !', review: 'Avis (GitHub)', lic: 'Officiel', crack: 'Cracké', online: 'en ligne', today: "Aujourd'hui", dAgo: 'j', by: 'par', dl: 'tél.' },
+          es: { dlNow: 'Descargar ahora', src: 'Código ↗', site: 'Sitio ↗', copyIp: 'Copiar IP', copied: '¡Copiado!', review: 'Reseña (GitHub)', lic: 'Licencia', crack: 'No-Premium', online: 'en línea', today: 'Hoy', dAgo: 'd atrás', by: 'por', dl: 'desc.' },
+          tr: { dlNow: 'Şimdi indir', src: 'Kaynak ↗', site: 'Site ↗', copyIp: 'IP Kopyala', copied: 'Kopyalandı!', review: 'Yorum (GitHub)', lic: 'Lisanslı', crack: 'Korsan', online: 'çevrimiçi', today: 'Bugün', dAgo: 'gün önce', by: 'yapan', dl: 'ind.' },
+          zh: { dlNow: '立即下载', src: '源码 ↗', site: '官网 ↗', copyIp: '复制 IP', copied: '已复制！', review: '评价 (GitHub)', lic: '正版', crack: '离线', online: '在线', today: '今天', dAgo: '天前', by: '作者', dl: '下载' },
+          ja: { dlNow: '今すぐDL', src: 'ソース ↗', site: 'サイト ↗', copyIp: 'IPをコピー', copied: 'コピー済', review: 'レビュー (GitHub)', lic: '正規版', crack: 'オフライン', online: 'オンライン', today: '今日', dAgo: '日前', by: '制作', dl: 'DL' },
+        };
+        function getCardT() {
+          const lc = String(document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+          return CARD_I18N[lc] || CARD_I18N.en;
+        }
         function fmtDl(n) {
           const v = Number(n || 0);
           if (v >= 1e6) return (v / 1e6).toFixed(1) + 'M';
@@ -1528,9 +1548,10 @@
                 `${cat}: ${item.name || ''} ${item.author || ''} ${item.desc || ''} ${(item.categories || []).join(' ')}`.toLowerCase()
               );
               art.style.display = 'none';
+              const ct = getCardT();
               const tagsHtml = (item.categories || []).slice(0, 5).map((tg) => `<span class="tag-chip">#${escHtml(tg)}</span>`).join('');
-              const dlLabel = isUk ? 'Завантажити зараз' : 'Download Now';
-              const openLabel = isUk ? 'Modrinth ↗' : 'Modrinth ↗';
+              const dlLabel = ct.dlNow;
+              const openLabel = 'Modrinth ↗';
               const vers = Array.isArray(item.versions) && item.versions.length ? item.versions.join('–') : 'Java Edition';
               const initials = String(item.name || sl).replace(/[^A-Za-zА-Яа-я0-9 ]+/g, ' ').trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase() || 'ML';
               const palette = ['#f59e0b', '#fbbf24', '#38bdf8', '#4ade80', '#f87171', '#c084fc'];
@@ -1542,7 +1563,7 @@
               if (item.updated) {
                 const days = Math.max(0, Math.floor((Date.now() - Date.parse(item.updated)) / 86400000));
                 if (days <= 30) {
-                  freshHtml = `<span class="ml-fresh-pill">${days === 0 ? (isUk ? 'Сьогодні' : 'Today') : (isUk ? `${days} дн. тому` : `${days}d ago`)}</span>`;
+                  freshHtml = `<span class="ml-fresh-pill">${days === 0 ? ct.today : `${days} ${ct.dAgo}`}</span>`;
                 }
               }
               art.innerHTML = `
@@ -1550,7 +1571,7 @@
                   <span>// ${catLabel}</span>
                   <div class="dossier-top-right">
                     ${freshHtml}
-                    <span class="meta-pill mono" style="color:#4ade80;border-color:rgba(34,197,94,0.35);">${fmtDl(item.downloads)} dl</span>
+                    <span class="meta-pill mono" style="color:#4ade80;border-color:rgba(34,197,94,0.35);">${fmtDl(item.downloads)} ${ct.dl}</span>
                     <span class="meta-pill mono">${escHtml(item.license || 'Modrinth')}</span>
                   </div>
                 </div>
@@ -1560,14 +1581,14 @@
                     <div style="flex:1;min-width:220px;">
                       <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.25rem;">
                         <h2 class="dossier-title" style="margin:0;font-size:1.06rem;">${escHtml(item.name)}</h2>
-                        <span class="meta-pill mono" style="font-size:0.7rem;">by ${escHtml(item.author || 'community')}</span>
+                        <span class="meta-pill mono" style="font-size:0.7rem;">${ct.by} ${escHtml(item.author || 'community')}</span>
                         <span class="meta-pill mono" style="font-size:0.7rem;">MC ${escHtml(vers)}</span>
                       </div>
                       <p style="margin:0 0 0.55rem;color:var(--ink-muted);font-size:0.84rem;line-height:1.45;">${escHtml(item.desc || item.name)}</p>
                       <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
                         <button type="button" class="paper-btn paper-btn-accent" data-dl-modrinth="${escHtml(sl)}" data-dl-name="${escHtml(item.name)}" style="height:30px;padding:0 0.72rem;font-size:0.75rem;">${dlLabel}</button>
                         <a href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">${openLabel}</a>
-                        ${item.sourceUrl ? `<a href="${escHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">${isUk ? 'Код ↗' : 'Source ↗'}</a>` : ''}
+                        ${item.sourceUrl ? `<a href="${escHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">${ct.src}</a>` : ''}
                         ${item.wikiUrl ? `<a href="${escHtml(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">Wiki ↗</a>` : ''}
                         ${item.discordUrl ? `<a href="${escHtml(item.discordUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">Discord ↗</a>` : ''}
                       </div>

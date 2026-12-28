@@ -85,6 +85,20 @@ const flagEmojis: Record<string, string> = {
 };
 
 const MONOBANK_URL = 'https://send.monobank.ua/jar/7cQ5hJtFDy';
+const DL_NOW_LBL: Record<string, string> = {
+  uk: 'Завантажити зараз', en: 'Download Now', de: 'Jetzt laden', pl: 'Pobierz teraz',
+  be: 'Спампаваць зараз', kk: 'Қазір жүктеу', cs: 'Stáhnout nyní', ro: 'Descarcă acum',
+  mo: 'Descarcă acum', hu: 'Letöltés most', fr: 'Télécharger', es: 'Descargar ahora',
+  tr: 'Şimdi indir', zh: '立即下载', ja: '今すぐDL',
+};
+const LIB_BTN_LBL: Record<string, string> = {
+  uk: 'Бібліотека', en: 'Library', de: 'Bibliothek', pl: 'Biblioteka',
+  be: 'Бібліятэка', kk: 'Кітапхана', cs: 'Knihovna', ro: 'Bibliotecă',
+  mo: 'Bibliotecă', hu: 'Könyvtár', fr: 'Bibliothèque', es: 'Biblioteca',
+  tr: 'Kütüphane', zh: '资源库', ja: 'ライブラリ',
+};
+const dlNowText = DL_NOW_LBL[lang] || 'Download Now';
+const libBtnText = `${LIB_BTN_LBL[lang] || 'Library'} (4,368+)`;
 const KOFI_URL = 'https://ko-fi.com/meowlab';
 const YOUTUBE_JOIN_URL = 'https://www.youtube.com/@Baneronetwo/join';
 
@@ -614,7 +628,7 @@ const clientConfig = {
                   </button>
                   <a href="/library/" class="hero-pill-link">
                     <svg width="13" height="13" viewBox="0 0 16 16" fill="var(--accent)" aria-hidden="true"><rect x="1" y="2" width="4" height="12"/><rect x="6" y="2" width="4" height="12"/><rect x="11" y="4" width="4" height="10"/></svg>
-                    <span>Library (4,368+)</span>
+                    <span>{libBtnText}</span>
                   </a>
                   <a href={KOFI_URL} target="_blank" rel="noopener noreferrer" class="hero-pill-link">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="#ff5e5b" aria-hidden="true"><path d="M20 7h-2V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v7a6 6 0 0 0 6 6h4a6 6 0 0 0 5.91-5H20a3.5 3.5 0 0 0 0-7zm0 5h-1V9h1a1.5 1.5 0 0 1 0 3zm-8.95 2.45a.75.75 0 0 1-1.06 0l-2.18-2.17a1.88 1.88 0 0 1 2.66-2.66l.05.05.05-.05a1.88 1.88 0 1 1 2.66 2.66l-2.18 2.17z"/></svg>
@@ -1414,6 +1428,22 @@ const clientConfig = {
                         <a href={getProjectHref(lang, project.slug)} class="dossier-title-link">
                           <h2 class="dossier-title">{project.name}</h2>
                         </a>
+                        {(() => {
+                          const ghSrc = (project.sourceLinks || []).find((s) => /github\.com\/[^/\s]+\/[^/\s#?]+/i.test(s.url || ''));
+                          const m = ghSrc?.url?.match(/github\.com\/([^/\s]+\/[^/\s#?]+)/i);
+                          const ghRepo = m ? m[1].replace(/\.git$/i, '') : '';
+                          return (project.isOpenSource && ghRepo && !project.dangerReport) ? (
+                            <button
+                              type="button"
+                              class="paper-btn paper-btn-accent"
+                              data-dl-github={ghRepo}
+                              data-dl-name={project.name}
+                              style="height:28px;padding:0 0.68rem;font-size:0.74rem;margin-top:0.35rem;"
+                            >
+                              {dlNowText}
+                            </button>
+                          ) : null;
+                        })()}
                         <p class="dossier-tagline">{tagline}</p>
                       </div>
                     </div>
@@ -2815,6 +2845,7 @@ const clientConfig = {
       brandDisplay={brandDisplay}
       monobankUrl={MONOBANK_URL}
       youtubeJoinUrl={YOUTUBE_JOIN_URL}
+      lang={lang}
     />
 
     <CatalogModals

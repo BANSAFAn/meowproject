@@ -9,9 +9,16 @@ interface Props {
   brandDisplay: string;
   monobankUrl: string;
   youtubeJoinUrl: string;
+  lang?: string;
 }
 
-const { t, brandDisplay, monobankUrl: MONOBANK_URL, youtubeJoinUrl: YOUTUBE_JOIN_URL } = Astro.props;
+const { t, brandDisplay, monobankUrl: MONOBANK_URL, youtubeJoinUrl: YOUTUBE_JOIN_URL, lang = 'en' } = Astro.props;
+const DATA_LBL: Record<string, string> = {
+  uk: 'Дані', en: 'Data', de: 'Daten', pl: 'Dane', be: 'Даныя', kk: 'Деректер',
+  cs: 'Data', ro: 'Date', mo: 'Date', hu: 'Adatok', fr: 'Données', es: 'Datos',
+  tr: 'Veri', zh: '数据', ja: 'データ',
+};
+const dataWord = DATA_LBL[lang] || 'Data';
 ---
 <footer class="site-footer ml-ft-compact">
   <div class="container ml-ft-wrap">
@@ -97,7 +104,7 @@ const { t, brandDisplay, monobankUrl: MONOBANK_URL, youtubeJoinUrl: YOUTUBE_JOIN
         <a href="/sitemap.xml" class="ml-ft-sub-btn">Sitemap</a>
         <button type="button" class="ml-ft-sub-btn ml-ft-sub-danger" data-switch-view="report">{t.footerReportThreatLink}</button>
       </div>
-      <span class="ml-ft-copy-txt">© MeowLab · Data: <a href="https://modrinth.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">Modrinth</a> · <a href="https://www.curseforge.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">CurseForge</a> · 0 Auth</span>
+      <span class="ml-ft-copy-txt">© MeowLab · {dataWord}: <a href="https://modrinth.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">Modrinth</a> · <a href="https://www.curseforge.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">CurseForge</a> · 0 Auth</span>
     </div>
   </div>
 </footer>
