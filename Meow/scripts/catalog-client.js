@@ -1464,6 +1464,103 @@
           }
         }
 
+        const modrinthLoaded = {};
+        const modrinthLoading = {};
+        const MODRINTH_FILES = {
+          mod: '/data/modrinth/mods.json',
+          shader: '/data/modrinth/shaders.json',
+          resourcepack: '/data/modrinth/resourcepacks.json',
+        };
+        function fmtDl(n) {
+          const v = Number(n || 0);
+          if (v >= 1e6) return (v / 1e6).toFixed(1) + 'M';
+          if (v >= 1e3) return (v / 1e3).toFixed(1) + 'K';
+          return String(v);
+        }
+        async function ensureExtendedModrinthLoaded(cat) {
+          if (!MODRINTH_FILES[cat] || modrinthLoaded[cat] || modrinthLoading[cat] || singleProjectSlug) return;
+          const stack = document.querySelector('.projects-stack');
+          if (!stack) return;
+          modrinthLoading[cat] = true;
+          try {
+            const res = await fetch(MODRINTH_FILES[cat]);
+            if (!res.ok) return;
+            const list = await res.json();
+            if (!Array.isArray(list)) return;
+            const existingSlugs = new Set(
+              Array.from(document.querySelectorAll(`.project-dossier[data-category="${cat}"]`))
+                .map((el) => (el.getAttribute('data-slug') || '').toLowerCase())
+                .filter(Boolean)
+            );
+            const frag = document.createDocumentFragment();
+            let baseIdx = document.querySelectorAll('.project-dossier').length;
+            const isUk = document.documentElement.lang === 'uk';
+            const catLabel = cat.toUpperCase();
+            for (const item of list) {
+              const sl = String(item.slug || '').toLowerCase();
+              if (!sl || existingSlugs.has(sl)) continue;
+              existingSlugs.add(sl);
+              const art = document.createElement('article');
+              art.className = 'project-dossier paper-panel';
+              art.setAttribute('data-slug', sl);
+              art.setAttribute('data-category', cat);
+              art.setAttribute('data-tags', (item.categories || []).join(',').toLowerCase());
+              art.setAttribute('data-project-name', item.name || sl);
+              art.setAttribute('data-project-index', String(baseIdx++));
+              art.setAttribute('data-added-at', item.updated ? String(Math.floor(Date.parse(item.updated) / 1000) || 0) : '0');
+              art.setAttribute('data-project-score', String(Math.min(100, Math.round(50 + Math.log10((item.downloads || 1) + 1) * 6))));
+              art.setAttribute('data-license', /gpl|mit|lgpl|apache|bsd|mpl|cc0|unlicense/i.test(item.license || '') ? 'opensource' : 'proprietary');
+              art.setAttribute('data-opensource', /gpl|mit|lgpl|apache|bsd|mpl|cc0|unlicense/i.test(item.license || '') ? 'true' : 'false');
+              art.setAttribute('data-verified', 'true');
+              art.setAttribute('data-danger', 'false');
+              art.setAttribute('data-sponsor', 'false');
+              art.setAttribute('data-login-modes', '');
+              art.setAttribute(
+                'data-search',
+                `${cat}: ${item.name || ''} ${item.author || ''} ${item.desc || ''} ${(item.categories || []).join(' ')}`.toLowerCase()
+              );
+              art.style.display = 'none';
+              const tagsHtml = (item.categories || []).slice(0, 5).map((tg) => `<span class="tag-chip">#${escHtml(tg)}</span>`).join('');
+              const openLabel = isUk ? 'Відкрити на Modrinth ↗' : 'Open on Modrinth ↗';
+              const vers = Array.isArray(item.versions) && item.versions.length ? item.versions.join(', ') : 'Java Edition';
+              art.innerHTML = `
+                <div class="dossier-top-bar">
+                  <span>// ${catLabel}</span>
+                  <div class="dossier-top-right">
+                    <span class="meta-pill mono" style="color:#4ade80;border-color:rgba(34,197,94,0.35);">${fmtDl(item.downloads)} dl</span>
+                    <span class="meta-pill mono">${escHtml(item.license || 'Modrinth')}</span>
+                  </div>
+                </div>
+                <div class="dossier-body" style="padding:1rem 1.15rem;">
+                  <div style="display:flex;align-items:flex-start;gap:0.9rem;flex-wrap:wrap;">
+                    <img src="${escHtml(item.icon || '/favicon.svg')}" alt="${escHtml(item.name)}" width="52" height="52" loading="lazy" decoding="async" style="border-radius:8px;object-fit:cover;background:#1d1d1a;border:1.5px solid var(--border);flex-shrink:0;" onerror="this.onerror=null;this.src='/favicon.svg'" />
+                    <div style="flex:1;min-width:220px;">
+                      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.3rem;">
+                        <h3 class="dossier-title" style="margin:0;font-size:1.12rem;">${escHtml(item.name)}</h3>
+                        <span class="meta-pill mono" style="font-size:0.72rem;">by ${escHtml(item.author || 'community')}</span>
+                        <span class="meta-pill mono" style="font-size:0.72rem;">${escHtml(vers)}</span>
+                      </div>
+                      <p style="margin:0 0 0.65rem;color:var(--ink-muted);font-size:0.86rem;line-height:1.48;">${escHtml(item.desc || item.name)}</p>
+                      <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.55rem;">
+                        <a href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-accent" style="height:30px;padding:0 0.72rem;font-size:0.76rem;text-decoration:none;">${openLabel}</a>
+                        ${item.updated ? `<span class="meta-pill mono" style="font-size:0.72rem;">${escHtml(item.updated)}</span>` : ''}
+                      </div>
+                      ${tagsHtml ? `<div class="tag-list" style="display:flex;gap:0.35rem;flex-wrap:wrap;">${tagsHtml}</div>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `;
+              frag.appendChild(art);
+            }
+            stack.appendChild(frag);
+            modrinthLoaded[cat] = true;
+            filterProjects(false);
+          } catch (_) {
+          } finally {
+            modrinthLoading[cat] = false;
+          }
+        }
+
         tabButtons.forEach((btn) => {
           btn.addEventListener('click', (e) => {
             if (!window.location.pathname.includes('/project/') && cards.length > 1) {
@@ -1477,6 +1574,7 @@
               updateVisibleTagsForCategory(activeCategory);
               filterProjects();
               if (activeCategory === 'server') ensureExtendedServersLoaded();
+              if (MODRINTH_FILES[activeCategory]) ensureExtendedModrinthLoaded(activeCategory);
             }
           });
         });
@@ -1488,6 +1586,7 @@
         } catch (_) {}
         filterProjects();
         if (activeCategory === 'server') ensureExtendedServersLoaded();
+        if (MODRINTH_FILES[activeCategory]) ensureExtendedModrinthLoaded(activeCategory);
 
         const modal = document.getElementById('lightbox-modal');
         const modalImg = document.getElementById('lightbox-img');
