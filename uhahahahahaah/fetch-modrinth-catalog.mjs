@@ -7,9 +7,9 @@ const PAGE_SIZE = 100;
 const USER_AGENT = 'MeowLab-Catalog/2.0 (https://meowlab.fun; github.com/BANSAFAn/meowproject)';
 
 const TARGETS = [
-  { type: 'mod', file: 'mods.json', target: 1100 },
-  { type: 'shader', file: 'shaders.json', target: 1000 },
-  { type: 'resourcepack', file: 'resourcepacks.json', target: 1000 },
+  { type: 'mod', file: 'mods.json', target: 2000 },
+  { type: 'shader', file: 'shaders.json', target: 1200 },
+  { type: 'resourcepack', file: 'resourcepacks.json', target: 1200 },
 ];
 
 function sleep(ms) {

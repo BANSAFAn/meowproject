@@ -1403,7 +1403,14 @@
                 ? `<span class="meta-pill mono" style="color:#4ade80;border-color:rgba(34,197,94,0.35);">● ${Number(s.onlineHint).toLocaleString()} ${isUk ? 'онлайн' : 'online'}</span>`
                 : '';
               const reviewHref = `https://github.com/BANSAFAn/meowproject/issues/new?title=${encodeURIComponent(`server: ${s.name}`)}&body=${encodeURIComponent(`### Server\n${s.name} (${s.ip})\n\n[rating](90)\n\n`)}`;
-              const tagsHtml = (s.tags || []).slice(0, 6).map((tg) => `<span class="tag-chip">#${escHtml(tg)}</span>`).join('');
+              const serverIp = String(s.ip || s.host || '').trim();
+              const iconUrl = s.icon && !String(s.icon).includes('/favicon.svg')
+                ? s.icon
+                : (serverIp ? `https://api.mcstatus.io/v2/icon/${encodeURIComponent(serverIp)}` : '/favicon.svg');
+              const cleanDesc = String(s.description || s.tagline || '').trim()
+                || (isUk ? `${s.name} — онлайн Minecraft-сервер (${serverIp}).` : `${s.name} — online Minecraft server (${serverIp}).`);
+              const displayTags = (s.tags || []).filter((tg) => !/^(server|minecraft server)$/i.test(String(tg)));
+              const tagsHtml = (displayTags.length ? displayTags : [s.accessMode === 'offline' ? 'Cracked' : 'Java', 'Multiplayer']).slice(0, 6).map((tg) => `<span class="tag-chip">#${escHtml(tg)}</span>`).join('');
               const copyLabel = isUk ? 'Копіювати IP' : 'Copy IP';
               const reviewLabel = isUk ? 'Відгук (GitHub Issue)' : 'Review (GitHub Issue)';
 
@@ -1417,14 +1424,14 @@
                 </div>
                 <div class="dossier-body" style="padding:1rem 1.15rem;">
                   <div style="display:flex;align-items:flex-start;gap:0.9rem;flex-wrap:wrap;">
-                    <img src="${escHtml(s.icon || '/favicon.svg')}" alt="${escHtml(s.name)}" width="52" height="52" loading="lazy" decoding="async" style="border-radius:11px;object-fit:cover;background:#1d1d1a;border:1px solid var(--border);flex-shrink:0;" onerror="this.src='/favicon.svg'" />
+                    <img src="${escHtml(iconUrl)}" alt="${escHtml(s.name)}" width="52" height="52" loading="lazy" decoding="async" style="border-radius:8px;object-fit:cover;background:#1d1d1a;border:1.5px solid var(--border);flex-shrink:0;image-rendering:pixelated;" onerror="this.onerror=null;this.src='/favicon.svg'" />
                     <div style="flex:1;min-width:220px;">
                       <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
                         <h3 class="dossier-title" style="margin:0;font-size:1.12rem;">${escHtml(s.name)}</h3>
                         <span class="meta-pill mono" style="font-size:0.72rem;">${escHtml(s.country || 'GLOBAL')}</span>
                         <span class="meta-pill mono" style="font-size:0.72rem;">${escHtml((s.platforms || ['Java Edition']).join(', '))}</span>
                       </div>
-                      <p style="margin:0 0 0.65rem;color:var(--ink-muted);font-size:0.86rem;line-height:1.48;">${escHtml(s.tagline || s.description || '')}</p>
+                      <p style="margin:0 0 0.65rem;color:var(--ink-muted);font-size:0.86rem;line-height:1.48;">${escHtml(cleanDesc)}</p>
                       <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.65rem;">
                         <code class="mono" style="padding:0.28rem 0.58rem;border-radius:7px;background:var(--paper-inset);border:1px solid var(--border);font-size:0.8rem;color:var(--accent);">${escHtml(s.ip)}</code>
                         <button type="button" class="paper-btn ml-copy-ip-btn" data-copy-ip="${escHtml(s.ip)}" style="height:30px;padding:0 0.68rem;font-size:0.76rem;">${copyLabel}</button>

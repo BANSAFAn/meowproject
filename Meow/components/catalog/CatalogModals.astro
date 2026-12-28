@@ -179,8 +179,8 @@ const isUk = /новини/i.test(t.newsModalTitle || '');
                   <>
                     Найбільше оновлення в історії <strong>meowlab.fun</strong> — ще швидше, чистіше, глобально доступніше та зручніше для гравців і розробників:
                     <br /><br />
-                    <strong>• Бібліотека /library/ (3 100+ записів):</strong> <code>1 100+</code> модів, <code>1 000+</code> шейдерів і <code>1 000+</code> ресурспаків із Modrinth API v2 — миттєвий пошук, сортування та пагінація по 24 картки без лагів.<br />
-                    <strong>• Новий репозиторій mod-meowlab-api (1 102 моди):</strong> підключено як git-субмодуль із готовим JS/TS SDK, jsDelivr CDN і автосинхронізацією змін із <code>meowproject</code>.<br />
+                    <strong>• Бібліотека /library/ (4 368+ записів):</strong> <code>2 000+</code> модів, <code>1 168</code> шейдерів і <code>1 200+</code> ресурспаків із Modrinth API v2 — миттєвий пошук по всьому Modrinth (100 000+), сортування та пагінація по 24 картки без лагів.<br />
+                    <strong>• Новий репозиторій mod-meowlab-api (2 000+ модів):</strong> підключено як git-субмодуль із готовим JS/TS SDK, jsDelivr CDN і автосинхронізацією змін із <code>meowproject</code>.<br />
                     <strong>• Очищена база серверів (2 493 унікальних):</strong> видалено <code>149</code> дублікатів і заповнено <code>1 049</code> відсутніх описів (EN/UK) — тепер кожен сервер має повний опис.<br />
                     <strong>• Paper Cat Editorial + GridMotion фон:</strong> прибрано шаблонні градієнти, емодзі та кастомний курсор; додано жорсткі друкарські тіні, плоскі SVG-іконки, гострі паперові кути та фон із реальних проєктів каталогу (TOP + NEW).<br />
                     <strong>• Нові сторінки, підтримка й глобальне SEO:</strong> <strong>Tier List Maker</strong> (<code>/tierlist/</code>), <strong>Пошук гравців</strong> (<code>/skin-editor/</code> — UUID, скін, плащ, NameMC), <strong>Стіна донатерів</strong> (<code>/supporters/</code> — Ko-fi, автосинхронізація Monobank, YouTube Members, спонсор <strong>LifeScreen</strong>), пріоритет <code>/en/</code> у sitemap і чисто англомовні пости на <strong>r/Meowlabs</strong>.
@@ -189,8 +189,8 @@ const isUk = /новини/i.test(t.newsModalTitle || '');
                   <>
                     The biggest release in <strong>meowlab.fun</strong> history — faster, cleaner, globally indexed, and built for both Minecraft players and developers:
                     <br /><br />
-                    <strong>• New /library/ Archive (3,100+ items):</strong> <code>1,100+</code> mods, <code>1,000+</code> shaders, and <code>1,000+</code> resource packs from Modrinth API v2 with instant search, sorting, and smooth 24-card pagination.<br />
-                    <strong>• Dedicated mod-meowlab-api (1,102 mods):</strong> mounted as a git submodule with a zero-auth JS/TS SDK, jsDelivr CDN, and automated sync from <code>meowproject</code>.<br />
+                    <strong>• New /library/ Archive (4,368+ items):</strong> <code>2,000+</code> mods, <code>1,168</code> shaders, and <code>1,200+</code> resource packs from Modrinth API v2 with live search across all of Modrinth (100,000+), sorting, and smooth 24-card pagination.<br />
+                    <strong>• Dedicated mod-meowlab-api (2,000+ mods):</strong> mounted as a git submodule with a zero-auth JS/TS SDK, jsDelivr CDN, and automated sync from <code>meowproject</code>.<br />
                     <strong>• Cleaned Server Registry (2,493 unique servers):</strong> removed <code>149</code> duplicate entries and backfilled <code>1,049</code> missing EN/UK descriptions so every server now has complete info.<br />
                     <strong>• Paper Cat Editorial + GridMotion Backdrop:</strong> removed generic SaaS glows, emojis, and custom cursor; introduced hard-offset ink shadows, crisp corners, flat SVG icons, and an optimized drifting project-card backdrop (TOP + NEW).<br />
                     <strong>• New Pages, Supporters &amp; Global SEO:</strong> <strong>Tier List Maker</strong> (<code>/tierlist/</code>), <strong>Player Lookup</strong> (<code>/skin-editor/</code> — UUID, skin, cape, NameMC), <strong>Supporters Wall</strong> (<code>/supporters/</code> — Ko-fi, automated Monobank sync, YouTube Members, <strong>LifeScreen</strong> sponsor), <code>/en/</code> prioritized in sitemap, and English-only posts on <strong>r/Meowlabs</strong>.
@@ -198,7 +198,7 @@ const isUk = /новини/i.test(t.newsModalTitle || '');
                 )}
               </p>
               <div class="news-highlights-row">
-                <a href="/library/" class="news-highlight-chip" style="text-decoration:none;color:inherit;">{isUk ? 'Library (3 100+ модів)' : 'Library (3,100+ Mods)'}</a>
+                <a href="/library/" class="news-highlight-chip" style="text-decoration:none;color:inherit;">{isUk ? 'Library (4 368+)' : 'Library (4,368+)'}</a>
                 <a href="https://github.com/BANSAFAn/mod-meowlab-api" target="_blank" rel="noopener noreferrer" class="news-highlight-chip" style="text-decoration:none;color:inherit;">mod-meowlab-api</a>
                 <a href="/tierlist/" class="news-highlight-chip" style="text-decoration:none;color:inherit;">Tier List</a>
                 <a href="/skin-editor/" class="news-highlight-chip" style="text-decoration:none;color:inherit;">{isUk ? 'Пошук гравців' : 'Player Lookup'}</a>

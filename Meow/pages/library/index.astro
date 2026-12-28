@@ -129,7 +129,7 @@ const counts = modrinthMeta.counts || { mod: 1100, shader: 1000, resourcepack: 1
         </a>
         <nav class="nav">
           <a href="/" class="btn">Catalog</a>
-          <a href="/library/" class="btn btn-active">Library (3,100+)</a>
+          <a href="/library/" class="btn btn-active">Library (4,368+)</a>
           <a href="/tierlist/" class="btn">Tier List</a>
           <a href="/tools/" class="btn">Tools</a>
           <a href="/api/" class="btn">Open API</a>
@@ -173,11 +173,13 @@ const counts = modrinthMeta.counts || { mod: 1100, shader: 1000, resourcepack: 1
         };
         const PER_PAGE = 24;
         const cache = {};
+        const apiCache = {};
         let curCat = new URLSearchParams(location.search).get('cat');
         if (!FILES[curCat]) curCat = 'mod';
         let curPage = 1;
         let curSort = 'downloads';
         let curQ = '';
+        let liveTimer = 0;
 
         const grid = document.getElementById('lib-grid');
         const pager = document.getElementById('lib-pager');
@@ -202,27 +204,37 @@ const counts = modrinthMeta.counts || { mod: 1100, shader: 1000, resourcepack: 1
           return cache[cat];
         }
 
-        async function render() {
-          document.querySelectorAll('[data-cat]').forEach((b) => {
-            b.classList.toggle('btn-active', b.getAttribute('data-cat') === curCat);
-          });
-          const list = await loadCat(curCat);
-          const q = curQ.trim().toLowerCase();
-          let filtered = q
-            ? list.filter((it) =>
-                (it.name + ' ' + it.desc + ' ' + it.author + ' ' + (it.categories || []).join(' ')).toLowerCase().includes(q)
-              )
-            : [...list];
+        async function fetchLiveModrinth(cat, query, page, sort) {
+          const offset = (page - 1) * PER_PAGE;
+          const idx = sort === 'updated' ? 'updated' : (sort === 'follows' ? 'follows' : 'downloads');
+          const key = `${cat}|${query}|${offset}|${idx}`;
+          if (apiCache[key]) return apiCache[key];
+          const facets = JSON.stringify([[`project_type:${cat}`]]);
+          const url = `https://api.modrinth.com/v2/search?facets=${encodeURIComponent(facets)}&query=${encodeURIComponent(query)}&index=${idx}&limit=${PER_PAGE}&offset=${offset}`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`Modrinth HTTP ${res.status}`);
+          const data = await res.json();
+          const result = {
+            total: Number(data?.total_hits || 0),
+            items: (data?.hits || []).map((h) => ({
+              slug: h.slug,
+              name: h.title,
+              desc: String(h.description || '').slice(0, 180),
+              author: h.author || '',
+              icon: h.icon_url || '',
+              downloads: Number(h.downloads || 0),
+              follows: Number(h.follows || 0),
+              license: h.license || '',
+              categories: Array.isArray(h.categories) ? h.categories.slice(0, 4) : [],
+              url: `https://modrinth.com/${cat}/${h.slug}`,
+              updated: h.date_modified ? String(h.date_modified).slice(0, 10) : '',
+            })),
+          };
+          apiCache[key] = result;
+          return result;
+        }
 
-          filtered.sort((a, b) => {
-            if (curSort === 'updated') return String(b.updated || '').localeCompare(String(a.updated || ''));
-            return Number(b[curSort] || 0) - Number(a[curSort] || 0);
-          });
-
-          const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
-          if (curPage > totalPages) curPage = totalPages;
-          const slice = filtered.slice((curPage - 1) * PER_PAGE, curPage * PER_PAGE);
-
+        function drawCards(slice, totalCount, totalPages, isLive) {
           if (!slice.length) {
             grid.innerHTML = '<div class="empty">No matching items found.</div>';
             pager.innerHTML = '';
@@ -251,7 +263,7 @@ const counts = modrinthMeta.counts || { mod: 1100, shader: 1000, resourcepack: 1
 
           pager.innerHTML = `
             <button type="button" class="btn" id="pg-prev" ${curPage <= 1 ? 'disabled style="opacity:.4"' : ''}>← Prev</button>
-            <span>Page ${curPage} / ${totalPages} (${filtered.length.toLocaleString()} items)</span>
+            <span>Page ${curPage} / ${totalPages.toLocaleString()} (${totalCount.toLocaleString()}${isLive ? ' live Modrinth' : ''} items)</span>
             <button type="button" class="btn" id="pg-next" ${curPage >= totalPages ? 'disabled style="opacity:.4"' : ''}>Next →</button>
           `;
           document.getElementById('pg-prev')?.addEventListener('click', () => {
@@ -260,6 +272,44 @@ const counts = modrinthMeta.counts || { mod: 1100, shader: 1000, resourcepack: 1
           document.getElementById('pg-next')?.addEventListener('click', () => {
             if (curPage < totalPages) { curPage++; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
           });
+        }
+
+        async function render() {
+          document.querySelectorAll('[data-cat]').forEach((b) => {
+            b.classList.toggle('btn-active', b.getAttribute('data-cat') === curCat);
+          });
+          const q = curQ.trim();
+          const useLive = q.length >= 2 || curPage > 84;
+
+          if (useLive) {
+            grid.innerHTML = '<div class="empty">Searching all of Modrinth...</div>';
+            try {
+              const live = await fetchLiveModrinth(curCat, q, curPage, curSort);
+              const totalPages = Math.max(1, Math.min(400, Math.ceil(live.total / PER_PAGE)));
+              drawCards(live.items, live.total, totalPages, true);
+              return;
+            } catch (_) {
+              // Fall back cleanly to local snapshot if API unreachable
+            }
+          }
+
+          const list = await loadCat(curCat);
+          const ql = q.toLowerCase();
+          let filtered = ql
+            ? list.filter((it) =>
+                (it.name + ' ' + it.desc + ' ' + it.author + ' ' + (it.categories || []).join(' ')).toLowerCase().includes(ql)
+              )
+            : [...list];
+
+          filtered.sort((a, b) => {
+            if (curSort === 'updated') return String(b.updated || '').localeCompare(String(a.updated || ''));
+            return Number(b[curSort] || 0) - Number(a[curSort] || 0);
+          });
+
+          const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+          if (curPage > totalPages) curPage = totalPages;
+          const slice = filtered.slice((curPage - 1) * PER_PAGE, curPage * PER_PAGE);
+          drawCards(slice, filtered.length, totalPages, false);
         }
 
         document.querySelectorAll('[data-cat]').forEach((b) => {
@@ -272,7 +322,12 @@ const counts = modrinthMeta.counts || { mod: 1100, shader: 1000, resourcepack: 1
             render();
           });
         });
-        qEl.addEventListener('input', () => { curQ = qEl.value; curPage = 1; render(); });
+        qEl.addEventListener('input', () => {
+          curQ = qEl.value;
+          curPage = 1;
+          clearTimeout(liveTimer);
+          liveTimer = setTimeout(render, curQ.trim().length >= 2 ? 260 : 0);
+        });
         sortEl.addEventListener('change', () => { curSort = sortEl.value; curPage = 1; render(); });
         render();
       })();

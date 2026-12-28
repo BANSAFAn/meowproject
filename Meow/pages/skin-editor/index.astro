@@ -9,7 +9,7 @@
     <title>Minecraft Player Lookup (Skin, UUID, Cape) — MeowLab</title>
     <meta
       name="description"
-      content="Instant Minecraft Java Edition player lookup by username: UUID, current skin, cape, PNG download, and NameMC name/skin history."
+      content="Instant Minecraft Java Edition player lookup by username: UUID, current skin, cape, PNG download, and skin/name history."
     />
     <link rel="canonical" href="https://meowlab.fun/skin-editor/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -27,53 +27,62 @@
       @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
 
       :root {
-        --bg: #10100f;
-        --surface: #171715;
-        --surface-2: #1f1f1c;
-        --ink: #f3efe0;
-        --muted: #a7a395;
-        --accent: #f59e0b;
-        --green: #22c55e;
-        --red: #ef4444;
-        --border: rgba(243, 239, 224, 0.14);
+        --bg: #11100d; --surface: #191813; --surface-2: #222019;
+        --ink: #f4efe1; --muted: #a9a292; --accent: #f59e0b; --green: #22c55e;
+        --border: #3d392e; --shadow: #050504;
         --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        --font-body: 'e-Ukraine', system-ui, -apple-system, sans-serif;
-        --font-head: 'e-UkraineHead', 'e-Ukraine', sans-serif;
-      }
-      html[lang="en"] {
-        --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+        --font-body: 'IBM Plex Sans', system-ui, sans-serif;
         --font-head: 'Literata', Georgia, serif;
       }
+      html[lang="uk"] { --font-body: 'e-Ukraine', system-ui, sans-serif; --font-head: 'e-UkraineHead', 'e-Ukraine', sans-serif; }
       * { box-sizing: border-box; }
       body {
         margin: 0; font-family: var(--font-body); background: var(--bg); color: var(--ink); line-height: 1.55;
-        background-image: linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+        background-image: linear-gradient(rgba(244,239,225,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(244,239,225,0.03) 1px, transparent 1px);
         background-size: 28px 28px;
       }
       a { color: inherit; text-decoration: none; }
       .wrap { max-width: 1020px; margin: 0 auto; padding: 1.35rem 1.25rem 4rem; }
       .topbar {
         display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-        padding-bottom: 1rem; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+        padding: 0.7rem 0.95rem; background: var(--surface); border: 2px solid var(--border);
+        border-radius: 6px; box-shadow: 4px 4px 0 var(--shadow); flex-wrap: wrap;
       }
       .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1rem; }
       .nav { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
       .btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; height: 36px; padding: 0 0.9rem;
-        border-radius: 9px; border: 1px solid var(--border); background: var(--surface);
-        color: var(--ink); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
-        transition: border-color 0.15s, color 0.15s, transform 0.14s; white-space: nowrap;
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; height: 36px; padding: 0 0.85rem;
+        border-radius: 4px; border: 2px solid var(--border); background: var(--surface-2);
+        color: var(--ink); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+        box-shadow: 2px 2px 0 var(--shadow); transition: border-color 0.12s, color 0.12s, transform 0.08s; white-space: nowrap;
       }
-      .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-      .btn-accent { background: var(--accent); color: #11110f; border-color: var(--accent); }
-      .btn-accent:hover { color: #11110f; filter: brightness(1.06); }
-      .btn-green { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.4); color: #4ade80; }
-      .btn-green:hover { border-color: #4ade80; color: #86efac; }
+      .btn:hover { border-color: var(--accent); color: var(--accent); }
+      .btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0; }
+      .btn-accent { background: var(--accent); color: #11100d; border-color: #b47306; }
+      .btn-accent:hover { color: #11100d; background: #fbbf24; }
+      .btn-green { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.45); color: #4ade80; }
+
+      .lang-dd { position: relative; }
+      .lang-menu {
+        position: absolute; top: calc(100% + 6px); right: 0; width: 220px; max-height: 320px; overflow-y: auto;
+        padding: 0.35rem; border-radius: 6px; background: #14130f; border: 2px solid rgba(245,158,11,0.45);
+        box-shadow: 4px 4px 0 var(--shadow); display: none; flex-direction: column; gap: 0.12rem; z-index: 9999;
+        scrollbar-width: thin; scrollbar-color: rgba(245,158,11,0.5) #14130f;
+      }
+      .lang-menu::-webkit-scrollbar { width: 6px; }
+      .lang-menu::-webkit-scrollbar-thumb { background: rgba(245,158,11,0.5); border-radius: 999px; }
+      .lang-dd.is-open .lang-menu { display: flex; }
+      .lang-opt {
+        display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0.44rem 0.6rem;
+        border: 0; border-radius: 4px; background: transparent; color: var(--ink); font-family: inherit;
+        font-size: 0.8rem; font-weight: 700; cursor: pointer; text-align: left;
+      }
+      .lang-opt:hover, .lang-opt.is-active { background: rgba(245,158,11,0.16); color: var(--accent); }
 
       .card {
-        margin-top: 1.4rem; padding: 1.55rem; border-radius: 16px;
-        background: var(--surface); border: 1.5px solid rgba(243, 239, 224, 0.16);
-        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.48);
+        margin-top: 1.4rem; padding: 1.55rem; border-radius: 6px;
+        background: var(--surface); border: 2px solid var(--border); border-top: 4px solid var(--accent);
+        box-shadow: 5px 5px 0 var(--shadow);
       }
       .kicker { font-family: var(--mono); font-size: 0.72rem; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; }
       h1 { font-family: var(--font-head); margin: 0.35rem 0 0.45rem; font-size: clamp(1.45rem, 3vw, 2.05rem); line-height: 1.18; }
@@ -81,41 +90,32 @@
 
       .search-row { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.25rem; }
       .search-row input {
-        flex: 1 1 240px; height: 42px; padding: 0 0.9rem; border-radius: 10px;
-        border: 1.5px solid var(--border); background: var(--surface-2);
+        flex: 1 1 240px; height: 42px; padding: 0 0.9rem; border-radius: 4px;
+        border: 2px solid var(--border); background: var(--surface-2);
         color: var(--ink); font-family: var(--mono); font-size: 0.92rem;
       }
       .search-row input:focus { outline: none; border-color: var(--accent); }
       .chips { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.75rem; }
       .chip {
-        height: 28px; padding: 0 0.65rem; border-radius: 7px; border: 1px solid var(--border);
-        background: var(--surface-2); color: var(--muted); font-family: var(--mono); font-size: 0.74rem;
-        cursor: pointer; transition: border-color 0.14s, color 0.14s;
+        height: 28px; padding: 0 0.65rem; border-radius: 4px; border: 1.5px solid var(--border);
+        background: var(--surface-2); color: var(--muted); font-family: var(--mono); font-size: 0.74rem; cursor: pointer;
       }
       .chip:hover { border-color: var(--accent); color: var(--accent); }
 
-      .result-grid {
-        margin-top: 1.4rem; display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 1.25rem;
-        align-items: start;
-      }
-      @media (max-width: 720px) {
-        .result-grid { grid-template-columns: 1fr; }
-      }
-      .preview-box {
-        display: flex; flex-direction: column; align-items: center; gap: 0.9rem; padding: 1.25rem;
-        border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border);
-      }
-      .preview-box img { image-rendering: pixelated; }
-      .info-box {
+      .result-grid { margin-top: 1.4rem; display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 1.25rem; align-items: start; }
+      @media (max-width: 720px) { .result-grid { grid-template-columns: 1fr; } }
+      .preview-box, .info-box {
         display: flex; flex-direction: column; gap: 0.9rem; padding: 1.25rem;
-        border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 6px; background: var(--surface-2); border: 1.5px solid var(--border);
       }
+      .preview-box { align-items: center; }
+      .preview-box img, .raw-card img, .player-title img { image-rendering: pixelated; }
       .player-title { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-      .player-title img { width: 42px; height: 42px; border-radius: 8px; border: 1px solid var(--border); image-rendering: pixelated; }
+      .player-title img { width: 42px; height: 42px; border-radius: 4px; border: 1.5px solid var(--border); }
       .player-name { font-family: var(--font-head); font-size: 1.45rem; font-weight: 800; }
       .meta-row {
         display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
-        padding: 0.6rem 0.75rem; border-radius: 9px; background: #121210; border: 1px solid var(--border);
+        padding: 0.6rem 0.75rem; border-radius: 4px; background: #12110e; border: 1.5px solid var(--border);
         font-family: var(--mono); font-size: 0.78rem;
       }
       .meta-lbl { color: var(--muted); }
@@ -123,10 +123,9 @@
       .raw-grid { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
       .raw-card {
         display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
-        padding: 0.65rem; border-radius: 10px; background: #121210; border: 1px solid var(--border);
+        padding: 0.65rem; border-radius: 4px; background: #12110e; border: 1.5px solid var(--border);
         font-family: var(--mono); font-size: 0.7rem; color: var(--muted);
       }
-      .raw-card img { image-rendering: pixelated; border-radius: 4px; }
       .status { font-family: var(--mono); font-size: 0.84rem; color: var(--muted); margin-top: 1rem; }
       .status.err { color: #f87171; }
     </style>
@@ -135,29 +134,32 @@
     <div class="wrap">
       <header class="topbar">
         <a href="/" class="brand">
-          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
+          <img src="/favicon.svg" alt="MeowLab" width="24" height="24" />
           <span>MeowLab</span>
         </a>
         <nav class="nav">
-          <a href="/" class="btn" data-i18n="navCatalog">Каталог</a>
-          <a href="/tools/" class="btn" data-i18n="navTools">Інструменти</a>
+          <a href="/" class="btn" data-i18n="navCatalog">Catalog</a>
+          <a href="/tools/" class="btn" data-i18n="navTools">Tools</a>
+          <a href="/library/" class="btn" data-i18n="navLibrary">Library</a>
           <a href="/tierlist/" class="btn">Tier List</a>
-          <a href="/guides/" class="btn">News</a>
           <a href="/api/" class="btn">Open API</a>
-          <button type="button" id="pl-lang-toggle" class="btn">EN / UA</button>
+          <div class="lang-dd" id="pl-lang-dd">
+            <button type="button" id="pl-lang-btn" class="btn" aria-haspopup="listbox">EN</button>
+            <div class="lang-menu" id="pl-lang-menu" role="listbox"></div>
+          </div>
         </nav>
       </header>
 
       <section class="card">
         <div class="kicker">MINECRAFT JAVA // PLAYER LOOKUP</div>
-        <h1 data-i18n="title">Пошук ліцензійних гравців Minecraft</h1>
+        <h1 data-i18n="title">Minecraft Player Lookup</h1>
         <p class="sub" data-i18n="sub">
-          Введи нікнейм ліцензійного акаунта Java Edition, щоб переглянути UUID, поточний скін, плащ, завантажити PNG та відкрити історію ніків і скінів.
+          Enter any licensed Java Edition username to inspect UUID, current skin, cape, download the PNG texture, and open profile history via Laby.net.
         </p>
 
         <form id="lookup-form" class="search-row">
           <input id="lookup-nick" type="text" placeholder="Notch, jeb_, Dinnerbone..." value="Notch" autocomplete="off" />
-          <button type="submit" class="btn btn-accent" style="height:42px;padding:0 1.25rem;" data-i18n="searchBtn">Знайти гравця</button>
+          <button type="submit" class="btn btn-accent" style="height:42px;padding:0 1.25rem;" data-i18n="searchBtn">Lookup Player</button>
         </form>
 
         <div class="chips">
@@ -175,48 +177,49 @@
 
     <script is:inline>
       (function () {
+        const LANGS = [
+          ['uk', 'Українська'], ['en', 'English'], ['de', 'Deutsch'], ['pl', 'Polski'],
+          ['be', 'Беларуская'], ['kk', 'Қазақша'], ['cs', 'Čeština'], ['ro', 'Română'],
+          ['mo', 'Moldovenească'], ['hu', 'Magyar'], ['fr', 'Français'], ['es', 'Español'],
+          ['tr', 'Türkçe'], ['zh', '简体中文'], ['ja', '日本語'],
+        ];
         const I18N = {
-          uk: {
-            navCatalog: 'Каталог', navTools: 'Інструменти',
-            title: 'Пошук ліцензійних гравців Minecraft',
-            sub: 'Введи нікнейм ліцензійного акаунта Java Edition, щоб переглянути UUID, поточний скін, плащ, завантажити PNG та відкрити історію ніків і скінів.',
-            searchBtn: 'Знайти гравця',
-            loading: 'Шукаю профіль...',
-            notFound: 'Ліцензійного гравця не знайдено.',
-            uuidLbl: 'UUID',
-            rawUuidLbl: 'Raw UUID',
-            skinLbl: 'Текстура скіна',
-            capeLbl: 'Плащ',
-            noCape: 'Немає / невідомо',
-            dlSkin: 'Завантажити скін PNG',
-            historyBtn: 'Історія скінів і ніків (NameMC) ↗',
-            copyUuid: 'Копіювати UUID',
-          },
-          en: {
-            navCatalog: 'Catalog', navTools: 'Tools',
-            title: 'Minecraft Player Lookup',
-            sub: 'Enter any Java Edition username to view its UUID, current skin, cape, download the PNG texture, and open name/skin history.',
-            searchBtn: 'Lookup Player',
-            loading: 'Looking up player...',
-            notFound: 'Licensed player not found.',
-            uuidLbl: 'UUID',
-            rawUuidLbl: 'Raw UUID',
-            skinLbl: 'Skin texture',
-            capeLbl: 'Cape',
-            noCape: 'None / unavailable',
-            dlSkin: 'Download Skin PNG',
-            historyBtn: 'Name & Skin History (NameMC) ↗',
-            copyUuid: 'Copy UUID',
-          },
+          uk: { navCatalog:'Каталог', navTools:'Інструменти', navLibrary:'Бібліотека', title:'Пошук ліцензійних гравців Minecraft', sub:'Введи нікнейм ліцензійного акаунта Java Edition, щоб переглянути UUID, поточний скін, плащ, завантажити PNG та відкрити профіль на Laby.net.', searchBtn:'Знайти гравця', loading:'Шукаю профіль...', notFound:'Ліцензійного гравця не знайдено.', skinLbl:'Текстура скіна', capeLbl:'Плащ', noCape:'Немає плаща', dlSkin:'Завантажити скін PNG', historyBtn:'Профіль і скіни (Laby.net) ↗', copyUuid:'Копіювати UUID' },
+          en: { navCatalog:'Catalog', navTools:'Tools', navLibrary:'Library', title:'Minecraft Player Lookup', sub:'Enter any licensed Java Edition username to inspect UUID, current skin, cape, download the PNG texture, and open profile history via Laby.net.', searchBtn:'Lookup Player', loading:'Looking up player...', notFound:'Licensed player not found.', skinLbl:'Skin texture', capeLbl:'Cape', noCape:'No cape', dlSkin:'Download Skin PNG', historyBtn:'Profile & Skins (Laby.net) ↗', copyUuid:'Copy UUID' },
+          de: { navCatalog:'Katalog', navTools:'Tools', navLibrary:'Bibliothek', title:'Minecraft-Spielersuche', sub:'Gib einen Java-Edition-Namen ein, um UUID, Skin, Cape und Verlauf über Laby.net anzusehen.', searchBtn:'Suchen', loading:'Suche läuft...', notFound:'Spieler nicht gefunden.', skinLbl:'Skin-Textur', capeLbl:'Cape', noCape:'Kein Cape', dlSkin:'Skin PNG laden', historyBtn:'Profil & Skins (Laby.net) ↗', copyUuid:'UUID kopieren' },
+          pl: { navCatalog:'Katalog', navTools:'Narzędzia', navLibrary:'Biblioteka', title:'Wyszukiwarka graczy Minecraft', sub:'Wpisz nick gracza Java Edition, aby zobaczyć UUID, skin, pelerynę i historię w Laby.net.', searchBtn:'Szukaj', loading:'Szukam profilu...', notFound:'Nie znaleziono gracza.', skinLbl:'Tekstura skina', capeLbl:'Peleryna', noCape:'Brak peleryny', dlSkin:'Pobierz PNG', historyBtn:'Profil i skiny (Laby.net) ↗', copyUuid:'Kopiuj UUID' },
+          be: { navCatalog:'Каталог', navTools:'Інструменты', navLibrary:'Бібліятэка', title:'Пошук гульцоў Minecraft', sub:'Увядзіце нік Java Edition для прагляду UUID, скіна, плашча і профілю на Laby.net.', searchBtn:'Знайсці', loading:'Пошук...', notFound:'Гулец не знойдзены.', skinLbl:'Тэкстура скіна', capeLbl:'Плащ', noCape:'Няма плашча', dlSkin:'Спампаваць PNG', historyBtn:'Профіль і скіны (Laby.net) ↗', copyUuid:'Капіяваць UUID' },
+          kk: { navCatalog:'Каталог', navTools:'Құралдар', navLibrary:'Кітапхана', title:'Minecraft ойыншысын іздеу', sub:'UUID, скин, плащ және Laby.net тарихын көру үшін Java Edition атын енгізіңіз.', searchBtn:'Іздеу', loading:'Іздеу...', notFound:'Ойыншы табылмады.', skinLbl:'Скин текстурасы', capeLbl:'Плащ', noCape:'Плащ жоқ', dlSkin:'PNG жүктеу', historyBtn:'Профиль (Laby.net) ↗', copyUuid:'UUID көшіру' },
+          cs: { navCatalog:'Katalog', navTools:'Nástroje', navLibrary:'Knihovna', title:'Vyhledávač hráčů Minecraftu', sub:'Zadej jméno účtu Java Edition pro zobrazení UUID, skinu, pláště a historie na Laby.net.', searchBtn:'Hledat', loading:'Hledám...', notFound:'Hráč nenalezen.', skinLbl:'Textura skinu', capeLbl:'Plášť', noCape:'Žádný plášť', dlSkin:'Stáhnout PNG', historyBtn:'Profil a skiny (Laby.net) ↗', copyUuid:'Kopírovat UUID' },
+          ro: { navCatalog:'Catalog', navTools:'Unelte', navLibrary:'Bibliotecă', title:'Căutare jucători Minecraft', sub:'Introdu numele Java Edition pentru a vedea UUID, skin, capă și profilul pe Laby.net.', searchBtn:'Caută', loading:'Se caută...', notFound:'Jucător negăsit.', skinLbl:'Textură skin', capeLbl:'Capă', noCape:'Fără capă', dlSkin:'Descarcă PNG', historyBtn:'Profil & Skinuri (Laby.net) ↗', copyUuid:'Copiază UUID' },
+          mo: { navCatalog:'Catalog', navTools:'Unelte', navLibrary:'Bibliotecă', title:'Căutare jucători Minecraft', sub:'Introdu numele Java Edition pentru a vedea UUID, skin, capă și profilul pe Laby.net.', searchBtn:'Caută', loading:'Se caută...', notFound:'Jucător negăsit.', skinLbl:'Textură skin', capeLbl:'Capă', noCape:'Fără capă', dlSkin:'Descarcă PNG', historyBtn:'Profil & Skinuri (Laby.net) ↗', copyUuid:'Copiază UUID' },
+          hu: { navCatalog:'Katalógus', navTools:'Eszközök', navLibrary:'Könyvtár', title:'Minecraft játékos kereső', sub:'Add meg a Java Edition nevet UUID, skin, köpeny és Laby.net profil megtekintéséhez.', searchBtn:'Keresés', loading:'Keresés...', notFound:'Játékos nem található.', skinLbl:'Skin textúra', capeLbl:'Köpeny', noCape:'Nincs köpeny', dlSkin:'PNG letöltése', historyBtn:'Profil és skinek (Laby.net) ↗', copyUuid:'UUID másolása' },
+          fr: { navCatalog:'Catalogue', navTools:'Outils', navLibrary:'Bibliothèque', title:'Recherche de joueur Minecraft', sub:'Entrez un pseudo Java Edition pour voir l’UUID, le skin, la cape et le profil Laby.net.', searchBtn:'Rechercher', loading:'Recherche...', notFound:'Joueur introuvable.', skinLbl:'Texture du skin', capeLbl:'Cape', noCape:'Aucune cape', dlSkin:'Télécharger PNG', historyBtn:'Profil & Skins (Laby.net) ↗', copyUuid:'Copier UUID' },
+          es: { navCatalog:'Catálogo', navTools:'Herramientas', navLibrary:'Biblioteca', title:'Buscador de jugadores Minecraft', sub:'Introduce un usuario Java Edition para ver UUID, skin, capa e historial en Laby.net.', searchBtn:'Buscar', loading:'Buscando...', notFound:'Jugador no encontrado.', skinLbl:'Textura del skin', capeLbl:'Capa', noCape:'Sin capa', dlSkin:'Descargar PNG', historyBtn:'Perfil y Skins (Laby.net) ↗', copyUuid:'Copiar UUID' },
+          tr: { navCatalog:'Katalog', navTools:'Araçlar', navLibrary:'Kütüphane', title:'Minecraft Oyuncu Arama', sub:'UUID, skin, pelerin ve Laby.net profilini görmek için Java Edition kullanıcı adını girin.', searchBtn:'Ara', loading:'Aranıyor...', notFound:'Oyuncu bulunamadı.', skinLbl:'Skin dokusu', capeLbl:'Pelerin', noCape:'Pelerin yok', dlSkin:'PNG İndir', historyBtn:'Profil ve Skinler (Laby.net) ↗', copyUuid:'UUID Kopyala' },
+          zh: { navCatalog:'目录', navTools:'工具', navLibrary:'资源库', title:'Minecraft 玩家查询', sub:'输入正版 Java 用户名，查看 UUID、皮肤、披风并在 Laby.net 查看历史。', searchBtn:'查询玩家', loading:'正在查询...', notFound:'未找到该正版玩家。', skinLbl:'皮肤材质', capeLbl:'披风', noCape:'无披风', dlSkin:'下载皮肤 PNG', historyBtn:'资料与皮肤 (Laby.net) ↗', copyUuid:'复制 UUID' },
+          ja: { navCatalog:'カタログ', navTools:'ツール', navLibrary:'ライブラリ', title:'Minecraft プレイヤー検索', sub:'Java Edition のユーザー名から UUID・スキン・マント・Laby.net 履歴を確認できます。', searchBtn:'検索', loading:'検索中...', notFound:'プレイヤーが見つかりません。', skinLbl:'スキン画像', capeLbl:'マント', noCape:'マントなし', dlSkin:'PNG保存', historyBtn:'プロフィール (Laby.net) ↗', copyUuid:'UUIDをコピー' },
         };
 
-        let lang = (navigator.language || '').toLowerCase().startsWith('uk') ? 'uk' : 'en';
+        let lang = localStorage.getItem('meowlab_lang') || ((navigator.language || 'en').slice(0, 2).toLowerCase());
+        if (!I18N[lang]) lang = 'en';
         let lastPlayer = null;
 
+        const dd = document.getElementById('pl-lang-dd');
+        const langBtn = document.getElementById('pl-lang-btn');
+        const langMenu = document.getElementById('pl-lang-menu');
+        langMenu.innerHTML = LANGS.map(([code, name]) =>
+          `<button type="button" class="lang-opt" data-code="${code}"><span>${name}</span><span style="opacity:.65;font-family:var(--mono);font-size:.7rem;">${code.toUpperCase()}</span></button>`
+        ).join('');
+
         function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+        function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
         function applyLang() {
           document.documentElement.lang = lang;
+          localStorage.setItem('meowlab_lang', lang);
+          langBtn.textContent = lang.toUpperCase();
+          langMenu.querySelectorAll('.lang-opt').forEach((b) => b.classList.toggle('is-active', b.dataset.code === lang));
           document.querySelectorAll('[data-i18n]').forEach((el) => {
             const k = el.getAttribute('data-i18n');
             if (k && I18N[lang][k]) el.textContent = I18N[lang][k];
@@ -224,9 +227,9 @@
           if (lastPlayer) renderPlayer(lastPlayer);
         }
 
-        function esc(s) {
-          return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
+        langBtn.addEventListener('click', (e) => { e.stopPropagation(); dd.classList.toggle('is-open'); });
+        langMenu.querySelectorAll('.lang-opt').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.code; dd.classList.remove('is-open'); applyLang(); }));
+        document.addEventListener('click', (e) => { if (!dd.contains(e.target)) dd.classList.remove('is-open'); });
 
         const statusEl = document.getElementById('lookup-status');
         const resultEl = document.getElementById('lookup-result');
@@ -240,8 +243,8 @@
           const headUrl = `https://mc-heads.net/avatar/${encodeURIComponent(rawId)}/64`;
           const skinUrl = `https://mc-heads.net/skin/${encodeURIComponent(rawId)}`;
           const dlUrl = `https://mc-heads.net/download/${encodeURIComponent(rawId)}`;
-          const capeUrl = `https://crafatar.com/capes/${encodeURIComponent(rawId)}`;
-          const namemcUrl = `https://namemc.com/profile/${encodeURIComponent(uuid)}`;
+          const capeUrl = `https://starlightskins.lunareclipse.studio/render/cape/${encodeURIComponent(rawId)}/full`;
+          const labyUrl = `https://laby.net/@${encodeURIComponent(name)}`;
 
           resultEl.style.display = 'block';
           resultEl.innerHTML = `
@@ -256,11 +259,11 @@
                   <span class="player-name">${esc(name)}</span>
                 </div>
                 <div class="meta-row">
-                  <span class="meta-lbl">${esc(t('uuidLbl'))}</span>
-                  <span class="meta-val" id="pl-uuid">${esc(uuid)}</span>
+                  <span class="meta-lbl">UUID</span>
+                  <span class="meta-val">${esc(uuid)}</span>
                 </div>
                 <div class="meta-row">
-                  <span class="meta-lbl">${esc(t('rawUuidLbl'))}</span>
+                  <span class="meta-lbl">Raw UUID</span>
                   <span class="meta-val">${esc(rawId)}</span>
                 </div>
                 <div class="raw-grid">
@@ -269,20 +272,18 @@
                     <span>${esc(t('skinLbl'))}</span>
                   </div>
                   <div class="raw-card">
-                    <img src="${capeUrl}" alt="Cape" width="128" height="64" onerror="this.style.display='none';this.nextElementSibling.textContent='${esc(t('noCape'))}'" />
+                    <img src="${capeUrl}" alt="Cape" height="96" onerror="this.style.display='none';this.nextElementSibling.textContent='${esc(t('noCape'))}'" />
                     <span>${esc(t('capeLbl'))}</span>
                   </div>
                 </div>
                 <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.25rem;">
                   <button type="button" class="btn" id="copy-uuid-btn">${esc(t('copyUuid'))}</button>
-                  <a href="${namemcUrl}" target="_blank" rel="noopener" class="btn btn-accent">${esc(t('historyBtn'))}</a>
+                  <a href="${labyUrl}" target="_blank" rel="noopener" class="btn btn-accent">${esc(t('historyBtn'))}</a>
                 </div>
               </div>
             </div>
           `;
-          document.getElementById('copy-uuid-btn')?.addEventListener('click', () => {
-            navigator.clipboard?.writeText(uuid);
-          });
+          document.getElementById('copy-uuid-btn')?.addEventListener('click', () => navigator.clipboard?.writeText(uuid));
         }
 
         async function lookup(nick) {
@@ -307,18 +308,8 @@
           }
         }
 
-        document.getElementById('lookup-form').addEventListener('submit', (e) => {
-          e.preventDefault();
-          lookup(nickEl.value);
-        });
-        document.querySelectorAll('.chip').forEach((c) => {
-          c.addEventListener('click', () => lookup(c.getAttribute('data-nick') || ''));
-        });
-        document.getElementById('pl-lang-toggle').addEventListener('click', () => {
-          lang = lang === 'uk' ? 'en' : 'uk';
-          applyLang();
-        });
-
+        document.getElementById('lookup-form').addEventListener('submit', (e) => { e.preventDefault(); lookup(nickEl.value); });
+        document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => lookup(c.getAttribute('data-nick') || '')));
         applyLang();
         lookup('Notch');
       })();
