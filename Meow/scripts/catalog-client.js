@@ -1421,25 +1421,28 @@
                     ${onlineBadge}
                   </div>
                 </div>
-                <div class="dossier-body" style="padding:1rem 1.15rem;">
-                  <div style="display:flex;align-items:flex-start;gap:0.9rem;flex-wrap:wrap;">
-                    <img src="${escHtml(iconUrl)}" alt="${escHtml(s.name)}" width="52" height="52" loading="lazy" decoding="async" style="border-radius:8px;object-fit:cover;background:#1d1d1a;border:1.5px solid var(--border);flex-shrink:0;image-rendering:pixelated;" onerror="this.onerror=null;this.src='/favicon.svg'" />
+                <div class="dossier-body">
+                  <div style="display:flex;align-items:flex-start;gap:0.85rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+                    <img src="${escHtml(iconUrl)}" alt="${escHtml(s.name)}" width="56" height="56" loading="lazy" decoding="async" style="border-radius:8px;object-fit:cover;background:#1d1d1a;border:1.5px solid var(--border);flex-shrink:0;image-rendering:pixelated;" onerror="this.onerror=null;this.src='/favicon.svg'" />
                     <div style="flex:1;min-width:220px;">
-                      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-                        <h2 class="dossier-title" style="margin:0;font-size:1.12rem;">${escHtml(s.name)}</h2>
-                        <span class="meta-pill mono" style="font-size:0.72rem;">${escHtml(s.country || 'GLOBAL')}</span>
-                        <span class="meta-pill mono" style="font-size:0.72rem;">${escHtml((s.platforms || ['Java Edition']).join(', '))}</span>
+                      <h2 class="dossier-title" style="margin:0 0 0.28rem;font-size:1.12rem;">${escHtml(s.name)}</h2>
+                      <p style="margin:0 0 0.55rem;color:var(--ink-muted);font-size:0.85rem;line-height:1.45;">${escHtml(cleanDesc)}</p>
+                      <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                        <code class="mono" style="padding:0.26rem 0.55rem;border-radius:4px;background:#12110e;border:1.5px solid var(--border);font-size:0.78rem;color:var(--accent);">${escHtml(s.ip)}</code>
+                        <button type="button" class="paper-btn ml-copy-ip-btn" data-copy-ip="${escHtml(s.ip)}" style="height:28px;padding:0 0.65rem;font-size:0.74rem;">${copyLabel}</button>
+                        ${s.website ? `<a href="${escHtml(s.website)}" target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-accent" style="height:28px;padding:0 0.65rem;font-size:0.74rem;text-decoration:none;">${ct.site}</a>` : ''}
+                        <a href="${reviewHref}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:28px;padding:0 0.65rem;font-size:0.74rem;">${reviewLabel}</a>
                       </div>
-                      <p style="margin:0 0 0.65rem;color:var(--ink-muted);font-size:0.86rem;line-height:1.48;">${escHtml(cleanDesc)}</p>
-                      <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.65rem;">
-                        <code class="mono" style="padding:0.28rem 0.58rem;border-radius:7px;background:var(--paper-inset);border:1px solid var(--border);font-size:0.8rem;color:var(--accent);">${escHtml(s.ip)}</code>
-                        <button type="button" class="paper-btn ml-copy-ip-btn" data-copy-ip="${escHtml(s.ip)}" style="height:30px;padding:0 0.68rem;font-size:0.76rem;">${copyLabel}</button>
-                        ${s.website ? `<a href="${escHtml(s.website)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;text-decoration:none;">${ct.site}</a>` : ''}
-                        <a href="${reviewHref}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;">${reviewLabel}</a>
-                      </div>
-                      ${tagsHtml ? `<div class="tag-list" style="display:flex;gap:0.35rem;flex-wrap:wrap;">${tagsHtml}</div>` : ''}
                     </div>
                   </div>
+                  <div class="ml-mini-specs">
+                    <div class="ml-mini-cell"><span>IP</span><strong>${escHtml(s.ip)}</strong></div>
+                    <div class="ml-mini-cell"><span>MODE</span><strong>${escHtml(modeBadge)}</strong></div>
+                    <div class="ml-mini-cell"><span>VERSION</span><strong>${escHtml((s.platforms || ['Java Edition']).join(', '))}</strong></div>
+                    <div class="ml-mini-cell"><span>REGION</span><strong>${escHtml(s.country || 'GLOBAL')}</strong></div>
+                    ${s.onlineHint > 0 ? `<div class="ml-mini-cell"><span>ONLINE</span><strong style="color:#4ade80;">~${Number(s.onlineHint).toLocaleString()}</strong></div>` : ''}
+                  </div>
+                  ${tagsHtml ? `<div class="tag-list ml-tag-row">${tagsHtml}</div>` : ''}
                 </div>
               `;
               frag.appendChild(art);
@@ -1566,6 +1569,11 @@
                   freshHtml = `<span class="ml-fresh-pill">${days === 0 ? ct.today : `${days} ${ct.dAgo}`}</span>`;
                 }
               }
+              const loadersText = Array.isArray(item.loaders) && item.loaders.length ? item.loaders.join(', ') : (cat === 'shader' ? 'Iris / OptiFine' : 'Java Edition');
+              const envParts = [];
+              if (item.clientSide && item.clientSide !== 'unknown') envParts.push(`Client: ${item.clientSide}`);
+              if (item.serverSide && item.serverSide !== 'unknown') envParts.push(`Server: ${item.serverSide}`);
+              const envText = envParts.join(' · ') || 'Client / Server';
               art.innerHTML = `
                 <div class="dossier-top-bar">
                   <span>// ${catLabel}</span>
@@ -1576,25 +1584,28 @@
                   </div>
                 </div>
                 <div class="dossier-body">
-                  <div style="display:flex;align-items:flex-start;gap:0.85rem;flex-wrap:wrap;">
+                  <div style="display:flex;align-items:flex-start;gap:0.85rem;flex-wrap:wrap;margin-bottom:0.75rem;">
                     ${iconHtml}
                     <div style="flex:1;min-width:220px;">
-                      <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.25rem;">
-                        <h2 class="dossier-title" style="margin:0;font-size:1.06rem;">${escHtml(item.name)}</h2>
-                        <span class="meta-pill mono" style="font-size:0.7rem;">${ct.by} ${escHtml(item.author || 'community')}</span>
-                        <span class="meta-pill mono" style="font-size:0.7rem;">MC ${escHtml(vers)}</span>
+                      <h2 class="dossier-title" style="margin:0 0 0.28rem;font-size:1.12rem;">${escHtml(item.name)}</h2>
+                      <p style="margin:0 0 0.55rem;color:var(--ink-muted);font-size:0.85rem;line-height:1.45;">${escHtml(item.desc || item.name)}</p>
+                      <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                        <button type="button" class="paper-btn paper-btn-accent" data-dl-modrinth="${escHtml(sl)}" data-dl-name="${escHtml(item.name)}" style="height:28px;padding:0 0.7rem;font-size:0.74rem;">${dlLabel}</button>
+                        <a href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:28px;padding:0 0.65rem;font-size:0.74rem;text-decoration:none;">${openLabel}</a>
+                        ${item.sourceUrl ? `<a href="${escHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:28px;padding:0 0.65rem;font-size:0.74rem;text-decoration:none;">${ct.src}</a>` : ''}
+                        ${item.wikiUrl ? `<a href="${escHtml(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:28px;padding:0 0.65rem;font-size:0.74rem;text-decoration:none;">Wiki ↗</a>` : ''}
+                        ${item.discordUrl ? `<a href="${escHtml(item.discordUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:28px;padding:0 0.65rem;font-size:0.74rem;text-decoration:none;">Discord ↗</a>` : ''}
                       </div>
-                      <p style="margin:0 0 0.55rem;color:var(--ink-muted);font-size:0.84rem;line-height:1.45;">${escHtml(item.desc || item.name)}</p>
-                      <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-                        <button type="button" class="paper-btn paper-btn-accent" data-dl-modrinth="${escHtml(sl)}" data-dl-name="${escHtml(item.name)}" style="height:30px;padding:0 0.72rem;font-size:0.75rem;">${dlLabel}</button>
-                        <a href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">${openLabel}</a>
-                        ${item.sourceUrl ? `<a href="${escHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">${ct.src}</a>` : ''}
-                        ${item.wikiUrl ? `<a href="${escHtml(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">Wiki ↗</a>` : ''}
-                        ${item.discordUrl ? `<a href="${escHtml(item.discordUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">Discord ↗</a>` : ''}
-                      </div>
-                      ${tagsHtml ? `<div class="tag-list" style="display:flex;gap:0.32rem;flex-wrap:wrap;">${tagsHtml}</div>` : ''}
                     </div>
                   </div>
+                  <div class="ml-mini-specs">
+                    <div class="ml-mini-cell"><span>AUTHOR</span><strong>${escHtml(item.author || 'community')}</strong></div>
+                    <div class="ml-mini-cell"><span>MC VERSION</span><strong>${escHtml(vers)}</strong></div>
+                    <div class="ml-mini-cell"><span>LOADERS</span><strong>${escHtml(loadersText)}</strong></div>
+                    <div class="ml-mini-cell"><span>SIDE</span><strong>${escHtml(envText)}</strong></div>
+                    <div class="ml-mini-cell"><span>UPDATED</span><strong>${escHtml(item.updated || '—')}${item.follows ? ` · ${fmtDl(item.follows)} ★` : ''}</strong></div>
+                  </div>
+                  ${tagsHtml ? `<div class="tag-list ml-tag-row">${tagsHtml}</div>` : ''}
                 </div>
               `;
               frag.appendChild(art);

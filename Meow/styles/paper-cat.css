@@ -265,3 +265,50 @@ select:focus {
 .catalog-sidebar-right .tags-list {
   padding-bottom: 0.85rem !important;
 }
+
+/* Rich structured mini-specs grid inside dynamic Modrinth & server cards */
+.ml-mini-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.45rem;
+  padding: 0.65rem 0.7rem;
+  margin-bottom: 0.65rem;
+  background: #14130f;
+  border: 1.5px solid var(--pc-line);
+  border-radius: 5px;
+}
+.ml-mini-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+.ml-mini-cell span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--pc-muted);
+  letter-spacing: 0.06em;
+}
+.ml-mini-cell strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--pc-ink);
+  overflow-wrap: anywhere;
+}
+.ml-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.ml-tag-row .tag-chip {
+  padding: 0.16rem 0.5rem !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  color: #cbc5b5 !important;
+  background: #222019 !important;
+  border: 1.5px solid var(--pc-line) !important;
+  border-radius: 3px !important;
+}
