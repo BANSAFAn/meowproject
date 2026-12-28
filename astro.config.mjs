@@ -6,4 +6,7 @@ export default defineConfig({
   srcDir: './Meow',
   trailingSlash: 'always',
   prefetch: false,
+  build: {
+    inlineStylesheets: 'always',
+  },
 });
