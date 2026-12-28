@@ -1428,27 +1428,30 @@ const clientConfig = {
                         <a href={getProjectHref(lang, project.slug)} class="dossier-title-link">
                           <h2 class="dossier-title">{project.name}</h2>
                         </a>
-                        {(() => {
-                          const ghSrc = (project.sourceLinks || []).find((s) => /github\.com\/[^/\s]+\/[^/\s#?]+/i.test(s.url || ''));
-                          const m = ghSrc?.url?.match(/github\.com\/([^/\s]+\/[^/\s#?]+)/i);
-                          const ghRepo = m ? m[1].replace(/\.git$/i, '') : '';
-                          return (project.isOpenSource && ghRepo && !project.dangerReport) ? (
-                            <button
-                              type="button"
-                              class="paper-btn paper-btn-accent"
-                              data-dl-github={ghRepo}
-                              data-dl-name={project.name}
-                              style="height:28px;padding:0 0.68rem;font-size:0.74rem;margin-top:0.35rem;"
-                            >
-                              {dlNowText}
-                            </button>
-                          ) : null;
-                        })()}
                         <p class="dossier-tagline">{tagline}</p>
                       </div>
                     </div>
 
                     <div class="dossier-links">
+                      {(() => {
+                        const ghSrc = (project.sourceLinks || []).find((s) => /github\.com\/[^/\s]+\/[^/\s#?]+/i.test(s.url || ''));
+                        const m = ghSrc?.url?.match(/github\.com\/([^/\s]+\/[^/\s#?]+)/i);
+                        const ghRepo = m ? m[1].replace(/\.git$/i, '') : '';
+                        return (project.isOpenSource && ghRepo && !project.dangerReport) ? (
+                          <button
+                            type="button"
+                            class="paper-btn paper-btn-accent"
+                            data-dl-github={ghRepo}
+                            data-dl-name={project.name}
+                          >
+                            <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                              <polygon points="8,12 3,6.5 6.2,6.5 6.2,2 9.8,2 9.8,6.5 13,6.5"></polygon>
+                              <rect x="2" y="13" width="12" height="1.8"></rect>
+                            </svg>
+                            <span>{dlNowText}</span>
+                          </button>
+                        ) : null;
+                      })()}
                       <a
                         href={primaryProjectLink}
                         target="_blank"

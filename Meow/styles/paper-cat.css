@@ -312,3 +312,52 @@ select:focus {
   border: 1.5px solid var(--pc-line) !important;
   border-radius: 3px !important;
 }
+
+/* Balanced curated dossier card layout & mobile polish */
+.dossier-head-info .dossier-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+.dossier-head-info .stamp[data-rating-stamp] {
+  display: none !important;
+}
+.dossier-title {
+  margin: 0 0 0.25rem !important;
+  line-height: 1.18 !important;
+}
+.dossier-tagline {
+  margin: 0 !important;
+  line-height: 1.48 !important;
+}
+.dossier-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  margin-top: 0.85rem !important;
+  margin-bottom: 0.9rem !important;
+}
+.dossier-links .paper-btn {
+  height: 36px !important;
+  padding: 0 0.9rem !important;
+  font-size: 0.82rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+}
+.specs-grid {
+  border-radius: 5px !important;
+  overflow: hidden !important;
+}
+@media (max-width: 640px) {
+  .dossier-links .paper-btn {
+    flex: 1 1 calc(50% - 0.25rem);
+    justify-content: center;
+  }
+  .dossier-links .paper-btn-accent {
+    flex: 1 1 100%;
+  }
+}
