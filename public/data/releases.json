@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:11:32.781Z",
+  "updatedAt": "2026-12-28T02:07:56.999Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -1958,13 +1958,58 @@
     "immediatelyfast": {
       "repo": "RaphiMC/ImmediatelyFast",
       "source": "github",
-      "tag": "v1.18.1",
-      "name": "ImmediatelyFast 1.18.1",
-      "publishedAt": "2026-12-24",
-      "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.18.1",
+      "tag": "v1.15.5",
+      "name": "ImmediatelyFast 1.15.5",
+      "publishedAt": "2026-12-27",
+      "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.15.5",
       "prerelease": false,
-      "changelog": "**Changelog**\n* Fixed NeoForge mod metadata (Adds Minecraft 26.4.1 support)",
+      "changelog": "**Changelog**\n* Improved compatibility with mods that use custom render buffers\n  * Fixed a crash with Re:Avaritia\n* Improved text render type detection to avoid treating unrelated render types as text\n\nThis fix is a deeper change and may fix other graphical issues too. If you notice any new graphical issues, please report them on the issue tracker.",
       "history": [
+        {
+          "tag": "v1.15.5",
+          "name": "ImmediatelyFast 1.15.5",
+          "publishedAt": "2026-12-27",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.15.5",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* Improved compatibility with mods that use custom render buffers\n  * Fixed a crash with Re:Avaritia\n* Improved text render type detection to avoid treating unrelated render types as text\n\nThis fix is a deeper change and may fix other graphical issues too. If you notice any new graphical issues, please report them on the issue tracker.",
+          "source": "github"
+        },
+        {
+          "tag": "v1.14.5",
+          "name": "ImmediatelyFast 1.14.5",
+          "publishedAt": "2026-12-27",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.14.5",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* Improved compatibility with mods that use custom render buffers\n  * Fixed a crash with Re:Avaritia\n* Improved text render type detection to avoid treating unrelated render types as text\n\nThis fix is a deeper change and may fix other graphical issues too. If you notice any new graphical issues, please report them on the issue tracker.",
+          "source": "github"
+        },
+        {
+          "tag": "v1.8.9",
+          "name": "ImmediatelyFast 1.8.9",
+          "publishedAt": "2026-12-27",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.8.9",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* Order text render layers as translucent during batching\n  * Fixes text appearing behind translucent backgrounds\n  * Improves performance when rendering see-through text displays\n* Improved compatibility with mods that use custom render buffers\n\nThis fix is a deeper change and may fix other graphical issues too. If you notice any new graphical issues, please report them on the issue tracker.",
+          "source": "github"
+        },
+        {
+          "tag": "v1.6.16",
+          "name": "ImmediatelyFast 1.6.16",
+          "publishedAt": "2026-12-27",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.6.16",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* Order text render layers as translucent during batching\n  * Fixes text appearing behind translucent backgrounds\n  * Improves performance when rendering see-through text displays\n* Improved compatibility with mods that use custom render buffers\n\nThis fix is a deeper change and may fix other graphical issues too. If you notice any new graphical issues, please report them on the issue tracker.",
+          "source": "github"
+        },
+        {
+          "tag": "v1.5.7",
+          "name": "ImmediatelyFast 1.5.7",
+          "publishedAt": "2026-12-27",
+          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.5.7",
+          "prerelease": false,
+          "changelog": "**Changelog**\n* Order text render layers as translucent during batching\n  * Fixes Idle Chatter bubble render layer order\n  * Fixes Alex's Caves map visual issue\n  * Optimizes performance of see-through text displays\n\nThis fix is a deeper change and may fix other graphical issues too. If you notice any new graphical issues, please report them on the issue tracker.",
+          "source": "github"
+        },
         {
           "tag": "v1.18.1",
           "name": "ImmediatelyFast 1.18.1",
@@ -1972,51 +2017,6 @@
           "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.18.1",
           "prerelease": false,
           "changelog": "**Changelog**\n* Fixed NeoForge mod metadata (Adds Minecraft 26.4.1 support)",
-          "source": "github"
-        },
-        {
-          "tag": "v1.17.2",
-          "name": "ImmediatelyFast 1.17.2",
-          "publishedAt": "2026-12-14",
-          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.17.2",
-          "prerelease": false,
-          "changelog": "**Changelog**\n* New optimization: Optimized GUI layer intersection lookup (Improves UI rendering performance. Most noticeable in complex screens and the F3 debug graphs)",
-          "source": "github"
-        },
-        {
-          "tag": "v1.16.6",
-          "name": "ImmediatelyFast 1.16.6",
-          "publishedAt": "2026-12-14",
-          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.16.6",
-          "prerelease": false,
-          "changelog": "**Changelog**\n* New optimization: Optimized GUI layer intersection lookup (Improves UI rendering performance. Most noticeable in complex screens and the F3 debug graphs)",
-          "source": "github"
-        },
-        {
-          "tag": "v1.15.4",
-          "name": "ImmediatelyFast 1.15.4",
-          "publishedAt": "2026-12-14",
-          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.15.4",
-          "prerelease": false,
-          "changelog": "**Changelog**\n* New optimization: Optimized GUI layer intersection lookup (Improves UI rendering performance. Most noticeable in complex screens and the F3 debug graphs)\n* New optimization: Batch animated GUI item atlas clears (~15% performance improvement when multiple different animated or enchanted items are on screen)\n* Fixed config file handle leak\n* Fixed exception when closing unused buffers",
-          "source": "github"
-        },
-        {
-          "tag": "v1.14.4",
-          "name": "ImmediatelyFast 1.14.4",
-          "publishedAt": "2026-12-14",
-          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.14.4",
-          "prerelease": false,
-          "changelog": "**Changelog**\n* New optimization: Optimized GUI layer intersection lookup (Improves UI rendering performance. Most noticeable in complex screens and the F3 debug graphs)\n* Fixed config file handle leak\n* Fixed exception when closing unused buffers",
-          "source": "github"
-        },
-        {
-          "tag": "v1.13.7",
-          "name": "ImmediatelyFast 1.13.7",
-          "publishedAt": "2026-12-14",
-          "url": "https://github.com/RaphiMC/ImmediatelyFast/releases/tag/v1.13.7",
-          "prerelease": false,
-          "changelog": "**Changelog**\n* Fixed config file handle leak\n* Fixed exception when closing unused buffers",
           "source": "github"
         }
       ]
@@ -3008,12 +3008,12 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11318,
+      "count": 11319,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4711,
+      "count": 4712,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3936,
+      "count": 3937,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5906,
+      "count": 5907,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3268,7 +3268,7 @@
       "url": "https://github.com/sakura-ryoko/litematica"
     },
     "lithium": {
-      "count": 2209,
+      "count": 2210,
       "platform": "github",
       "url": "https://github.com/caffeinemc/lithium-fabric"
     },
@@ -3318,7 +3318,7 @@
       "url": "https://github.com/Septonious/Solas-Shader"
     },
     "spark": {
-      "count": 1357,
+      "count": 1358,
       "platform": "github",
       "url": "https://github.com/lucko/spark"
     },
