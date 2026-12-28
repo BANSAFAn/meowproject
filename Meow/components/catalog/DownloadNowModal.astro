@@ -1,0 +1,191 @@
+<div id="ml-dl-modal" class="ml-dl-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="ml-dl-title">
+  <div class="ml-dl-sheet">
+    <div class="ml-dl-head">
+      <div>
+        <div class="ml-dl-kicker" id="ml-dl-source">OFFICIAL RELEASE</div>
+        <h2 class="ml-dl-title" id="ml-dl-title">Download</h2>
+      </div>
+      <button type="button" class="ml-dl-close" id="ml-dl-close" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 2l8 8M10 2L2 10"/></svg>
+      </button>
+    </div>
+    <div id="ml-dl-meta" class="ml-dl-meta"></div>
+    <div id="ml-dl-body" class="ml-dl-body"></div>
+  </div>
+</div>
+
+<style is:inline>
+  .ml-dl-backdrop {
+    position: fixed; inset: 0; z-index: 99990;
+    background: rgba(8, 8, 7, 0.78);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .ml-dl-sheet {
+    width: 100%; max-width: 640px; max-height: 84vh;
+    display: flex; flex-direction: column;
+    background: #191813; color: #f4efe1;
+    border: 2px solid #555041; border-top: 4px solid #f59e0b;
+    border-radius: 6px; box-shadow: 6px 6px 0 #050504;
+    overflow: hidden;
+  }
+  .ml-dl-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem;
+    padding: 1rem 1.15rem; border-bottom: 1.5px dashed #3d392e;
+  }
+  .ml-dl-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.7rem; font-weight: 800; color: #f59e0b; letter-spacing: 0.08em;
+  }
+  .ml-dl-title { margin: 0.2rem 0 0; font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
+  .ml-dl-close {
+    width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid #3d392e; border-radius: 4px; background: #222019; color: #f4efe1;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .ml-dl-close:hover { border-color: #f59e0b; color: #f59e0b; }
+  .ml-dl-meta {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;
+    padding: 0.65rem 1.15rem; background: #14130f; border-bottom: 1px solid #2f2c23;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; color: #aaa290;
+  }
+  .ml-dl-body { padding: 1rem 1.15rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; }
+  .ml-dl-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    padding: 0.7rem 0.85rem; background: #222019; border: 1.5px solid #3d392e; border-radius: 5px;
+    box-shadow: 2px 2px 0 #050504;
+  }
+  .ml-dl-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; font-weight: 700; word-break: break-all; }
+  .ml-dl-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.7rem; color: #aaa290; margin-top: 0.18rem; }
+  .ml-dl-os {
+    display: inline-block; padding: 0.1rem 0.42rem; border-radius: 3px; font-size: 0.66rem; font-weight: 800;
+    border: 1px solid rgba(245,158,11,0.5); color: #f59e0b; background: rgba(245,158,11,0.1); margin-right: 0.35rem;
+  }
+  .ml-dl-btn {
+    display: inline-flex; align-items: center; height: 30px; padding: 0 0.75rem;
+    background: #f59e0b; color: #11100d; font-weight: 800; font-size: 0.76rem;
+    border: 2px solid #b47306; border-radius: 4px; text-decoration: none; white-space: nowrap;
+    box-shadow: 2px 2px 0 #050504;
+  }
+  .ml-dl-btn:hover { background: #fbbf24; }
+  .ml-dl-status { padding: 1.25rem; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; color: #aaa290; }
+</style>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('ml-dl-modal');
+    if (!modal) return;
+    const titleEl = document.getElementById('ml-dl-title');
+    const sourceEl = document.getElementById('ml-dl-source');
+    const metaEl = document.getElementById('ml-dl-meta');
+    const bodyEl = document.getElementById('ml-dl-body');
+    const closeBtn = document.getElementById('ml-dl-close');
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function fmtBytes(b) {
+      const n = Number(b || 0);
+      if (!n) return '';
+      if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MB';
+      if (n >= 1024) return (n / 1024).toFixed(1) + ' KB';
+      return n + ' B';
+    }
+    function detectOs(filename) {
+      const f = String(filename || '').toLowerCase();
+      if (/\.exe$|\.msi$|win(dows|32|64)/i.test(f)) return 'Windows';
+      if (/\.dmg$|\.pkg$|mac(os)?|darwin|osx/i.test(f)) return 'macOS';
+      if (/\.appimage$|\.deb$|\.rpm$|\.flatpak$|\.tar\.gz$|linux/i.test(f)) return 'Linux';
+      if (/\.apk$|android/i.test(f)) return 'Android';
+      if (/\.jar$|\.zip$/i.test(f)) return 'Universal';
+      return 'File';
+    }
+    function close() { modal.style.display = 'none'; }
+    closeBtn?.addEventListener('click', close);
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.style.display !== 'none') close(); });
+
+    async function openModrinth(slug, name) {
+      const isUk = document.documentElement.lang === 'uk';
+      modal.style.display = 'flex';
+      titleEl.textContent = name || slug;
+      sourceEl.textContent = 'MODRINTH OFFICIAL RELEASES';
+      metaEl.innerHTML = '';
+      bodyEl.innerHTML = `<div class="ml-dl-status">${isUk ? 'Завантажую останні версії з Modrinth...' : 'Loading latest versions from Modrinth...'}</div>`;
+      try {
+        const res = await fetch(`https://api.modrinth.com/v2/project/${encodeURIComponent(slug)}/version`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const versions = await res.json();
+        const latest = Array.isArray(versions) ? versions.slice(0, 6) : [];
+        if (!latest.length) throw new Error(isUk ? 'Немає файлів для завантаження.' : 'No downloadable files found.');
+        const v0 = latest[0];
+        const pub = v0.date_published ? String(v0.date_published).slice(0, 10) : '';
+        metaEl.innerHTML = `<span>Latest: <strong>${esc(v0.version_number)}</strong></span>${pub ? `<span>· ${esc(pub)}</span>` : ''}${v0.loaders?.length ? `<span>· ${esc(v0.loaders.join('/'))}</span>` : ''}<span>· ${isUk ? 'Джерело: Modrinth CDN' : 'Source: Modrinth CDN'}</span>`;
+        bodyEl.innerHTML = latest.map((v) => {
+          const f = (v.files && (v.files.find((x) => x.primary) || v.files[0])) || null;
+          if (!f) return '';
+          const os = detectOs(f.filename);
+          const sz = fmtBytes(f.size);
+          const mc = Array.isArray(v.game_versions) && v.game_versions.length ? v.game_versions.slice(-3).join(', ') : '';
+          const dl = Number(v.downloads || 0).toLocaleString();
+          return `<div class="ml-dl-row">
+            <div style="min-width:0;flex:1;">
+              <div class="ml-dl-name"><span class="ml-dl-os">${esc(os)}</span>${esc(f.filename)}</div>
+              <div class="ml-dl-sub">v${esc(v.version_number)}${mc ? ` · MC ${esc(mc)}` : ''}${sz ? ` · ${sz}` : ''} · ${dl} dl · ${esc(String(v.date_published || '').slice(0, 10))}</div>
+            </div>
+            <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${isUk ? 'Завантажити' : 'Download'}</a>
+          </div>`;
+        }).join('');
+      } catch (err) {
+        bodyEl.innerHTML = `<div class="ml-dl-status">${esc(err?.message || 'Error')}</div>`;
+      }
+    }
+
+    async function openGithub(repo, name) {
+      const isUk = document.documentElement.lang === 'uk';
+      modal.style.display = 'flex';
+      titleEl.textContent = name || repo;
+      sourceEl.textContent = `GITHUB RELEASES // ${repo}`;
+      metaEl.innerHTML = '';
+      bodyEl.innerHTML = `<div class="ml-dl-status">${isUk ? 'Завантажую останній реліз із GitHub...' : 'Loading latest release from GitHub...'}</div>`;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rel = await res.json();
+        const assets = Array.isArray(rel.assets) ? rel.assets : [];
+        const pub = rel.published_at ? String(rel.published_at).slice(0, 10) : '';
+        metaEl.innerHTML = `<span>Release: <strong>${esc(rel.tag_name || rel.name)}</strong></span>${pub ? `<span>· ${esc(pub)}</span>` : ''}<span>· ${assets.length} files</span>`;
+        if (!assets.length) {
+          bodyEl.innerHTML = `<div class="ml-dl-status"><a href="${esc(rel.html_url)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${isUk ? 'Відкрити реліз на GitHub ↗' : 'Open Release on GitHub ↗'}</a></div>`;
+          return;
+        }
+        bodyEl.innerHTML = assets.slice(0, 12).map((a) => {
+          const os = detectOs(a.name);
+          const sz = fmtBytes(a.size);
+          const dl = Number(a.download_count || 0).toLocaleString();
+          return `<div class="ml-dl-row">
+            <div style="min-width:0;flex:1;">
+              <div class="ml-dl-name"><span class="ml-dl-os">${esc(os)}</span>${esc(a.name)}</div>
+              <div class="ml-dl-sub">${sz} · ${dl} dl</div>
+            </div>
+            <a href="${esc(a.browser_download_url)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${isUk ? 'Завантажити' : 'Download'}</a>
+          </div>`;
+        }).join('');
+      } catch (err) {
+        bodyEl.innerHTML = `<div class="ml-dl-status">${esc(err?.message || 'Error')}</div>`;
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-dl-modrinth],[data-dl-github]') : null;
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const mr = btn.getAttribute('data-dl-modrinth');
+      const gh = btn.getAttribute('data-dl-github');
+      const nm = btn.getAttribute('data-dl-name') || '';
+      if (mr) openModrinth(mr, nm);
+      else if (gh) openGithub(gh, nm);
+    });
+  })();
+</script>

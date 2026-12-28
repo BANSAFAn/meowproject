@@ -1529,34 +1529,49 @@
               );
               art.style.display = 'none';
               const tagsHtml = (item.categories || []).slice(0, 5).map((tg) => `<span class="tag-chip">#${escHtml(tg)}</span>`).join('');
-              const openLabel = isUk ? 'Відкрити на Modrinth ↗' : 'Open on Modrinth ↗';
-              const vers = Array.isArray(item.versions) && item.versions.length ? item.versions.join(', ') : 'Java Edition';
+              const dlLabel = isUk ? 'Завантажити зараз' : 'Download Now';
+              const openLabel = isUk ? 'Modrinth ↗' : 'Modrinth ↗';
+              const vers = Array.isArray(item.versions) && item.versions.length ? item.versions.join('–') : 'Java Edition';
+              const initials = String(item.name || sl).replace(/[^A-Za-zА-Яа-я0-9 ]+/g, ' ').trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase() || 'ML';
+              const palette = ['#f59e0b', '#fbbf24', '#38bdf8', '#4ade80', '#f87171', '#c084fc'];
+              const monoBg = palette[sl.split('').reduce((a, c) => a + c.charCodeAt(0), 0) % palette.length];
+              const iconHtml = item.icon
+                ? `<img src="${escHtml(item.icon)}" alt="${escHtml(item.name)}" width="52" height="52" loading="lazy" decoding="async" style="border-radius:8px;object-fit:cover;background:#1d1d1a;border:1.5px solid var(--border);flex-shrink:0;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'" /><span class="ml-monogram" style="display:none;background:${monoBg};">${escHtml(initials)}</span>`
+                : `<span class="ml-monogram" style="background:${monoBg};">${escHtml(initials)}</span>`;
+              let freshHtml = '';
+              if (item.updated) {
+                const days = Math.max(0, Math.floor((Date.now() - Date.parse(item.updated)) / 86400000));
+                if (days <= 30) {
+                  freshHtml = `<span class="ml-fresh-pill">${days === 0 ? (isUk ? 'Сьогодні' : 'Today') : (isUk ? `${days} дн. тому` : `${days}d ago`)}</span>`;
+                }
+              }
               art.innerHTML = `
                 <div class="dossier-top-bar">
                   <span>// ${catLabel}</span>
                   <div class="dossier-top-right">
+                    ${freshHtml}
                     <span class="meta-pill mono" style="color:#4ade80;border-color:rgba(34,197,94,0.35);">${fmtDl(item.downloads)} dl</span>
                     <span class="meta-pill mono">${escHtml(item.license || 'Modrinth')}</span>
                   </div>
                 </div>
-                <div class="dossier-body" style="padding:1rem 1.15rem;">
-                  <div style="display:flex;align-items:flex-start;gap:0.9rem;flex-wrap:wrap;">
-                    <img src="${escHtml(item.icon || '/favicon.svg')}" alt="${escHtml(item.name)}" width="52" height="52" loading="lazy" decoding="async" style="border-radius:8px;object-fit:cover;background:#1d1d1a;border:1.5px solid var(--border);flex-shrink:0;" onerror="this.onerror=null;this.src='/favicon.svg'" />
+                <div class="dossier-body">
+                  <div style="display:flex;align-items:flex-start;gap:0.85rem;flex-wrap:wrap;">
+                    ${iconHtml}
                     <div style="flex:1;min-width:220px;">
-                      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.3rem;">
-                        <h2 class="dossier-title" style="margin:0;font-size:1.12rem;">${escHtml(item.name)}</h2>
-                        <span class="meta-pill mono" style="font-size:0.72rem;">by ${escHtml(item.author || 'community')}</span>
-                        <span class="meta-pill mono" style="font-size:0.72rem;">${escHtml(vers)}</span>
+                      <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.25rem;">
+                        <h2 class="dossier-title" style="margin:0;font-size:1.06rem;">${escHtml(item.name)}</h2>
+                        <span class="meta-pill mono" style="font-size:0.7rem;">by ${escHtml(item.author || 'community')}</span>
+                        <span class="meta-pill mono" style="font-size:0.7rem;">MC ${escHtml(vers)}</span>
                       </div>
-                      <p style="margin:0 0 0.65rem;color:var(--ink-muted);font-size:0.86rem;line-height:1.48;">${escHtml(item.desc || item.name)}</p>
-                      <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.55rem;">
-                        <a href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-accent" style="height:30px;padding:0 0.72rem;font-size:0.76rem;text-decoration:none;">${openLabel}</a>
-                        ${item.sourceUrl ? `<a href="${escHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;text-decoration:none;">${isUk ? 'Код ↗' : 'Source ↗'}</a>` : ''}
-                        ${item.wikiUrl ? `<a href="${escHtml(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;text-decoration:none;">Wiki ↗</a>` : ''}
-                        ${item.discordUrl ? `<a href="${escHtml(item.discordUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;text-decoration:none;">Discord ↗</a>` : ''}
-                        ${item.updated ? `<span class="meta-pill mono" style="font-size:0.72rem;">${escHtml(item.updated)}</span>` : ''}
+                      <p style="margin:0 0 0.55rem;color:var(--ink-muted);font-size:0.84rem;line-height:1.45;">${escHtml(item.desc || item.name)}</p>
+                      <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+                        <button type="button" class="paper-btn paper-btn-accent" data-dl-modrinth="${escHtml(sl)}" data-dl-name="${escHtml(item.name)}" style="height:30px;padding:0 0.72rem;font-size:0.75rem;">${dlLabel}</button>
+                        <a href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">${openLabel}</a>
+                        ${item.sourceUrl ? `<a href="${escHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">${isUk ? 'Код ↗' : 'Source ↗'}</a>` : ''}
+                        ${item.wikiUrl ? `<a href="${escHtml(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">Wiki ↗</a>` : ''}
+                        ${item.discordUrl ? `<a href="${escHtml(item.discordUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.65rem;font-size:0.75rem;text-decoration:none;">Discord ↗</a>` : ''}
                       </div>
-                      ${tagsHtml ? `<div class="tag-list" style="display:flex;gap:0.35rem;flex-wrap:wrap;">${tagsHtml}</div>` : ''}
+                      ${tagsHtml ? `<div class="tag-list" style="display:flex;gap:0.32rem;flex-wrap:wrap;">${tagsHtml}</div>` : ''}
                     </div>
                   </div>
                 </div>
