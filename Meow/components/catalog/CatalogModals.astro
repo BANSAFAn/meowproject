@@ -158,54 +158,79 @@ const isUk = /новини/i.test(t.newsModalTitle || '');
           
           <article class="news-hero-card">
             <div class="news-hero-media">
-              <img src="/banner-mega-update.jpg" alt="MeowLab Mega Update — 1,235+ Live Servers, 7-Language SDKs & Reddit Ecosystem" class="news-hero-img" loading="lazy" />
-              <span class="news-floating-badge mono">{isUk ? 'МЕГА-ОНОВЛЕННЯ' : 'MEGA UPDATE'}</span>
+              <img src="/banner-v2-mega-update.jpg" alt="MeowLab v2.0 Mega Update — 3,100+ Modrinth Library, Mod API, 2,493 Live Servers & Paper Cat Redesign" class="news-hero-img" loading="lazy" />
+              <span class="news-floating-badge mono">{isUk ? 'MEOWLAB v2.0' : 'MEOWLAB v2.0'}</span>
             </div>
             <div class="news-hero-content">
               <div class="news-meta-line mono">
                 <span>LATEST RELEASE</span>
                 <span>·</span>
-                <span>DEC 2026</span>
+                <span>DEC 27, 2026</span>
                 <span>·</span>
-                <span>MEOWLAB ECOSYSTEM</span>
+                <span>MEOWLAB v2.0</span>
               </div>
               <h4 class="news-hero-title">
                 {isUk
-                  ? 'Найбільше оновлення MeowLab: 1 235+ серверів, SDK на 7 мов, Reddit-бот та Cloudflare Edge!'
-                  : 'MeowLab Mega Update: 1,235+ Live Servers, 7-Language SDKs, Reddit Bot & Cloudflare Edge!'}
+                  ? 'MeowLab v2.0 — 3 100+ модів, Mod API, 2 493 сервери, Paper Cat редизайн та Ko-fi/Monobank!'
+                  : 'MeowLab v2.0 — 3,100+ Mods Library, Mod API, 2,493 Servers, Paper Cat Redesign & Ko-fi/Monobank!'}
               </h4>
               <p class="news-card-text">
                 {isUk ? (
                   <>
-                    MeowLab вийшов на абсолютно новий рівень — від каталогу до повноцінної відкритої інфраструктури для гравців та розробників Minecraft:
+                    Найбільше оновлення в історії <strong>meowlab.fun</strong> — ще швидше, чистіше, глобально доступніше та зручніше для гравців і розробників:
                     <br /><br />
-                    <strong>• 1 235+ реальних онлайн-серверів:</strong> нова база <code>mewolab-server-api</code> із фільтрами «Ліцензія / Піратка», сортуванням за онлайном і миттєвою інтеграцією в лаунчери (XMCL).<br />
-                    <strong>• Офіційні SDK-пакети під усі платформи:</strong> <code>npm</code>, <code>pnpm</code>, <code>Docker</code>, <code>NuGet (C#)</code>, <code>Apache Maven (Java/Kotlin)</code>, <code>Python</code>, <code>Go</code> та <code>Rust</code> із 0 залежностей.<br />
-                    <strong>• Автопостинг у r/Meowlabs + оновлений PR-бот:</strong> власний Devvit-бот <code>meowlabsik</code> автоматично публікує кожен новий проєкт (включно з <strong>PepeHost</strong> та <strong>Fjord Launcher</strong>) у Reddit і Discord.<br />
-                    <strong>• 15 мов, Гайди та швидкість Edge:</strong> автодетект мови браузера, нова фірмова типографіка (<code>e-Ukraine</code> / <code>Literata</code>), розділ <strong>/guides/</strong>, 80 програм на <strong>tech.meowlab.fun</strong> та прискорений кеш Cloudflare (<code>0.00%</code> 5xx, Early Hints, HTTP/3).
+                    <strong>• Бібліотека /library/ (3 100+ записів):</strong> <code>1 100+</code> модів, <code>1 000+</code> шейдерів і <code>1 000+</code> ресурспаків із Modrinth API v2 — миттєвий пошук, сортування та пагінація по 24 картки без лагів.<br />
+                    <strong>• Новий репозиторій mod-meowlab-api (1 102 моди):</strong> підключено як git-субмодуль із готовим JS/TS SDK, jsDelivr CDN і автосинхронізацією змін із <code>meowproject</code>.<br />
+                    <strong>• Очищена база серверів (2 493 унікальних):</strong> видалено <code>149</code> дублікатів і заповнено <code>1 049</code> відсутніх описів (EN/UK) — тепер кожен сервер має повний опис.<br />
+                    <strong>• Paper Cat Editorial + GridMotion фон:</strong> прибрано шаблонні градієнти, емодзі та кастомний курсор; додано жорсткі друкарські тіні, плоскі SVG-іконки, гострі паперові кути та фон із реальних проєктів каталогу (TOP + NEW).<br />
+                    <strong>• Нові сторінки, підтримка й глобальне SEO:</strong> <strong>Tier List Maker</strong> (<code>/tierlist/</code>), <strong>Пошук гравців</strong> (<code>/skin-editor/</code> — UUID, скін, плащ, NameMC), <strong>Стіна донатерів</strong> (<code>/supporters/</code> — Ko-fi, автосинхронізація Monobank, YouTube Members, спонсор <strong>LifeScreen</strong>), пріоритет <code>/en/</code> у sitemap і чисто англомовні пости на <strong>r/Meowlabs</strong>.
                   </>
                 ) : (
                   <>
-                    MeowLab has leveled up from a community directory into a full open-source Minecraft developer &amp; player ecosystem:
+                    The biggest release in <strong>meowlab.fun</strong> history — faster, cleaner, globally indexed, and built for both Minecraft players and developers:
                     <br /><br />
-                    <strong>• 1,235+ Real Online Servers:</strong> powered by <code>mewolab-server-api</code> with Licensed/Offline filters, live online sorting, and native launcher integration (XMCL).<br />
-                    <strong>• Official 7-Language SDKs &amp; Packages:</strong> install via <code>npm</code>, <code>pnpm</code>, <code>Docker</code>, <code>NuGet (C#)</code>, <code>Apache Maven (Java/Kotlin)</code>, <code>Python</code>, <code>Go</code>, and <code>Rust</code> with zero bloat.<br />
-                    <strong>• Automated r/Meowlabs Ecosystem:</strong> our custom Reddit Devvit bot (<code>meowlabsik</code>) automatically announces every new catalog entry (including <strong>PepeHost</strong> &amp; <strong>Fjord Launcher</strong>) across Discord &amp; Reddit.<br />
-                    <strong>• 15 Languages, Editorial Guides &amp; Edge Speed:</strong> automatic browser/geo language routing, refined typography (<code>Literata</code> / <code>e-Ukraine</code>), original <strong>/guides/</strong>, 80 apps on <strong>tech.meowlab.fun</strong>, and tuned Cloudflare Edge caching (<code>0.00%</code> 5xx, Early Hints, HTTP/3).
+                    <strong>• New /library/ Archive (3,100+ items):</strong> <code>1,100+</code> mods, <code>1,000+</code> shaders, and <code>1,000+</code> resource packs from Modrinth API v2 with instant search, sorting, and smooth 24-card pagination.<br />
+                    <strong>• Dedicated mod-meowlab-api (1,102 mods):</strong> mounted as a git submodule with a zero-auth JS/TS SDK, jsDelivr CDN, and automated sync from <code>meowproject</code>.<br />
+                    <strong>• Cleaned Server Registry (2,493 unique servers):</strong> removed <code>149</code> duplicate entries and backfilled <code>1,049</code> missing EN/UK descriptions so every server now has complete info.<br />
+                    <strong>• Paper Cat Editorial + GridMotion Backdrop:</strong> removed generic SaaS glows, emojis, and custom cursor; introduced hard-offset ink shadows, crisp corners, flat SVG icons, and an optimized drifting project-card backdrop (TOP + NEW).<br />
+                    <strong>• New Pages, Supporters &amp; Global SEO:</strong> <strong>Tier List Maker</strong> (<code>/tierlist/</code>), <strong>Player Lookup</strong> (<code>/skin-editor/</code> — UUID, skin, cape, NameMC), <strong>Supporters Wall</strong> (<code>/supporters/</code> — Ko-fi, automated Monobank sync, YouTube Members, <strong>LifeScreen</strong> sponsor), <code>/en/</code> prioritized in sitemap, and English-only posts on <strong>r/Meowlabs</strong>.
                   </>
                 )}
               </p>
               <div class="news-highlights-row">
-                <a href="https://github.com/BANSAFAn/mewolab-server-api" target="_blank" rel="noopener noreferrer" class="news-highlight-chip" style="text-decoration:none;color:inherit;">{isUk ? 'SDK Пакети (npm / Docker / Maven)' : 'SDK Packages (npm / Docker / Maven)'}</a>
-                <a href="/api/" class="news-highlight-chip" style="text-decoration:none;color:inherit;">{isUk ? 'Open API Документація' : 'Open API Docs'}</a>
-                <a href="/guides/" class="news-highlight-chip" style="text-decoration:none;color:inherit;">{isUk ? 'Гайди /guides/' : 'Minecraft Guides'}</a>
-                <a href="https://www.reddit.com/r/Meowlabs/" target="_blank" rel="noopener noreferrer" class="news-highlight-chip" style="text-decoration:none;color:inherit;">r/Meowlabs</a>
+                <a href="/library/" class="news-highlight-chip" style="text-decoration:none;color:inherit;">{isUk ? 'Library (3 100+ модів)' : 'Library (3,100+ Mods)'}</a>
+                <a href="https://github.com/BANSAFAn/mod-meowlab-api" target="_blank" rel="noopener noreferrer" class="news-highlight-chip" style="text-decoration:none;color:inherit;">mod-meowlab-api</a>
+                <a href="/tierlist/" class="news-highlight-chip" style="text-decoration:none;color:inherit;">Tier List</a>
+                <a href="/skin-editor/" class="news-highlight-chip" style="text-decoration:none;color:inherit;">{isUk ? 'Пошук гравців' : 'Player Lookup'}</a>
+                <a href="/supporters/" class="news-highlight-chip" style="text-decoration:none;color:inherit;">{isUk ? 'Донатери / Ko-fi' : 'Supporters / Ko-fi'}</a>
               </div>
             </div>
           </article>
 
           
           <div class="news-archive-grid">
+            <article class="news-card news-card-wide">
+              <div class="news-card-media">
+                <img src="/banner-mega-update.jpg" alt="MeowLab Mega Update — 1,235+ Live Servers, 7-Language SDKs & Reddit Ecosystem" class="news-card-img" loading="lazy" />
+              </div>
+              <div class="news-card-body">
+                <div class="news-meta-line mono">
+                  <span>PREVIOUS RELEASE</span>
+                  <span>·</span>
+                  <span>DEC 2026</span>
+                </div>
+                <h4 class="news-card-title">
+                  {isUk
+                    ? '1 235+ серверів, SDK на 7 мов, Reddit-бот та Cloudflare Edge'
+                    : '1,235+ Live Servers, 7-Language SDKs, Reddit Bot & Cloudflare Edge'}
+                </h4>
+                <p class="news-card-text">
+                  {isUk
+                    ? 'Офіційні пакети mewolab-server-api (npm, pnpm, Docker, NuGet, Maven, Python, Go, Rust), інтеграція в XMCL та автопостинг через Devvit-бот meowlabsik у r/Meowlabs.'
+                    : 'Official mewolab-server-api SDKs (npm, pnpm, Docker, NuGet, Maven, Python, Go, Rust), XMCL integration, and automated r/Meowlabs posting via Devvit bot meowlabsik.'}
+                </p>
+              </div>
+            </article>
             <article class="news-card news-card-wide">
               <div class="news-card-media">
                 <img src="/banner-api-launchers.jpg" alt="MeowLab — Public Open API for Minecraft Launchers" class="news-card-img" loading="lazy" />
