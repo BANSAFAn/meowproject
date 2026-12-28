@@ -1,7 +1,7 @@
 <div id="ml-dl-modal" class="ml-dl-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="ml-dl-title">
   <div class="ml-dl-sheet">
     <div class="ml-dl-head">
-      <div>
+      <div style="min-width:0;flex:1;">
         <div class="ml-dl-kicker" id="ml-dl-source">OFFICIAL RELEASE</div>
         <h2 class="ml-dl-title" id="ml-dl-title">Download</h2>
       </div>
@@ -17,12 +17,14 @@
 <style is:inline>
   .ml-dl-backdrop {
     position: fixed; inset: 0; z-index: 99990;
+    box-sizing: border-box; width: 100vw; height: 100vh;
     background: rgba(8, 8, 7, 0.8);
     display: flex; align-items: center; justify-content: center;
     padding: 1rem;
   }
   .ml-dl-sheet {
-    width: 100%; max-width: 660px; max-height: 84vh;
+    box-sizing: border-box; margin: 0 auto;
+    width: min(660px, calc(100vw - 2rem)); max-height: 84vh;
     display: flex; flex-direction: column;
     background: #191813; color: #f4efe1;
     border: 2px solid #555041; border-top: 4px solid #f59e0b;
@@ -30,6 +32,7 @@
     overflow: hidden;
   }
   .ml-dl-head {
+    box-sizing: border-box;
     display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem;
     padding: 1rem 1.15rem; border-bottom: 1.5px dashed #3d392e;
   }
@@ -37,7 +40,7 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.7rem; font-weight: 800; color: #f59e0b; letter-spacing: 0.08em;
   }
-  .ml-dl-title { margin: 0.2rem 0 0; font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
+  .ml-dl-title { margin: 0.2rem 0 0; font-size: 1.2rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
   .ml-dl-close {
     width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
     border: 1.5px solid #3d392e; border-radius: 4px; background: #222019; color: #f4efe1;
@@ -170,6 +173,7 @@
       sourceEl.textContent = `GITHUB RELEASES // ${repo}`;
       metaEl.innerHTML = '';
       bodyEl.innerHTML = `<div class="ml-dl-status">${esc(t.loadingGh)}</div>`;
+      const fallbackUrl = `https://github.com/${repo}/releases/latest`;
       try {
         const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -178,7 +182,7 @@
         const pub = rel.published_at ? String(rel.published_at).slice(0, 10) : '';
         metaEl.innerHTML = `<span>${esc(t.latest)}: <strong>${esc(rel.tag_name || rel.name)}</strong></span>${pub ? `<span>· ${esc(pub)}</span>` : ''}<span>· ${assets.length} ${esc(t.files)}</span><span>· ${esc(t.source)}: GitHub</span>`;
         if (!assets.length) {
-          bodyEl.innerHTML = `<div class="ml-dl-status"><a href="${esc(rel.html_url)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${esc(t.openGh)}</a></div>`;
+          bodyEl.innerHTML = `<div class="ml-dl-status"><a href="${esc(rel.html_url || fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${esc(t.openGh)}</a></div>`;
           return;
         }
         bodyEl.innerHTML = assets.slice(0, 14).map((a) => {
@@ -193,8 +197,27 @@
             <a href="${esc(a.browser_download_url)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${esc(t.dl)}</a>
           </div>`;
         }).join('');
-      } catch (err) {
-        bodyEl.innerHTML = `<div class="ml-dl-status">${esc(err?.message || 'Error')}</div>`;
+      } catch (_) {
+        try {
+          const cacheRes = await fetch('/data/releases.json');
+          const cacheData = cacheRes.ok ? await cacheRes.json() : null;
+          const allRel = (cacheData && cacheData.releases) || {};
+          const match = Object.values(allRel).find((r) => String(r.repo || '').toLowerCase() === repo.toLowerCase());
+          if (match) {
+            const hist = Array.isArray(match.history) && match.history.length ? match.history.slice(0, 6) : [match];
+            metaEl.innerHTML = `<span>${esc(t.latest)}: <strong>${esc(match.tag || '')}</strong></span>${match.publishedAt ? `<span>· ${esc(match.publishedAt)}</span>` : ''}<span>· ${esc(t.source)}: MeowLab Cache → GitHub</span>`;
+            bodyEl.innerHTML = hist.map((h) => `
+              <div class="ml-dl-row">
+                <div style="min-width:0;flex:1;">
+                  <div class="ml-dl-name"><span class="ml-dl-os">${h.prerelease ? 'Pre' : 'Stable'}</span>${esc(h.tag || h.name)}</div>
+                  <div class="ml-dl-sub">${esc(h.publishedAt || '')}</div>
+                </div>
+                <a href="${esc(h.url || fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${esc(t.dl)} ↗</a>
+              </div>`).join('');
+            return;
+          }
+        } catch (_) {}
+        bodyEl.innerHTML = `<div class="ml-dl-status"><a href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${esc(t.openGh)}</a></div>`;
       }
     }
 
