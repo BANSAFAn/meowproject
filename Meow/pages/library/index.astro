@@ -244,20 +244,26 @@ const counts = modrinthMeta.counts || { mod: 1100, shader: 1000, resourcepack: 1
           grid.innerHTML = slice
             .map(
               (it) => `
-              <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="card">
+              <div class="card">
                 <div class="card-top">
                   <img src="${esc(it.icon || '/favicon.svg')}" alt="" loading="lazy" class="card-ico" />
                   <div style="min-width:0;">
-                    <div class="card-title">${esc(it.name)}</div>
-                    <div class="card-author">by ${esc(it.author || 'community')}</div>
+                    <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="card-title">${esc(it.name)} ↗</a>
+                    <div class="card-author">by ${esc(it.author || 'community')}${it.loaders?.length ? ' · ' + esc(it.loaders.slice(0, 3).join('/')) : ''}</div>
                   </div>
                 </div>
                 <div class="card-desc">${esc(it.desc)}</div>
+                <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                  <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-active" style="height:26px;padding:0 0.5rem;font-size:0.7rem;">Modrinth ↗</a>
+                  ${it.sourceUrl ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn" style="height:26px;padding:0 0.5rem;font-size:0.7rem;">Source ↗</a>` : ''}
+                  ${it.wikiUrl ? `<a href="${esc(it.wikiUrl)}" target="_blank" rel="noopener noreferrer" class="btn" style="height:26px;padding:0 0.5rem;font-size:0.7rem;">Wiki ↗</a>` : ''}
+                  ${it.discordUrl ? `<a href="${esc(it.discordUrl)}" target="_blank" rel="noopener noreferrer" class="btn" style="height:26px;padding:0 0.5rem;font-size:0.7rem;">Discord ↗</a>` : ''}
+                </div>
                 <div class="meta-row">
                   <span class="stamp">${esc(it.license || 'Modrinth')}</span>
                   <span>${fmt(it.downloads)} dl · ${esc(it.updated || '')}</span>
                 </div>
-              </a>`
+              </div>`
             )
             .join('');
 

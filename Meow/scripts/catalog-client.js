@@ -1435,6 +1435,7 @@
                       <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.65rem;">
                         <code class="mono" style="padding:0.28rem 0.58rem;border-radius:7px;background:var(--paper-inset);border:1px solid var(--border);font-size:0.8rem;color:var(--accent);">${escHtml(s.ip)}</code>
                         <button type="button" class="paper-btn ml-copy-ip-btn" data-copy-ip="${escHtml(s.ip)}" style="height:30px;padding:0 0.68rem;font-size:0.76rem;">${copyLabel}</button>
+                        ${s.website ? `<a href="${escHtml(s.website)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;text-decoration:none;">${isUk ? 'Сайт ↗' : 'Website ↗'}</a>` : ''}
                         <a href="${reviewHref}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;">${reviewLabel}</a>
                       </div>
                       ${tagsHtml ? `<div class="tag-list" style="display:flex;gap:0.35rem;flex-wrap:wrap;">${tagsHtml}</div>` : ''}
@@ -1543,6 +1544,9 @@
                       <p style="margin:0 0 0.65rem;color:var(--ink-muted);font-size:0.86rem;line-height:1.48;">${escHtml(item.desc || item.name)}</p>
                       <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.55rem;">
                         <a href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-accent" style="height:30px;padding:0 0.72rem;font-size:0.76rem;text-decoration:none;">${openLabel}</a>
+                        ${item.sourceUrl ? `<a href="${escHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;text-decoration:none;">${isUk ? 'Код ↗' : 'Source ↗'}</a>` : ''}
+                        ${item.wikiUrl ? `<a href="${escHtml(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;text-decoration:none;">Wiki ↗</a>` : ''}
+                        ${item.discordUrl ? `<a href="${escHtml(item.discordUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:30px;padding:0 0.68rem;font-size:0.76rem;text-decoration:none;">Discord ↗</a>` : ''}
                         ${item.updated ? `<span class="meta-pill mono" style="font-size:0.72rem;">${escHtml(item.updated)}</span>` : ''}
                       </div>
                       ${tagsHtml ? `<div class="tag-list" style="display:flex;gap:0.35rem;flex-wrap:wrap;">${tagsHtml}</div>` : ''}
