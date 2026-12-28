@@ -47,6 +47,7 @@
         display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
         padding: 0.7rem 0.95rem; background: var(--surface); border: 2px solid var(--border);
         border-radius: 6px; box-shadow: 4px 4px 0 var(--shadow); flex-wrap: wrap;
+        position: relative; z-index: 50;
       }
       .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1rem; }
       .nav { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
@@ -65,8 +66,8 @@
       .lang-dd { position: relative; }
       .lang-menu {
         position: absolute; top: calc(100% + 6px); right: 0; width: 220px; max-height: 320px; overflow-y: auto;
-        padding: 0.35rem; border-radius: 6px; background: #14130f; border: 2px solid rgba(245,158,11,0.45);
-        box-shadow: 4px 4px 0 var(--shadow); display: none; flex-direction: column; gap: 0.12rem; z-index: 9999;
+        padding: 0.35rem; border-radius: 6px; background: #14130f; border: 2px solid rgba(245,158,11,0.55);
+        box-shadow: 4px 4px 0 var(--shadow); display: none; flex-direction: column; gap: 0.12rem; z-index: 99999;
         scrollbar-width: thin; scrollbar-color: rgba(245,158,11,0.5) #14130f;
       }
       .lang-menu::-webkit-scrollbar { width: 6px; }
@@ -243,7 +244,6 @@
           const headUrl = `https://mc-heads.net/avatar/${encodeURIComponent(rawId)}/64`;
           const skinUrl = `https://mc-heads.net/skin/${encodeURIComponent(rawId)}`;
           const dlUrl = `https://mc-heads.net/download/${encodeURIComponent(rawId)}`;
-          const capeUrl = `https://starlightskins.lunareclipse.studio/render/cape/${encodeURIComponent(rawId)}/full`;
           const labyUrl = `https://laby.net/@${encodeURIComponent(name)}`;
 
           resultEl.style.display = 'block';
@@ -271,8 +271,8 @@
                     <img src="${skinUrl}" alt="Skin texture" width="128" height="128" />
                     <span>${esc(t('skinLbl'))}</span>
                   </div>
-                  <div class="raw-card">
-                    <img src="${capeUrl}" alt="Cape" height="96" onerror="this.style.display='none';this.nextElementSibling.textContent='${esc(t('noCape'))}'" />
+                  <div class="raw-card" id="cape-box" style="display:none;">
+                    <img id="cape-img" alt="Cape" height="96" />
                     <span>${esc(t('capeLbl'))}</span>
                   </div>
                 </div>
@@ -283,6 +283,18 @@
               </div>
             </div>
           `;
+          fetch(`https://api.capes.dev/load/${encodeURIComponent(rawId)}`)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((capes) => {
+              const first = capes && Object.values(capes).find((c) => c && c.exists && c.imageUrl);
+              const box = document.getElementById('cape-box');
+              const img = document.getElementById('cape-img');
+              if (first && box && img) {
+                img.src = first.imageUrl;
+                box.style.display = 'flex';
+              }
+            })
+            .catch(() => {});
           document.getElementById('copy-uuid-btn')?.addEventListener('click', () => navigator.clipboard?.writeText(uuid));
         }
 

@@ -24,7 +24,7 @@ ${r.name} (${r.ip})
                     <img src="${R(I)}" alt="${R(r.name)}" width="52" height="52" loading="lazy" decoding="async" style="border-radius:8px;object-fit:cover;background:#1d1d1a;border:1.5px solid var(--border);flex-shrink:0;image-rendering:pixelated;" onerror="this.onerror=null;this.src='/favicon.svg'" />
                     <div style="flex:1;min-width:220px;">
                       <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-                        <h3 class="dossier-title" style="margin:0;font-size:1.12rem;">${R(r.name)}</h3>
+                        <h2 class="dossier-title" style="margin:0;font-size:1.12rem;">${R(r.name)}</h2>
                         <span class="meta-pill mono" style="font-size:0.72rem;">${R(r.country||"GLOBAL")}</span>
                         <span class="meta-pill mono" style="font-size:0.72rem;">${R((r.platforms||["Java Edition"]).join(", "))}</span>
                       </div>
@@ -52,7 +52,7 @@ ${r.name} (${r.ip})
                     <img src="${R(u.icon||"/favicon.svg")}" alt="${R(u.name)}" width="52" height="52" loading="lazy" decoding="async" style="border-radius:8px;object-fit:cover;background:#1d1d1a;border:1.5px solid var(--border);flex-shrink:0;" onerror="this.onerror=null;this.src='/favicon.svg'" />
                     <div style="flex:1;min-width:220px;">
                       <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.3rem;">
-                        <h3 class="dossier-title" style="margin:0;font-size:1.12rem;">${R(u.name)}</h3>
+                        <h2 class="dossier-title" style="margin:0;font-size:1.12rem;">${R(u.name)}</h2>
                         <span class="meta-pill mono" style="font-size:0.72rem;">by ${R(u.author||"community")}</span>
                         <span class="meta-pill mono" style="font-size:0.72rem;">${R(E)}</span>
                       </div>

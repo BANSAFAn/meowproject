@@ -1427,7 +1427,7 @@
                     <img src="${escHtml(iconUrl)}" alt="${escHtml(s.name)}" width="52" height="52" loading="lazy" decoding="async" style="border-radius:8px;object-fit:cover;background:#1d1d1a;border:1.5px solid var(--border);flex-shrink:0;image-rendering:pixelated;" onerror="this.onerror=null;this.src='/favicon.svg'" />
                     <div style="flex:1;min-width:220px;">
                       <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-                        <h3 class="dossier-title" style="margin:0;font-size:1.12rem;">${escHtml(s.name)}</h3>
+                        <h2 class="dossier-title" style="margin:0;font-size:1.12rem;">${escHtml(s.name)}</h2>
                         <span class="meta-pill mono" style="font-size:0.72rem;">${escHtml(s.country || 'GLOBAL')}</span>
                         <span class="meta-pill mono" style="font-size:0.72rem;">${escHtml((s.platforms || ['Java Edition']).join(', '))}</span>
                       </div>
@@ -1537,7 +1537,7 @@
                     <img src="${escHtml(item.icon || '/favicon.svg')}" alt="${escHtml(item.name)}" width="52" height="52" loading="lazy" decoding="async" style="border-radius:8px;object-fit:cover;background:#1d1d1a;border:1.5px solid var(--border);flex-shrink:0;" onerror="this.onerror=null;this.src='/favicon.svg'" />
                     <div style="flex:1;min-width:220px;">
                       <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.3rem;">
-                        <h3 class="dossier-title" style="margin:0;font-size:1.12rem;">${escHtml(item.name)}</h3>
+                        <h2 class="dossier-title" style="margin:0;font-size:1.12rem;">${escHtml(item.name)}</h2>
                         <span class="meta-pill mono" style="font-size:0.72rem;">by ${escHtml(item.author || 'community')}</span>
                         <span class="meta-pill mono" style="font-size:0.72rem;">${escHtml(vers)}</span>
                       </div>
