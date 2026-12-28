@@ -1,0 +1,38 @@
+name: Sync CurseForge Data
+
+on:
+  schedule:
+    - cron: '45 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-curseforge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Enrich and sync CurseForge mods, shaders, and resource packs
+        env:
+          CURSEPOPKA_API: ${{ secrets.CURSEPOPKA_API }}
+        run: node uhahahahahaah/sync-curseforge.mjs
+
+      - name: Commit updated JSON datasets if changed
+        run: |
+          if [ -z "$(git status --porcelain public/data/modrinth/)" ]; then
+            echo "No CurseForge updates to commit."
+            exit 0
+          fi
+          git config user.name "meowlab-bot"
+          git config user.email "bot@meowlab.fun"
+          git add public/data/modrinth/
+          git commit -m "chore: sync CurseForge metadata and exclusive mods/shaders/resourcepacks"
+          git push
