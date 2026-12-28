@@ -26,6 +26,42 @@
       "platform": "monobank",
       "tier": "Monobank Supporter",
       "note": "Supported on 2026-12-25"
+    },
+    {
+      "txId": "htpxixwwmvt_xabdmxebd9jix79crv4rb4ehpcpdka",
+      "name": "Поповнення рахунку Банки",
+      "platform": "monobank",
+      "tier": "Monobank Supporter",
+      "note": "Supported on 2026-11-25"
+    },
+    {
+      "txId": "x7xhwfknn8muz6wjpkvnpijriya1u5rad50sk5tlbg",
+      "name": "За реверс інженеринг",
+      "platform": "monobank",
+      "tier": "Monobank Supporter",
+      "note": "Supported on 2026-11-25"
+    },
+    {
+      "txId": "vpukwpwh5xexr67hufbznxif0tblxxjbnjnmuw4mug",
+      "name": "Поповнення рахунку Банки",
+      "platform": "monobank",
+      "tier": "Monobank Supporter",
+      "note": "Supported on 2026-11-09"
+    },
+    {
+      "txId": "tw7lp7v2net9nsyu0wpkxyewlwdlgfvvm6n3wdyjwq",
+      "name": "Бро найкращий🥰🥰🥰",
+      "platform": "monobank",
+      "tier": "Monobank Supporter",
+      "note": "Supported on 2026-11-01"
+    },
+    {
+      "txId": "lgagxhhvqclk66glj9gh0u9qhnffevu59hlhhbo-ba",
+      "name": "Анімація дуже якісна як для українського контенту, продо",
+      "platform": "monobank",
+      "tier": "Monobank Supporter",
+      "note": "Supported on 2026-10-31"
     }
-  ]
+  ],
+  "monobankBackfillCursor": 1793313204
 }
