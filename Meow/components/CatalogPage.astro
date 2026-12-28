@@ -136,6 +136,7 @@ if ((modrinthMeta as any)?.counts) {
   if (mc.shader) categoryCounts['shader'] = Math.max(categoryCounts['shader'] || 0, Number(mc.shader));
   if (mc.resourcepack) categoryCounts['resourcepack'] = Math.max(categoryCounts['resourcepack'] || 0, Number(mc.resourcepack));
 }
+const totalAllProjects = Object.values(categoryCounts).reduce((sum, n) => sum + Number(n || 0), 0);
 
 const allUniqueTags = Array.from(
   new Set(PROJECTS.flatMap((p) => p.tags || []))
@@ -631,7 +632,7 @@ const clientConfig = {
               <div class="hero-visual-col">
                 <div class="hero-stats-grid">
                   <div class="hero-stat-tile">
-                    <span class="hero-stat-num">{PROJECTS.length}</span>
+                    <span class="hero-stat-num">{totalAllProjects}</span>
                     <span class="hero-stat-lbl">{t.statProjects}</span>
                   </div>
                   <div class="hero-stat-tile">
@@ -678,7 +679,7 @@ const clientConfig = {
           <aside class="paper-sheet-box catalog-sidebar-left" aria-label={t.categoriesSidebarTitle}>
             <div class="sidebar-section-title">
               <span>{t.categoriesSidebarTitle}</span>
-              <span>[{PROJECTS.length}]</span>
+              <span>[{totalAllProjects}]</span>
             </div>
             <div class="index-tabs" role="tablist">
               <a
@@ -687,7 +688,7 @@ const clientConfig = {
                 data-category="all"
               >
                 <span>{t.catAll}</span>
-                <span>{PROJECTS.length}</span>
+                <span>{totalAllProjects}</span>
               </a>
               {PREFIXES.map((cat) => (
                 <a
