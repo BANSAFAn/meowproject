@@ -2031,37 +2031,39 @@
           } catch (_) {}
 
           let allIssues = null;
-          try {
-            const res = await fetch(`https://api.github.com/repos/${repo}/issues?state=open&per_page=100`, {
-              headers: { Accept: 'application/vnd.github.v3+json' },
-            });
-            if (res.ok) {
-              allIssues = await res.json();
-            }
-          } catch (_) {}
-
           let allGitlabIssues = null;
-          try {
-            const glRes = await fetch('https://gitlab.com/api/graphql', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                query: `{ project(fullPath: "banernotfake/meowproject") { issues(state: opened, first: 100) { nodes { iid title webUrl notes(first: 100) { nodes { id body system createdAt url author { username name avatarUrl } } } } } } }`,
-              }),
-            });
-            if (glRes.ok) {
-              const glJson = await glRes.json();
-              allGitlabIssues = glJson?.data?.project?.issues?.nodes || null;
-            }
-          } catch (_) {}
-
           let allCodebergIssues = null;
-          try {
-            const cbRes = await fetch('https://codeberg.org/api/v1/repos/Baneronetwo/meowlab/issues?state=open&limit=50');
-            if (cbRes.ok) {
-              allCodebergIssues = await cbRes.json();
-            }
-          } catch (_) {}
+          if (!staticData) {
+            try {
+              const res = await fetch(`https://api.github.com/repos/${repo}/issues?state=open&per_page=100`, {
+                headers: { Accept: 'application/vnd.github.v3+json' },
+              });
+              if (res.ok) {
+                allIssues = await res.json();
+              }
+            } catch (_) {}
+
+            try {
+              const glRes = await fetch('https://gitlab.com/api/graphql', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  query: `{ project(fullPath: "banernotfake/meowproject") { issues(state: opened, first: 100) { nodes { iid title webUrl notes(first: 100) { nodes { id body system createdAt url author { username name avatarUrl } } } } } } }`,
+                }),
+              });
+              if (glRes.ok) {
+                const glJson = await glRes.json();
+                allGitlabIssues = glJson?.data?.project?.issues?.nodes || null;
+              }
+            } catch (_) {}
+
+            try {
+              const cbRes = await fetch('https://codeberg.org/api/v1/repos/Baneronetwo/meowlab/issues?state=open&limit=50');
+              if (cbRes.ok) {
+                allCodebergIssues = await cbRes.json();
+              }
+            } catch (_) {}
+          }
 
           for (const panel of panels) {
             const slug = panel.getAttribute('data-project-slug');
