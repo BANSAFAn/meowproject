@@ -106,21 +106,21 @@ const defaultSubmitIssueUrl = `${SITE_REPO_URL}/issues/new?template=submit-proje
 const submitPrUrl = `${SITE_REPO_URL}/pulls`;
 
 const SERVER_FILTER_LABELS: Record<LangCode, { license: string; offline: string }> = {
-  uk: { license: 'Потрібна ліцензія', offline: 'Піратка (без ліцензії)' },
-  en: { license: 'License Required', offline: 'Cracked / No License' },
-  de: { license: 'Lizenz erforderlich', offline: 'Cracked / Ohne Lizenz' },
-  pl: { license: 'Wymagana licencja (Premium)', offline: 'Non-Premium (Cracked)' },
-  be: { license: 'Патрэбна ліцэнзія', offline: 'Піратка (без ліцэнзіі)' },
-  kk: { license: 'Лицензия қажет', offline: 'Лицензиясыз (Cracked)' },
-  cs: { license: 'Vyžaduje originál', offline: 'Warez / Bez licence' },
-  ro: { license: 'Licență necesară', offline: 'Fără licență (Cracked)' },
-  mo: { license: 'Licență necesară', offline: 'Fără licență (Cracked)' },
-  hu: { license: 'Eredeti fiók szükséges', offline: 'Cracked / Licenc nélkül' },
-  fr: { license: 'Licence requise (Premium)', offline: 'Cracké / Sans licence' },
-  es: { license: 'Licencia requerida (Premium)', offline: 'No-Premium / Sin licencia' },
-  tr: { license: 'Orijinal Hesap Gerekli', offline: 'Korsan / Lisanssız' },
-  zh: { license: '需要正版账号', offline: '离线 / 非正版' },
-  ja: { license: '正規アカウント必須', offline: 'オフライン / 非正規' },
+  uk: { license: 'Потрібна ліцензія', offline: 'Офлайн-режим (без ліцензії)' },
+  en: { license: 'License Required', offline: 'Offline Mode (No Auth)' },
+  de: { license: 'Lizenz erforderlich', offline: 'Offline-Modus (Ohne Lizenz)' },
+  pl: { license: 'Wymagana licencja (Premium)', offline: 'Tryb offline (Non-Premium)' },
+  be: { license: 'Патрэбна ліцэнзія', offline: 'Афлайн-рэжым (без ліцэнзіі)' },
+  kk: { license: 'Лицензия қажет', offline: 'Офлайн режим (Лицензиясыз)' },
+  cs: { license: 'Vyžaduje originál', offline: 'Offline režim (Bez licence)' },
+  ro: { license: 'Licență necesară', offline: 'Mod offline (Fără licență)' },
+  mo: { license: 'Licență necesară', offline: 'Mod offline (Fără licență)' },
+  hu: { license: 'Eredeti fiók szükséges', offline: 'Offline mód (Licenc nélkül)' },
+  fr: { license: 'Licence requise (Premium)', offline: 'Mode hors ligne (Sans licence)' },
+  es: { license: 'Licencia requerida (Premium)', offline: 'Modo sin conexión (No-Premium)' },
+  tr: { license: 'Orijinal Hesap Gerekli', offline: 'Çevrimdışı mod (Lisanssız)' },
+  zh: { license: '需要正版账号', offline: '离线模式 / 非正版' },
+  ja: { license: '正規アカウント必須', offline: 'オフラインモード' },
 };
 const srvFilterCopy = SERVER_FILTER_LABELS[lang] || SERVER_FILTER_LABELS.en;
 const SERVER_OFFLINE_RE = /(без\s*ліцензії|no-?license|cracked|offline|піратк|non-?premium)/i;
@@ -552,8 +552,7 @@ const clientConfig = {
       (function () {
         function applyTheme() {
           const saved = localStorage.getItem('meow_theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const theme = saved || (prefersDark ? 'dark' : 'light');
+          const theme = saved || 'light';
           document.documentElement.setAttribute('data-theme', theme);
         }
         applyTheme();
@@ -603,7 +602,7 @@ const clientConfig = {
                     <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                       <polygon points="8,14 2,7 6,7 6,2 10,2 10,7 14,7"></polygon>
                     </svg>
-                    {t.heroToCatalogBtn}
+                    {String(t.heroToCatalogBtn || '').replace(/^\s*↓\s*/, '').replace(/\s*↓\s*$/, '')}
                   </button>
 
                   <button
@@ -653,7 +652,7 @@ const clientConfig = {
                   </div>
                   <div class="hero-stat-tile">
                     <span class="hero-stat-num">{langList.length}</span>
-                    <span class="hero-stat-lbl">{t.statLanguages}</span>
+                    <span class="hero-stat-lbl">{String(t.statLanguages || '').replace(/^\s*\d+\s+/, '')}</span>
                   </div>
                   <div class="hero-stat-tile">
                     <span class="hero-stat-num">0–100</span>
@@ -796,7 +795,7 @@ const clientConfig = {
                       </button>
                       <button type="button" class="paper-select-option" data-value="server-offline" data-lic-scope="server" data-label={srvFilterCopy.offline} style={initialCategory === 'server' ? '' : 'display: none;'}>
                         <span>{srvFilterCopy.offline}</span>
-                        <span class="paper-select-opt-meta">CRACKED</span>
+                        <span class="paper-select-opt-meta">OFFLINE</span>
                       </button>
                       <button type="button" class="paper-select-option" data-value="permissive" data-lic-scope="software" data-label="MIT / Permissive" style={initialCategory === 'server' ? 'display: none;' : ''}>
                         <span>MIT / Permissive</span>

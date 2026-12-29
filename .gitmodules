@@ -13,3 +13,6 @@
 [submodule "mod-meowlab-api"]
 	path = mod-meowlab-api
 	url = https://github.com/BANSAFAn/mod-meowlab-api.git
+[submodule "meow-skins"]
+	path = meow-skins
+	url = https://github.com/BANSAFAn/meow-skins.git

@@ -1409,14 +1409,16 @@
               const cleanDesc = String(s.description || s.tagline || '').trim()
                 || `${s.name} — Minecraft (${serverIp}).`;
               const displayTags = (s.tags || []).filter((tg) => !/^(server|minecraft server)$/i.test(String(tg)));
-              const tagsHtml = (displayTags.length ? displayTags : [s.accessMode === 'offline' ? 'Cracked' : 'Java', 'Multiplayer']).slice(0, 6).map((tg) => `<span class="tag-chip">#${escHtml(tg)}</span>`).join('');
+              const tagsHtml = (displayTags.length ? displayTags : [s.accessMode === 'offline' ? 'Offline' : 'Java', 'Multiplayer']).slice(0, 6).map((tg) => `<span class="tag-chip">#${escHtml(tg)}</span>`).join('');
               const copyLabel = ct.copyIp;
-              const reviewLabel = ct.review;
+              const reviewLabel = ct.revBtn;
+              const revSvg = '<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h12v9H5.5L2 14V2z"/></svg>';
 
               art.innerHTML = `
                 <div class="dossier-top-bar">
                   <span>// SERVER</span>
                   <div class="dossier-top-right">
+                    <span class="meta-pill mono ml-dyn-rating-pill" data-dyn-rating-slug="${escHtml(sl)}" style="display:none;color:var(--accent);border-color:rgba(245,158,11,0.45);"></span>
                     <span class="meta-pill mono" style="color:${modeColor};border-color:${modeColor}55;">${modeBadge}</span>
                     ${onlineBadge}
                   </div>
@@ -1431,7 +1433,8 @@
                         <code class="mono" style="padding:0.26rem 0.55rem;border-radius:4px;background:#12110e;border:1.5px solid var(--border);font-size:0.78rem;color:var(--accent);">${escHtml(s.ip)}</code>
                         <button type="button" class="paper-btn ml-copy-ip-btn" data-copy-ip="${escHtml(s.ip)}" style="height:28px;padding:0 0.65rem;font-size:0.74rem;">${copyLabel}</button>
                         ${s.website ? `<a href="${escHtml(s.website)}" target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-accent" style="height:28px;padding:0 0.65rem;font-size:0.74rem;text-decoration:none;">${ct.site}</a>` : ''}
-                        <a href="${reviewHref}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:28px;padding:0 0.65rem;font-size:0.74rem;">${reviewLabel}</a>
+                        <button type="button" class="paper-btn ml-dyn-rev-btn" data-discord-review-btn="${escHtml(sl)}" data-project-name="${escHtml(s.name)}" style="height:28px;padding:0 0.65rem;font-size:0.74rem;display:inline-flex;align-items:center;gap:0.35rem;">${revSvg}<span>${reviewLabel}</span></button>
+                        <button type="button" class="paper-btn" data-dyn-reviews-toggle="${escHtml(sl)}" data-dyn-cat="server" data-project-name="${escHtml(s.name)}" data-dyn-gh="${escHtml(reviewHref)}" style="height:28px;padding:0 0.65rem;font-size:0.74rem;">${ct.revs} <span class="ml-dyn-rev-cnt" data-dyn-rev-cnt="${escHtml(sl)}"></span></button>
                       </div>
                     </div>
                   </div>
@@ -1443,6 +1446,7 @@
                     ${s.onlineHint > 0 ? `<div class="ml-mini-cell"><span>ONLINE</span><strong style="color:#4ade80;">~${Number(s.onlineHint).toLocaleString()}</strong></div>` : ''}
                   </div>
                   ${tagsHtml ? `<div class="tag-list ml-tag-row">${tagsHtml}</div>` : ''}
+                  <div class="ml-dyn-reviews-box" data-dyn-reviews-box="${escHtml(sl)}" style="display:none;"></div>
                 </div>
               `;
               frag.appendChild(art);
@@ -1460,6 +1464,7 @@
               });
             });
             extendedServersLoaded = true;
+            loadDynamicReviewsSummary();
             filterProjects(false);
           } catch (_) {
           } finally {
@@ -1475,22 +1480,142 @@
           resourcepack: '/data/modrinth/resourcepacks.json',
         };
         const CARD_I18N = {
-          uk: { dlNow: 'Завантажити зараз', src: 'Код ↗', site: 'Сайт ↗', copyIp: 'Копіювати IP', copied: 'Скопійовано!', review: 'Відгук (GitHub Issue)', lic: 'Ліцензія', crack: 'Піратка', online: 'онлайн', today: 'Сьогодні', dAgo: 'дн. тому', by: 'від', dl: 'зав.' },
-          en: { dlNow: 'Download Now', src: 'Source ↗', site: 'Website ↗', copyIp: 'Copy IP', copied: 'Copied!', review: 'Review (GitHub Issue)', lic: 'Licensed', crack: 'Cracked', online: 'online', today: 'Today', dAgo: 'd ago', by: 'by', dl: 'dl' },
-          de: { dlNow: 'Jetzt laden', src: 'Quellcode ↗', site: 'Website ↗', copyIp: 'IP kopieren', copied: 'Kopiert!', review: 'Bewerten (GitHub)', lic: 'Lizenziert', crack: 'Cracked', online: 'online', today: 'Heute', dAgo: 'T. her', by: 'von', dl: 'DL' },
-          pl: { dlNow: 'Pobierz teraz', src: 'Kod ↗', site: 'Strona ↗', copyIp: 'Kopiuj IP', copied: 'Skopiowano!', review: 'Recenzja (GitHub)', lic: 'Licencja', crack: 'Cracked', online: 'online', today: 'Dziś', dAgo: 'dni temu', by: 'od', dl: 'pob.' },
-          be: { dlNow: 'Спампаваць зараз', src: 'Код ↗', site: 'Сайт ↗', copyIp: 'Капіяваць IP', copied: 'Скапіявана!', review: 'Водгук (GitHub)', lic: 'Ліцэнзія', crack: 'Піратка', online: 'онлайн', today: 'Сёння', dAgo: 'дн. таму', by: 'ад', dl: 'спамп.' },
-          kk: { dlNow: 'Қазір жүктеу', src: 'Код ↗', site: 'Сайт ↗', copyIp: 'IP көшіру', copied: 'Көшірілді!', review: 'Пікір (GitHub)', lic: 'Лицензия', crack: 'Лицензиясыз', online: 'онлайн', today: 'Бүгін', dAgo: 'күн бұрын', by: 'авторы', dl: 'жүкт.' },
-          cs: { dlNow: 'Stáhnout nyní', src: 'Kód ↗', site: 'Web ↗', copyIp: 'Kopírovat IP', copied: 'Zkopírováno!', review: 'Recenze (GitHub)', lic: 'Licence', crack: 'Cracked', online: 'online', today: 'Dnes', dAgo: 'dní zpět', by: 'od', dl: 'st.' },
-          ro: { dlNow: 'Descarcă acum', src: 'Sursă ↗', site: 'Site ↗', copyIp: 'Copiază IP', copied: 'Copiat!', review: 'Recenzie (GitHub)', lic: 'Licență', crack: 'Cracked', online: 'online', today: 'Astăzi', dAgo: 'zile în urmă', by: 'de', dl: 'desc.' },
-          mo: { dlNow: 'Descarcă acum', src: 'Sursă ↗', site: 'Site ↗', copyIp: 'Copiază IP', copied: 'Copiat!', review: 'Recenzie (GitHub)', lic: 'Licență', crack: 'Cracked', online: 'online', today: 'Astăzi', dAgo: 'zile în urmă', by: 'de', dl: 'desc.' },
-          hu: { dlNow: 'Letöltés most', src: 'Forrás ↗', site: 'Weboldal ↗', copyIp: 'IP másolása', copied: 'Másolva!', review: 'Vélemény (GitHub)', lic: 'Eredeti', crack: 'Cracked', online: 'online', today: 'Ma', dAgo: 'napja', by: 'készítette', dl: 'let.' },
-          fr: { dlNow: 'Télécharger', src: 'Code ↗', site: 'Site ↗', copyIp: 'Copier IP', copied: 'Copié !', review: 'Avis (GitHub)', lic: 'Officiel', crack: 'Cracké', online: 'en ligne', today: "Aujourd'hui", dAgo: 'j', by: 'par', dl: 'tél.' },
-          es: { dlNow: 'Descargar ahora', src: 'Código ↗', site: 'Sitio ↗', copyIp: 'Copiar IP', copied: '¡Copiado!', review: 'Reseña (GitHub)', lic: 'Licencia', crack: 'No-Premium', online: 'en línea', today: 'Hoy', dAgo: 'd atrás', by: 'por', dl: 'desc.' },
-          tr: { dlNow: 'Şimdi indir', src: 'Kaynak ↗', site: 'Site ↗', copyIp: 'IP Kopyala', copied: 'Kopyalandı!', review: 'Yorum (GitHub)', lic: 'Lisanslı', crack: 'Korsan', online: 'çevrimiçi', today: 'Bugün', dAgo: 'gün önce', by: 'yapan', dl: 'ind.' },
-          zh: { dlNow: '立即下载', src: '源码 ↗', site: '官网 ↗', copyIp: '复制 IP', copied: '已复制！', review: '评价 (GitHub)', lic: '正版', crack: '离线', online: '在线', today: '今天', dAgo: '天前', by: '作者', dl: '下载' },
-          ja: { dlNow: '今すぐDL', src: 'ソース ↗', site: 'サイト ↗', copyIp: 'IPをコピー', copied: 'コピー済', review: 'レビュー (GitHub)', lic: '正規版', crack: 'オフライン', online: 'オンライン', today: '今日', dAgo: '日前', by: '制作', dl: 'DL' },
+          uk: { dlNow: 'Завантажити зараз', src: 'Код ↗', site: 'Сайт ↗', copyIp: 'Копіювати IP', copied: 'Скопійовано!', review: 'Відгук (GitHub)', revBtn: 'Відгук', revs: 'Відгуки', noRevs: 'Поки немає відгуків. Напишіть перший!', loading: 'Завантаження...', writeRev: 'Написати відгук', ghOpt: 'GitHub Issue ↗', lic: 'Ліцензія', crack: 'Офлайн-режим', online: 'онлайн', today: 'Сьогодні', dAgo: 'дн. тому', by: 'від', dl: 'зав.' },
+          en: { dlNow: 'Download Now', src: 'Source ↗', site: 'Website ↗', copyIp: 'Copy IP', copied: 'Copied!', review: 'Review (GitHub)', revBtn: 'Review', revs: 'Reviews', noRevs: 'No reviews yet. Be the first!', loading: 'Loading...', writeRev: 'Write review', ghOpt: 'GitHub Issue ↗', lic: 'Licensed', crack: 'Offline mode', online: 'online', today: 'Today', dAgo: 'd ago', by: 'by', dl: 'dl' },
+          de: { dlNow: 'Jetzt laden', src: 'Quellcode ↗', site: 'Website ↗', copyIp: 'IP kopieren', copied: 'Kopiert!', review: 'Bewerten (GitHub)', revBtn: 'Bewerten', revs: 'Bewertungen', noRevs: 'Noch keine Bewertungen. Schreib die erste!', loading: 'Laden...', writeRev: 'Bewertung schreiben', ghOpt: 'GitHub Issue ↗', lic: 'Lizenziert', crack: 'Offline-Modus', online: 'online', today: 'Heute', dAgo: 'T. her', by: 'von', dl: 'DL' },
+          pl: { dlNow: 'Pobierz teraz', src: 'Kod ↗', site: 'Strona ↗', copyIp: 'Kopiuj IP', copied: 'Skopiowano!', review: 'Recenzja (GitHub)', revBtn: 'Opinia', revs: 'Opinie', noRevs: 'Brak opinii. Dodaj pierwszą!', loading: 'Ładowanie...', writeRev: 'Dodaj opinię', ghOpt: 'GitHub Issue ↗', lic: 'Licencja', crack: 'Tryb offline', online: 'online', today: 'Dziś', dAgo: 'dni temu', by: 'od', dl: 'pob.' },
+          be: { dlNow: 'Спампаваць зараз', src: 'Код ↗', site: 'Сайт ↗', copyIp: 'Капіяваць IP', copied: 'Скапіявана!', review: 'Водгук (GitHub)', revBtn: 'Водгук', revs: 'Водгукі', noRevs: 'Пакуль няма водгукаў. Напішыце першы!', loading: 'Загрузка...', writeRev: 'Напісаць водгук', ghOpt: 'GitHub Issue ↗', lic: 'Ліцэнзія', crack: 'Афлайн-рэжым', online: 'онлайн', today: 'Сёння', dAgo: 'дн. таму', by: 'ад', dl: 'спамп.' },
+          kk: { dlNow: 'Қазір жүктеу', src: 'Код ↗', site: 'Сайт ↗', copyIp: 'IP көшіру', copied: 'Көшірілді!', review: 'Пікір (GitHub)', revBtn: 'Пікір', revs: 'Пікірлер', noRevs: 'Әзірше пікір жоқ. Алғашқы болыңыз!', loading: 'Жүктелуде...', writeRev: 'Пікір жазу', ghOpt: 'GitHub Issue ↗', lic: 'Лицензия', crack: 'Офлайн режим', online: 'онлайн', today: 'Бүгін', dAgo: 'күн бұрын', by: 'авторы', dl: 'жүкт.' },
+          cs: { dlNow: 'Stáhnout nyní', src: 'Kód ↗', site: 'Web ↗', copyIp: 'Kopírovat IP', copied: 'Zkopírováno!', review: 'Recenze (GitHub)', revBtn: 'Recenze', revs: 'Recenze', noRevs: 'Zatím žádné recenze. Buďte první!', loading: 'Načítání...', writeRev: 'Napsat recenzi', ghOpt: 'GitHub Issue ↗', lic: 'Licence', crack: 'Offline režim', online: 'online', today: 'Dnes', dAgo: 'dní zpět', by: 'od', dl: 'st.' },
+          ro: { dlNow: 'Descarcă acum', src: 'Sursă ↗', site: 'Site ↗', copyIp: 'Copiază IP', copied: 'Copiat!', review: 'Recenzie (GitHub)', revBtn: 'Recenzie', revs: 'Recenzii', noRevs: 'Nicio recenzie încă. Fii primul!', loading: 'Se încarcă...', writeRev: 'Scrie o recenzie', ghOpt: 'GitHub Issue ↗', lic: 'Licență', crack: 'Mod offline', online: 'online', today: 'Astăzi', dAgo: 'zile în urmă', by: 'de', dl: 'desc.' },
+          mo: { dlNow: 'Descarcă acum', src: 'Sursă ↗', site: 'Site ↗', copyIp: 'Copiază IP', copied: 'Copiat!', review: 'Recenzie (GitHub)', revBtn: 'Recenzie', revs: 'Recenzii', noRevs: 'Nicio recenzie încă. Fii primul!', loading: 'Se încarcă...', writeRev: 'Scrie o recenzie', ghOpt: 'GitHub Issue ↗', lic: 'Licență', crack: 'Mod offline', online: 'online', today: 'Astăzi', dAgo: 'zile în urmă', by: 'de', dl: 'desc.' },
+          hu: { dlNow: 'Letöltés most', src: 'Forrás ↗', site: 'Weboldal ↗', copyIp: 'IP másolása', copied: 'Másolva!', review: 'Vélemény (GitHub)', revBtn: 'Vélemény', revs: 'Vélemények', noRevs: 'Még nincs vélemény. Írd meg az elsőt!', loading: 'Betöltés...', writeRev: 'Vélemény írása', ghOpt: 'GitHub Issue ↗', lic: 'Eredeti', crack: 'Offline mód', online: 'online', today: 'Ma', dAgo: 'napja', by: 'készítette', dl: 'let.' },
+          fr: { dlNow: 'Télécharger', src: 'Code ↗', site: 'Site ↗', copyIp: 'Copier IP', copied: 'Copié !', review: 'Avis (GitHub)', revBtn: 'Avis', revs: 'Avis', noRevs: 'Aucun avis pour le moment.', loading: 'Chargement...', writeRev: 'Écrire un avis', ghOpt: 'GitHub Issue ↗', lic: 'Officiel', crack: 'Hors ligne', online: 'en ligne', today: "Aujourd'hui", dAgo: 'j', by: 'par', dl: 'tél.' },
+          es: { dlNow: 'Descargar ahora', src: 'Código ↗', site: 'Sitio ↗', copyIp: 'Copiar IP', copied: '¡Copiado!', review: 'Reseña (GitHub)', revBtn: 'Reseña', revs: 'Reseñas', noRevs: 'Aún no hay reseñas. ¡Sé el primero!', loading: 'Cargando...', writeRev: 'Escribir reseña', ghOpt: 'GitHub Issue ↗', lic: 'Licencia', crack: 'Sin conexión', online: 'en línea', today: 'Hoy', dAgo: 'd atrás', by: 'por', dl: 'desc.' },
+          tr: { dlNow: 'Şimdi indir', src: 'Kaynak ↗', site: 'Site ↗', copyIp: 'IP Kopyala', copied: 'Kopyalandı!', review: 'Yorum (GitHub)', revBtn: 'Yorum', revs: 'Yorumlar', noRevs: 'Henüz yorum yok. İlk yorumu yaz!', loading: 'Yükleniyor...', writeRev: 'Yorum yaz', ghOpt: 'GitHub Issue ↗', lic: 'Lisanslı', crack: 'Çevrimdışı', online: 'çevrimiçi', today: 'Bugün', dAgo: 'gün önce', by: 'yapan', dl: 'ind.' },
+          zh: { dlNow: '立即下载', src: '源码 ↗', site: '官网 ↗', copyIp: '复制 IP', copied: '已复制！', review: '评价 (GitHub)', revBtn: '评价', revs: '评价', noRevs: '暂无评价，快来写第一条吧！', loading: '加载中...', writeRev: '撰写评价', ghOpt: 'GitHub Issue ↗', lic: '正版', crack: '离线模式', online: '在线', today: '今天', dAgo: '天前', by: '作者', dl: '下载' },
+          ja: { dlNow: '今すぐDL', src: 'ソース ↗', site: 'サイト ↗', copyIp: 'IPをコピー', copied: 'コピー済', review: 'レビュー (GitHub)', revBtn: 'レビュー', revs: 'レビュー', noRevs: 'まだレビューはありません。', loading: '読み込み中...', writeRev: 'レビューを書く', ghOpt: 'GitHub Issue ↗', lic: '正規版', crack: 'オフライン', online: 'オンライン', today: '今日', dAgo: '日前', by: '制作', dl: 'DL' },
         };
+        let dynReviewsSummary = null;
+        let dynReviewsSummaryLoading = false;
+        function applyDynamicReviewsSummary(map) {
+          if (!map || typeof map !== 'object') return;
+          dynReviewsSummary = map;
+          document.querySelectorAll('[data-dyn-rating-slug]').forEach((pill) => {
+            const sl = (pill.getAttribute('data-dyn-rating-slug') || '').toLowerCase();
+            const info = map[sl];
+            if (info && info.totalRatings > 0) {
+              pill.textContent = `${info.averageRating}/100 (${info.totalRatings})`;
+              pill.style.display = 'inline-flex';
+            }
+          });
+          document.querySelectorAll('[data-dyn-rev-cnt]').forEach((cnt) => {
+            const sl = (cnt.getAttribute('data-dyn-rev-cnt') || '').toLowerCase();
+            const info = map[sl];
+            cnt.textContent = info && info.totalRatings > 0 ? `(${info.totalRatings})` : '';
+          });
+        }
+        async function loadDynamicReviewsSummary(force) {
+          if (!force && dynReviewsSummary) {
+            applyDynamicReviewsSummary(dynReviewsSummary);
+            return;
+          }
+          if (dynReviewsSummaryLoading) return;
+          dynReviewsSummaryLoading = true;
+          try {
+            const res = await fetch('/api/reviews/summary');
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && data.ok && data.projects) applyDynamicReviewsSummary(data.projects);
+          } catch (_) {
+          } finally {
+            dynReviewsSummaryLoading = false;
+          }
+        }
+        async function loadDynamicReviewsForBox(box, slug, name, ghHref) {
+          const ct = getCardT();
+          box.innerHTML = `<div class="ml-dyn-rev-empty mono">${escHtml(ct.loading)}</div>`;
+          try {
+            const res = await fetch(`/api/reviews?slug=${encodeURIComponent(slug)}`);
+            const data = res.ok ? await res.json() : null;
+            const list = Array.isArray(data?.reviews) ? data.reviews : [];
+            if (data && data.ok && typeof data.totalRatings === 'number') {
+              const nextMap = { ...(dynReviewsSummary || {}) };
+              nextMap[slug] = { totalRatings: data.totalRatings, averageRating: data.averageRating || 0 };
+              applyDynamicReviewsSummary(nextMap);
+            }
+            const revSvg = '<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h12v9H5.5L2 14V2z"/></svg>';
+            const headHtml = `
+              <div class="ml-dyn-rev-bar">
+                <span class="mono ml-dyn-rev-title">${escHtml(ct.revs.toUpperCase())} [${list.length}]</span>
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                  <button type="button" class="paper-btn paper-btn-accent" data-discord-review-btn="${escHtml(slug)}" data-project-name="${escHtml(name)}" style="height:26px;padding:0 0.6rem;font-size:0.72rem;display:inline-flex;align-items:center;gap:0.3rem;">${revSvg}<span>${escHtml(ct.writeRev)}</span></button>
+                  ${ghHref ? `<a href="${escHtml(ghHref)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:26px;padding:0 0.6rem;font-size:0.72rem;text-decoration:none;">${escHtml(ct.ghOpt)}</a>` : ''}
+                </div>
+              </div>
+            `;
+            if (!list.length) {
+              box.innerHTML = `${headHtml}<div class="ml-dyn-rev-empty">${escHtml(ct.noRevs)}</div>`;
+              return;
+            }
+            const itemsHtml = list.map((r) => {
+              const init = escHtml(String(r.authorName || 'U').slice(0, 1).toUpperCase());
+              const avatar = r.avatarUrl
+                ? `<img src="${escHtml(r.avatarUrl)}" alt="" width="28" height="28" loading="lazy" class="ml-dyn-rev-avatar" />`
+                : `<span class="ml-dyn-rev-avatar ml-dyn-rev-avatar-fallback">${init}</span>`;
+              const dt = r.updatedAt ? String(r.updatedAt).slice(0, 10) : '';
+              return `
+                <div class="ml-dyn-rev-item">
+                  <div class="ml-dyn-rev-head">
+                    <div style="display:flex;align-items:center;gap:0.5rem;min-width:0;">
+                      ${avatar}
+                      <strong class="ml-dyn-rev-author">${escHtml(r.authorName || 'Discord User')}</strong>
+                      <span class="mono ml-dyn-rev-date">${escHtml(dt)}</span>
+                    </div>
+                    <span class="mono ml-dyn-rev-score">${Number(r.rating || 0)}/100</span>
+                  </div>
+                  <p class="ml-dyn-rev-text">${escHtml(r.text || '')}</p>
+                </div>
+              `;
+            }).join('');
+            box.innerHTML = `${headHtml}<div class="ml-dyn-rev-list">${itemsHtml}</div>`;
+          } catch (_) {
+            box.innerHTML = `<div class="ml-dyn-rev-empty">${escHtml(ct.noRevs)}</div>`;
+          }
+        }
+        (function bindDynamicReviewDelegation() {
+          const stack = document.querySelector('.projects-stack');
+          if (!stack || stack.dataset.dynRevBound) return;
+          stack.dataset.dynRevBound = '1';
+          stack.addEventListener('click', (ev) => {
+            const toggleBtn = ev.target.closest('[data-dyn-reviews-toggle]');
+            if (toggleBtn) {
+              const slug = (toggleBtn.getAttribute('data-dyn-reviews-toggle') || '').toLowerCase();
+              const name = toggleBtn.getAttribute('data-project-name') || slug;
+              const ghHref = toggleBtn.getAttribute('data-dyn-gh') || '';
+              const art = toggleBtn.closest('.project-dossier');
+              const box = art ? art.querySelector(`[data-dyn-reviews-box="${slug}"]`) : null;
+              if (!box) return;
+              const isOpen = box.style.display === 'block';
+              if (isOpen) {
+                box.style.display = 'none';
+              } else {
+                box.style.display = 'block';
+                loadDynamicReviewsForBox(box, slug, name, ghHref);
+              }
+              return;
+            }
+            const revBtn = ev.target.closest('[data-discord-review-btn]');
+            if (revBtn && typeof window.__openDiscordReviewModal === 'function') {
+              if (!revBtn.dataset.directBound) {
+                window.__openDiscordReviewModal(
+                  revBtn.getAttribute('data-discord-review-btn'),
+                  revBtn.getAttribute('data-project-name')
+                );
+              }
+            }
+          });
+        })();
         function getCardT() {
           const lc = String(document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
           return CARD_I18N[lc] || CARD_I18N.en;
@@ -1574,10 +1699,13 @@
               if (item.clientSide && item.clientSide !== 'unknown') envParts.push(`Client: ${item.clientSide}`);
               if (item.serverSide && item.serverSide !== 'unknown') envParts.push(`Server: ${item.serverSide}`);
               const envText = envParts.join(' · ') || 'Client / Server';
+              const ghRevHref = `https://github.com/BANSAFAn/meowproject/issues/new?title=${encodeURIComponent(`${cat}: ${item.name}`)}&body=${encodeURIComponent(`### ${catLabel}\n${item.name} (${item.url || sl})\n\n[rating](90)\n\n`)}`;
+              const revSvg = '<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h12v9H5.5L2 14V2z"/></svg>';
               art.innerHTML = `
                 <div class="dossier-top-bar">
                   <span>// ${catLabel}</span>
                   <div class="dossier-top-right">
+                    <span class="meta-pill mono ml-dyn-rating-pill" data-dyn-rating-slug="${escHtml(sl)}" style="display:none;color:var(--accent);border-color:rgba(245,158,11,0.45);"></span>
                     ${freshHtml}
                     <span class="meta-pill mono" style="color:#4ade80;border-color:rgba(34,197,94,0.35);">${fmtDl(item.downloads)} ${ct.dl}</span>
                     <span class="meta-pill mono">${escHtml(item.license || 'Modrinth')}</span>
@@ -1596,6 +1724,8 @@
                         ${item.sourceUrl ? `<a href="${escHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:28px;padding:0 0.65rem;font-size:0.74rem;text-decoration:none;">${ct.src}</a>` : ''}
                         ${item.wikiUrl ? `<a href="${escHtml(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:28px;padding:0 0.65rem;font-size:0.74rem;text-decoration:none;">Wiki ↗</a>` : ''}
                         ${item.discordUrl ? `<a href="${escHtml(item.discordUrl)}" target="_blank" rel="noopener noreferrer" class="paper-btn" style="height:28px;padding:0 0.65rem;font-size:0.74rem;text-decoration:none;">Discord ↗</a>` : ''}
+                        <button type="button" class="paper-btn ml-dyn-rev-btn" data-discord-review-btn="${escHtml(sl)}" data-project-name="${escHtml(item.name)}" style="height:28px;padding:0 0.65rem;font-size:0.74rem;display:inline-flex;align-items:center;gap:0.35rem;">${revSvg}<span>${ct.revBtn}</span></button>
+                        <button type="button" class="paper-btn" data-dyn-reviews-toggle="${escHtml(sl)}" data-dyn-cat="${escHtml(cat)}" data-project-name="${escHtml(item.name)}" data-dyn-gh="${escHtml(ghRevHref)}" style="height:28px;padding:0 0.65rem;font-size:0.74rem;">${ct.revs} <span class="ml-dyn-rev-cnt" data-dyn-rev-cnt="${escHtml(sl)}"></span></button>
                       </div>
                     </div>
                   </div>
@@ -1607,12 +1737,14 @@
                     <div class="ml-mini-cell"><span>UPDATED</span><strong>${escHtml(item.updated || '—')}${item.follows ? ` · ${fmtDl(item.follows)} ★` : ''}</strong></div>
                   </div>
                   ${tagsHtml ? `<div class="tag-list ml-tag-row">${tagsHtml}</div>` : ''}
+                  <div class="ml-dyn-reviews-box" data-dyn-reviews-box="${escHtml(sl)}" style="display:none;"></div>
                 </div>
               `;
               frag.appendChild(art);
             }
             stack.appendChild(frag);
             modrinthLoaded[cat] = true;
+            loadDynamicReviewsSummary();
             filterProjects(false);
           } catch (_) {
           } finally {
@@ -3391,17 +3523,30 @@
             const res = url.searchParams.get('mlreview');
             if (res) {
               const code = url.searchParams.get('mlcode') || '';
+              const revSlug = (url.searchParams.get('mlslug') || '').toLowerCase();
               if (res === 'ok') {
-                showToast('✅ ' + (discordStrings.drOk || 'Відгук успішно опубліковано!'), true);
+                showToast(discordStrings.drOk || 'Відгук успішно опубліковано!', true);
               } else if (res === 'updated') {
-                showToast('✅ ' + (discordStrings.drUpdated || 'Ваш відгук та оцінку оновлено!'), true);
+                showToast(discordStrings.drUpdated || 'Ваш відгук та оцінку оновлено!', true);
               } else {
                 if (code) console.warn('[MeowLab Discord Review] error:', code);
-                showToast('⚠️ ' + errorMsgForCode(code), false);
+                showToast(errorMsgForCode(code), false);
               }
               url.searchParams.delete('mlreview');
               url.searchParams.delete('mlcode');
+              url.searchParams.delete('mlslug');
               window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+              if ((res === 'ok' || res === 'updated') && revSlug) {
+                setTimeout(() => {
+                  const box = document.querySelector(`[data-dyn-reviews-box="${revSlug}"]`);
+                  if (box) {
+                    const art = box.closest('.project-dossier');
+                    const toggle = art?.querySelector(`[data-dyn-reviews-toggle="${revSlug}"]`);
+                    box.style.display = 'block';
+                    loadDynamicReviewsForBox(box, revSlug, toggle?.getAttribute('data-project-name') || revSlug, toggle?.getAttribute('data-dyn-gh') || '');
+                  }
+                }, 800);
+              }
             }
           } catch (_) {}
 
@@ -3426,7 +3571,9 @@
             setTimeout(() => { if (textArea) textArea.focus(); }, 60);
           }
 
+          window.__openDiscordReviewModal = openDrModal;
           document.querySelectorAll('[data-discord-review-btn]').forEach((btn) => {
+            btn.dataset.directBound = '1';
             btn.addEventListener('click', () => {
               openDrModal(btn.getAttribute('data-discord-review-btn'), btn.getAttribute('data-project-name'));
             });

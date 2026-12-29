@@ -78,10 +78,11 @@ function safeBackPath(back) {
   return back.slice(0, 300);
 }
 
-function withResult(backPath, result, code) {
+function withResult(backPath, result, code, slug) {
   const url = new URL(backPath, 'https://x.invalid');
   url.searchParams.set('mlreview', result);
   if (code) url.searchParams.set('mlcode', code);
+  if (slug) url.searchParams.set('mlslug', slug);
   return url.pathname + url.search + '#reviews';
 }
 
@@ -121,13 +122,16 @@ function trimSecret(v) {
   return String(v || '').trim();
 }
 
-function hasConfig(env) {
+function hasDiscordAuth(env) {
   return Boolean(
     trimSecret(env.DISCORD_CLIENT_ID) &&
     trimSecret(env.DISCORD_CLIENT_SECRET) &&
-    trimSecret(env.GITHUB_BOT_TOKEN) &&
     trimSecret(env.SESSION_SECRET)
   );
+}
+
+function hasConfig(env) {
+  return Boolean(hasDiscordAuth(env) && trimSecret(env.GITHUB_BOT_TOKEN));
 }
 
 async function loadReviewsIndex(env, origin) {
@@ -160,7 +164,7 @@ async function githubApi(env, path, init = {}) {
 
 async function handleStart(request, env, url) {
   if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
-  if (!hasConfig(env)) return json({ ok: false, error: 'not_configured' }, 503);
+  if (!hasDiscordAuth(env)) return json({ ok: false, error: 'not_configured' }, 503);
 
   const origin = request.headers.get('Origin');
   if (origin && origin !== url.origin) return json({ ok: false, error: 'origin' }, 403);
@@ -177,13 +181,17 @@ async function handleStart(request, env, url) {
   const text = sanitizeText(body.text, MAX_TEXT);
   const back = safeBackPath(body.back);
 
-  if (!/^[a-z0-9][a-z0-9_-]{0,80}$/.test(slug)) return json({ ok: false, error: 'bad_slug' }, 400);
+  if (!/^[a-z0-9][a-z0-9_.-]{0,90}$/.test(slug)) return json({ ok: false, error: 'bad_slug' }, 400);
   if (!Number.isInteger(score) || score < 0 || score > 100) return json({ ok: false, error: 'bad_score' }, 400);
   if (text.length < MIN_TEXT) return json({ ok: false, error: 'text_short' }, 400);
 
   const index = await loadReviewsIndex(env, url.origin);
   const proj = index?.projects?.[slug];
-  if (!proj || !proj.issueNumber) return json({ ok: false, error: 'no_issue' }, 404);
+  const useGithub = Boolean(proj && proj.issueNumber && trimSecret(env.GITHUB_BOT_TOKEN));
+
+  if (!useGithub && !getStatsStub(env)) {
+    return json({ ok: false, error: 'not_configured' }, 503);
+  }
 
   const nonce = randomToken(18);
   const payload = b64urlEncode(JSON.stringify({
@@ -192,6 +200,7 @@ async function handleStart(request, env, url) {
     t: text,
     b: back,
     n: nonce,
+    m: useGithub ? 'gh' : 'do',
     e: Date.now() + DRAFT_TTL_SEC * 1000,
   }));
   const cookieValue = `${payload}.${await sign(trimSecret(env.SESSION_SECRET), payload)}`;
@@ -210,7 +219,7 @@ async function handleStart(request, env, url) {
 }
 
 async function handleCallback(request, env, url) {
-  if (!hasConfig(env)) return redirect(withResult('/', 'error', 'not_configured'), true);
+  if (!hasDiscordAuth(env)) return redirect(withResult('/', 'error', 'not_configured'), true);
 
   const raw = getCookie(request, DRAFT_COOKIE);
   if (!raw || !raw.includes('.')) return redirect(withResult('/', 'error', 'expired'), true);
@@ -279,17 +288,37 @@ async function handleCallback(request, env, url) {
 
   const index = await loadReviewsIndex(env, url.origin);
   const issueNumber = index?.projects?.[draft.s]?.issueNumber;
-  if (!issueNumber) return redirect(withResult(back, 'error', 'no_issue'), true);
-
   const name = sanitizeName(user.global_name || user.username);
   const meta = {
     id: String(user.id),
     name,
     avatar: typeof user.avatar === 'string' && /^(a_)?[0-9a-f]{32}$/.test(user.avatar) ? user.avatar : '',
   };
-  const marker = `<!-- ${MARKER_PREFIX}${b64urlEncode(JSON.stringify(meta))} -->`;
   const text = sanitizeText(draft.t, MAX_TEXT);
   const score = Math.max(0, Math.min(100, Math.round(Number(draft.r) || 0)));
+
+  if (!issueNumber || draft.m === 'do' || !trimSecret(env.GITHUB_BOT_TOKEN)) {
+    const stub = getStatsStub(env);
+    if (!stub) return redirect(withResult(back, 'error', 'storage_unavailable', draft.s), true);
+    const saveRes = await stub.fetch('https://stats.internal/dynamic-review', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        slug: draft.s,
+        authorId: meta.id,
+        authorName: meta.name,
+        authorAvatar: meta.avatar,
+        rating: score,
+        text,
+      }),
+    });
+    if (!saveRes.ok) return redirect(withResult(back, 'error', `save_${saveRes.status}`, draft.s), true);
+    let saved = {};
+    try { saved = await saveRes.json(); } catch {}
+    return redirect(withResult(back, saved.updated ? 'updated' : 'ok', undefined, draft.s), true);
+  }
+
+  const marker = `<!-- ${MARKER_PREFIX}${b64urlEncode(JSON.stringify(meta))} -->`;
   const commentBody = `${marker}\n[rating](${score})\n\n${text}\n\n— via MeowLab · Discord: ${name}`;
 
   let existingId = null;
@@ -312,8 +341,8 @@ async function handleCallback(request, env, url) {
     ? await githubApi(env, `/issues/comments/${existingId}`, { method: 'PATCH', body: JSON.stringify({ body: commentBody }) })
     : await githubApi(env, `/issues/${issueNumber}/comments`, { method: 'POST', body: JSON.stringify({ body: commentBody }) });
 
-  if (!result.ok) return redirect(withResult(back, 'error', `github_${result.status}`), true);
-  return redirect(withResult(back, existingId ? 'updated' : 'ok'), true);
+  if (!result.ok) return redirect(withResult(back, 'error', `github_${result.status}`, draft.s), true);
+  return redirect(withResult(back, existingId ? 'updated' : 'ok', undefined, draft.s), true);
 }
 
 function escapeXml(str) {
@@ -364,7 +393,7 @@ async function handleBadgeSvg(env, url, slug) {
 }
 
 const LIVE_VIEWER_TTL_MS = 45_000;
-const VALID_SLUG_RE = /^[a-z0-9_-]{1,80}$/i;
+const VALID_SLUG_RE = /^[a-z0-9][a-z0-9_.-]{0,90}$/i;
 const VALID_SID_RE = /^[a-zA-Z0-9_-]{4,64}$/;
 
 export class ProjectStatsDO extends DurableObject {
@@ -398,6 +427,19 @@ export class ProjectStatsDO extends DurableObject {
         CREATE TABLE IF NOT EXISTS site_totals (
           key TEXT PRIMARY KEY,
           val INTEGER NOT NULL DEFAULT 0
+        )
+      `);
+      this.ctx.storage.sql.exec(`
+        CREATE TABLE IF NOT EXISTS dynamic_reviews (
+          slug TEXT NOT NULL,
+          author_id TEXT NOT NULL,
+          author_name TEXT NOT NULL,
+          author_avatar TEXT NOT NULL DEFAULT '',
+          rating INTEGER NOT NULL,
+          text TEXT NOT NULL,
+          created_at INTEGER NOT NULL,
+          updated_at INTEGER NOT NULL,
+          PRIMARY KEY (slug, author_id)
         )
       `);
     });
@@ -629,6 +671,103 @@ export class ProjectStatsDO extends DurableObject {
         topLiveProjects,
         topViewedProjects,
       }, 200, { 'Cache-Control': 'no-store' });
+    }
+
+    if (url.pathname === '/dynamic-review' && request.method === 'POST') {
+      let body = {};
+      try { body = await request.json(); } catch {}
+      const slug = String(body.slug || '').trim().toLowerCase();
+      const authorId = String(body.authorId || '').trim();
+      const authorName = String(body.authorName || 'Discord User').trim().slice(0, 40) || 'Discord User';
+      const authorAvatar = String(body.authorAvatar || '').trim().slice(0, 64);
+      const rating = Math.max(0, Math.min(100, Math.round(Number(body.rating) || 0)));
+      const text = String(body.text || '').trim().slice(0, MAX_TEXT);
+      if (!VALID_SLUG_RE.test(slug) || !/^\d{15,22}$/.test(authorId) || text.length < MIN_TEXT) {
+        return json({ ok: false, error: 'invalid_review' }, 400);
+      }
+      const existing = this.ctx.storage.sql.exec(
+        'SELECT 1 FROM dynamic_reviews WHERE slug = ? AND author_id = ? LIMIT 1',
+        slug,
+        authorId
+      ).toArray();
+      const updated = existing.length > 0;
+      if (updated) {
+        this.ctx.storage.sql.exec(
+          `UPDATE dynamic_reviews
+           SET author_name = ?, author_avatar = ?, rating = ?, text = ?, updated_at = ?
+           WHERE slug = ? AND author_id = ?`,
+          authorName,
+          authorAvatar,
+          rating,
+          text,
+          now,
+          slug,
+          authorId
+        );
+      } else {
+        this.ctx.storage.sql.exec(
+          `INSERT INTO dynamic_reviews (slug, author_id, author_name, author_avatar, rating, text, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          slug,
+          authorId,
+          authorName,
+          authorAvatar,
+          rating,
+          text,
+          now,
+          now
+        );
+      }
+      return json({ ok: true, updated, slug });
+    }
+
+    if (url.pathname === '/dynamic-reviews' && request.method === 'GET') {
+      const slug = String(url.searchParams.get('slug') || '').trim().toLowerCase();
+      if (!VALID_SLUG_RE.test(slug)) return json({ ok: false, error: 'bad_slug' }, 400);
+      const rows = this.ctx.storage.sql.exec(
+        `SELECT author_id, author_name, author_avatar, rating, text, created_at, updated_at
+         FROM dynamic_reviews
+         WHERE slug = ?
+         ORDER BY updated_at DESC
+         LIMIT 50`,
+        slug
+      ).toArray();
+      const totalRatings = rows.length;
+      const sum = rows.reduce((acc, r) => acc + Number(r.rating || 0), 0);
+      const averageRating = totalRatings > 0 ? Math.round(sum / totalRatings) : 0;
+      const reviews = rows.map((r) => ({
+        authorId: String(r.author_id),
+        authorName: String(r.author_name),
+        avatarUrl: r.author_avatar
+          ? `https://cdn.discordapp.com/avatars/${encodeURIComponent(String(r.author_id))}/${encodeURIComponent(String(r.author_avatar))}.png?size=64`
+          : '',
+        rating: Number(r.rating || 0),
+        text: String(r.text || ''),
+        createdAt: new Date(Number(r.created_at || now)).toISOString(),
+        updatedAt: new Date(Number(r.updated_at || now)).toISOString(),
+      }));
+      return json({ ok: true, slug, totalRatings, averageRating, reviews }, 200, {
+        'Cache-Control': 'no-store',
+      });
+    }
+
+    if (url.pathname === '/dynamic-reviews-summary' && request.method === 'GET') {
+      const rows = this.ctx.storage.sql.exec(
+        `SELECT slug, COUNT(*) AS cnt, AVG(rating) AS avg_rating
+         FROM dynamic_reviews
+         GROUP BY slug`
+      ).toArray();
+      const projects = {};
+      for (const r of rows) {
+        if (!r.slug) continue;
+        projects[String(r.slug)] = {
+          totalRatings: Number(r.cnt || 0),
+          averageRating: Math.round(Number(r.avg_rating || 0)),
+        };
+      }
+      return json({ ok: true, projects }, 200, {
+        'Cache-Control': 'public, max-age=15, s-maxage=30',
+      });
     }
 
     return json({ ok: false, error: 'not_found' }, 404);
@@ -949,11 +1088,131 @@ export default {
       try { return await handleCallback(request, env, url); }
       catch { return redirect(withResult('/', 'error', 'internal'), true); }
     }
+    if ((url.pathname === '/api/reviews' || url.pathname === '/api/reviews/') && request.method === 'GET') {
+      const stub = getStatsStub(env);
+      const slug = (url.searchParams.get('slug') || '').trim().toLowerCase();
+      if (!stub) {
+        return slug
+          ? json({ ok: true, slug, totalRatings: 0, averageRating: 0, reviews: [] })
+          : json({ ok: true, projects: {} });
+      }
+      try {
+        const target = slug
+          ? `https://stats.internal/dynamic-reviews?slug=${encodeURIComponent(slug)}`
+          : 'https://stats.internal/dynamic-reviews-summary';
+        return await stub.fetch(target, { method: 'GET' });
+      } catch {
+        return json({ ok: false, error: 'reviews_error' }, 500);
+      }
+    }
+    if (url.pathname === '/api/reviews/summary' && request.method === 'GET') {
+      const stub = getStatsStub(env);
+      if (!stub) return json({ ok: true, projects: {} });
+      try { return await stub.fetch('https://stats.internal/dynamic-reviews-summary', { method: 'GET' }); }
+      catch { return json({ ok: true, projects: {} }); }
+    }
     if (url.pathname === '/api/review/status') {
-      return json({ ok: true, enabled: hasConfig(env) });
+      return json({ ok: true, enabled: hasDiscordAuth(env) });
     }
     if (url.pathname.startsWith('/api/') && url.pathname !== '/api/') {
-      return json({ ok: false, error: 'not_found' }, 404);
+      if (url.pathname === '/dynamic-review' && request.method === 'POST') {
+      let body = {};
+      try { body = await request.json(); } catch {}
+      const slug = String(body.slug || '').trim().toLowerCase();
+      const authorId = String(body.authorId || '').trim();
+      const authorName = String(body.authorName || 'Discord User').trim().slice(0, 40) || 'Discord User';
+      const authorAvatar = String(body.authorAvatar || '').trim().slice(0, 64);
+      const rating = Math.max(0, Math.min(100, Math.round(Number(body.rating) || 0)));
+      const text = String(body.text || '').trim().slice(0, MAX_TEXT);
+      if (!VALID_SLUG_RE.test(slug) || !/^\d{15,22}$/.test(authorId) || text.length < MIN_TEXT) {
+        return json({ ok: false, error: 'invalid_review' }, 400);
+      }
+      const existing = this.ctx.storage.sql.exec(
+        'SELECT 1 FROM dynamic_reviews WHERE slug = ? AND author_id = ? LIMIT 1',
+        slug,
+        authorId
+      ).toArray();
+      const updated = existing.length > 0;
+      if (updated) {
+        this.ctx.storage.sql.exec(
+          `UPDATE dynamic_reviews
+           SET author_name = ?, author_avatar = ?, rating = ?, text = ?, updated_at = ?
+           WHERE slug = ? AND author_id = ?`,
+          authorName,
+          authorAvatar,
+          rating,
+          text,
+          now,
+          slug,
+          authorId
+        );
+      } else {
+        this.ctx.storage.sql.exec(
+          `INSERT INTO dynamic_reviews (slug, author_id, author_name, author_avatar, rating, text, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          slug,
+          authorId,
+          authorName,
+          authorAvatar,
+          rating,
+          text,
+          now,
+          now
+        );
+      }
+      return json({ ok: true, updated, slug });
+    }
+
+    if (url.pathname === '/dynamic-reviews' && request.method === 'GET') {
+      const slug = String(url.searchParams.get('slug') || '').trim().toLowerCase();
+      if (!VALID_SLUG_RE.test(slug)) return json({ ok: false, error: 'bad_slug' }, 400);
+      const rows = this.ctx.storage.sql.exec(
+        `SELECT author_id, author_name, author_avatar, rating, text, created_at, updated_at
+         FROM dynamic_reviews
+         WHERE slug = ?
+         ORDER BY updated_at DESC
+         LIMIT 50`,
+        slug
+      ).toArray();
+      const totalRatings = rows.length;
+      const sum = rows.reduce((acc, r) => acc + Number(r.rating || 0), 0);
+      const averageRating = totalRatings > 0 ? Math.round(sum / totalRatings) : 0;
+      const reviews = rows.map((r) => ({
+        authorId: String(r.author_id),
+        authorName: String(r.author_name),
+        avatarUrl: r.author_avatar
+          ? `https://cdn.discordapp.com/avatars/${encodeURIComponent(String(r.author_id))}/${encodeURIComponent(String(r.author_avatar))}.png?size=64`
+          : '',
+        rating: Number(r.rating || 0),
+        text: String(r.text || ''),
+        createdAt: new Date(Number(r.created_at || now)).toISOString(),
+        updatedAt: new Date(Number(r.updated_at || now)).toISOString(),
+      }));
+      return json({ ok: true, slug, totalRatings, averageRating, reviews }, 200, {
+        'Cache-Control': 'no-store',
+      });
+    }
+
+    if (url.pathname === '/dynamic-reviews-summary' && request.method === 'GET') {
+      const rows = this.ctx.storage.sql.exec(
+        `SELECT slug, COUNT(*) AS cnt, AVG(rating) AS avg_rating
+         FROM dynamic_reviews
+         GROUP BY slug`
+      ).toArray();
+      const projects = {};
+      for (const r of rows) {
+        if (!r.slug) continue;
+        projects[String(r.slug)] = {
+          totalRatings: Number(r.cnt || 0),
+          averageRating: Math.round(Number(r.avg_rating || 0)),
+        };
+      }
+      return json({ ok: true, projects }, 200, {
+        'Cache-Control': 'public, max-age=15, s-maxage=30',
+      });
+    }
+
+    return json({ ok: false, error: 'not_found' }, 404);
     }
 
     if (

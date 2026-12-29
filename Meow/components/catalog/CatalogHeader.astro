@@ -47,8 +47,10 @@ function getLangHref(targetLang: LangCode) {
         </a>
         <div class="eco-switcher" role="navigation" aria-label="MeowLab Ecosystem">
           <span class="eco-pill is-active">
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="color:var(--accent)">
-              <path d="M8 1 14.5 4.5v7L8 15 1.5 11.5v-7L8 1zm0 1.7L3.2 5.2 8 7.8l4.8-2.6L8 2.7z" />
+            <svg class="eco-ico" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <polygon points="8,1.5 14,5 8,8.5 2,5" fill="currentColor" opacity="0.95" />
+              <polygon points="2,5 8,8.5 8,14.5 2,11" fill="currentColor" opacity="0.6" />
+              <polygon points="14,5 8,8.5 8,14.5 14,11" fill="currentColor" opacity="0.35" />
             </svg>
             <span>Minecraft</span>
           </span>
@@ -58,12 +60,10 @@ function getLangHref(targetLang: LangCode) {
             data-eco-jump="tech"
             title="MeowLab Tech"
           >
-            <span class="eco-tech-dots" aria-hidden="true">
-              <i style="background:#4285F4"></i>
-              <i style="background:#EA4335"></i>
-              <i style="background:#FBBC04"></i>
-              <i style="background:#34A853"></i>
-            </span>
+            <svg class="eco-ico" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+              <rect x="4" y="4" width="8" height="8" />
+              <path d="M6.5 1.5V4M9.5 1.5V4M6.5 12v2.5M9.5 12v2.5M1.5 6.5H4M1.5 9.5H4M12 6.5h2.5M12 9.5h2.5" />
+            </svg>
             <span>Tech</span>
           </a>
         </div>

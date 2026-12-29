@@ -4,3 +4,6 @@ dist/
 .wrangler/
 .env*
 .dev.vars*
+.agent/
+.agents/
+
