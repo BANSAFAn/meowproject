@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T18:28:17.163Z",
+  "updatedAt": "2026-12-29T23:52:00.466Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11338,
+      "count": 11340,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,12 +3023,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11524,
+      "count": 11526,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1761,
+      "count": 1760,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3118,22 +3118,22 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6028,
+      "count": 6026,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12920,
+      "count": 12921,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
     "purpur": {
-      "count": 2448,
+      "count": 2449,
       "platform": "github",
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1675,
+      "count": 1676,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -3153,7 +3153,7 @@
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
     "ae2": {
-      "count": 1864,
+      "count": 1865,
       "platform": "github",
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
@@ -3203,7 +3203,7 @@
       "url": "https://github.com/Creators-of-Create/Create"
     },
     "distant-horizons": {
-      "count": 429,
+      "count": 430,
       "platform": "gitlab",
       "url": "https://gitlab.com/distant-horizons-team/distant-horizons"
     },
@@ -3258,7 +3258,7 @@
       "url": "https://github.com/TeamJM/journeymap"
     },
     "lambdynamiclights": {
-      "count": 529,
+      "count": 530,
       "platform": "github",
       "url": "https://github.com/LambdAurora/LambDynamicLights"
     },
@@ -3298,7 +3298,7 @@
       "url": "https://github.com/sixthsurge/photon"
     },
     "replaymod": {
-      "count": 1035,
+      "count": 1034,
       "platform": "github",
       "url": "https://github.com/ReplayMod/ReplayMod"
     },
