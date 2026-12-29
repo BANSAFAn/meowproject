@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T03:07:34.377Z",
+  "updatedAt": "2026-12-29T10:52:00.424Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11332,
+      "count": 11336,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11517,
+      "count": 11520,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3941,
+      "count": 3942,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2643,
+      "count": 2644,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12918,
+      "count": 12921,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3153,7 +3153,7 @@
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
     "ae2": {
-      "count": 1863,
+      "count": 1864,
       "platform": "github",
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
@@ -3198,7 +3198,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4694,
+      "count": 4695,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3293,7 +3293,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1974,
+      "count": 1975,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
@@ -3308,7 +3308,7 @@
       "url": "https://github.com/gri573/rethinking-voxels"
     },
     "simple-voice-chat": {
-      "count": 760,
+      "count": 761,
       "platform": "github",
       "url": "https://github.com/henkelmax/simple-voice-chat"
     },
@@ -3323,7 +3323,7 @@
       "url": "https://github.com/lucko/spark"
     },
     "super-duper-vanilla": {
-      "count": 179,
+      "count": 178,
       "platform": "github",
       "url": "https://github.com/Eldeston/Super-Duper-Vanilla"
     },
