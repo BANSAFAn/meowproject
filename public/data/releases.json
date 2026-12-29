@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T10:52:00.424Z",
+  "updatedAt": "2026-12-29T18:28:17.163Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2993,7 +2993,7 @@
       "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher"
     },
     "gdlauncher": {
-      "count": 251,
+      "count": 250,
       "platform": "github",
       "url": "https://github.com/gorilla-devs/GDLauncher-Carbon"
     },
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11336,
+      "count": 11338,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,12 +3023,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11520,
+      "count": 11524,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1760,
+      "count": 1761,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3058,7 +3058,7 @@
       "url": "https://github.com/shedaniel/ClothConfig"
     },
     "entityculling": {
-      "count": 347,
+      "count": 348,
       "platform": "github",
       "url": "https://github.com/tr7zw/EntityCulling"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2644,
+      "count": 2645,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3108,12 +3108,12 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5908,
+      "count": 5909,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2273,
+      "count": 2274,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12921,
+      "count": 12920,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3133,7 +3133,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1674,
+      "count": 1675,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -3163,12 +3163,12 @@
       "url": "https://github.com/squeek502/AppleSkin"
     },
     "biomes-o-plenty": {
-      "count": 913,
+      "count": 912,
       "platform": "github",
       "url": "https://github.com/Glitchfiend/BiomesOPlenty"
     },
     "bliss-shader": {
-      "count": 1029,
+      "count": 1030,
       "platform": "github",
       "url": "https://github.com/X0nk/Bliss-Shader"
     },
@@ -3178,7 +3178,7 @@
       "url": "https://github.com/Johni0702/bobby"
     },
     "chunky": {
-      "count": 766,
+      "count": 767,
       "platform": "github",
       "url": "https://github.com/pop4959/Chunky"
     },
@@ -3198,7 +3198,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4695,
+      "count": 4696,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3218,7 +3218,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3247,
+      "count": 3248,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
@@ -3238,7 +3238,7 @@
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "immediatelyfast": {
-      "count": 349,
+      "count": 350,
       "platform": "github",
       "url": "https://github.com/RaphiMC/ImmediatelyFast"
     },
@@ -3308,7 +3308,7 @@
       "url": "https://github.com/gri573/rethinking-voxels"
     },
     "simple-voice-chat": {
-      "count": 761,
+      "count": 763,
       "platform": "github",
       "url": "https://github.com/henkelmax/simple-voice-chat"
     },
@@ -3318,7 +3318,7 @@
       "url": "https://github.com/Septonious/Solas-Shader"
     },
     "spark": {
-      "count": 1358,
+      "count": 1359,
       "platform": "github",
       "url": "https://github.com/lucko/spark"
     },
