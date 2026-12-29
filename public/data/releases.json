@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T20:22:15.192Z",
+  "updatedAt": "2026-12-29T03:07:34.377Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2993,7 +2993,7 @@
       "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher"
     },
     "gdlauncher": {
-      "count": 250,
+      "count": 251,
       "platform": "github",
       "url": "https://github.com/gorilla-devs/GDLauncher-Carbon"
     },
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11330,
+      "count": 11332,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,12 +3023,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11513,
+      "count": 11517,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1759,
+      "count": 1760,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3073,7 +3073,7 @@
       "url": "https://github.com/malte0811/FerriteCore"
     },
     "iris": {
-      "count": 3938,
+      "count": 3941,
       "platform": "github",
       "url": "https://github.com/IrisShaders/Iris"
     },
@@ -3118,7 +3118,7 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6030,
+      "count": 6028,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
@@ -3133,7 +3133,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1673,
+      "count": 1674,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -3183,12 +3183,12 @@
       "url": "https://github.com/pop4959/Chunky"
     },
     "complementary-reimagined": {
-      "count": 383,
+      "count": 384,
       "platform": "github",
       "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined"
     },
     "complementary-unbound": {
-      "count": 383,
+      "count": 384,
       "platform": "github",
       "url": "https://github.com/ComplementaryDevelopment/ComplementaryReimagined"
     },
@@ -3213,7 +3213,7 @@
       "url": "https://github.com/FiniteReality/embeddium"
     },
     "emi": {
-      "count": 418,
+      "count": 419,
       "platform": "github",
       "url": "https://github.com/emilyploszaj/emi"
     },
@@ -3338,7 +3338,7 @@
       "url": "https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x"
     },
     "zoomify": {
-      "count": 139,
+      "count": 140,
       "platform": "github",
       "url": "https://github.com/isXander/Zoomify"
     },
