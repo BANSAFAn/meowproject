@@ -61,7 +61,14 @@
       "platform": "monobank",
       "tier": "Monobank Supporter",
       "note": "Supported on 2026-10-31"
+    },
+    {
+      "txId": "oslbzaicc7bt4-md30gpczyp6syj9gjlfq5a8xub0a",
+      "name": "Зроби пліз обзор якщо можна на GileaLauncher  https://mi",
+      "platform": "monobank",
+      "tier": "Monobank Supporter",
+      "note": "Supported on 2026-10-12"
     }
   ],
-  "monobankBackfillCursor": 1793313204
+  "monobankBackfillCursor": 1790721204
 }
