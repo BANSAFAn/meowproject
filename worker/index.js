@@ -1,6 +1,7 @@
 
 import { DurableObject } from 'cloudflare:workers';
 import { handleDiscordInteraction } from '../KFQrncrqoiwqumrcqwoinrqwrcqwoiqwrqwoicuqwcmqwoemqwmcqw/bot.js';
+import { ensureSkinsSchema, handleSkinsDO, handleSkinsHttp, createSkinSessionCookie } from './meow-skins-api.js';
 
 const DRAFT_COOKIE = 'ml_review_draft';
 const DRAFT_TTL_SEC = 600;
@@ -281,6 +282,22 @@ async function handleCallback(request, env, url) {
   if (!user?.id || !/^\d{15,22}$/.test(String(user.id))) return redirect(withResult(back, 'error', 'discord_user'), true);
   if (user.bot) return redirect(withResult(back, 'error', 'bot'), true);
 
+  if (draft.m === 'skin') {
+    const name = sanitizeName(user.global_name || user.username);
+    const skinCookie = await createSkinSessionCookie(trimSecret(env.SESSION_SECRET), {
+      id: String(user.id),
+      name,
+      avatar: typeof user.avatar === 'string' && /^(a_)?[0-9a-f]{32}$/.test(user.avatar) ? user.avatar : '',
+    });
+    const headers = new Headers({
+      Location: '/skin-editor/?skinlogin=ok#meowskins',
+      'Cache-Control': 'no-store',
+    });
+    headers.append('Set-Cookie', `${DRAFT_COOKIE}=; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+    headers.append('Set-Cookie', skinCookie);
+    return new Response(null, { status: 302, headers });
+  }
+
   const createdAt = Number((BigInt(user.id) >> 22n) + DISCORD_EPOCH);
   if (Date.now() - createdAt < MIN_ACCOUNT_AGE_DAYS * 86400000) {
     return redirect(withResult(back, 'error', 'account_young'), true);
@@ -442,6 +459,7 @@ export class ProjectStatsDO extends DurableObject {
           PRIMARY KEY (slug, author_id)
         )
       `);
+      ensureSkinsSchema(this.ctx.storage.sql);
     });
   }
 
@@ -529,6 +547,10 @@ export class ProjectStatsDO extends DurableObject {
   async fetch(request) {
     const url = new URL(request.url);
     const now = Date.now();
+
+    if (url.pathname.startsWith('/skins/')) {
+      return handleSkinsDO(request, this.ctx.storage.sql);
+    }
 
     if (url.pathname === '/ping' && request.method === 'POST') {
       let body = {};
@@ -1078,6 +1100,11 @@ export default {
       }
       try { return await stub.fetch('https://stats.internal/dashboard', { method: 'GET' }); }
       catch { return json({ ok: false, error: 'dashboard_error' }, 500); }
+    }
+
+    if (url.pathname === '/api/skins' || url.pathname.startsWith('/api/skins/')) {
+      try { return await handleSkinsHttp(request, env, url, getStatsStub(env)); }
+      catch { return json({ ok: false, error: 'skins_api_error' }, 500); }
     }
 
     if (url.pathname === '/api/review/start') {

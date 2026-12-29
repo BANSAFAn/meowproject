@@ -184,21 +184,36 @@
 
         <div id="lookup-status" class="status" style="display:none;"></div>
         <div id="lookup-result" style="display:none;"></div>
+        <div id="cross-service-results" style="margin-top:1rem;display:none;"></div>
       </section>
 
-      <section class="card" id="meow-skins-card" style="margin-top:1.35rem;">
-        <div class="kicker">MEOWSKINS // GITHUB ISSUES + CI/CD</div>
-        <h2 style="font-family:var(--font-head);margin:0.35rem 0 0.45rem;font-size:clamp(1.25rem,2.4vw,1.65rem);">MeowSkins Registry (Skins &amp; Capes)</h2>
+      <section class="card" id="meowskins" style="margin-top:1.35rem;">
+        <div class="kicker">MEOWSKINS // OWN API FOR XMCL</div>
+        <h2 style="font-family:var(--font-head);margin:0.35rem 0 0.45rem;font-size:clamp(1.25rem,2.4vw,1.65rem);">MeowSkins Account &amp; Launcher API</h2>
         <p class="sub">
-          Claim your nickname and upload custom PNG skins (64x64 / 64x32) or capes (64x32 / 22x17) via GitHub Issues in
-          <strong>BANSAFAn/meow-skins</strong>. Everything is validated by GitHub Actions and served statically via CustomSkinLoader JSON.
+          Use MeowLab&apos;s own skin &amp; cape API directly inside <strong>XMCL</strong> (Third-party User Services).
+          Sign in with Discord to verify ownership — only you can claim your nickname, set your launcher password (PBKDF2-hashed), and upload PNG skins or capes.
         </p>
-        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
-          <a href="https://github.com/BANSAFAn/meow-skins/issues/new?template=register-account.yml" target="_blank" rel="noopener" class="btn btn-accent">Register Nickname (Issue) ↗</a>
-          <a href="https://github.com/BANSAFAn/meow-skins/issues/new?template=upload-skin.yml" target="_blank" rel="noopener" class="btn btn-green">Upload Skin / Cape PNG ↗</a>
-          <a href="https://github.com/BANSAFAn/meow-skins" target="_blank" rel="noopener" class="btn">Repository ↗</a>
+
+        <div class="meta-row" style="margin-top:0.95rem;">
+          <span class="meta-lbl">XMCL BASE URL</span>
+          <span class="meta-val" id="ms-api-url" style="font-weight:800;color:var(--accent);">https://meowlab.fun/api/skins</span>
+          <button type="button" class="btn btn-accent" id="ms-copy-api" style="height:30px;padding:0 0.7rem;font-size:0.74rem;">Copy URL</button>
         </div>
-        <div id="meowskins-list" style="margin-top:1rem;font-family:var(--mono);font-size:0.8rem;color:var(--muted);">Loading MeowSkins registry...</div>
+
+        <div id="ms-auth-box" style="margin-top:1rem;">
+          <div style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);">Loading MeowSkins session...</div>
+        </div>
+
+        <div style="margin-top:1.15rem;padding-top:1rem;border-top:1.5px dashed var(--border);">
+          <div class="kicker" style="margin-bottom:0.45rem;">REGISTERED PLAYERS &amp; GITHUB FALLBACK</div>
+          <div id="meowskins-list" style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);">Loading registered accounts...</div>
+          <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.75rem;">
+            <a href="https://github.com/BANSAFAn/meow-skins/issues/new?template=register-account.yml" target="_blank" rel="noopener" class="btn" style="height:32px;font-size:0.74rem;">GitHub Register Issue ↗</a>
+            <a href="https://github.com/BANSAFAn/meow-skins/issues/new?template=upload-skin.yml" target="_blank" rel="noopener" class="btn" style="height:32px;font-size:0.74rem;">GitHub Skin Issue ↗</a>
+            <a href="https://github.com/BANSAFAn/meow-skins" target="_blank" rel="noopener" class="btn" style="height:32px;font-size:0.74rem;">BANSAFAn/meow-skins ↗</a>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -332,6 +347,8 @@
           statusEl.className = 'status';
           statusEl.textContent = t('loading');
           resultEl.style.display = 'none';
+          const crossEl = document.getElementById('cross-service-results');
+          if (crossEl) crossEl.style.display = 'none';
           try {
             const res = await fetch(`https://playerdb.co/api/player/minecraft/${encodeURIComponent(clean)}`);
             const data = await res.json();
@@ -344,6 +361,17 @@
             statusEl.className = 'status err';
             statusEl.textContent = String(err?.message || t('notFound'));
           }
+          if (crossEl) {
+            fetch(`/api/skins/resolve/${encodeURIComponent(clean)}`)
+              .then((r) => (r.ok ? r.json() : null))
+              .then((resData) => {
+                const list = Array.isArray(resData?.sources) ? resData.sources : [];
+                if (!list.length) return;
+                crossEl.style.display = 'block';
+                crossEl.innerHTML = `<div class="kicker" style="margin-bottom:0.45rem;">CROSS-SERVICE SKINS &amp; CAPES (${list.length})</div><div style="display:flex;gap:0.6rem;flex-wrap:wrap;">${list.map((s) => `<div style="display:flex;align-items:center;gap:0.6rem;padding:0.55rem 0.7rem;border:1.5px solid var(--border);border-radius:3px;background:var(--surface-2);">${s.skinUrl ? `<img src="${esc(s.skinUrl)}" alt="${esc(s.service)}" width="40" height="40" style="image-rendering:pixelated;border:1px solid var(--border);" />` : ''}<div style="font-size:0.78rem;"><strong>${esc(s.service)}</strong><div style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);">${esc(s.model || 'classic')}${s.capeUrl ? ' · CAPE' : ''}</div><div style="display:flex;gap:0.4rem;margin-top:0.2rem;">${s.skinUrl ? `<a href="${esc(s.skinUrl)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">Skin PNG ↗</a>` : ''}${s.capeUrl ? `<a href="${esc(s.capeUrl)}" target="_blank" rel="noopener" style="color:var(--green);font-weight:700;">Cape PNG ↗</a>` : ''}</div></div></div>`).join('')}</div>`;
+              })
+              .catch(() => {});
+          }
         }
 
         document.getElementById('lookup-form').addEventListener('submit', (e) => { e.preventDefault(); lookup(nickEl.value); });
@@ -351,30 +379,162 @@
         applyLang();
         lookup('Notch');
 
-        fetch('https://cdn.jsdelivr.net/gh/BANSAFAn/meow-skins@main/db/index.json')
-          .then((r) => (r.ok ? r.json() : null))
-          .then((db) => {
-            const box = document.getElementById('meowskins-list');
-            if (!box) return;
-            const entries = db && db.users ? Object.values(db.users) : [];
-            if (!entries.length) {
-              box.textContent = 'No registered accounts yet. Claim the first nickname above via GitHub Issues.';
+        const apiCopyBtn = document.getElementById('ms-copy-api');
+        if (apiCopyBtn) {
+          apiCopyBtn.addEventListener('click', () => {
+            navigator.clipboard?.writeText('https://meowlab.fun/api/skins');
+            apiCopyBtn.textContent = 'Copied!';
+            setTimeout(() => { apiCopyBtn.textContent = 'Copy URL'; }, 1600);
+          });
+        }
+
+        function fileToB64(file) {
+          return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result || ''));
+            reader.onerror = () => reject(new Error('read_failed'));
+            reader.readAsDataURL(file);
+          });
+        }
+
+        async function loadMeowSkinsList() {
+          const box = document.getElementById('meowskins-list');
+          if (!box) return;
+          try {
+            const res = await fetch('/api/skins/accounts');
+            if (res.ok) {
+              const data = await res.json();
+              const accounts = Array.isArray(data?.accounts) ? data.accounts : [];
+              if (accounts.length) {
+                box.innerHTML = accounts
+                  .map((u) => {
+                    const badges = [u.hasSkin ? 'SKIN' : '', u.hasCape ? 'CAPE' : ''].filter(Boolean).join(' + ') || 'REGISTERED';
+                    return `<button type="button" class="chip" data-ms-pick="${esc(u.nickname)}" style="height:auto;padding:0.35rem 0.6rem;margin:0.18rem;"><strong>${esc(u.nickname)}</strong> <span>[${esc(u.model)} · ${badges}]</span></button>`;
+                  })
+                  .join('');
+                box.querySelectorAll('[data-ms-pick]').forEach((b) => b.addEventListener('click', () => lookup(b.getAttribute('data-ms-pick'))));
+                return;
+              }
+            }
+          } catch {}
+          box.textContent = 'No registered accounts yet. Sign in with Discord above to claim the first nickname.';
+        }
+
+        async function loadMeowSkinsAuth() {
+          const box = document.getElementById('ms-auth-box');
+          if (!box) return;
+          try {
+            const res = await fetch('/api/skins/me');
+            if (!res.ok) throw new Error('offline');
+            const data = await res.json();
+            if (!data.authenticated) {
+              box.innerHTML = `<div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;"><a href="/api/skins/auth/discord" class="btn btn-accent">Sign in with Discord (Owner Verification)</a><span style="font-size:0.8rem;color:var(--muted);">1 Discord account = 1 protected MeowSkins nickname &amp; password</span></div>`;
               return;
             }
-            box.innerHTML = entries
-              .slice(0, 30)
-              .map((u) => {
-                const nick = esc(u.nickname || '');
-                const mod = esc(u.model || 'classic');
-                const badges = [u.skin ? 'SKIN' : '', u.cape ? 'CAPE' : ''].filter(Boolean).join(' + ') || 'NO TEXTURE';
-                return `<span class="chip" style="display:inline-flex;align-items:center;gap:0.4rem;margin:0.2rem;height:auto;padding:0.35rem 0.6rem;"><strong>${nick}</strong> <span>[${mod} · ${badges}]</span></span>`;
-              })
-              .join('');
-          })
-          .catch(() => {
-            const box = document.getElementById('meowskins-list');
-            if (box) box.textContent = 'MeowSkins repository is ready locally — push BANSAFAn/meow-skins to enable live CDN listing.';
-          });
+            const acc = data.account;
+            box.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.85rem;padding:0.6rem 0.8rem;border:1.5px solid var(--border);border-radius:3px;background:var(--surface-2);">
+                <span style="font-family:var(--mono);font-size:0.8rem;">Signed in as <strong>${esc(data.user.name)}</strong>${acc ? ` · Account: <strong style="color:var(--accent);">${esc(acc.nickname)}</strong>` : ''}</span>
+                <button type="button" class="btn" id="ms-logout-btn" style="height:30px;padding:0 0.7rem;font-size:0.74rem;">Sign out</button>
+              </div>
+              <form id="ms-account-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.6rem;margin-bottom:0.9rem;">
+                <input id="ms-nick" type="text" required pattern="[A-Za-z0-9_]{3,16}" placeholder="Minecraft Nickname" value="${esc(acc ? acc.nickname : '')}" style="height:38px;padding:0 0.7rem;border:1.5px solid var(--border);border-radius:3px;background:var(--surface-2);color:var(--ink);font-family:var(--mono);" />
+                <input id="ms-pass" type="password" ${acc ? '' : 'required'} minlength="6" placeholder="${acc ? 'New password (optional)' : 'Launcher password (6+ chars)'}" style="height:38px;padding:0 0.7rem;border:1.5px solid var(--border);border-radius:3px;background:var(--surface-2);color:var(--ink);" />
+                <select id="ms-model" style="height:38px;padding:0 0.7rem;border:1.5px solid var(--border);border-radius:3px;background:var(--surface-2);color:var(--ink);">
+                  <option value="classic"${acc?.model === 'slim' ? '' : ' selected'}>classic (Steve)</option>
+                  <option value="slim"${acc?.model === 'slim' ? ' selected' : ''}>slim (Alex)</option>
+                </select>
+                <button type="submit" class="btn btn-accent" style="height:38px;">${acc ? 'Update Account' : 'Claim Nickname'}</button>
+              </form>
+              <div id="ms-status" class="status" style="display:none;margin-bottom:0.75rem;"></div>
+              ${acc ? `
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.75rem;">
+                  <div style="padding:0.8rem;border:1.5px solid var(--border);border-radius:3px;background:var(--surface-2);">
+                    <div class="kicker" style="margin-bottom:0.4rem;">SKIN PNG (64x64 / 64x32)</div>
+                    ${acc.skinUrl ? `<img src="${esc(acc.skinUrl)}" alt="Skin" width="64" height="64" style="image-rendering:pixelated;border:1px solid var(--border);margin-bottom:0.5rem;display:block;" />` : ''}
+                    <input type="file" id="ms-skin-file" accept="image/png" style="font-size:0.76rem;max-width:100%;" />
+                    <div style="display:flex;gap:0.45rem;margin-top:0.5rem;">
+                      <button type="button" class="btn btn-green" id="ms-upload-skin" style="height:30px;padding:0 0.7rem;font-size:0.74rem;">Upload Skin</button>
+                      ${acc.hasSkin ? `<button type="button" class="btn" id="ms-del-skin" style="height:30px;padding:0 0.7rem;font-size:0.74rem;">Remove</button>` : ''}
+                    </div>
+                  </div>
+                  <div style="padding:0.8rem;border:1.5px solid var(--border);border-radius:3px;background:var(--surface-2);">
+                    <div class="kicker" style="margin-bottom:0.4rem;">CAPE PNG (64x32 / 22x17)</div>
+                    ${acc.capeUrl ? `<img src="${esc(acc.capeUrl)}" alt="Cape" height="64" style="image-rendering:pixelated;border:1px solid var(--border);margin-bottom:0.5rem;display:block;" />` : ''}
+                    <input type="file" id="ms-cape-file" accept="image/png" style="font-size:0.76rem;max-width:100%;" />
+                    <div style="display:flex;gap:0.45rem;margin-top:0.5rem;">
+                      <button type="button" class="btn btn-green" id="ms-upload-cape" style="height:30px;padding:0 0.7rem;font-size:0.74rem;">Upload Cape</button>
+                      ${acc.hasCape ? `<button type="button" class="btn" id="ms-del-cape" style="height:30px;padding:0 0.7rem;font-size:0.74rem;">Remove</button>` : ''}
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+            `;
+            const st = document.getElementById('ms-status');
+            function showMsg(msg, isErr) {
+              if (!st) return;
+              st.style.display = 'block';
+              st.className = isErr ? 'status err' : 'status';
+              st.textContent = msg;
+            }
+            document.getElementById('ms-logout-btn')?.addEventListener('click', async () => {
+              await fetch('/api/skins/auth/logout', { method: 'POST' });
+              loadMeowSkinsAuth();
+            });
+            document.getElementById('ms-account-form')?.addEventListener('submit', async (e) => {
+              e.preventDefault();
+              const r = await fetch('/api/skins/me/account', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  nickname: document.getElementById('ms-nick').value.trim(),
+                  password: document.getElementById('ms-pass').value,
+                  model: document.getElementById('ms-model').value,
+                }),
+              });
+              const d = await r.json();
+              if (!r.ok || !d.ok) {
+                showMsg(`Error: ${d.error || r.status}`, true);
+                return;
+              }
+              showMsg(`Saved account ${d.account.nickname}! You can log into XMCL now.`, false);
+              loadMeowSkinsAuth();
+              loadMeowSkinsList();
+            });
+            async function uploadTex(kind, inputId) {
+              const file = document.getElementById(inputId)?.files?.[0];
+              if (!file) { showMsg('Select a PNG file first.', true); return; }
+              const b64 = await fileToB64(file);
+              const r = await fetch('/api/skins/me/texture', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ kind, dataB64: b64 }),
+              });
+              const d = await r.json();
+              if (!r.ok || !d.ok) { showMsg(`Upload failed: ${d.error || r.status}`, true); return; }
+              showMsg(`${kind.toUpperCase()} uploaded successfully!`, false);
+              loadMeowSkinsAuth();
+              loadMeowSkinsList();
+            }
+            document.getElementById('ms-upload-skin')?.addEventListener('click', () => uploadTex('skin', 'ms-skin-file'));
+            document.getElementById('ms-upload-cape')?.addEventListener('click', () => uploadTex('cape', 'ms-cape-file'));
+            document.getElementById('ms-del-skin')?.addEventListener('click', async () => {
+              await fetch('/api/skins/me/texture?type=skin', { method: 'DELETE' });
+              loadMeowSkinsAuth();
+              loadMeowSkinsList();
+            });
+            document.getElementById('ms-del-cape')?.addEventListener('click', async () => {
+              await fetch('/api/skins/me/texture?type=cape', { method: 'DELETE' });
+              loadMeowSkinsAuth();
+              loadMeowSkinsList();
+            });
+          } catch {
+            box.innerHTML = `<div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;"><a href="https://meowlab.fun/api/skins/auth/discord" class="btn btn-accent">Sign in with Discord (live on meowlab.fun)</a></div>`;
+          }
+        }
+
+        loadMeowSkinsAuth();
+        loadMeowSkinsList();
       })();
     </script>
   </body>
