@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T23:52:00.466Z",
+  "updatedAt": "2026-12-30T04:23:03.268Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3013,7 +3013,7 @@
       "url": "https://github.com/HMCL-dev/HMCL"
     },
     "multimc": {
-      "count": 4712,
+      "count": 4713,
       "platform": "github",
       "url": "https://github.com/MultiMC/Launcher"
     },
@@ -3113,7 +3113,7 @@
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2274,
+      "count": 2275,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
