@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T04:23:03.268Z",
+  "updatedAt": "2026-12-30T12:06:37.149Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11340,
+      "count": 11342,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,12 +3023,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11526,
+      "count": 11530,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1760,
+      "count": 1761,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2645,
+      "count": 2648,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3113,7 +3113,7 @@
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2275,
+      "count": 2274,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12921,
+      "count": 12920,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3168,7 +3168,7 @@
       "url": "https://github.com/Glitchfiend/BiomesOPlenty"
     },
     "bliss-shader": {
-      "count": 1030,
+      "count": 1031,
       "platform": "github",
       "url": "https://github.com/X0nk/Bliss-Shader"
     },
@@ -3198,7 +3198,7 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4696,
+      "count": 4698,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
@@ -3218,7 +3218,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3248,
+      "count": 3247,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
@@ -3263,7 +3263,7 @@
       "url": "https://github.com/LambdAurora/LambDynamicLights"
     },
     "litematica": {
-      "count": 893,
+      "count": 892,
       "platform": "github",
       "url": "https://github.com/sakura-ryoko/litematica"
     },
@@ -3293,7 +3293,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1975,
+      "count": 1977,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },

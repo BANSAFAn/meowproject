@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T04:22:02.789Z",
+  "updatedAt": "2026-12-30T12:05:31.033Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -263,11 +263,6 @@
           "id": "sekwFD74Ydc",
           "title": "Мафія у Minecraft - Тизер Трейлер",
           "published": "2026-10-22"
-        },
-        {
-          "id": "ltJQ4ZaG3ls",
-          "title": "Мафія у Minecraft - це Ексклюзивний режим створений спеціально для ютуберів учасників спільноти ГХМ",
-          "published": "2026-03-30"
         }
       ]
     },
@@ -285,14 +280,14 @@
           "published": "2026-12-19"
         },
         {
-          "id": "w1LhN89ZN2I",
-          "title": "GTA But I Feel Pain!",
-          "published": "2026-12-11"
-        },
-        {
           "id": "YJ6MBae2ODE",
           "title": "GTA 6 Without Breaking Any Laws!",
           "published": "2026-12-05"
+        },
+        {
+          "id": "Ra6sNe8s2Hc",
+          "title": "If You Steal a Car in GTA 6, I’ll Pay For It!",
+          "published": "2026-11-21"
         }
       ]
     },
@@ -400,14 +395,14 @@
           "published": "2026-12-27"
         },
         {
-          "id": "GyhV1T01f8M",
-          "title": "The Cozy Hardcore Minecraft Grind Continues! (Day 3200)",
-          "published": "2026-12-24"
-        },
-        {
           "id": "HknePHEMLxQ",
           "title": "My Perfect Start in Minecraft's HARDEST MOD",
           "published": "2026-12-20"
+        },
+        {
+          "id": "x5PJHbInSZo",
+          "title": "Minecraft, But Chunks Are Random…",
+          "published": "2026-12-13"
         }
       ]
     },
@@ -420,19 +415,19 @@
       "liveTitle": null,
       "latestVideos": [
         {
-          "id": "xAk5NMpPSzE",
-          "title": "i made woodland mansions 10x scarier",
-          "published": "2026-12-27"
+          "id": "hLofeuhaO2s",
+          "title": "Minecraft But Health = Mob Size",
+          "published": "2026-12-18"
         },
         {
-          "id": "0FXJQ-dZ6C4",
-          "title": "gambling my way up to diamonds",
-          "published": "2026-12-25"
+          "id": "qgj-CgDu1Pk",
+          "title": "Minecraft, But Every Swing Hits EVERYTHING",
+          "published": "2026-12-05"
         },
         {
-          "id": "0F8FXQdjXSs",
-          "title": "i lose hearts every second in minecraft",
-          "published": "2026-12-20"
+          "id": "Q2yOBzD7QqY",
+          "title": "I Survived 10,000 Days in Minecraft Hardcore [FULL MOVIE]",
+          "published": "2026-12-02"
         }
       ]
     },
@@ -470,6 +465,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "UaCWpNeMmCM",
+          "title": "Minecraft, But All MOBS Are GIRLS!",
+          "published": "2026-12-30"
+        },
+        {
           "id": "jmyBkdhDVew",
           "title": "A BULLY GIRL Fell in LOVE with JJ!",
           "published": "2026-12-28"
@@ -478,11 +478,6 @@
           "id": "495SREA9ynk",
           "title": "JJ's Body Became REALISTIC in Minecraft!",
           "published": "2026-12-27"
-        },
-        {
-          "id": "b-sgADp-wYM",
-          "title": "JJ GLITCH SNAPPED in Minecraft!",
-          "published": "2026-12-26"
         }
       ]
     }
