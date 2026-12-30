@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T12:06:37.149Z",
+  "updatedAt": "2026-12-30T19:28:47.715Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2120,65 +2120,65 @@
     "journeymap": {
       "repo": "modrinth:journeymap",
       "source": "modrinth",
-      "tag": "26.4.1-6.0.12+paper",
-      "name": "journeymap-26.4.1-6.0.12+paper",
-      "publishedAt": "2026-12-18",
-      "url": "https://modrinth.com/mod/journeymap/version/CAl1ZnhQ",
+      "tag": "26.4.1-6.0.13+paper",
+      "name": "journeymap-26.4.1-6.0.13+paper",
+      "publishedAt": "2026-12-30",
+      "url": "https://modrinth.com/mod/journeymap/version/79ZasZ5p",
       "prerelease": false,
-      "changelog": "JourneyMap 26.4.1-6.0.12 for Minecraft 26.4.1\nRequirements:\n\n    Java 25\n    Minecraft 26.4.1\n    Paper 26.4.1.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.4.1-2.0.0\n\nCHANGELOG (2026-12-18-00:40:04):\n\nNew in 26.4.1-6.0.12\n\n    Fixed: Errors logged when switching servers or worlds while mapping.",
+      "changelog": "JourneyMap 26.4.1-6.0.13 for Minecraft 26.4.1\nRequirements:\n\n    Java 25\n    Minecraft 26.4.1\n    Paper 26.4.1.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.4.1-2.0.0\n\nCHANGELOG (2026-12-30-17:29:01):\n\nNew in 26.4.1-6.0.13\n\n    Fixed: Errors logged when switching servers or worlds while mapping.\n    Fixed: Game crash when the web map is open in a browser.\n    Fixed: Waypoint editor UI bugs.\n    Fixed: Error logged when a death or temp waypoint is auto-removed.\n    Fixed: Game freeze when leaving a singleplayer world.\n    Fixed: Map and GUI breaking near players or mobs on a team without a color.\n    Fixed: Local waypoints lost if their backup failed when joining a JourneyMap server.\n    Fixed: Damaged waypoint files not being restored from backup.",
       "history": [
         {
-          "tag": "26.4.1-6.0.12+paper",
-          "name": "journeymap-26.4.1-6.0.12+paper",
-          "publishedAt": "2026-12-18",
-          "url": "https://modrinth.com/mod/journeymap/version/CAl1ZnhQ",
+          "tag": "26.4.1-6.0.13+paper",
+          "name": "journeymap-26.4.1-6.0.13+paper",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/journeymap/version/79ZasZ5p",
           "prerelease": false,
-          "changelog": "JourneyMap 26.4.1-6.0.12 for Minecraft 26.4.1\nRequirements:\n\n    Java 25\n    Minecraft 26.4.1\n    Paper 26.4.1.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.4.1-2.0.0\n\nCHANGELOG (2026-12-18-00:40:04):\n\nNew in 26.4.1-6.0.12\n\n    Fixed: Errors logged when switching servers or worlds while mapping.",
+          "changelog": "JourneyMap 26.4.1-6.0.13 for Minecraft 26.4.1\nRequirements:\n\n    Java 25\n    Minecraft 26.4.1\n    Paper 26.4.1.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.4.1-2.0.0\n\nCHANGELOG (2026-12-30-17:29:01):\n\nNew in 26.4.1-6.0.13\n\n    Fixed: Errors logged when switching servers or worlds while mapping.\n    Fixed: Game crash when the web map is open in a browser.\n    Fixed: Waypoint editor UI bugs.\n    Fixed: Error logged when a death or temp waypoint is auto-removed.\n    Fixed: Game freeze when leaving a singleplayer world.\n    Fixed: Map and GUI breaking near players or mobs on a team without a color.\n    Fixed: Local waypoints lost if their backup failed when joining a JourneyMap server.\n    Fixed: Damaged waypoint files not being restored from backup.",
           "source": "modrinth"
         },
         {
-          "tag": "26.4-6.0.12+paper",
-          "name": "journeymap-26.4-6.0.12+paper",
-          "publishedAt": "2026-12-10",
-          "url": "https://modrinth.com/mod/journeymap/version/zjX8FTRa",
+          "tag": "1.16.5-6.0.12+forge",
+          "name": "journeymap-1.16.5-6.0.12+forge",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/journeymap/version/S21v21eG",
           "prerelease": false,
-          "changelog": "JourneyMap 26.4-6.0.12 for Minecraft 26.4\nRequirements:\n\n    Java 25\n    Minecraft 26.4\n    Paper 26.4.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.4-2.0.0\n\nCHANGELOG (2026-12-10-14:04:06):\n\nNew in 26.4-6.0.12\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Updated: Time and Day display are now calculated from Timelines\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with Controlify 4.0; Controlify support updated to v4.\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+          "changelog": "JourneyMap 1.16.5-6.0.12 for Minecraft 1.16.5\nRequirements:\n\n    Java 8\n    Minecraft 1.16.5\n    Forge 36.2.22\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v1.16.5-2.0.0\n\nCHANGELOG (2026-12-30-17:29:39):\n\nNew in 1.16.5-6.0.12\n\n    Fixed: Errors logged when switching servers or worlds while mapping.\n    Fixed: Death and temp waypoints with a hidden beacon not being auto-removed.\n    Fixed: Game freeze when leaving a singleplayer world.\n    Fixed: Map and GUI breaking near players or mobs on a team without a color.\n    Fixed: Local waypoints lost if their backup failed when joining a JourneyMap server.\n    Fixed: Damaged waypoint files not being restored from backup.",
           "source": "modrinth"
         },
         {
-          "tag": "26.3-6.0.12+paper",
-          "name": "journeymap-26.3-6.0.12+paper",
-          "publishedAt": "2026-12-08",
-          "url": "https://modrinth.com/mod/journeymap/version/SLQbMLCB",
+          "tag": "26.1.2-6.0.13+paper",
+          "name": "journeymap-26.1.2-6.0.13+paper",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/journeymap/version/WvhkwwiC",
           "prerelease": false,
-          "changelog": "JourneyMap 26.3-6.0.12 for Minecraft 26.3\nRequirements:\n\n    Java 25\n    Minecraft 26.3\n    Paper 26.3.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.3-2.0.0\n\nCHANGELOG (2026-12-08-17:22:33):\n\nNew in 26.3-6.0.12\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Updated: Time and Day display are now calculated from Timelines\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with Controlify 4.0; Controlify support updated to v4.\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+          "changelog": "JourneyMap 26.1.2-6.0.13 for Minecraft 26.1.2\nRequirements:\n\n    Java 25\n    Minecraft 26.1.2\n    Paper 26.1.2.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v2.0.0-26.1\n\nCHANGELOG (2026-12-30-17:27:54):\n\nNew in 26.1.2-6.0.13\n\n    Fixed: Errors logged when switching servers or worlds while mapping.\n    Fixed: Game crash when the web map is open in a browser.\n    Fixed: Death and temp waypoints with a hidden beacon not being auto-removed.\n    Fixed: Game freeze when leaving a singleplayer world.\n    Fixed: Map and GUI breaking near players or mobs on a team without a color.\n    Fixed: Local waypoints lost if their backup failed when joining a JourneyMap server.\n    Fixed: Damaged waypoint files not being restored from backup.",
           "source": "modrinth"
         },
         {
-          "tag": "26.2-6.0.12+paper",
-          "name": "journeymap-26.2-6.0.12+paper",
-          "publishedAt": "2026-12-08",
-          "url": "https://modrinth.com/mod/journeymap/version/xlOkhaaw",
+          "tag": "1.21.1-6.0.12+neoforge",
+          "name": "journeymap-1.21.1-6.0.12+neoforge",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/journeymap/version/Gd0iKn8F",
           "prerelease": false,
-          "changelog": "JourneyMap 26.2-6.0.12 for Minecraft 26.2\nRequirements:\n\n    Java 25\n    Minecraft 26.2\n    Paper 26.2.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v26.2-2.0.0\n\nCHANGELOG (2026-12-08-17:21:58):\n\nNew in 26.2-6.0.12\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Updated: Time and Day display are now calculated from Timelines\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with Controlify 4.0; Controlify support updated to v4.\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+          "changelog": "JourneyMap 1.21.1-6.0.12 for Minecraft 1.21.1\nRequirements:\n\n    Java 21\n    Minecraft 1.21.1\n    NeoForge 21.1.228\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v2.0.0-1.21.1\n\nCHANGELOG (2026-12-30-17:26:20):\n\nNew in 1.21.1-6.0.12\n\n    Fixed: Errors logged when switching servers or worlds while mapping.\n    Fixed: Death and temp waypoints with a hidden beacon not being auto-removed.\n    Fixed: Game freeze when leaving a singleplayer world.\n    Fixed: Map and GUI breaking near players or mobs on a team without a color.\n    Fixed: Local waypoints lost if their backup failed when joining a JourneyMap server.\n    Fixed: Damaged waypoint files not being restored from backup.",
           "source": "modrinth"
         },
         {
-          "tag": "26.1.2-6.0.12+paper",
-          "name": "journeymap-26.1.2-6.0.12+paper",
-          "publishedAt": "2026-12-08",
-          "url": "https://modrinth.com/mod/journeymap/version/cm7tycPe",
+          "tag": "1.20.1-6.0.10+forge",
+          "name": "journeymap-1.20.1-6.0.10+forge",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/journeymap/version/8OZ1F2fh",
           "prerelease": false,
-          "changelog": "JourneyMap 26.1.2-6.0.12 for Minecraft 26.1.2\nRequirements:\n\n    Java 25\n    Minecraft 26.1.2\n    Paper 26.1.2.build.+\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v2.0.0-26.1\n\nCHANGELOG (2026-12-08-17:20:09):\n\nNew in 26.1.2-6.0.12\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Updated: Time and Day display are now calculated from Timelines\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with Controlify 4.0; Controlify support updated to v4.\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+          "changelog": "JourneyMap 1.20.1-6.0.10 for Minecraft 1.20.1\nRequirements:\n\n    Java 17\n    Minecraft 1.20.1\n    Forge 47.3.0\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v1.20.1-2.0.0\n\nCHANGELOG (2026-12-30-17:26:27):\n\nNew in 1.20.1-6.0.10\n\n    Fixed: Errors logged when switching servers or worlds while mapping.\n    Fixed: Death and temp waypoints with a hidden beacon not being auto-removed.\n    Fixed: Game freeze when leaving a singleplayer world.\n    Fixed: Map and GUI breaking near players or mobs on a team without a color.\n    Fixed: Local waypoints lost if their backup failed when joining a JourneyMap server.\n    Fixed: Damaged waypoint files not being restored from backup.",
           "source": "modrinth"
         },
         {
-          "tag": "1.21.1-6.0.11+neoforge",
-          "name": "journeymap-1.21.1-6.0.11+neoforge",
-          "publishedAt": "2026-12-08",
-          "url": "https://modrinth.com/mod/journeymap/version/qolm27Hq",
+          "tag": "1.12.2-6.0.13+forge",
+          "name": "journeymap-1.12.2-6.0.13+forge",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/journeymap/version/emUbsk5d",
           "prerelease": false,
-          "changelog": "JourneyMap 1.21.1-6.0.11 for Minecraft 1.21.1\nRequirements:\n\n    Java 21\n    Minecraft 1.21.1\n    NeoForge 21.1.228\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v2.0.0-1.21.1\n\nCHANGELOG (2026-12-08-17:19:00):\n\nNew in 1.21.1-6.0.11\n\n    Added: Fullscreen Option to autoclose after teleport\n    Added: Option to cycle minimap zoom from max to min and min to max.\n    Added: Minimap zoom level slider to the minimap options.\n    Added: Server option to allow non-ops to edit global waypoints.\n    Added: Advanced option to save all multiplayer data in a single folder.\n    Added: New Keybind for Minimap Hold to display\n    Fixed: Theme icons not extracting when the game folder name contains a plus sign.\n    Fixed: Teleport to Waypoints off by .5 in some cases\n    Fixed: Crash with mods that read tile entities while JourneyMap maps chunks.",
+          "changelog": "JourneyMap 1.12.2-6.0.13 for Minecraft 1.12.2\nRequirements:\n\n    Java 8\n    Minecraft 1.12.2\n    Forge 14.23.5.2860\n\nGeneral Information:\n\n    See http://journeymap.info for information about how to install and use\n        this mod, rules about inclusion in modpacks, translation, etc.\n    \n    See http://journeymap.info&nbsp;for information on getting\n        technical support.\n    \n    Implements JourneyMap API v1.12.2-2.0.0\n\nCHANGELOG (2026-12-30-17:24:26):\n\nNew in 1.12.2-6.0.13\n\n    Fixed: Errors logged when switching servers or worlds while mapping.\n    Fixed: Death and temp waypoints with a hidden beacon not being auto-removed.\n    Fixed: Game freeze when leaving a singleplayer world.\n    Fixed: Map and GUI breaking near players or mobs on a team without a color.\n    Fixed: Local waypoints lost if their backup failed when joining a JourneyMap server.\n    Fixed: Damaged waypoint files not being restored from backup.",
           "source": "modrinth"
         }
       ]
@@ -2709,63 +2709,63 @@
     "xaeros-minimap": {
       "repo": "modrinth:xaeros-minimap",
       "source": "modrinth",
-      "tag": "neoforge-26.4.1-26.6.7",
-      "name": "Xaero's Minimap 26.6.7",
-      "publishedAt": "2026-12-28",
-      "url": "https://modrinth.com/mod/xaeros-minimap/version/JGYu2r9B",
+      "tag": "neoforge-26.4.1-26.6.8",
+      "name": "Xaero's Minimap 26.6.8",
+      "publishedAt": "2026-12-30",
+      "url": "https://modrinth.com/mod/xaeros-minimap/version/mxere514",
       "prerelease": false,
       "changelog": "Read changelogs",
       "history": [
         {
-          "tag": "neoforge-26.4.1-26.6.7",
-          "name": "Xaero's Minimap 26.6.7",
-          "publishedAt": "2026-12-28",
-          "url": "https://modrinth.com/mod/xaeros-minimap/version/JGYu2r9B",
+          "tag": "neoforge-26.4.1-26.6.8",
+          "name": "Xaero's Minimap 26.6.8",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/mxere514",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
         },
         {
-          "tag": "forge-26.4-26.6.7",
-          "name": "Xaero's Minimap 26.6.7",
-          "publishedAt": "2026-12-17",
-          "url": "https://modrinth.com/mod/xaeros-minimap/version/4Ud4dilo",
+          "tag": "fabric-26.4.1-26.6.8",
+          "name": "Xaero's Minimap 26.6.8",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/FIBAGeKL",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
         },
         {
-          "tag": "neoforge-26.4-26.6.6",
-          "name": "Xaero's Minimap 26.6.6",
-          "publishedAt": "2026-12-15",
-          "url": "https://modrinth.com/mod/xaeros-minimap/version/FO6GtJ8x",
+          "tag": "forge-26.4.1-26.6.8",
+          "name": "Xaero's Minimap 26.6.8",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/226gThKR",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
         },
         {
-          "tag": "fabric-26.4-26.6.4",
-          "name": "Xaero's Minimap 26.6.4",
-          "publishedAt": "2026-12-14",
-          "url": "https://modrinth.com/mod/xaeros-minimap/version/RtnsXSIr",
+          "tag": "neoforge-26.3-26.6.8",
+          "name": "Xaero's Minimap 26.6.8",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/dCczRofw",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
         },
         {
-          "tag": "neoforge-26.4-26.6.5",
-          "name": "Xaero's Minimap 26.6.5",
-          "publishedAt": "2026-12-13",
-          "url": "https://modrinth.com/mod/xaeros-minimap/version/PxGWoVBA",
+          "tag": "fabric-26.3-26.6.8",
+          "name": "Xaero's Minimap 26.6.8",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/p9LXA4V1",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
         },
         {
-          "tag": "forge-26.4-26.6.5",
-          "name": "Xaero's Minimap 26.6.5",
-          "publishedAt": "2026-12-13",
-          "url": "https://modrinth.com/mod/xaeros-minimap/version/pK2W5GqG",
+          "tag": "forge-26.3-26.6.8",
+          "name": "Xaero's Minimap 26.6.8",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-minimap/version/CPAZrih6",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
@@ -2775,63 +2775,63 @@
     "xaeros-world-map": {
       "repo": "modrinth:xaeros-world-map",
       "source": "modrinth",
-      "tag": "neoforge-26.4.1-1.47.9",
-      "name": "Xaero's World Map 1.47.9",
-      "publishedAt": "2026-12-28",
-      "url": "https://modrinth.com/mod/xaeros-world-map/version/p8SlSDN6",
+      "tag": "neoforge-26.4.1-1.47.10",
+      "name": "Xaero's World Map 1.47.10",
+      "publishedAt": "2026-12-30",
+      "url": "https://modrinth.com/mod/xaeros-world-map/version/hQUndzGw",
       "prerelease": false,
       "changelog": "Read changelogs",
       "history": [
         {
-          "tag": "neoforge-26.4.1-1.47.9",
-          "name": "Xaero's World Map 1.47.9",
-          "publishedAt": "2026-12-28",
-          "url": "https://modrinth.com/mod/xaeros-world-map/version/p8SlSDN6",
+          "tag": "neoforge-26.4.1-1.47.10",
+          "name": "Xaero's World Map 1.47.10",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/hQUndzGw",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
         },
         {
-          "tag": "forge-26.4-1.47.8",
-          "name": "Xaero's World Map 1.47.8",
-          "publishedAt": "2026-12-17",
-          "url": "https://modrinth.com/mod/xaeros-world-map/version/7rjpkVme",
+          "tag": "fabric-26.4.1-1.47.10",
+          "name": "Xaero's World Map 1.47.10",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/rIENEbvR",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
         },
         {
-          "tag": "neoforge-26.4-1.47.7",
-          "name": "Xaero's World Map 1.47.7",
-          "publishedAt": "2026-12-15",
-          "url": "https://modrinth.com/mod/xaeros-world-map/version/5GkMVEEm",
+          "tag": "forge-26.4.1-1.47.10",
+          "name": "Xaero's World Map 1.47.10",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/NjS2RlPq",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
         },
         {
-          "tag": "fabric-26.4-1.47.5",
-          "name": "Xaero's World Map 1.47.5",
-          "publishedAt": "2026-12-14",
-          "url": "https://modrinth.com/mod/xaeros-world-map/version/b2k8JmOb",
+          "tag": "neoforge-26.3-1.47.10",
+          "name": "Xaero's World Map 1.47.10",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/8aQLmvw1",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
         },
         {
-          "tag": "neoforge-26.4-1.47.6",
-          "name": "Xaero's World Map 1.47.6",
-          "publishedAt": "2026-12-13",
-          "url": "https://modrinth.com/mod/xaeros-world-map/version/nU9NvqdF",
+          "tag": "fabric-26.3-1.47.10",
+          "name": "Xaero's World Map 1.47.10",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/xmFrv3cZ",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
         },
         {
-          "tag": "forge-26.4-1.47.6",
-          "name": "Xaero's World Map 1.47.6",
-          "publishedAt": "2026-12-13",
-          "url": "https://modrinth.com/mod/xaeros-world-map/version/CDK4IO2A",
+          "tag": "forge-26.3-1.47.10",
+          "name": "Xaero's World Map 1.47.10",
+          "publishedAt": "2026-12-30",
+          "url": "https://modrinth.com/mod/xaeros-world-map/version/BvFAJjjm",
           "prerelease": false,
           "changelog": "Read changelogs",
           "source": "modrinth"
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11342,
+      "count": 11345,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11530,
+      "count": 11532,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3048,7 +3048,7 @@
       "url": "https://github.com/SpacePotatoee/MinecraftFoundFootage"
     },
     "bbsmc": {
-      "count": 31,
+      "count": 30,
       "platform": "github",
       "url": "https://github.com/bbsmc/app"
     },
@@ -3058,7 +3058,7 @@
       "url": "https://github.com/shedaniel/ClothConfig"
     },
     "entityculling": {
-      "count": 348,
+      "count": 349,
       "platform": "github",
       "url": "https://github.com/tr7zw/EntityCulling"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5909,
+      "count": 5910,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3168,7 +3168,7 @@
       "url": "https://github.com/Glitchfiend/BiomesOPlenty"
     },
     "bliss-shader": {
-      "count": 1031,
+      "count": 1032,
       "platform": "github",
       "url": "https://github.com/X0nk/Bliss-Shader"
     },
@@ -3263,7 +3263,7 @@
       "url": "https://github.com/LambdAurora/LambDynamicLights"
     },
     "litematica": {
-      "count": 892,
+      "count": 891,
       "platform": "github",
       "url": "https://github.com/sakura-ryoko/litematica"
     },
