@@ -4,6 +4,8 @@
   <a href="https://meowlab.fun"><img src="https://img.shields.io/badge/meowlab.fun-f59e0b?style=flat-square&logo=googlechrome&logoColor=white" alt="Website" /></a>
   <a href="https://meowlab.fun/api/"><img src="https://img.shields.io/badge/Open_API-22c55e?style=flat-square" alt="Open API" /></a>
   <a href="https://discord.com/invite/FEyMjn3mtA"><img src="https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
+  <a href="https://www.reddit.com/r/Meowlabs/"><img src="https://img.shields.io/badge/Reddit-r%2FMeowlabs-FF4500?style=flat-square&logo=reddit&logoColor=white" alt="Reddit" /></a>
+  <a href="https://x.com/meowlabfun"><img src="https://img.shields.io/badge/X-@meowlabfun-000000?style=flat-square&logo=x&logoColor=white" alt="X" /></a>
   <a href="https://github.com/BANSAFAn/meowproject/stargazers"><img src="https://img.shields.io/github/stars/BANSAFAn/meowproject?style=flat-square&logo=github&color=f59e0b&label=Stars" alt="GitHub Stars" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-181717?style=flat-square" alt="GPL-3.0" /></a>
 </p>
@@ -129,6 +131,15 @@ If you find MeowLab useful, you can support hosting, Cloudflare Workers infrastr
 [![YouTube Members](https://img.shields.io/badge/YouTube-Memberships-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Baneronetwo/join)
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-BANSAFAn-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/BANSAFAn)
 [![Supporters Wall](https://img.shields.io/badge/Supporters-meowlab.fun%2Fsupporters-f59e0b?style=for-the-badge)](https://meowlab.fun/supporters/)
+
+---
+
+## Community & Socials
+
+- **Discord:** [discord.com/invite/FEyMjn3mtA](https://discord.com/invite/FEyMjn3mtA)
+- **Reddit:** [r/Meowlabs](https://www.reddit.com/r/Meowlabs/)
+- **X (Twitter):** [@meowlabfun](https://x.com/meowlabfun)
+- **Ko-fi:** [ko-fi.com/meowlab](https://ko-fi.com/meowlab)
 
 ---
 
