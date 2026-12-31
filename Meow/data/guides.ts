@@ -32,6 +32,76 @@ export interface GuideArticle {
 
 export const GUIDES: GuideArticle[] = [
   {
+    slug: 'meowskins-launch',
+    category: 'Новини та релізи',
+    readMinutes: 5,
+    publishedAt: '2026-12-31',
+    title: 'Запуск MeowSkins 1.0: власна система скінів, 2FA та серверний міст на Zig',
+    summary: 'MeowLab відкриває власну безкоштовну систему скінів і плащів із живим 3D-переглядом, двофакторним захистом (нік-КОД), автоматичною видимістю скінів Ely.by, LittleSkin і Mojang у грі та універсальним мостом для будь-якої версії сервера на Zig.',
+    sections: [
+      {
+        heading: 'Що таке MeowSkins і навіщо ми його створили',
+        paragraphs: [
+          'MeowSkins — це власна відкрита система скінів, плащів і авторизації для Minecraft, інтегрована прямо у meowlab.fun/skins/. Вона працює через протокол authlib-injector і підключається до будь-якого сумісного лаунчера за базовою адресою https://meowlab.fun/api/skins.',
+          'Окрім живого API, усі дані й вихідний код серверної інтеграції доступні у відкритому репозиторії BANSAFAn/meow-skins разом із першим релізом v1.0.0.',
+        ],
+        images: [
+          {
+            src: '/images/news-meowskins-cover.jpg',
+            caption: 'Ілюстрація екосистеми MeowSkins: 3D-скіни, плащі, захист акаунта та серверний міст на Zig.',
+            alt: 'MeowSkins 1.0 cover illustration',
+          },
+        ],
+      },
+      {
+        heading: '1. Скіни Ely.by, LittleSkin і Mojang прямо у грі',
+        paragraphs: [
+          'Коли ти граєш у Minecraft через MeowSkins, сервер автоматично шукає текстури інших гравців за ланцюжком MeowSkins → Mojang → Ely.by → LittleSkin, кешує результат на 30 хвилин і перепідписує його ключем RSA-2048. У результаті ти бачиш скіни й плащі друзів із різних сервісів просто під час гри.',
+        ],
+      },
+      {
+        heading: '2. Захист власника, паролі без перегляду та 2FA (нік-КОД)',
+        paragraphs: [
+          'Управління нікнеймом і текстурами захищене одноразовою перевіркою через Discord (1 акаунт Discord = 1 унікальний нікнейм).',
+        ],
+        bullets: [
+          'Паролі для лаунчера зберігаються виключно як хеш PBKDF2-SHA256 (100 000 ітерацій + сіль) — переглянути збережений пароль неможливо.',
+          'Опціональний двофакторний захист (2FA): після увімкнення для входу у лаунчер потрібно вводити логін у форматі нік-КОД. Код багаторазовий і показується лише один раз.',
+          'Зміна пароля автоматично скидає всі активні токени та генерує новий 2FA-код.',
+          'Кнопка «Видалити всі дані акаунта» повністю прибирає профіль, пароль, 2FA-код і сесії.',
+        ],
+      },
+      {
+        heading: '3. Серверний міст meowskins-server v1.0.0 на Zig',
+        paragraphs: [
+          'Оскільки плагіни всередині JVM працюють лише на Java або Kotlin, ми написали окремий нативний міст на Zig без жодних зовнішніх залежностей. Він підходить для Vanilla, Paper, Spigot, Purpur, Folia, Fabric, Forge, NeoForge і Velocity на будь-якій версії Minecraft (1.7.2 – 1.21.x+).',
+        ],
+        bullets: [
+          'Готові бінарники у релізі v1.0.0: Windows x86_64 (922 KB), Linux x86_64 (592 KB), Linux aarch64 (539 KB).',
+          'Команда meowskins-server start --jar server.jar автоматично завантажує authlib-injector.jar і запускає сервер із MeowSkins.',
+          'Команда meowskins-server proxy запускає локальний HTTP-проксі на 127.0.0.1:25577 із /healthz.',
+        ],
+      },
+      {
+        heading: 'Як підключити MeowSkins до лаунчера',
+        paragraphs: [
+          'Налаштування займає одну хвилину:',
+        ],
+        bullets: [
+          'Відкрий https://meowlab.fun/skins/, увійди через Discord, вибери нікнейм, задай пароль і завантаж PNG скіна (64×64 або 64×32) чи плаща (64×32 або 22×17).',
+          'У налаштуваннях акаунтів свого лаунчера додай сторонній сервіс авторизації (authlib-injector).',
+          'Встав базову адресу https://meowlab.fun/api/skins.',
+          'Увійди зі своїм нікнеймом (або нік-КОД, якщо увімкнено 2FA) і паролем.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Відкрити MeowSkins Studio', href: '/skins/' },
+      { label: 'Реліз v1.0.0 (GitHub)', href: 'https://github.com/BANSAFAn/meow-skins/releases/tag/v1.0.0' },
+      { label: 'Репозиторій meow-skins', href: 'https://github.com/BANSAFAn/meow-skins' },
+    ],
+  },
+  {
     slug: 'millida-launcher-investigation',
     category: 'Розслідування та безпека',
     readMinutes: 8,

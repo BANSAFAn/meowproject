@@ -1,7 +1,14 @@
 {
   "source": "https://ko-fi.com/meowlab/posts",
-  "updatedAt": "2026-12-28T20:16:00.000Z",
+  "updatedAt": "2026-12-31T09:00:00.000Z",
   "posts": [
+    {
+      "id": "H8R82DHMGK",
+      "title": "MeowSkins — Free Skin & Cape System for Any Minecraft Launcher",
+      "url": "https://ko-fi.com/post/Introducing-MeowSkins-Free-Skin-Cape-System-fo-H8R82DHMGK",
+      "date": "2026-12-31",
+      "summary": "Live 3D Skin & Cape Studio, optional nickname-CODE 2FA, automatic in-game Ely.by/LittleSkin/Mojang skins, and Zig server bridge v1.0.0."
+    },
     {
       "id": "Q3A12DBIKA",
       "title": "MeowLab v2.0.1: Download Modal, 4,368+ Mods & Redesign",

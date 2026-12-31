@@ -13,6 +13,9 @@ import es from '../../meowlab-lang-web/ui/es.json';
 import tr from '../../meowlab-lang-web/ui/tr.json';
 import zh from '../../meowlab-lang-web/ui/zh.json';
 import ja from '../../meowlab-lang-web/ui/ja.json';
+import enCa from '../../meowlab-lang-web/ui/en-ca.json';
+import enSg from '../../meowlab-lang-web/ui/en-sg.json';
+import ptBr from '../../meowlab-lang-web/ui/pt-br.json';
 
 export const LANGUAGES = {
   uk: { code: 'uk', label: 'Українська', short: 'UA', ogLocale: 'uk_UA' },
@@ -30,6 +33,9 @@ export const LANGUAGES = {
   tr: { code: 'tr', label: 'Türkçe', short: 'TR', ogLocale: 'tr_TR' },
   zh: { code: 'zh', label: '简体中文', short: 'ZH', ogLocale: 'zh_CN' },
   ja: { code: 'ja', label: '日本語', short: 'JA', ogLocale: 'ja_JP' },
+  'en-ca': { code: 'en-ca', label: 'English (Canada)', short: 'CA', ogLocale: 'en_CA' },
+  'en-sg': { code: 'en-sg', label: 'English (Singapore)', short: 'SG', ogLocale: 'en_SG' },
+  'pt-br': { code: 'pt-br', label: 'Português (Brasil)', short: 'BR', ogLocale: 'pt_BR' },
 } as const;
 
 export type LangCode = keyof typeof LANGUAGES;
@@ -56,6 +62,9 @@ const RAW: Record<LangCode, Partial<UITranslations>> = {
   tr,
   zh,
   ja,
+  'en-ca': enCa,
+  'en-sg': enSg,
+  'pt-br': ptBr,
 };
 
 export const UI_TRANSLATIONS = Object.fromEntries(

@@ -118,8 +118,12 @@ const currentLangMeta = GUIDE_LANGS.find((l) => l.code === lang) || GUIDE_LANGS[
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
       .card {
         display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
-        padding: 1.3rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
-        transition: border-color 0.15s, transform 0.15s;
+        padding: 1.15rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
+        transition: border-color 0.15s, transform 0.15s; overflow: hidden;
+      }
+      .card-cover {
+        width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px;
+        border: 1px solid var(--border); margin-bottom: 0.65rem; display: block;
       }
       .card:hover { border-color: var(--accent); transform: translateY(-2px); }
       .meta { display: flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
@@ -168,9 +172,13 @@ const currentLangMeta = GUIDE_LANGS.find((l) => l.code === lang) || GUIDE_LANGS[
       </section>
 
       <main class="grid">
-        {guides.map((g) => (
+        {guides.map((g) => {
+          const coverSrc = g.sections.find((s) => s.images && s.images.length > 0)?.images?.[0]?.src
+            || (g.youtubeId ? `https://i.ytimg.com/vi/${g.youtubeId}/hqdefault.jpg` : '');
+          return (
           <a href={guideArticleHref(lang, g.slug)} class="card">
             <div>
+              {coverSrc && <img src={coverSrc} alt={g.title} class="card-cover" loading="lazy" decoding="async" />}
               <div class="meta">
                 <span>{g.category}</span>
                 <span>·</span>
@@ -181,7 +189,8 @@ const currentLangMeta = GUIDE_LANGS.find((l) => l.code === lang) || GUIDE_LANGS[
             </div>
             <span class="read-more">{ui.readGuide}</span>
           </a>
-        ))}
+          );
+        })}
       </main>
     </div>
 

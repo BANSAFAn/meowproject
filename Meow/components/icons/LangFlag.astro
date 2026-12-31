@@ -118,3 +118,32 @@ const { code, width = 16, height = 11 } = Astro.props;
     <circle cx="12" cy="8" r="4.8" fill="#BC002D" />
   </svg>
 )}
+{code === 'en-ca' && (
+  <svg width={width} height={height} viewBox="0 0 24 16" aria-hidden="true">
+    <rect width="6" height="16" fill="#D80621" />
+    <rect x="6" width="12" height="16" fill="#ffffff" />
+    <rect x="18" width="6" height="16" fill="#D80621" />
+    <polygon points="12,3.2 13.1,6.2 15.2,5.6 14,7.8 15.8,8.8 13.4,9.8 12.6,10.6 12.4,12.8 11.6,12.8 11.4,10.6 10.6,9.8 8.2,8.8 10,7.8 8.8,5.6 10.9,6.2" fill="#D80621" />
+  </svg>
+)}
+{code === 'en-sg' && (
+  <svg width={width} height={height} viewBox="0 0 24 16" aria-hidden="true">
+    <rect width="24" height="8" fill="#EF3340" />
+    <rect y="8" width="24" height="8" fill="#ffffff" />
+    <circle cx="6" cy="4" r="2.7" fill="#ffffff" />
+    <circle cx="7.1" cy="4" r="2.2" fill="#EF3340" />
+    <circle cx="8.6" cy="2.6" r="0.55" fill="#ffffff" />
+    <circle cx="10.1" cy="3.7" r="0.55" fill="#ffffff" />
+    <circle cx="9.6" cy="5.4" r="0.55" fill="#ffffff" />
+    <circle cx="7.6" cy="5.4" r="0.55" fill="#ffffff" />
+    <circle cx="7.2" cy="3.7" r="0.55" fill="#ffffff" />
+  </svg>
+)}
+{code === 'pt-br' && (
+  <svg width={width} height={height} viewBox="0 0 24 16" aria-hidden="true">
+    <rect width="24" height="16" fill="#009B3A" />
+    <polygon points="12,2 21.5,8 12,14 2.5,8" fill="#FEDF00" />
+    <circle cx="12" cy="8" r="3.4" fill="#002776" />
+    <path d="M8.9 7.2C10.9 6.6 13.1 7.2 15.1 8.6" stroke="#ffffff" stroke-width="0.9" fill="none" />
+  </svg>
+)}

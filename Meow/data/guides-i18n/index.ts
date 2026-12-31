@@ -77,6 +77,9 @@ export const GUIDE_LANGS = [
   { code: 'tr', label: 'TR — Türkçe', hreflang: 'tr' },
   { code: 'zh', label: 'ZH — 简体中文', hreflang: 'zh-Hans' },
   { code: 'ja', label: 'JA — 日本語', hreflang: 'ja' },
+  { code: 'en-ca', label: 'CA — English (Canada)', hreflang: 'en-CA' },
+  { code: 'en-sg', label: 'SG — English (Singapore)', hreflang: 'en-SG' },
+  { code: 'pt-br', label: 'BR — Português (Brasil)', hreflang: 'pt-BR' },
 ] as const;
 
 export const NON_UK_GUIDE_LANGS = GUIDE_LANGS.filter((l) => l.code !== 'uk').map((l) => l.code);

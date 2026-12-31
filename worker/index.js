@@ -980,7 +980,7 @@ const CANONICAL_HOST = 'meowlab.fun';
 const REDIRECT_HOSTS = new Set(['meowlab.pp.ua', 'www.meowlab.pp.ua', 'www.meowlab.fun']);
 const BLOCKED_BOT_RE = /(AhrefsBot|KeenableBot|SemrushBot|MJ12bot|Bytespider|PetalBot|GPTBot|CCBot|ClaudeBot|DataForSeoBot|Reflectio|ElevenlabsCrawler|meta-externalagent|YandexBot|YandexImages|YandexAccessibilityBot|YandexMobileBot|sitewatch\/)/i;
 const SEARCH_CRAWLER_RE = /(Googlebot|Mediapartners-Google|Google-InspectionTool|Bingbot|Applebot|OAI-SearchBot|DuckDuckBot|Slurp|facebookexternalhit|Twitterbot|Discordbot|TelegramBot|WhatsApp|archive\.org_bot|LinkedInBot)/i;
-const SUPPORTED_SITE_LANGS = new Set(['uk', 'en', 'de', 'pl', 'be', 'kk', 'cs', 'ro', 'mo', 'hu', 'fr', 'es', 'tr', 'zh', 'ja']);
+const SUPPORTED_SITE_LANGS = new Set(['uk', 'en', 'de', 'pl', 'be', 'kk', 'cs', 'ro', 'mo', 'hu', 'fr', 'es', 'tr', 'zh', 'ja', 'en-ca', 'en-sg', 'pt-br']);
 const COUNTRY_TO_LANG = {
   UA: 'uk',
   DE: 'de', AT: 'de', CH: 'de',
@@ -994,7 +994,10 @@ const COUNTRY_TO_LANG = {
   FR: 'fr', BE: 'fr',
   ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', UY: 'es', EC: 'es',
   TR: 'tr',
-  CN: 'zh', TW: 'zh', HK: 'zh', SG: 'zh',
+  CN: 'zh', TW: 'zh', HK: 'zh',
+  CA: 'en-ca',
+  SG: 'en-sg',
+  BR: 'pt-br',
   JP: 'ja',
 };
 
@@ -1014,6 +1017,8 @@ function detectPreferredLang(request) {
       if (!tag || tag === '*') continue;
       const base = tag.split('-')[0];
       if (tag === 'ro-md') return 'mo';
+      if (SUPPORTED_SITE_LANGS.has(tag)) return tag;
+      if (base === 'pt') return 'pt-br';
       if (SUPPORTED_SITE_LANGS.has(base)) return base;
     }
   }

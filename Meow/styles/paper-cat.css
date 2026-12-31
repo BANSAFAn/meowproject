@@ -172,6 +172,7 @@ main.container,
   border: 2px solid var(--pc-line-strong) !important;
   border-radius: 2px !important;
   box-shadow: 5px 5px 0 var(--pc-shadow) !important;
+  min-width: 260px !important;
 }
 .site-header .ml-more-item,
 .site-header .lang-dropdown-item {
@@ -622,13 +623,13 @@ main.container,
 
 .projects-stack {
   display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 1rem !important;
-  align-items: start !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0.95rem !important;
+  align-items: stretch !important;
 }
 .is-single-project-page .projects-stack {
   grid-template-columns: minmax(0, 1fr) !important;
-  max-width: 980px !important;
+  max-width: 1080px !important;
   margin-inline: auto !important;
 }
 
@@ -637,16 +638,87 @@ main.container,
   flex-direction: column !important;
   background: var(--pc-paper) !important;
   border: 2px solid var(--pc-line-strong) !important;
+  border-left: 5px solid var(--pc-accent) !important;
   border-radius: 2px !important;
-  box-shadow: 5px 5px 0 var(--pc-shadow) !important;
+  box-shadow: 4px 4px 0 var(--pc-shadow) !important;
   overflow: hidden !important;
   min-width: 0 !important;
   transition: transform 0.09s ease, box-shadow 0.09s ease, border-color 0.1s ease !important;
 }
 .project-dossier:hover {
   border-color: var(--pc-accent) !important;
-  transform: translate(-2px, -2px) !important;
-  box-shadow: 7px 7px 0 var(--pc-shadow) !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 6px 6px 0 var(--pc-shadow) !important;
+}
+
+.dossier-body .screenshots-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)) !important;
+  gap: 0.65rem !important;
+}
+.dossier-body .polaroid-card {
+  display: flex !important;
+  flex-direction: column !important;
+  background: var(--pc-paper-2) !important;
+  border: 1.5px solid var(--pc-line-strong) !important;
+  border-radius: 2px !important;
+  padding: 0.35rem !important;
+  box-shadow: 2px 2px 0 var(--pc-shadow) !important;
+}
+.dossier-body .polaroid-img-wrap {
+  aspect-ratio: 16 / 9 !important;
+  max-height: 132px !important;
+  overflow: hidden !important;
+  border-radius: 1px !important;
+  background: var(--pc-paper-inset) !important;
+}
+.dossier-body .polaroid-img-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+.dossier-body .polaroid-caption {
+  font-size: 0.72rem !important;
+  line-height: 1.28 !important;
+  padding: 0.3rem 0.2rem 0.1rem !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+.dossier-body .no-screenshots-sheet {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.75rem !important;
+  padding: 0.55rem 0.85rem !important;
+  min-height: 0 !important;
+  text-align: left !important;
+}
+.dossier-body .no-screenshots-sheet p {
+  margin: 0 !important;
+}
+.dossier-body .reviews-sheet {
+  margin-top: 0.6rem !important;
+  padding: 0.65rem 0.85rem !important;
+}
+.dossier-body .spec-table {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) !important;
+  gap: 0.5rem !important;
+}
+@media (min-width: 1025px) {
+  .project-dossier:not(.is-dyn-card) .dossier-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.4fr) auto !important;
+    align-items: center !important;
+    gap: 1rem !important;
+  }
+  .project-dossier:not(.is-dyn-card) .dossier-links {
+    margin: 0 !important;
+    justify-content: flex-end !important;
+  }
 }
 
 
