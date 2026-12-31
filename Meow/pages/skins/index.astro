@@ -505,6 +505,71 @@
         gap: 0.35rem;
       }
       .sec-list strong { color: var(--ink); }
+      .twofa-box {
+        margin-top: 0.9rem;
+        padding: 0.95rem;
+        background: var(--paper-2);
+        border: 2px solid var(--border);
+        border-radius: 2px;
+      }
+      .twofa-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.45rem;
+      }
+      .twofa-badge {
+        padding: 0.16rem 0.55rem;
+        border: 1.5px solid var(--border);
+        background: var(--inset);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        font-weight: 900;
+      }
+      .twofa-badge.is-on {
+        border-color: var(--green);
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .twofa-once {
+        margin-top: 0.7rem;
+        padding: 0.75rem 0.85rem;
+        border: 2px solid var(--accent);
+        background: var(--inset);
+        border-radius: 2px;
+      }
+      .twofa-once-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        margin-top: 0.35rem;
+      }
+      .twofa-login-val {
+        font-family: var(--mono);
+        font-size: 1rem;
+        font-weight: 900;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+        overflow-wrap: anywhere;
+      }
+      .btn-danger {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .btn-danger:hover {
+        background: var(--red);
+        color: #fff;
+      }
+      .pw-note {
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        color: var(--muted);
+        margin-top: 0.28rem;
+      }
     </style>
   </head>
   <body>
@@ -600,7 +665,8 @@
             <h2>Де зберігаються дані та чи безпечний API?</h2>
             <ul class="sec-list">
               <li><strong>Де зберігаються:</strong> в ізольованій SQLite-базі <strong>Cloudflare Durable Object</strong> (не в публічному GitHub-репозиторії).</li>
-              <li><strong>Паролі:</strong> ніколи не зберігаються у відкритому вигляді — хешуються через <strong>PBKDF2-SHA256 (100 000 ітерацій) + випадкова сіль</strong>. Жоден API-ендпоінт не повертає хеш або сіль.</li>
+              <li><strong>Паролі:</strong> ніколи не зберігаються у відкритому вигляді та <strong>неможливо переглянути після збереження</strong> — хешуються через <strong>PBKDF2-SHA256 (100 000 ітерацій) + випадкова сіль</strong>. Жоден API-ендпоінт не повертає пароль, хеш або сіль.</li>
+              <li><strong>Двофакторний захист (2FA):</strong> опціональний багаторазовий код у форматі <code>нік-КОД</code> для входу в лаунчер. Код також зберігається виключно як PBKDF2-хеш і автоматично скидається при зміні пароля або видаленні акаунта.</li>
               <li><strong>Захист власника:</strong> веб-керування працює тільки через підписану <strong>HttpOnly; Secure</strong> cookie після входу через Discord. Токен Discord одразу відкликається і не зберігається.</li>
               <li><strong>Захист від підбору:</strong> на <code>/authserver/authenticate</code> діє ліміт спроб входу (10 помилок / 5 хв → HTTP 429).</li>
               <li><strong>Публічні дані:</strong> видимі тільки нік, UUID, модель і PNG скіна/плаща — це потрібно, щоб Minecraft та лаунчери могли їх відображати.</li>
@@ -930,6 +996,7 @@
                   <div>
                     <label class="field-lbl" for="ms-pass">Пароль для лаунчера</label>
                     <input id="ms-pass" class="field-input" type="password" ${acc ? '' : 'required'} minlength="6" autocomplete="new-password" placeholder="${acc ? 'Залиш порожнім, щоб не змінювати' : 'Мінімум 6 символів'}" />
+                    <div class="pw-note">Зберігається лише хеш — поточний пароль переглянути неможливо.</div>
                   </div>
                 </div>
                 <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:flex-end;">
@@ -976,6 +1043,25 @@
                     </div>
                   </div>
                 </div>
+                <div class="twofa-box">
+                  <div class="twofa-head">
+                    <div>
+                      <div class="kicker">ДВОФАКТОРНИЙ ЗАХИСТ (2FA)</div>
+                      <div class="sub" style="font-size:0.8rem;">Для входу у лаунчер вводь логін як <strong>${esc(acc.nickname)}-КОД</strong>. Код багаторазовий, поки не зміниш пароль або не видалиш дані.</div>
+                    </div>
+                    <span class="twofa-badge${acc.twofaEnabled ? ' is-on' : ''}">${acc.twofaEnabled ? '2FA: УВІМКНЕНО' : '2FA: ВИМКНЕНО'}</span>
+                  </div>
+                  <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.65rem;">
+                    ${acc.twofaEnabled ? `
+                      <button type="button" class="btn btn-accent btn-sm" id="btn-2fa-regen">Згенерувати новий код</button>
+                      <button type="button" class="btn btn-sm" id="btn-2fa-disable">Вимкнути 2FA</button>
+                    ` : `
+                      <button type="button" class="btn btn-accent btn-sm" id="btn-2fa-enable">Увімкнути 2FA</button>
+                    `}
+                    <button type="button" class="btn btn-danger btn-sm" id="btn-delete-account" style="margin-left:auto;">Видалити всі дані акаунта</button>
+                  </div>
+                  <div id="twofa-once-wrap"></div>
+                </div>
               ` : ''}
             `;
 
@@ -992,6 +1078,62 @@
               loadAuth();
             });
 
+            function showOnceCode(loginStr, reasonText) {
+              const wrap = document.getElementById('twofa-once-wrap');
+              if (!wrap) return;
+              wrap.innerHTML = `
+                <div class="twofa-once">
+                  <div class="kicker">${esc(reasonText)}</div>
+                  <div class="twofa-once-row">
+                    <span class="twofa-login-val" id="twofa-login-text">${esc(loginStr)}</span>
+                    <button type="button" class="btn btn-sm btn-accent" id="btn-copy-2fa">Copy</button>
+                  </div>
+                  <div class="pw-note">Збережи цей логін зараз — він показується лише один раз і зберігається виключно як хеш.</div>
+                </div>
+              `;
+              document.getElementById('btn-copy-2fa')?.addEventListener('click', (ev) => {
+                navigator.clipboard?.writeText(loginStr);
+                ev.target.textContent = 'Copied!';
+                setTimeout(() => { ev.target.textContent = 'Copy'; }, 1500);
+              });
+            }
+
+            async function callTwoFa(action) {
+              const r = await fetch('/api/skins/me/2fa', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action }),
+              });
+              const d = await r.json();
+              if (!r.ok || !d.ok) { msg(`Помилка 2FA: ${d.error || r.status}`, true); return; }
+              if (d.loginFormat) {
+                window.__pendingTwofa = { login: d.loginFormat, note: action === 'enable' ? '2FA УВІМКНЕНО — ТВІЙ ЛОГІН ДЛЯ ЛАУНЧЕРА' : 'НОВИЙ 2FA КОД — ПОПЕРЕДНІЙ НЕДІЙСНИЙ' };
+                msg('2FA оновлено! Скопіюй новий логін нижче (він показується лише один раз).', false);
+              } else {
+                window.__pendingTwofa = null;
+                msg('2FA вимкнено. Тепер для входу достатньо нікнейму й пароля.', false);
+              }
+              loadAuth();
+            }
+
+            if (window.__pendingTwofa && acc?.twofaEnabled) {
+              showOnceCode(window.__pendingTwofa.login, window.__pendingTwofa.note);
+              window.__pendingTwofa = null;
+            }
+
+            document.getElementById('btn-2fa-enable')?.addEventListener('click', () => callTwoFa('enable'));
+            document.getElementById('btn-2fa-regen')?.addEventListener('click', () => callTwoFa('regenerate'));
+            document.getElementById('btn-2fa-disable')?.addEventListener('click', () => callTwoFa('disable'));
+            document.getElementById('btn-delete-account')?.addEventListener('click', async () => {
+              if (!confirm('Точно видалити акаунт, пароль, 2FA код та всі активні сесії?')) return;
+              const r = await fetch('/api/skins/me/account', { method: 'DELETE' });
+              const d = await r.json();
+              if (!r.ok || !d.ok) { msg(`Помилка видалення: ${d.error || r.status}`, true); return; }
+              window.__pendingTwofa = null;
+              loadAuth();
+              loadRegistered();
+            });
+
             document.getElementById('ms-acc-form')?.addEventListener('submit', async (e) => {
               e.preventDefault();
               const r = await fetch('/api/skins/me/account', {
@@ -1005,7 +1147,12 @@
               });
               const d = await r.json();
               if (!r.ok || !d.ok) { msg(`Помилка: ${d.error || r.status}`, true); return; }
-              msg(`Збережено акаунт ${d.account.nickname}. Можна входити у лаунчер!`, false);
+              if (d.loginFormat) {
+                window.__pendingTwofa = { login: d.loginFormat, note: 'ПАРОЛЬ ЗМІНЕНО — НОВИЙ 2FA ЛОГІН' };
+                msg(`Пароль змінено! Старий 2FA код скинуто — скопіюй новий логін нижче.`, false);
+              } else {
+                msg(`Збережено акаунт ${d.account.nickname}. Можна входити у лаунчер!`, false);
+              }
               loadAuth();
               loadRegistered();
             });

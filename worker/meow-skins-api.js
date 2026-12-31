@@ -186,6 +186,24 @@ function randomHex(bytes = 16) {
   return bytesToHex(crypto.getRandomValues(new Uint8Array(bytes)));
 }
 
+function generateTwoFaCode() {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) out += alphabet[bytes[i] % alphabet.length];
+  return out;
+}
+
+function parseAuthUsername(raw) {
+  const trimmed = String(raw || '').trim();
+  const idx = trimmed.lastIndexOf('-');
+  if (idx <= 0) return { nick: trimmed.toLowerCase(), code: '' };
+  return {
+    nick: trimmed.slice(0, idx).trim().toLowerCase(),
+    code: trimmed.slice(idx + 1).trim().toUpperCase(),
+  };
+}
+
 function parsePngDimensions(bytes) {
   if (!bytes || bytes.length < 24) return null;
   for (let i = 0; i < 8; i++) {
@@ -284,6 +302,10 @@ export function ensureSkinsSchema(sql) {
       expires_at INTEGER NOT NULL
     )
   `);
+  try { sql.exec('ALTER TABLE skin_accounts ADD COLUMN twofa_enabled INTEGER NOT NULL DEFAULT 0'); } catch {}
+  try { sql.exec("ALTER TABLE skin_accounts ADD COLUMN twofa_salt TEXT NOT NULL DEFAULT ''"); } catch {}
+  try { sql.exec("ALTER TABLE skin_accounts ADD COLUMN twofa_hash TEXT NOT NULL DEFAULT ''"); } catch {}
+  try { sql.exec('ALTER TABLE skin_accounts ADD COLUMN twofa_updated_at INTEGER NOT NULL DEFAULT 0'); } catch {}
 }
 
 async function getOrCreateSigningKeys(sql) {
@@ -372,6 +394,8 @@ function publicAccountView(row, origin) {
     hasCape: Boolean(row.cape_hash),
     skinUrl: row.skin_hash ? `${origin}/api/skins/textures/${row.skin_hash}.png` : '',
     capeUrl: row.cape_hash ? `${origin}/api/skins/textures/${row.cape_hash}.png` : '',
+    twofaEnabled: Boolean(Number(row.twofa_enabled || 0)),
+    twofaUpdatedAt: row.twofa_updated_at ? new Date(Number(row.twofa_updated_at)).toISOString() : '',
     updatedAt: new Date(Number(row.updated_at || Date.now())).toISOString(),
   };
 }
@@ -390,7 +414,7 @@ export async function handleSkinsDO(request, sql) {
       meta: {
         serverName: 'MeowSkins (MeowLab)',
         implementationName: 'meow-skins-api',
-        implementationVersion: '1.0.0',
+        implementationVersion: '1.1.0',
         links: {
           homepage: `${origin}/skins/`,
           register: `${origin}/skins/`,
@@ -413,7 +437,7 @@ export async function handleSkinsDO(request, sql) {
 
   if (url.pathname === '/skins/accounts' && request.method === 'GET') {
     const rows = sql.exec(
-      'SELECT uuid, nickname, model, skin_hash, cape_hash, updated_at FROM skin_accounts ORDER BY updated_at DESC LIMIT 100'
+      'SELECT uuid, nickname, model, skin_hash, cape_hash, twofa_enabled, twofa_updated_at, updated_at FROM skin_accounts ORDER BY updated_at DESC LIMIT 100'
     ).toArray();
     return corsJson({
       ok: true,
@@ -425,7 +449,7 @@ export async function handleSkinsDO(request, sql) {
   if (url.pathname === '/skins/by-discord' && request.method === 'GET') {
     const discordId = url.searchParams.get('discordId') || '';
     const rows = sql.exec(
-      'SELECT uuid, nickname, model, skin_hash, cape_hash, updated_at FROM skin_accounts WHERE discord_id = ? LIMIT 1',
+      'SELECT uuid, nickname, model, skin_hash, cape_hash, twofa_enabled, twofa_updated_at, updated_at FROM skin_accounts WHERE discord_id = ? LIMIT 1',
       discordId
     ).toArray();
     return corsJson({
@@ -456,7 +480,7 @@ export async function handleSkinsDO(request, sql) {
     }
 
     const mine = sql.exec(
-      'SELECT uuid, password_salt, password_hash, skin_hash, cape_hash, created_at FROM skin_accounts WHERE discord_id = ? LIMIT 1',
+      'SELECT uuid, password_salt, password_hash, skin_hash, cape_hash, twofa_enabled, twofa_salt, twofa_hash, twofa_updated_at, created_at FROM skin_accounts WHERE discord_id = ? LIMIT 1',
       discordId
     ).toArray();
 
@@ -468,8 +492,8 @@ export async function handleSkinsDO(request, sql) {
       const uuid = await deterministicUuid(nickname);
       sql.exec(
         `INSERT INTO skin_accounts
-         (uuid, nickname, nick_lower, discord_id, discord_name, password_salt, password_hash, model, skin_hash, cape_hash, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', '', ?, ?)`,
+         (uuid, nickname, nick_lower, discord_id, discord_name, password_salt, password_hash, model, skin_hash, cape_hash, twofa_enabled, twofa_salt, twofa_hash, twofa_updated_at, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', '', 0, '', '', 0, ?, ?)`,
         uuid,
         nickname,
         nickLower,
@@ -481,13 +505,17 @@ export async function handleSkinsDO(request, sql) {
         now,
         now
       );
-      const row = sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, updated_at FROM skin_accounts WHERE uuid = ? LIMIT 1', uuid).toArray()[0];
+      const row = sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, twofa_enabled, twofa_updated_at, updated_at FROM skin_accounts WHERE uuid = ? LIMIT 1', uuid).toArray()[0];
       return corsJson({ ok: true, created: true, account: publicAccountView(row, origin) });
     }
 
     const cur = mine[0];
     let saltHex = String(cur.password_salt);
     let hashHex = String(cur.password_hash);
+    let twofaSalt = String(cur.twofa_salt || '');
+    let twofaHash = String(cur.twofa_hash || '');
+    let twofaUpdatedAt = Number(cur.twofa_updated_at || 0);
+    let rotatedTwofaCode = '';
     if (password.length > 0) {
       if (password.length < 6 || password.length > 128) {
         return corsJson({ ok: false, error: 'password_short' }, 400);
@@ -495,12 +523,19 @@ export async function handleSkinsDO(request, sql) {
       const next = await hashPassword(password);
       saltHex = next.saltHex;
       hashHex = next.hashHex;
+      if (Number(cur.twofa_enabled || 0) === 1) {
+        rotatedTwofaCode = generateTwoFaCode();
+        const tf = await hashPassword(rotatedTwofaCode);
+        twofaSalt = tf.saltHex;
+        twofaHash = tf.hashHex;
+        twofaUpdatedAt = now;
+      }
       sql.exec('DELETE FROM skin_tokens WHERE uuid = ?', String(cur.uuid));
     }
 
     sql.exec(
       `UPDATE skin_accounts
-       SET nickname = ?, nick_lower = ?, discord_name = ?, password_salt = ?, password_hash = ?, model = ?, updated_at = ?
+       SET nickname = ?, nick_lower = ?, discord_name = ?, password_salt = ?, password_hash = ?, model = ?, twofa_salt = ?, twofa_hash = ?, twofa_updated_at = ?, updated_at = ?
        WHERE discord_id = ?`,
       nickname,
       nickLower,
@@ -508,11 +543,82 @@ export async function handleSkinsDO(request, sql) {
       saltHex,
       hashHex,
       model,
+      twofaSalt,
+      twofaHash,
+      twofaUpdatedAt,
       now,
       discordId
     );
-    const row = sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, updated_at FROM skin_accounts WHERE discord_id = ? LIMIT 1', discordId).toArray()[0];
-    return corsJson({ ok: true, updated: true, account: publicAccountView(row, origin) });
+    const row = sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, twofa_enabled, twofa_updated_at, updated_at FROM skin_accounts WHERE discord_id = ? LIMIT 1', discordId).toArray()[0];
+    const out = { ok: true, updated: true, account: publicAccountView(row, origin) };
+    if (rotatedTwofaCode) {
+      out.rotatedTwofaCode = rotatedTwofaCode;
+      out.loginFormat = `${String(row.nickname)}-${rotatedTwofaCode}`;
+    }
+    return corsJson(out);
+  }
+
+  if (url.pathname === '/skins/twofa' && request.method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch {}
+    const discordId = String(body.discordId || '').trim();
+    const action = String(body.action || '').trim().toLowerCase();
+    if (!/^\d{15,22}$/.test(discordId)) return corsJson({ ok: false, error: 'unauthorized' }, 401);
+    const mine = sql.exec(
+      'SELECT uuid, nickname FROM skin_accounts WHERE discord_id = ? LIMIT 1',
+      discordId
+    ).toArray();
+    if (!mine.length) return corsJson({ ok: false, error: 'no_account' }, 404);
+    const acc = mine[0];
+
+    if (action === 'disable') {
+      sql.exec(
+        "UPDATE skin_accounts SET twofa_enabled = 0, twofa_salt = '', twofa_hash = '', twofa_updated_at = 0, updated_at = ? WHERE discord_id = ?",
+        now,
+        discordId
+      );
+      sql.exec('DELETE FROM skin_tokens WHERE uuid = ?', String(acc.uuid));
+      const row = sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, twofa_enabled, twofa_updated_at, updated_at FROM skin_accounts WHERE discord_id = ? LIMIT 1', discordId).toArray()[0];
+      return corsJson({ ok: true, disabled: true, account: publicAccountView(row, origin) });
+    }
+
+    if (action === 'enable' || action === 'regenerate') {
+      const code = generateTwoFaCode();
+      const tf = await hashPassword(code);
+      sql.exec(
+        'UPDATE skin_accounts SET twofa_enabled = 1, twofa_salt = ?, twofa_hash = ?, twofa_updated_at = ?, updated_at = ? WHERE discord_id = ?',
+        tf.saltHex,
+        tf.hashHex,
+        now,
+        now,
+        discordId
+      );
+      sql.exec('DELETE FROM skin_tokens WHERE uuid = ?', String(acc.uuid));
+      const row = sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, twofa_enabled, twofa_updated_at, updated_at FROM skin_accounts WHERE discord_id = ? LIMIT 1', discordId).toArray()[0];
+      return corsJson({
+        ok: true,
+        twofaCode: code,
+        loginFormat: `${String(row.nickname)}-${code}`,
+        account: publicAccountView(row, origin),
+      });
+    }
+
+    return corsJson({ ok: false, error: 'bad_action' }, 400);
+  }
+
+  if (url.pathname === '/skins/account-delete' && request.method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch {}
+    const discordId = String(body.discordId || '').trim();
+    if (!/^\d{15,22}$/.test(discordId)) return corsJson({ ok: false, error: 'unauthorized' }, 401);
+    const mine = sql.exec('SELECT uuid FROM skin_accounts WHERE discord_id = ? LIMIT 1', discordId).toArray();
+    if (mine.length) {
+      const uuid = String(mine[0].uuid);
+      sql.exec('DELETE FROM skin_tokens WHERE uuid = ?', uuid);
+      sql.exec('DELETE FROM skin_sessions WHERE uuid = ?', uuid);
+      sql.exec('DELETE FROM skin_accounts WHERE discord_id = ?', discordId);
+    }
+    return corsJson({ ok: true, deleted: true });
   }
 
   if (url.pathname === '/skins/texture-upload' && request.method === 'POST') {
@@ -547,7 +653,7 @@ export async function handleSkinsDO(request, sql) {
     );
     const col = kind === 'cape' ? 'cape_hash' : 'skin_hash';
     sql.exec(`UPDATE skin_accounts SET ${col} = ?, updated_at = ? WHERE discord_id = ?`, hash, now, discordId);
-    const row = sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, updated_at FROM skin_accounts WHERE discord_id = ? LIMIT 1', discordId).toArray()[0];
+    const row = sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, twofa_enabled, twofa_updated_at, updated_at FROM skin_accounts WHERE discord_id = ? LIMIT 1', discordId).toArray()[0];
     return corsJson({ ok: true, kind, hash, account: publicAccountView(row, origin) });
   }
 
@@ -558,7 +664,7 @@ export async function handleSkinsDO(request, sql) {
     const kind = body.kind === 'cape' ? 'cape' : 'skin';
     const col = kind === 'cape' ? 'cape_hash' : 'skin_hash';
     sql.exec(`UPDATE skin_accounts SET ${col} = '', updated_at = ? WHERE discord_id = ?`, now, discordId);
-    const rows = sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, updated_at FROM skin_accounts WHERE discord_id = ? LIMIT 1', discordId).toArray();
+    const rows = sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, twofa_enabled, twofa_updated_at, updated_at FROM skin_accounts WHERE discord_id = ? LIMIT 1', discordId).toArray();
     return corsJson({ ok: true, account: rows.length ? publicAccountView(rows[0], origin) : null });
   }
 
@@ -582,8 +688,8 @@ export async function handleSkinsDO(request, sql) {
     const nick = String(url.searchParams.get('nick') || '').trim().toLowerCase();
     const uuid = cleanUuid(url.searchParams.get('uuid') || '');
     const rows = uuid
-      ? sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, updated_at FROM skin_accounts WHERE uuid = ? LIMIT 1', uuid).toArray()
-      : sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, updated_at FROM skin_accounts WHERE nick_lower = ? LIMIT 1', nick).toArray();
+      ? sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, twofa_enabled, twofa_updated_at, updated_at FROM skin_accounts WHERE uuid = ? LIMIT 1', uuid).toArray()
+      : sql.exec('SELECT uuid, nickname, model, skin_hash, cape_hash, twofa_enabled, twofa_updated_at, updated_at FROM skin_accounts WHERE nick_lower = ? LIMIT 1', nick).toArray();
     if (!rows.length) return corsJson({ ok: false, found: false }, 404);
     const unsigned = url.searchParams.get('unsigned') === 'true';
     const profile = await buildSignedProfile(sql, rows[0], origin, unsigned);
@@ -593,16 +699,16 @@ export async function handleSkinsDO(request, sql) {
   if (url.pathname === '/skins/authenticate' && request.method === 'POST') {
     let body = {};
     try { body = await request.json(); } catch {}
-    const username = String(body.username || '').trim().toLowerCase();
+    const { nick, code } = parseAuthUsername(body.username);
     const password = String(body.password || '');
     const clientToken = String(body.clientToken || randomHex(16));
-    const rateKey = `nick:${username}`;
+    const rateKey = `nick:${nick}`;
     if (isAuthRateLimited(rateKey, now)) {
       return yggError('ForbiddenOperationException', 'Too many failed login attempts. Try again in 5 minutes.', 429);
     }
     const rows = sql.exec(
-      'SELECT uuid, nickname, password_salt, password_hash, model, skin_hash, cape_hash, updated_at FROM skin_accounts WHERE nick_lower = ? LIMIT 1',
-      username
+      'SELECT uuid, nickname, password_salt, password_hash, model, skin_hash, cape_hash, twofa_enabled, twofa_salt, twofa_hash, updated_at FROM skin_accounts WHERE nick_lower = ? LIMIT 1',
+      nick
     ).toArray();
     if (!rows.length) {
       recordAuthFail(rateKey, now);
@@ -613,6 +719,17 @@ export async function handleSkinsDO(request, sql) {
     if (!timingSafeEq(check.hashHex, String(row.password_hash))) {
       recordAuthFail(rateKey, now);
       return yggError('ForbiddenOperationException', 'Invalid credentials. Invalid username or password.', 403);
+    }
+    if (Number(row.twofa_enabled || 0) === 1) {
+      if (!code) {
+        recordAuthFail(rateKey, now);
+        return yggError('ForbiddenOperationException', 'Two-factor authentication is enabled. Use username format: nickname-CODE.', 403);
+      }
+      const tfCheck = await hashPassword(code, String(row.twofa_salt || ''));
+      if (!timingSafeEq(tfCheck.hashHex, String(row.twofa_hash || ''))) {
+        recordAuthFail(rateKey, now);
+        return yggError('ForbiddenOperationException', 'Invalid credentials or 2FA code.', 403);
+      }
     }
     clearAuthFails(rateKey);
     const accessToken = randomHex(24);
@@ -691,9 +808,9 @@ export async function handleSkinsDO(request, sql) {
   if (url.pathname === '/skins/signout' && request.method === 'POST') {
     let body = {};
     try { body = await request.json(); } catch {}
-    const username = String(body.username || '').trim().toLowerCase();
+    const { nick } = parseAuthUsername(body.username);
     const password = String(body.password || '');
-    const rows = sql.exec('SELECT uuid, password_salt, password_hash FROM skin_accounts WHERE nick_lower = ? LIMIT 1', username).toArray();
+    const rows = sql.exec('SELECT uuid, password_salt, password_hash FROM skin_accounts WHERE nick_lower = ? LIMIT 1', nick).toArray();
     if (!rows.length) return yggError('ForbiddenOperationException', 'Invalid credentials.', 403);
     const check = await hashPassword(password, String(rows[0].password_salt));
     if (!timingSafeEq(check.hashHex, String(rows[0].password_hash))) {
@@ -1087,6 +1204,31 @@ export async function handleSkinsHttp(request, env, url, stub) {
         nickname: body.nickname,
         password: body.password,
         model: body.model,
+      }),
+    });
+  }
+
+  if (p === '/me/account' && request.method === 'DELETE') {
+    const session = await readSkinSession(request, String(env.SESSION_SECRET || '').trim());
+    if (!session) return corsJson({ ok: false, error: 'unauthorized' }, 401);
+    return stub.fetch(`https://stats.internal/skins/account-delete?${originParam}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ discordId: session.id }),
+    });
+  }
+
+  if (p === '/me/2fa' && request.method === 'POST') {
+    const session = await readSkinSession(request, String(env.SESSION_SECRET || '').trim());
+    if (!session) return corsJson({ ok: false, error: 'unauthorized' }, 401);
+    let body = {};
+    try { body = await request.json(); } catch {}
+    return stub.fetch(`https://stats.internal/skins/twofa?${originParam}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        discordId: session.id,
+        action: body.action,
       }),
     });
   }
