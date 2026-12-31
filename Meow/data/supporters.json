@@ -68,7 +68,14 @@
       "platform": "monobank",
       "tier": "Monobank Supporter",
       "note": "Supported on 2026-10-12"
+    },
+    {
+      "txId": "-2p7ynfpxpyaz9zzj33mmx4h72xr1_223ru8ty2hbg",
+      "name": "Поповнення рахунку банки",
+      "platform": "monobank",
+      "tier": "Monobank Supporter",
+      "note": "Supported on 2026-05-21"
     }
   ],
-  "monobankBackfillCursor": 1780353204
+  "monobankBackfillCursor": 1777761204
 }
