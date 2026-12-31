@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T07:22:18.624Z",
+  "updatedAt": "2026-12-31T15:34:24.100Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11349,
+      "count": 11355,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11534,
+      "count": 11541,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3063,7 +3063,7 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1196,
+      "count": 1198,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2649,
+      "count": 2653,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5912,
+      "count": 5913,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3118,12 +3118,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6026,
+      "count": 6025,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12921,
+      "count": 12920,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3203,7 +3203,7 @@
       "url": "https://github.com/Creators-of-Create/Create"
     },
     "distant-horizons": {
-      "count": 430,
+      "count": 431,
       "platform": "gitlab",
       "url": "https://gitlab.com/distant-horizons-team/distant-horizons"
     },
@@ -3218,7 +3218,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3247,
+      "count": 3248,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
@@ -3233,7 +3233,7 @@
       "url": "https://github.com/vectorwing/FarmersDelight"
     },
     "fast-better-grass": {
-      "count": 1196,
+      "count": 1198,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -3273,7 +3273,7 @@
       "url": "https://github.com/caffeinemc/lithium-fabric"
     },
     "makeup-ultra-fast": {
-      "count": 280,
+      "count": 281,
       "platform": "github",
       "url": "https://github.com/javiergcim/MakeUpUltraFast"
     },
@@ -3343,7 +3343,7 @@
       "url": "https://github.com/isXander/Zoomify"
     },
     "fjordlauncher": {
-      "count": 430,
+      "count": 431,
       "platform": "github",
       "url": "https://github.com/unmojang/FjordLauncher"
     }
