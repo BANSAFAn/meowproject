@@ -1,4 +1,5 @@
 ---
+import SiteSubHeader from '../components/SiteSubHeader.astro';
 ---
 
 <!doctype html>
@@ -217,53 +218,8 @@
     </style>
   </head>
   <body>
+    <SiteSubHeader lang="uk" activeNav="tools" />
     <div class="wrap">
-      <header class="topbar">
-        <a href="/" class="brand">
-          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
-          <span>MeowLab Tools</span>
-        </a>
-        <nav class="nav-links">
-          <a href="/" class="btn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-            <span data-i18n="navCatalog">Каталог</span>
-          </a>
-          <a href="/api/" class="btn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <span>Open API</span>
-          </a>
-          <a href="/compare/" class="btn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 9l7-6 7 6"/><path d="M5 15l7 6 7-6"/></svg>
-            <span data-i18n="navCompare">Порівняння</span>
-          </a>
-          <div class="lang-dd" id="tools-lang-dd">
-            <input type="hidden" id="tools-lang" value="uk" />
-            <button type="button" id="tools-lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <span id="tools-lang-label">UA · Українська</span>
-              <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="3,5 13,5 8,11"/></svg>
-            </button>
-            <div class="lang-menu" id="tools-lang-menu" role="listbox">
-              <button type="button" class="lang-opt" data-val="uk" data-lbl="UA · Українська"><span>Українська</span><span class="lang-opt-code">UA</span></button>
-              <button type="button" class="lang-opt" data-val="en" data-lbl="EN · English"><span>English</span><span class="lang-opt-code">EN</span></button>
-              <button type="button" class="lang-opt" data-val="de" data-lbl="DE · Deutsch"><span>Deutsch</span><span class="lang-opt-code">DE</span></button>
-              <button type="button" class="lang-opt" data-val="pl" data-lbl="PL · Polski"><span>Polski</span><span class="lang-opt-code">PL</span></button>
-              <button type="button" class="lang-opt" data-val="be" data-lbl="BE · Беларуская"><span>Беларуская</span><span class="lang-opt-code">BE</span></button>
-              <button type="button" class="lang-opt" data-val="kk" data-lbl="KK · Қазақша"><span>Қазақша</span><span class="lang-opt-code">KK</span></button>
-              <button type="button" class="lang-opt" data-val="cs" data-lbl="CS · Čeština"><span>Čeština</span><span class="lang-opt-code">CS</span></button>
-              <button type="button" class="lang-opt" data-val="ro" data-lbl="RO · Română"><span>Română</span><span class="lang-opt-code">RO</span></button>
-              <button type="button" class="lang-opt" data-val="mo" data-lbl="MO · Moldovenească"><span>Moldovenească</span><span class="lang-opt-code">MO</span></button>
-              <button type="button" class="lang-opt" data-val="hu" data-lbl="HU · Magyar"><span>Magyar</span><span class="lang-opt-code">HU</span></button>
-              <button type="button" class="lang-opt" data-val="fr" data-lbl="FR · Français"><span>Français</span><span class="lang-opt-code">FR</span></button>
-              <button type="button" class="lang-opt" data-val="es" data-lbl="ES · Español"><span>Español</span><span class="lang-opt-code">ES</span></button>
-              <button type="button" class="lang-opt" data-val="tr" data-lbl="TR · Türkçe"><span>Türkçe</span><span class="lang-opt-code">TR</span></button>
-              <button type="button" class="lang-opt" data-val="zh" data-lbl="ZH · 简体中文"><span>简体中文</span><span class="lang-opt-code">ZH</span></button>
-              <button type="button" class="lang-opt" data-val="ja" data-lbl="JA · 日本語"><span>日本語</span><span class="lang-opt-code">JA</span></button>
-            </div>
-          </div>
-        </nav>
-      </header>
-
       <section class="hero">
         <div class="kicker" data-i18n="kicker">MINECRAFT UTILITIES // 100% CLIENT-SIDE</div>
         <h1 data-i18n="heroTitle">Інструменти для гравців та адмінів Minecraft</h1>
@@ -842,19 +798,22 @@
           okTitle: '一般的なクラッシュパターンは見つかりませんでした', okDesc: 'ログ末尾の <code>Caused by:</code> を確認してください。',
         },
       };
-      function dynT() { return DYN_I18N[langSelect.value] || DYN_I18N.en; }
+      function dynT() { return DYN_I18N[langSelect?.value || curToolsLang] || DYN_I18N.en; }
+      let curToolsLang = 'uk';
 
       function applyLang(code) {
-        const dict = I18N[code] || I18N.en;
-        const dyn = DYN_I18N[code] || DYN_I18N.en;
-        document.documentElement.lang = code;
-        langSelect.value = code;
-        localStorage.setItem('meowlab_tools_lang', code);
-        localStorage.setItem('meowlab_lang', code);
+        const mapped = I18N[code] ? code : (code && code.startsWith('en') ? 'en' : (code === 'pt-br' ? 'es' : 'en'));
+        curToolsLang = mapped;
+        const dict = I18N[mapped] || I18N.en;
+        const dyn = DYN_I18N[mapped] || DYN_I18N.en;
+        document.documentElement.lang = code || mapped;
+        if (langSelect) langSelect.value = mapped;
+        localStorage.setItem('meowlab_tools_lang', mapped);
+        localStorage.setItem('meowlab_lang', mapped);
         toolsLangOpts.forEach((opt) => {
-          const active = opt.getAttribute('data-val') === code;
+          const active = opt.getAttribute('data-val') === mapped;
           opt.classList.toggle('is-active', active);
-          if (active && toolsLangLabel) toolsLangLabel.textContent = opt.getAttribute('data-lbl') || code.toUpperCase();
+          if (active && toolsLangLabel) toolsLangLabel.textContent = opt.getAttribute('data-lbl') || mapped.toUpperCase();
         });
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.getAttribute('data-i18n');
@@ -866,23 +825,27 @@
           try { updateStacks(); } catch (_) {}
         }
       }
-      toolsLangTrigger.addEventListener('click', (e) => {
+      window.addEventListener('meow:langchange', (e) => {
+        const next = e && e.detail && e.detail.lang;
+        if (next) applyLang(next);
+      });
+      toolsLangTrigger?.addEventListener('click', (e) => {
         e.stopPropagation();
-        const open = !toolsLangDd.classList.contains('is-open');
-        toolsLangDd.classList.toggle('is-open', open);
+        const open = !toolsLangDd?.classList.contains('is-open');
+        toolsLangDd?.classList.toggle('is-open', open);
         toolsLangTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
       toolsLangOpts.forEach((opt) => {
         opt.addEventListener('click', () => {
           applyLang(opt.getAttribute('data-val') || 'en');
-          toolsLangDd.classList.remove('is-open');
-          toolsLangTrigger.setAttribute('aria-expanded', 'false');
+          toolsLangDd?.classList.remove('is-open');
+          toolsLangTrigger?.setAttribute('aria-expanded', 'false');
         });
       });
       document.addEventListener('click', (e) => {
-        if (!toolsLangDd.contains(e.target)) {
+        if (toolsLangDd && !toolsLangDd.contains(e.target)) {
           toolsLangDd.classList.remove('is-open');
-          toolsLangTrigger.setAttribute('aria-expanded', 'false');
+          toolsLangTrigger?.setAttribute('aria-expanded', 'false');
         }
       });
       applyLang(detectLang());

@@ -1,5 +1,6 @@
 ---
 import { PROJECTS } from '../../data/projects';
+import SiteSubHeader from '../../components/SiteSubHeader.astro';
 
 const catalogItems = PROJECTS.map((p) => ({
   slug: p.slug,
@@ -268,21 +269,8 @@ const categories = [
     </style>
   </head>
   <body>
+    <SiteSubHeader lang="uk" activeNav="tierlist" />
     <div class="tl-wrap">
-      <header class="topbar">
-        <a href="/" class="brand">
-          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
-          <span>MeowLab</span>
-        </a>
-        <nav class="nav">
-          <a href="/" class="btn" data-i18n="navCatalog">Каталог</a>
-          <a href="/tierlist/" class="btn btn-accent">Tier List</a>
-          <a href="/guides/" class="btn" data-i18n="navNews">News &amp; Articles</a>
-          <a href="/api/" class="btn">Open API</a>
-          <button type="button" id="tl-lang-toggle" class="btn">EN / UA</button>
-        </nav>
-      </header>
-
       <section class="hero">
         <div>
           <div class="kicker">TIER LIST MAKER // MEOWLAB</div>
@@ -902,8 +890,13 @@ const categories = [
         }
 
         // Events
-        document.getElementById('tl-lang-toggle').addEventListener('click', () => {
+        document.getElementById('tl-lang-toggle')?.addEventListener('click', () => {
           lang = lang === 'uk' ? 'en' : 'uk';
+          applyLang();
+        });
+        window.addEventListener('meow:langchange', (e) => {
+          const next = String(e?.detail?.lang || '').toLowerCase();
+          lang = (next === 'uk' || next === 'be') ? 'uk' : 'en';
           applyLang();
         });
         document.getElementById('tl-title-input').addEventListener('input', (e) => {

@@ -7,6 +7,8 @@ import {
   guideArticleHref,
   guideIndexHref,
 } from '../data/guides-i18n';
+import SiteSubHeader from './SiteSubHeader.astro';
+import { LANGUAGES, type LangCode } from '../i18n/translations';
 
 interface Props {
   lang: string;
@@ -133,38 +135,13 @@ const currentLangMeta = GUIDE_LANGS.find((l) => l.code === lang) || GUIDE_LANGS[
     </style>
   </head>
   <body>
+    <SiteSubHeader
+      lang={(lang in LANGUAGES ? lang : 'en') as LangCode}
+      activeNav="guides"
+      dynamicLang={false}
+      langUrls={Object.fromEntries(Object.keys(LANGUAGES).map((lc) => [lc, guideIndexHref(GUIDE_LANGS.some((g) => g.code === lc) ? lc : 'en')]))}
+    />
     <div class="wrap">
-      <header class="topbar">
-        <a href={catalogHomeHref(lang)} class="brand">
-          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
-          <span>{ui.brandTitle}</span>
-        </a>
-        <nav class="nav">
-          <a href={catalogHomeHref(lang)} class="btn">{ui.navCatalog}</a>
-          <a href="/tierlist/" class="btn">Tier List</a>
-          <a href={guideIndexHref(lang)} class="btn" style="border-color:rgba(245,158,11,0.55);color:var(--accent);">News &amp; Articles</a>
-          <a href="/api/" class="btn">{ui.navApi}</a>
-          <div class="lang-menu" id="guide-lang-menu">
-            <button type="button" class="lang-trigger" id="guide-lang-btn">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm4.9 6h-2.1a11 11 0 0 0-.9-3.6A5.5 5.5 0 0 1 12.9 7zM8 2.5c.7.9 1.2 2.6 1.4 4.5H6.6C6.8 5.1 7.3 3.4 8 2.5zM6.1 3.4A11 11 0 0 0 5.2 7H3.1a5.5 5.5 0 0 1 3-3.6zM3.1 9h2.1c.1 1.3.4 2.5.9 3.6A5.5 5.5 0 0 1 3.1 9zM8 13.5c-.7-.9-1.2-2.6-1.4-4.5h2.8c-.2 1.9-.7 3.6-1.4 4.5zm1.9-.9a11 11 0 0 0 .9-3.6h2.1a5.5 5.5 0 0 1-3 3.6z"/></svg>
-              <span>{currentLangMeta.label}</span>
-              <svg width="9" height="9" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="2,5 14,5 8,12"/></svg>
-            </button>
-            <div class="lang-list" role="menu">
-              {GUIDE_LANGS.map((l) => (
-                <a
-                  href={guideIndexHref(l.code)}
-                  class={`lang-opt${l.code === lang ? ' active' : ''}`}
-                  data-lang-pick={l.code}
-                >
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </nav>
-      </header>
-
       <section class="hero">
         <div class="kicker">{ui.heroKicker}</div>
         <h1>{ui.heroTitle}</h1>

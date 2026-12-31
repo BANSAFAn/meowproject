@@ -35,6 +35,23 @@ import youtubersData from '../../public/data/youtubers.json';
 import serverApiMeta from '../../mewolab-server-api/data/meta.json';
 import modrinthMeta from '../../public/data/modrinth/meta.json';
 import releasesData from '../../public/data/releases.json';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const __activeServerCountCacheKey = '__ml_active_srv_cnt';
+function getInitialActiveServerCount(): number {
+  const g = globalThis as Record<string, any>;
+  if (typeof g[__activeServerCountCacheKey] === 'number') return g[__activeServerCountCacheKey];
+  let count = 0;
+  try {
+    const raw = fs.readFileSync(path.resolve(process.cwd(), 'mewolab-server-api/data/servers.json'), 'utf8');
+    const parsed = JSON.parse(raw);
+    const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.servers) ? parsed.servers : []);
+    count = list.filter((s: any) => Number(s?.onlineHint || 0) > 0).length;
+  } catch (_) {}
+  g[__activeServerCountCacheKey] = count;
+  return count;
+}
 
 const initialFluffies = typeof repoStatsData?.stars === 'number' ? repoStatsData.stars : 0;
 const initialDiscussions = Array.isArray(discussionsData?.discussions) ? discussionsData.discussions : [];
@@ -142,7 +159,10 @@ const PREFIXES = ['launcher', 'modpack', 'mod', 'shader', 'resourcepack', 'clien
 const categoryCounts: Record<string, number> = Object.fromEntries(
   PREFIXES.map((c) => [c, PROJECTS.filter((p) => p.category === c).length]),
 );
-if ((serverApiMeta as any)?.total) {
+const initialActiveServers = getInitialActiveServerCount();
+if (initialActiveServers > 0) {
+  categoryCounts['server'] = initialActiveServers;
+} else if ((serverApiMeta as any)?.total) {
   categoryCounts['server'] = Math.max(categoryCounts['server'] || 0, Number((serverApiMeta as any).total));
 }
 if ((modrinthMeta as any)?.counts) {
@@ -554,6 +574,13 @@ const clientConfig = {
           const saved = localStorage.getItem('meow_theme');
           const theme = saved || 'light';
           document.documentElement.setAttribute('data-theme', theme);
+          const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
+          const lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
+          const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+          const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+          if (lowMem || lowCpu || saveData || reduced) {
+            document.documentElement.classList.add('ml-low-spec');
+          }
         }
         applyTheme();
         document.addEventListener('astro:after-swap', applyTheme);
@@ -994,6 +1021,12 @@ const clientConfig = {
                                     <div class="dossier-top-bar">
                     <span>// {project.category.toUpperCase()}</span>
                     <div class="dossier-top-right">
+                      {project.category === 'server' && project.serverIp && (
+                        <span class="dossier-top-online is-pending" data-live-server-ip={project.serverIp}>
+                          <span class="online-dot" aria-hidden="true"></span>
+                          <span class="online-text">{project.serverOnline || t.serverOnlineConnecting}</span>
+                        </span>
+                      )}
                       <span class="project-views-bar mono" data-views-bar={project.slug} hidden>
                         <span class="pv-pill pv-total" title={lang === 'uk' ? 'Усього переглядів' : 'Total views'}>
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1206,7 +1239,7 @@ const clientConfig = {
                                 <line x1="2" y1="8" x2="14" y2="8" />
                               </svg>
                             )}
-                            <span>{t.countryOrigin}: {cName}</span>
+                            <span><span class="stamp-long-prefix">{t.countryOrigin}: </span>{cName.replace(/\s*\([^)]*\)\s*$/g, '')}{/\([^)]*\)\s*$/.test(cName) ? <span class="stamp-long-suffix">{' ' + (cName.match(/\([^)]*\)\s*$/)?.[0] || '')}</span> : null}</span>
                           </span>
 
                           {project.category === 'youtuber' && (
@@ -1238,7 +1271,7 @@ const clientConfig = {
                             </>
                           )}
 
-                          {project.category !== 'youtuber' && (
+                          {project.category !== 'youtuber' && project.category !== 'server' && (
                             project.isOpenSource ? (
                               project.sourceLinks.map((src) => {
                                 const sLow = `${src.label || ''} ${src.url || ''}`.toLowerCase();
@@ -1293,7 +1326,7 @@ const clientConfig = {
                                         <polygon points="10,5 12,8 10,11" />
                                       </svg>
                                     )}
-                                    <span>{t.openSourceBadge} · {src.label}</span>
+                                    <span><span class="stamp-long-prefix">{t.openSourceBadge} · </span>{src.label}</span>
                                     <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                                       <polygon points="4,2 14,2 14,12 12,12 12,5.5 4.5,13 3,11.5 10.5,4 4,4"></polygon>
                                     </svg>
@@ -1310,7 +1343,7 @@ const clientConfig = {
                             )
                           )}
 
-                          {project.category !== 'youtuber' && project.isOpenSource && (
+                          {project.category !== 'youtuber' && project.category !== 'server' && project.isOpenSource && (
                             <button
                               type="button"
                               class="stamp stamp-open stamp-license-btn"
@@ -1432,6 +1465,12 @@ const clientConfig = {
                     </div>
 
                     <div class="dossier-links">
+                      <a
+                        href={getProjectHref(lang, project.slug)}
+                        class="paper-btn paper-btn-accent card-open-details-btn"
+                      >
+                        <span>{lang === 'uk' ? 'Деталі →' : lang === 'pt-br' ? 'Detalhes →' : 'Details →'}</span>
+                      </a>
                       {(() => {
                         const ghSrc = (project.sourceLinks || []).find((s) => /github\.com\/[^/\s]+\/[^/\s#?]+/i.test(s.url || ''));
                         const m = ghSrc?.url?.match(/github\.com\/([^/\s]+\/[^/\s#?]+)/i);
@@ -2327,7 +2366,7 @@ const clientConfig = {
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="sub-country">{t.fieldCountryLabel}</label>
-                  <input type="text" id="sub-country" class="paper-input" list="country-datalist" autocomplete="off" maxlength="60" placeholder={t.fieldCountryPlaceholder} />
+                  <input type="text" id="sub-country" class="paper-input" list="country-datalist" autocomplete="off" maxlength="60" placeholder="Ukraine, USA, Germany, Global" />
                   <datalist id="country-datalist">
                     {REGION_VALUES.map((r) => <option value={r} />)}
                     {countryList.map((c) => <option value={c} />)}
@@ -2354,7 +2393,7 @@ const clientConfig = {
                 </div>
               </div>
 
-              <div class="ml-row-2">
+              <div class="ml-row-2" id="sub-source-row">
                 <div class="field-group">
                   <label class="field-label" for="sub-source-host">{t.fieldSourceTypeLabel}</label>
                   <select id="sub-source-host" class="paper-select">

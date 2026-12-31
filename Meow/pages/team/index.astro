@@ -1,5 +1,6 @@
 ---
 import baneronetwoMeta from '../../projects/yt-baneronetwo/project.json';
+import SiteSubHeader from '../../components/SiteSubHeader.astro';
 
 const initialVideos = Array.isArray(baneronetwoMeta.latestVideos)
   ? baneronetwoMeta.latestVideos.slice(0, 3)
@@ -211,21 +212,8 @@ const initialVideos = Array.isArray(baneronetwoMeta.latestVideos)
     </style>
   </head>
   <body>
+    <SiteSubHeader lang="uk" activeNav="team" />
     <div class="wrap">
-      <header class="topbar">
-        <a href="/" class="brand">
-          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
-          <span>MeowLab</span>
-        </a>
-        <nav class="nav">
-          <a href="/" class="btn" data-i18n="navCatalog">← Каталог</a>
-          <a href="/guides/" class="btn" data-i18n="navGuides">Новини та статті</a>
-          <a href="/tools/" class="btn" data-i18n="navTools">Інструменти</a>
-          <a href="/api/" class="btn">Open API</a>
-          <button type="button" id="team-lang-toggle" class="btn">EN / UA</button>
-        </nav>
-      </header>
-
       <section class="hero paper-anim">
         <div class="kicker">TEAM &amp; MODERATORS // MEOWLAB ARCHIVE</div>
         <h1 data-i18n="heroTitle">Автори та модератори сайту MeowLab</h1>
@@ -456,6 +444,10 @@ const initialVideos = Array.isArray(baneronetwoMeta.latestVideos)
             applyLang(curLang === 'uk' ? 'en' : 'uk');
           });
         }
+        window.addEventListener('meow:langchange', function (e) {
+          var next = String((e && e.detail && e.detail.lang) || '').toLowerCase();
+          applyLang((next === 'uk' || next === 'be') ? 'uk' : 'en');
+        });
       })();
     </script>
   </body>

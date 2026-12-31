@@ -483,37 +483,123 @@
           } catch (_) {}
         }
 
-        (async function pingServersSequentially() {
-          const badges = Array.from(document.querySelectorAll('[data-live-server-ip]'));
-          const applyStatus = (badge, data) => {
-            if (!data) return;
-            const onlineText = badge.querySelector('.online-text');
-            const dot = badge.querySelector('.online-dot');
-            const parentCard = badge.closest('.project-dossier');
-            if (data.online) {
-              const count = data.players?.online ?? 0;
-              if (onlineText) onlineText.textContent = `${count.toLocaleString()} ${uiStrings.onlineSuffix}`;
-              if (dot) dot.style.background = '#2ecc71';
-              if (parentCard) parentCard.dataset.liveOnline = String(count);
-            } else {
-              if (onlineText) onlineText.textContent = uiStrings.offlineLabel;
-              if (dot) dot.style.background = '#e74c3c';
-              if (parentCard) parentCard.dataset.liveOnline = '-1';
+        function updateServerActiveCounts(serverActive) {
+          if (typeof serverActive !== 'number' || serverActive < 0) return;
+          const srvTabCount = document.querySelector('.tab-btn[data-category="server"] span:last-child');
+          const prevSrv = srvTabCount ? parseInt((srvTabCount.textContent || '0').replace(/\D/g, ''), 10) : 0;
+          if (srvTabCount) srvTabCount.textContent = String(serverActive);
+          const heroSrvCount = document.querySelector('.hero-cat-chip[data-filter-category="server"] .hero-cat-count');
+          if (heroSrvCount) heroSrvCount.textContent = String(serverActive);
+          if (prevSrv > 0 && prevSrv !== serverActive) {
+            const delta = serverActive - prevSrv;
+            const allTabCount = document.querySelector('.tab-btn[data-category="all"] span:last-child');
+            if (allTabCount) {
+              const curAll = parseInt((allTabCount.textContent || '0').replace(/\D/g, ''), 10);
+              if (curAll > 0) allTabCount.textContent = String(Math.max(0, curAll + delta));
             }
+            const heroStat = document.querySelector('.hero-stat-num');
+            if (heroStat) {
+              const curHero = parseInt((heroStat.textContent || '0').replace(/\D/g, ''), 10);
+              if (curHero > 0) heroStat.textContent = String(Math.max(0, curHero + delta));
+            }
+            const sidebarBracket = document.querySelector('.catalog-sidebar-left .sidebar-section-title span:last-child');
+            if (sidebarBracket) {
+              const curSide = parseInt((sidebarBracket.textContent || '0').replace(/\D/g, ''), 10);
+              if (curSide > 0) sidebarBracket.textContent = `[${Math.max(0, curSide + delta)}]`;
+            }
+          }
+        }
+
+        const liveOfflineHosts = new Set();
+
+        function adjustServerCountByDelta(delta) {
+          if (!delta) return;
+          const srvTabCount = document.querySelector('.tab-btn[data-category="server"] span:last-child');
+          const heroSrvCount = document.querySelector('.hero-cat-chip[data-filter-category="server"] .hero-cat-count');
+          const allTabCount = document.querySelector('.tab-btn[data-category="all"] span:last-child');
+          const heroStat = document.querySelector('.hero-stat-num');
+          const sidebarBracket = document.querySelector('.catalog-sidebar-left .sidebar-section-title span:last-child');
+          if (srvTabCount) {
+            const cur = parseInt((srvTabCount.textContent || '0').replace(/\D/g, ''), 10);
+            if (cur > 0) srvTabCount.textContent = String(Math.max(0, cur + delta));
+          }
+          if (heroSrvCount) {
+            const cur = parseInt((heroSrvCount.textContent || '0').replace(/\D/g, ''), 10);
+            if (cur > 0) heroSrvCount.textContent = String(Math.max(0, cur + delta));
+          }
+          if (allTabCount) {
+            const cur = parseInt((allTabCount.textContent || '0').replace(/\D/g, ''), 10);
+            if (cur > 0) allTabCount.textContent = String(Math.max(0, cur + delta));
+          }
+          if (heroStat) {
+            const cur = parseInt((heroStat.textContent || '0').replace(/\D/g, ''), 10);
+            if (cur > 0) heroStat.textContent = String(Math.max(0, cur + delta));
+          }
+          if (sidebarBracket) {
+            const cur = parseInt((sidebarBracket.textContent || '0').replace(/\D/g, ''), 10);
+            if (cur > 0) sidebarBracket.textContent = `[${Math.max(0, cur + delta)}]`;
+          }
+        }
+
+        (async function pingServersSequentially() {
+          const allBadges = Array.from(document.querySelectorAll('[data-live-server-ip]'));
+          const seenHosts = new Set();
+          const uniqueHosts = [];
+          for (const b of allBadges) {
+            const raw = (b.getAttribute('data-live-server-ip') || '').trim();
+            if (!raw) continue;
+            const k = raw.toLowerCase();
+            if (!seenHosts.has(k)) {
+              seenHosts.add(k);
+              uniqueHosts.push(raw);
+            }
+          }
+          const applyStatusToHost = (host, data) => {
+            if (!data) return;
+            const key = host.toLowerCase();
+            const matched = Array.from(document.querySelectorAll('[data-live-server-ip]'))
+              .filter((el) => (el.getAttribute('data-live-server-ip') || '').trim().toLowerCase() === key);
+            if (data.online) {
+              if (liveOfflineHosts.has(key)) {
+                liveOfflineHosts.delete(key);
+                adjustServerCountByDelta(1);
+              }
+            } else {
+              if (!liveOfflineHosts.has(key)) {
+                liveOfflineHosts.add(key);
+                adjustServerCountByDelta(-1);
+              }
+            }
+            matched.forEach((badge) => {
+              const onlineText = badge.querySelector('.online-text');
+              const dot = badge.querySelector('.online-dot');
+              const parentCard = badge.closest('.project-dossier');
+              if (data.online) {
+                const count = data.players?.online ?? 0;
+                if (onlineText) onlineText.textContent = `${count.toLocaleString()} ${uiStrings.onlineSuffix}`;
+                if (dot) dot.style.background = '#22c55e';
+                badge.classList.remove('is-pending', 'is-offline');
+                badge.classList.add('is-online');
+                if (parentCard) parentCard.dataset.liveOnline = String(count);
+              } else {
+                if (onlineText) onlineText.textContent = uiStrings.offlineLabel;
+                if (dot) dot.style.background = '#ef4444';
+                badge.classList.remove('is-pending', 'is-online');
+                badge.classList.add('is-offline');
+                if (parentCard) parentCard.dataset.liveOnline = '-1';
+              }
+            });
             if (typeof scheduleOnlineResort === 'function') scheduleOnlineResort();
           };
 
-          for (const badge of badges) {
-            const rawIp = badge.getAttribute('data-live-server-ip');
-            if (!rawIp) continue;
-            const host = rawIp.trim();
+          for (const host of uniqueHosts) {
             const cacheKey = `mcstatus_v1_${host}`;
             try {
               const cached = sessionStorage.getItem(cacheKey);
               if (cached) {
                 const parsed = JSON.parse(cached);
                 if (Date.now() - parsed.ts < 120000) {
-                  applyStatus(badge, parsed.data);
+                  applyStatusToHost(host, parsed.data);
                   continue;
                 }
               }
@@ -526,14 +612,14 @@
               }
               if (res.ok) {
                 const data = await res.json();
-                applyStatus(badge, data);
+                applyStatusToHost(host, data);
                 try {
                   sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data }));
                 } catch (_) {}
               }
             } catch (_) {}
 
-            await new Promise((r) => setTimeout(r, 450));
+            await new Promise((r) => setTimeout(r, 420));
           }
         })();
 
@@ -729,10 +815,13 @@
         function validateSubmissionForm() {
           if (!subPrefix || !subName || !subCountry || !subSite) return;
           const prefix = sanitizePlainText(subPrefix.value);
+          const isServerPrefix = prefix === 'server';
+          const subSourceRow = document.getElementById('sub-source-row');
+          if (subSourceRow) subSourceRow.style.display = isServerPrefix ? 'none' : '';
           const name = sanitizePlainText(subName.value.trim());
           const countryRaw = subCountry.value.trim();
           const country = sanitizePlainText(countryRaw);
-          const host = subSourceHost ? subSourceHost.value : 'proprietary';
+          const host = isServerPrefix ? 'proprietary' : (subSourceHost ? subSourceHost.value : 'proprietary');
           const isProprietary = host === 'proprietary';
           const siteRaw = subSite.value.trim();
           const repoRaw = subRepo ? subRepo.value.trim() : '';
@@ -1070,13 +1159,22 @@
           const start = (currentPage - 1) * PAGE_SIZE;
           const end = start + PAGE_SIZE;
 
-          orderedCards.forEach((c) => { c.style.display = 'none'; });
-          orderedMatched.slice(start, end).forEach((c) => { c.style.display = ''; });
+          for (let i = 0; i < orderedCards.length; i++) {
+            const c = orderedCards[i];
+            c.style.display = 'none';
+            c.classList.add('ml-hidden');
+          }
+          const slice = orderedMatched.slice(start, end);
+          for (let i = 0; i < slice.length; i++) {
+            const c = slice[i];
+            c.style.display = '';
+            c.classList.remove('ml-hidden');
+          }
           renderPaginationBar(total);
 
           if (shouldScroll) {
             const stack = document.querySelector('.projects-stack');
-            if (stack) stack.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (stack) stack.scrollIntoView({ behavior: document.documentElement.classList.contains('ml-low-spec') ? 'auto' : 'smooth', block: 'start' });
           }
         }
 
@@ -1242,7 +1340,8 @@
           const mode = sortSelect ? sortSelect.value : 'featured';
           const container = document.querySelector('.projects-stack');
           if (!container) return;
-          const projectCards = Array.from(document.querySelectorAll('[data-project-card]'));
+          if (mode === 'online-desc') ensureExtendedServersLoaded();
+          const projectCards = Array.from(document.querySelectorAll('.project-dossier'));
           projectCards.sort((a, b) => {
             if (mode === 'online-desc') {
               const oa = Number(a.dataset.liveOnline ?? -2);
@@ -1278,7 +1377,11 @@
         }
 
         if (searchInput) {
-          searchInput.addEventListener('input', filterProjects);
+          let searchTimer = 0;
+          searchInput.addEventListener('input', () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => filterProjects(true), 110);
+          });
         }
 
         function updateVisibleTagsForCategory(cat) {
@@ -1360,6 +1463,8 @@
             if (!res.ok) return;
             const payload = await res.json();
             const list = Array.isArray(payload.servers) ? payload.servers : [];
+            const activeApiCount = list.filter((s) => Number(s?.onlineHint || 0) > 0).length;
+            if (activeApiCount > 0) updateServerActiveCounts(activeApiCount);
             const existingSlugs = new Set(
               Array.from(document.querySelectorAll('.project-dossier[data-category="server"]'))
                 .map((el) => (el.getAttribute('data-slug') || '').toLowerCase())
@@ -1374,7 +1479,8 @@
               if (!sl || existingSlugs.has(sl)) continue;
               existingSlugs.add(sl);
               const art = document.createElement('article');
-              art.className = 'project-dossier paper-panel';
+              art.className = 'project-dossier paper-panel is-dyn-card';
+              art.setAttribute('data-project-card', '');
               art.setAttribute('data-slug', sl);
               art.setAttribute('data-category', 'server');
               art.setAttribute('data-tags', (s.tags || []).join(',').toLowerCase());
@@ -1399,8 +1505,8 @@
               const modeBadge = s.accessMode === 'offline' ? ct.crack : ct.lic;
               const modeColor = s.accessMode === 'offline' ? '#f59e0b' : '#22c55e';
               const onlineBadge = s.onlineHint > 0
-                ? `<span class="meta-pill mono" style="color:#4ade80;border-color:rgba(34,197,94,0.35);">● ${Number(s.onlineHint).toLocaleString()} ${ct.online}</span>`
-                : '';
+                ? `<span class="dossier-top-online is-online"><span class="online-dot" aria-hidden="true"></span><span class="online-text">${Number(s.onlineHint).toLocaleString()} ${ct.online}</span></span>`
+                : `<span class="dossier-top-online is-offline"><span class="online-dot" aria-hidden="true"></span><span class="online-text">${uiStrings.offlineLabel}</span></span>`;
               const reviewHref = `https://github.com/BANSAFAn/meowproject/issues/new?title=${encodeURIComponent(`server: ${s.name}`)}&body=${encodeURIComponent(`### Server\n${s.name} (${s.ip})\n\n[rating](90)\n\n`)}`;
               const serverIp = String(s.ip || s.host || '').trim();
               const iconUrl = s.icon && !String(s.icon).includes('/favicon.svg')
@@ -1657,7 +1763,8 @@
               existingSlugs.add(sl);
               if (nm) existingNames.add(nm);
               const art = document.createElement('article');
-              art.className = 'project-dossier paper-panel';
+              art.className = 'project-dossier paper-panel is-dyn-card';
+              art.setAttribute('data-project-card', '');
               art.setAttribute('data-slug', sl);
               art.setAttribute('data-category', cat);
               art.setAttribute('data-tags', (item.categories || []).join(',').toLowerCase());
@@ -1752,22 +1859,42 @@
           }
         }
 
+        function activateCategory(nextCat, pushUrl, href) {
+          activeCategory = nextCat || 'all';
+          activeTags.clear();
+          document.querySelectorAll('.tag-filter-btn.active').forEach((t) => t.classList.remove('active'));
+          const allTagBtn = document.querySelector('.tag-filter-btn[data-tag="all"]');
+          if (allTagBtn) allTagBtn.classList.add('active');
+          if (typeof activeTagChip !== 'undefined' && activeTagChip) activeTagChip.style.display = 'none';
+          tabButtons.forEach((b) => {
+            const isMatch = (b.getAttribute('data-category') || 'all') === activeCategory;
+            b.classList.toggle('active', isMatch);
+          });
+          if (pushUrl && href) history.pushState({ cat: activeCategory }, '', href);
+          if (typeof updateBrowserTabIdentity === 'function') updateBrowserTabIdentity('catalog', activeCategory, '');
+          updateVisibleTagsForCategory(activeCategory);
+          filterProjects(true);
+          if (activeCategory === 'server') ensureExtendedServersLoaded();
+          if (MODRINTH_FILES[activeCategory]) ensureExtendedModrinthLoaded(activeCategory);
+        }
+
         tabButtons.forEach((btn) => {
           btn.addEventListener('click', (e) => {
             if (!window.location.pathname.includes('/project/') && cards.length > 1) {
               e.preventDefault();
               e.stopPropagation();
-              tabButtons.forEach((b) => b.classList.remove('active'));
-              btn.classList.add('active');
-              activeCategory = btn.getAttribute('data-category') || 'all';
+              const nextCat = btn.getAttribute('data-category') || 'all';
               const href = btn.getAttribute('href');
-              if (href) history.pushState(null, '', href);
-              updateVisibleTagsForCategory(activeCategory);
-              filterProjects();
-              if (activeCategory === 'server') ensureExtendedServersLoaded();
-              if (MODRINTH_FILES[activeCategory]) ensureExtendedModrinthLoaded(activeCategory);
+              activateCategory(nextCat, true, href);
             }
           });
+        });
+
+        window.addEventListener('popstate', () => {
+          if (window.location.pathname.includes('/project/')) return;
+          const m = window.location.pathname.match(/\/category\/([a-z0-9_-]+)/i);
+          const nextCat = m ? m[1].toLowerCase() : 'all';
+          activateCategory(nextCat, false, '');
         });
 
         updateVisibleTagsForCategory(activeCategory);
@@ -2624,8 +2751,12 @@
 
         function toggleSuggestCategoryFields(cat) {
           const isYt = cat === 'youtuber';
+          const isSrv = cat === 'server';
           document.querySelectorAll('[data-suggest-non-yt]').forEach((el) => {
             el.style.display = isYt ? 'none' : '';
+          });
+          document.querySelectorAll('[data-suggest-non-server]').forEach((el) => {
+            if (isSrv) el.style.display = 'none';
           });
           const webLbl = document.getElementById('suggest-website-label');
           const webInp = document.getElementById('suggest-website');

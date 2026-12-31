@@ -510,12 +510,12 @@ const isUk = /новини/i.test(t.newsModalTitle || '');
               <input type="text" id="suggest-country" class="suggest-form-input" placeholder="Global, Ukraine, China, USA, Europe..." />
             </div>
 
-            <div class="suggest-form-field" data-suggest-non-yt>
+            <div class="suggest-form-field" data-suggest-non-yt data-suggest-non-server>
               <label for="suggest-license">{t.suggestLicenseLabel}</label>
               <input type="text" id="suggest-license" class="suggest-form-input" placeholder="MIT, GPL-3.0, BSD-3-Clause, Proprietary..." />
             </div>
 
-            <div class="suggest-form-field" data-suggest-non-yt>
+            <div class="suggest-form-field" data-suggest-non-yt data-suggest-non-server>
               <label for="suggest-is-open-source">{t.suggestOpenSourceLabel}</label>
               <select id="suggest-is-open-source" class="suggest-form-input" style="padding: 0.45rem;">
                 <option value="yes">{t.suggestOpenSourceYes}</option>
@@ -523,7 +523,7 @@ const isUk = /новини/i.test(t.newsModalTitle || '');
               </select>
             </div>
 
-            <div class="suggest-form-field" data-suggest-non-yt>
+            <div class="suggest-form-field" data-suggest-non-yt data-suggest-non-server>
               <label for="suggest-repo-url">{t.suggestRepoLabel}</label>
               <input type="url" id="suggest-repo-url" class="suggest-form-input" placeholder="https://github.com/owner/repo" />
             </div>

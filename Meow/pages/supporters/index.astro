@@ -1,6 +1,7 @@
 ---
 import supportersData from '../../data/supporters.json';
 import kofiPostsData from '../../../public/data/kofi-posts.json';
+import SiteSubHeader from '../../components/SiteSubHeader.astro';
 
 const { links, supporters } = supportersData;
 const kofiPosts = Array.isArray(kofiPostsData?.posts) ? kofiPostsData.posts : [];
@@ -131,22 +132,8 @@ const founderList = supporters.filter((s) => s.platform === 'founder');
     </style>
   </head>
   <body>
+    <SiteSubHeader lang="uk" activeNav="supporters" />
     <div class="wrap">
-      <header class="topbar">
-        <a href="/" class="brand">
-          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
-          <span>MeowLab</span>
-        </a>
-        <nav class="nav">
-          <a href="/" class="btn" data-i18n="navCatalog">Каталог</a>
-          <a href="/tierlist/" class="btn">Tier List</a>
-          <a href="/guides/" class="btn">News &amp; Articles</a>
-          <a href="/api/" class="btn">Open API</a>
-          <a href="/supporters/" class="btn btn-accent" data-i18n="navSupporters">Донатери</a>
-          <button type="button" id="sup-lang-toggle" class="btn">EN / UA</button>
-        </nav>
-      </header>
-
       <section class="hero">
         <div class="kicker">SUPPORTERS WALL // MEOWLAB</div>
         <h1 data-i18n="heroTitle">Люди, які підтримують MeowLab</h1>
@@ -336,8 +323,13 @@ const founderList = supporters.filter((s) => s.platform === 'founder');
             if (tr[k]) el.textContent = tr[k];
           });
         }
-        document.getElementById('sup-lang-toggle').addEventListener('click', () => {
+        document.getElementById('sup-lang-toggle')?.addEventListener('click', () => {
           lang = lang === 'uk' ? 'en' : 'uk';
+          apply();
+        });
+        window.addEventListener('meow:langchange', (e) => {
+          const next = String(e?.detail?.lang || '').toLowerCase();
+          lang = (next === 'uk' || next === 'be') ? 'uk' : 'en';
           apply();
         });
         apply();

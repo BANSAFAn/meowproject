@@ -3,6 +3,7 @@ import { COMPARE_PAIRS, type ResolvedComparePair } from '../../data/comparisons'
 import { UI_TRANSLATIONS } from '../../i18n/translations';
 import reviewsData from '../../../public/data/reviews.json';
 import releasesData from '../../../public/data/releases.json';
+import SiteSubHeader from '../../components/SiteSubHeader.astro';
 
 export function getStaticPaths() {
   return COMPARE_PAIRS.map((entry) => ({
@@ -135,15 +136,8 @@ const otherPairs = COMPARE_PAIRS.filter((p) => p.pair !== pair).slice(0, 8);
     </style>
   </head>
   <body>
+    <SiteSubHeader lang="uk" activeNav="compare" />
     <div class="wrap">
-      <header class="topbar">
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <a class="btn" href="/">← MeowLab</a>
-          <a class="btn" href="/compare/">Усі порівняння</a>
-        </div>
-        <span class="mono" style="color:var(--accent);font-weight:900;">COMPARE // {left.shortName.toUpperCase()} VS {right.shortName.toUpperCase()}</span>
-      </header>
-
       <section class="sheet">
         <h1>{left.name} vs {right.name}</h1>
         <p class="sub">{description}</p>

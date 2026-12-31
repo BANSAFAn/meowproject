@@ -30,6 +30,9 @@ const MORE_LABEL: Record<LangCode, { more: string; tools: string; compare: strin
   tr: { more: 'Diğer', tools: 'Araçlar', compare: 'Karşılaştır', news: 'Haberler ve makaleler', tierlist: 'Tier List', team: 'Ekip ve modlar', supporters: 'Destekçiler' },
   zh: { more: '更多', tools: '工具箱', compare: '对比', news: '新闻与文章', tierlist: '排行榜', team: '团队与版主', supporters: '赞助者' },
   ja: { more: 'その他', tools: 'ツール', compare: '比較', news: 'ニュース・記事', tierlist: 'ティアリスト', team: 'チーム・管理人', supporters: '支援者' },
+  'en-ca': { more: 'More', tools: 'Tools', compare: 'Compare', news: 'News & Articles', tierlist: 'Tier List', team: 'Team & Mods', supporters: 'Supporters' },
+  'en-sg': { more: 'More', tools: 'Tools', compare: 'Compare', news: 'News & Articles', tierlist: 'Tier List', team: 'Team & Mods', supporters: 'Supporters' },
+  'pt-br': { more: 'Mais', tools: 'Ferramentas', compare: 'Comparar', news: 'Notícias e artigos', tierlist: 'Tier List', team: 'Equipe e mods', supporters: 'Apoiadores' },
 };
 const ml = MORE_LABEL[lang] || MORE_LABEL.en;
 
@@ -128,18 +131,18 @@ function getLangHref(targetLang: LangCode) {
           <span class="fluffies-count" id="repo-fluffies-count">{initialFluffies.toLocaleString()}</span>
         </a>
 
-        <button
-          type="button"
-          id="open-roadmap-btn"
+        <a
+          href={lang === 'uk' ? '/guides/' : `/${lang}/guides/`}
           class="ml-pill-btn"
-          title={t.newsModalTitle}
+          style="text-decoration: none;"
+          title={ml.news}
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
           </svg>
           <span class="ml-hide-xs">{t.newsBtn}</span>
-        </button>
+        </a>
 
         <button
           type="button"

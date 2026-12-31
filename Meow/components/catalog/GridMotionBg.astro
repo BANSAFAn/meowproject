@@ -125,7 +125,7 @@ const rows: TileItem[][] = [0, 1, 2, 3].map((r) => picked.slice(r * 7, r * 7 + 7
     display: grid;
     grid-template-columns: repeat(7, minmax(170px, 1fr));
     gap: 1rem;
-    will-change: transform;
+    will-change: auto;
     backface-visibility: hidden;
   }
   .gm-tile {
@@ -221,9 +221,12 @@ const rows: TileItem[][] = [0, 1, 2, 3].map((r) => picked.slice(r * 7, r * 7 + 7
   (function () {
     const root = document.querySelector('[data-gm-bg]');
     if (!root) return;
+    const lowSpec = document.documentElement.classList.contains('ml-low-spec');
     const fine = window.matchMedia && window.matchMedia('(pointer: fine) and (hover: hover)').matches;
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!fine || reduced) return;
+    if (lowSpec || !fine || reduced) {
+      return;
+    }
 
     const rows = Array.from(root.querySelectorAll('[data-gm-row]'));
     if (!rows.length) return;

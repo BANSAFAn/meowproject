@@ -1,5 +1,6 @@
 ---
 import modrinthMeta from '../../../public/data/modrinth/meta.json';
+import SiteSubHeader from '../../components/SiteSubHeader.astro';
 const counts = modrinthMeta.counts || { mod: 1100, shader: 1000, resourcepack: 1000 };
 ---
 
@@ -122,21 +123,8 @@ const counts = modrinthMeta.counts || { mod: 1100, shader: 1000, resourcepack: 1
     </style>
   </head>
   <body>
+    <SiteSubHeader lang="en" activeNav="library" />
     <div class="wrap">
-      <header class="topbar">
-        <a href="/" class="brand">
-          <img src="/favicon.svg" alt="MeowLab" width="24" height="24" />
-          <span>MeowLab</span>
-        </a>
-        <nav class="nav">
-          <a href="/" class="btn">Catalog</a>
-          <a href="/library/" class="btn btn-active">Library (4,368+)</a>
-          <a href="/tierlist/" class="btn">Tier List</a>
-          <a href="/tools/" class="btn">Tools</a>
-          <a href="/api/" class="btn">Open API</a>
-        </nav>
-      </header>
-
       <section class="masthead">
         <div class="kicker">PAPER ARCHIVE // MODRINTH INDEX</div>
         <h1>Minecraft Mods, Shaders &amp; Resource Packs</h1>

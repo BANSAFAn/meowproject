@@ -2,6 +2,7 @@
 import { COMPARE_PAIRS } from '../../data/comparisons';
 import { UI_TRANSLATIONS } from '../../i18n/translations';
 import reviewsData from '../../../public/data/reviews.json';
+import SiteSubHeader from '../../components/SiteSubHeader.astro';
 
 const t = UI_TRANSLATIONS.uk;
 const siteOrigin = Astro.site?.origin || 'https://meowlab.fun';
@@ -84,11 +85,8 @@ const breadcrumbLd = {
     </style>
   </head>
   <body>
+    <SiteSubHeader lang="uk" activeNav="compare" />
     <div class="wrap">
-      <header class="topbar">
-        <a class="btn" href="/">← MeowLab Каталог</a>
-        <span class="mono" style="color: var(--accent); font-weight: 900;">MEOWLAB // COMPARE HUB</span>
-      </header>
       <h1>Порівняння лаунчерів, клієнтів та модів Minecraft</h1>
       <p class="sub">{description}</p>
       <div class="grid">

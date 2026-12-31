@@ -1,4 +1,8 @@
 ---
+import { SKINS_I18N } from '../../data/skins-i18n';
+import SiteSubHeader from '../../components/SiteSubHeader.astro';
+const i18nJson = JSON.stringify(SKINS_I18N);
+const langEntries = Object.entries(SKINS_I18N).map(([code, v]) => ({ code, label: v.label }));
 ---
 
 <!doctype html>
@@ -28,6 +32,7 @@
       @font-face { font-family: 'e-UkraineHead'; src: url('/fonts/e-UkraineHead-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
 
       :root, html[data-theme="light"] {
+        color-scheme: light;
         --bg: #ede6d4;
         --paper: #fffdf7;
         --paper-2: #f4ede0;
@@ -48,6 +53,7 @@
         --head: 'Literata', 'e-UkraineHead', 'e-Ukraine', Georgia, serif;
       }
       html[data-theme="dark"] {
+        color-scheme: dark;
         --bg: #12110d;
         --paper: #1c1a15;
         --paper-2: #25221b;
@@ -319,6 +325,10 @@
         outline: none;
         border-color: var(--accent);
       }
+      select option {
+        background-color: var(--paper);
+        color: var(--ink);
+      }
       .field-input:-webkit-autofill,
       .field-input:-webkit-autofill:hover,
       .field-input:-webkit-autofill:focus {
@@ -573,25 +583,13 @@
     </style>
   </head>
   <body>
+    <SiteSubHeader lang="uk" activeNav="skins" />
     <div class="wrap">
-      <header class="topbar">
-        <a href="/" class="brand">
-          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
-          <span>MeowSkins</span>
-        </a>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="/" class="btn">Catalog</a>
-          <a href="/tools/" class="btn">Tools</a>
-          <a href="/library/" class="btn">Library</a>
-          <button type="button" id="ms-theme-btn" class="btn" aria-label="Toggle theme">Theme</button>
-        </nav>
-      </header>
-
       <div class="studio-grid">
         <aside class="sheet sheet-sticky">
-          <div class="kicker">LIVE 3D PREVIEW</div>
+          <div class="kicker" data-i18n="previewKicker">LIVE 3D PREVIEW</div>
           <h2 id="stage-name">Steve</h2>
-          <p class="sub" id="stage-sub">Drag to rotate 360° · Live cape &amp; skin</p>
+          <p class="sub" id="stage-sub" data-i18n="previewHint">Drag to rotate 360° · Live cape &amp; skin</p>
 
           <div class="stage" id="ms-stage">
             <span class="stage-badge" id="stage-src-badge">DEFAULT</span>
@@ -600,8 +598,8 @@
           </div>
 
           <div class="stage-controls">
-            <button type="button" class="btn btn-sm" id="btn-view-front">Front</button>
-            <button type="button" class="btn btn-sm" id="btn-view-back">Back (Cape)</button>
+            <button type="button" class="btn btn-sm" id="btn-view-front" data-i18n="viewFront">Front</button>
+            <button type="button" class="btn btn-sm" id="btn-view-back" data-i18n="viewBack">Back (Cape)</button>
             <button type="button" class="btn btn-sm" id="btn-toggle-anim">Walk: ON</button>
             <button type="button" class="btn btn-sm" id="btn-toggle-cape">Cape: ON</button>
             <button type="button" class="btn btn-sm" id="btn-toggle-model">Model: classic</button>
@@ -610,74 +608,125 @@
 
         <div class="stack">
           <section class="sheet">
-            <div class="kicker">MEOWSKINS // LAUNCHER API</div>
-            <h1>MeowSkins Studio</h1>
-            <p class="sub">
-              Керуй своїм скіном і плащем із живим 3D-переглядом та підключай <strong>MeowSkins</strong> у будь-який лаунчер із підтримкою
-              сторонніх акаунт-сервісів (<code>authlib-injector</code>). У грі автоматично підтягуються скіни та плащі гравців із
-              <strong>MeowSkins, Ely.by, LittleSkin та Mojang</strong>!
+            <div class="kicker" data-i18n="heroKicker">MEOWSKINS // LAUNCHER API</div>
+            <h1 data-i18n="heroTitle">MeowSkins Studio</h1>
+            <p class="sub" data-i18n="heroSub">
+              Manage your skin and cape with live 3D preview and connect MeowSkins to any authlib-compatible launcher.
             </p>
             <div class="api-strip">
               <div>
-                <div class="field-lbl" style="margin:0;">Custom Auth / Skin Service Base URL</div>
+                <div class="field-lbl" style="margin:0;" data-i18n="apiUrlLbl">Custom Auth / Skin Service Base URL</div>
                 <div class="api-url" id="ms-api-url">https://meowlab.fun/api/skins</div>
               </div>
-              <button type="button" class="btn btn-accent btn-sm" id="ms-copy-api">Copy URL</button>
+              <button type="button" class="btn btn-accent btn-sm" id="ms-copy-api" data-i18n="copyBtn">Copy URL</button>
             </div>
           </section>
 
           <section class="sheet" id="account-card">
-            <div class="kicker">ACCOUNT &amp; TEXTURES // OWNER PROTECTED</div>
-            <h2>Мій акаунт MeowSkins</h2>
+            <div class="kicker" data-i18n="accKicker">ACCOUNT &amp; TEXTURES // OWNER PROTECTED</div>
+            <h2 data-i18n="accTitle">My MeowSkins Account</h2>
             <div id="ms-auth-box" style="margin-top:0.75rem;">
-              <p class="sub">Завантаження сесії...</p>
+              <p class="sub" data-i18n="accLoading">Loading session...</p>
             </div>
           </section>
 
           <section class="sheet">
-            <div class="kicker">PLAYER LOOKUP</div>
-            <h2>Перевірити скін гравця</h2>
-            <p class="sub">Звичайний пошук гравця за нікнеймом із показом скіна й плаща прямо на 3D-моделі.</p>
+            <div class="kicker" data-i18n="lookupKicker">PLAYER LOOKUP</div>
+            <h2 data-i18n="lookupTitle">Check Player Skin</h2>
+            <p class="sub" data-i18n="lookupSub">Look up any player by nickname and preview their skin and cape right on the 3D model.</p>
             <form id="lookup-form" class="lookup-row">
-              <input id="lookup-nick" type="text" class="field-input" placeholder="BANSA, Notch, jeb_..." autocomplete="off" />
-              <button type="submit" class="btn btn-accent" style="height:40px;padding:0 1.25rem;">Переглянути в 3D</button>
+              <input id="lookup-nick" type="text" class="field-input" placeholder="Baneronet, Notch, jeb_..." autocomplete="off" />
+              <button type="submit" class="btn btn-accent" style="height:40px;padding:0 1.25rem;" data-i18n="lookupBtn">Preview in 3D</button>
             </form>
             <div class="player-chips">
               <button type="button" class="btn btn-sm" data-quick="Notch">Notch</button>
               <button type="button" class="btn btn-sm" data-quick="jeb_">jeb_</button>
               <button type="button" class="btn btn-sm" data-quick="Dinnerbone">Dinnerbone</button>
-              <button type="button" class="btn btn-sm" data-quick="BANSA">BANSA</button>
+              <button type="button" class="btn btn-sm" data-quick="Baneronet">Baneronet</button>
             </div>
             <div id="lookup-status" class="status-bar" style="display:none;margin-top:0.75rem;"></div>
             <div id="services-list" class="services-grid" style="display:none;"></div>
           </section>
 
           <section class="sheet">
-            <div class="kicker">COMMUNITY REGISTRY</div>
-            <h2>Зареєстровані гравці MeowSkins</h2>
+            <div class="kicker" data-i18n="regKicker">COMMUNITY REGISTRY</div>
+            <h2 data-i18n="regTitle">Registered MeowSkins Players</h2>
             <div id="registered-list" class="player-chips">
-              <span class="sub">Завантаження списку...</span>
+              <span class="sub" data-i18n="accLoading">Loading...</span>
             </div>
           </section>
 
           <section class="sheet">
-            <div class="kicker">SECURITY &amp; STORAGE</div>
-            <h2>Де зберігаються дані та чи безпечний API?</h2>
+            <div class="kicker" data-i18n="secKicker">SECURITY &amp; STORAGE</div>
+            <h2 data-i18n="secTitle">Where data is stored &amp; is the API safe?</h2>
             <ul class="sec-list">
-              <li><strong>Де зберігаються:</strong> в ізольованій SQLite-базі <strong>Cloudflare Durable Object</strong> (не в публічному GitHub-репозиторії).</li>
-              <li><strong>Паролі:</strong> ніколи не зберігаються у відкритому вигляді та <strong>неможливо переглянути після збереження</strong> — хешуються через <strong>PBKDF2-SHA256 (100 000 ітерацій) + випадкова сіль</strong>. Жоден API-ендпоінт не повертає пароль, хеш або сіль.</li>
-              <li><strong>Двофакторний захист (2FA):</strong> опціональний багаторазовий код у форматі <code>нік-КОД</code> для входу в лаунчер. Код також зберігається виключно як PBKDF2-хеш і автоматично скидається при зміні пароля або видаленні акаунта.</li>
-              <li><strong>Захист власника:</strong> веб-керування працює тільки через підписану <strong>HttpOnly; Secure</strong> cookie після входу через Discord. Токен Discord одразу відкликається і не зберігається.</li>
-              <li><strong>Захист від підбору:</strong> на <code>/authserver/authenticate</code> діє ліміт спроб входу (10 помилок / 5 хв → HTTP 429).</li>
-              <li><strong>Публічні дані:</strong> видимі тільки нік, UUID, модель і PNG скіна/плаща — це потрібно, щоб Minecraft та лаунчери могли їх відображати.</li>
+              <li data-i18n="sec1"></li>
+              <li data-i18n="sec2"></li>
+              <li data-i18n="sec3"></li>
+              <li data-i18n="sec4"></li>
+              <li data-i18n="sec5"></li>
+              <li data-i18n="sec6"></li>
             </ul>
           </section>
         </div>
       </div>
     </div>
 
+    <script type="application/json" id="ms-i18n-data" set:html={i18nJson}></script>
     <script is:inline>
       (function () {
+        const ALL_I18N = JSON.parse(document.getElementById('ms-i18n-data')?.textContent || '{}');
+        function detectLang() {
+          try {
+            const q = new URLSearchParams(window.location.search).get('lang');
+            if (q && ALL_I18N[q]) return q;
+            const c = (document.cookie.match(/(?:^|;\s*)ml_lang=([^;]+)/) || [])[1];
+            if (c && ALL_I18N[c]) return c;
+            const ls = localStorage.getItem('ml_lang');
+            if (ls && ALL_I18N[ls]) return ls;
+            const nav = String(navigator.language || '').toLowerCase();
+            if (ALL_I18N[nav]) return nav;
+            const base = nav.split('-')[0];
+            if (base === 'pt' && ALL_I18N['pt-br']) return 'pt-br';
+            if (ALL_I18N[base]) return base;
+          } catch (_) {}
+          return 'uk';
+        }
+        let curLang = detectLang();
+        let T = ALL_I18N[curLang] || ALL_I18N.uk || ALL_I18N.en;
+        const langSel = document.getElementById('ms-lang-select');
+        function applyLang(code) {
+          curLang = ALL_I18N[code] ? code : 'uk';
+          T = ALL_I18N[curLang] || ALL_I18N.en;
+          document.documentElement.lang = curLang;
+          if (langSel) langSel.value = curLang;
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const k = el.getAttribute('data-i18n');
+            if (k && T[k]) el.textContent = T[k];
+          });
+          const wa = document.getElementById('btn-toggle-anim');
+          if (wa) wa.textContent = rig?.classList.contains('is-anim') ? T.walkOn : T.walkOff;
+          const cp = document.getElementById('btn-toggle-cape');
+          if (cp) cp.textContent = showCape ? T.capeOn : T.capeOff;
+          const md = document.getElementById('btn-toggle-model');
+          if (md) md.textContent = `${T.modelLbl}: ${curModel}`;
+          try {
+            localStorage.setItem('ml_lang', curLang);
+            document.cookie = `ml_lang=${curLang}; path=/; max-age=31536000; SameSite=Lax`;
+          } catch (_) {}
+        }
+        langSel?.addEventListener('change', (e) => {
+          applyLang(e.target.value);
+        });
+        window.addEventListener('meow:langchange', (e) => {
+          const next = e && e.detail && e.detail.lang;
+          if (next) applyLang(next);
+        });
+        window.dispatchEvent(new CustomEvent('meow:sync-header-lang', { detail: { lang: curLang } }));
+          loadAuth();
+          loadRegistered();
+        });
+
         const themeBtn = document.getElementById('ms-theme-btn');
         themeBtn?.addEventListener('click', () => {
           const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -688,8 +737,8 @@
         const copyBtn = document.getElementById('ms-copy-api');
         copyBtn?.addEventListener('click', () => {
           navigator.clipboard?.writeText('https://meowlab.fun/api/skins');
-          copyBtn.textContent = 'Copied!';
-          setTimeout(() => { copyBtn.textContent = 'Copy URL'; }, 1600);
+          copyBtn.textContent = T.copiedBtn;
+          setTimeout(() => { copyBtn.textContent = T.copyBtn; }, 1600);
         });
 
         let rotX = -12;
@@ -942,7 +991,7 @@
             const data = await r.json();
             const list = Array.isArray(data.accounts) ? data.accounts : [];
             if (!list.length) {
-              box.innerHTML = '<span class="sub">Ще немає зареєстрованих гравців.</span>';
+              box.innerHTML = `<span class="sub">${esc(T.regEmpty)}</span>`;
               return;
             }
             box.innerHTML = list.map((u) => {
@@ -971,8 +1020,8 @@
             if (!data.authenticated) {
               box.innerHTML = `
                 <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-                  <a href="/api/skins/auth/discord" class="btn btn-accent">Увійти через Discord (перевірка власника)</a>
-                  <span class="sub">1 Discord акаунт = 1 захищений нікнейм та пароль для лаунчера</span>
+                  <a href="/api/skins/auth/discord" class="btn btn-accent">${esc(T.discordLogin)}</a>
+                  <span class="sub">${esc(T.discordHint)}</span>
                 </div>
               `;
               return;
@@ -983,82 +1032,82 @@
             }
             box.innerHTML = `
               <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap;padding:0.65rem 0.8rem;background:var(--paper-2);border:1.5px solid var(--border);border-radius:2px;margin-bottom:0.85rem;">
-                <span style="font-family:var(--mono);font-size:0.8rem;">Discord: <strong>${esc(data.user.name)}</strong>${acc ? ` · Акаунт: <strong style="color:var(--accent);">${esc(acc.nickname)}</strong>` : ''}</span>
-                <button type="button" class="btn btn-sm" id="ms-logout">Вийти</button>
+                <span style="font-family:var(--mono);font-size:0.8rem;">Discord: <strong>${esc(data.user.name)}</strong>${acc ? ` · <strong>${esc(acc.nickname)}</strong>` : ''}</span>
+                <button type="button" class="btn btn-sm" id="ms-logout">${esc(T.signOut)}</button>
               </div>
               <div id="ms-status" class="status-bar" style="display:none;"></div>
               <form id="ms-acc-form">
                 <div class="form-grid">
                   <div>
-                    <label class="field-lbl" for="ms-nick">Нікнейм Minecraft</label>
-                    <input id="ms-nick" class="field-input" type="text" required pattern="[A-Za-z0-9_]{3,16}" value="${esc(acc ? acc.nickname : '')}" placeholder="BANSA" />
+                    <label class="field-lbl" for="ms-nick">${esc(T.nickLbl)}</label>
+                    <input id="ms-nick" class="field-input" type="text" required pattern="[A-Za-z0-9_]{3,16}" value="${esc(acc ? acc.nickname : '')}" placeholder="Baneronet" />
                   </div>
                   <div>
-                    <label class="field-lbl" for="ms-pass">Пароль для лаунчера</label>
-                    <input id="ms-pass" class="field-input" type="password" ${acc ? '' : 'required'} minlength="6" autocomplete="new-password" placeholder="${acc ? 'Залиш порожнім, щоб не змінювати' : 'Мінімум 6 символів'}" />
-                    <div class="pw-note">Зберігається лише хеш — поточний пароль переглянути неможливо.</div>
+                    <label class="field-lbl" for="ms-pass">${esc(T.passLbl)}</label>
+                    <input id="ms-pass" class="field-input" type="password" ${acc ? '' : 'required'} minlength="6" autocomplete="new-password" placeholder="${esc(acc ? T.passKeepPh : T.passNewPh)}" />
+                    <div class="pw-note">${esc(T.passNote)}</div>
                   </div>
                 </div>
                 <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:flex-end;">
                   <div style="flex:1 1 180px;">
-                    <label class="field-lbl" for="ms-model">Модель</label>
+                    <label class="field-lbl" for="ms-model">${esc(T.modelLbl)}</label>
                     <select id="ms-model" class="field-select">
                       <option value="classic"${acc?.model === 'slim' ? '' : ' selected'}>classic (Steve — 4px arms)</option>
                       <option value="slim"${acc?.model === 'slim' ? ' selected' : ''}>slim (Alex — 3px arms)</option>
                     </select>
                   </div>
-                  <button type="submit" class="btn btn-accent" style="height:40px;padding:0 1.25rem;">${acc ? 'Оновити акаунт' : 'Створити акаунт'}</button>
+                  <button type="submit" class="btn btn-accent" style="height:40px;padding:0 1.25rem;">${esc(acc ? T.saveAcc : T.createAcc)}</button>
                 </div>
               </form>
               ${acc ? `
                 <div class="upload-grid">
                   <div class="upload-card">
-                    <div class="kicker">СКІН PNG (64x64 / 64x32)</div>
+                    <div class="kicker">${esc(T.skinKicker)}</div>
                     <div class="upload-preview-row">
                       ${acc.skinUrl ? `<img id="thumb-skin" class="upload-thumb" src="${esc(acc.skinUrl)}" alt="Skin" />` : `<div class="upload-thumb"></div>`}
                       <div style="min-width:0;flex:1;">
-                        <label class="file-label" for="ms-skin-file">Вибрати файл</label>
+                        <label class="file-label" for="ms-skin-file">${esc(T.chooseFile)}</label>
                         <input id="ms-skin-file" class="file-hidden" type="file" accept="image/png" />
-                        <div class="file-name" id="name-skin">Файл не вибрано</div>
+                        <div class="file-name" id="name-skin">${esc(T.noFile)}</div>
                       </div>
                     </div>
                     <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-                      <button type="button" class="btn btn-green btn-sm" id="btn-up-skin">Зберегти скін</button>
-                      ${acc.hasSkin ? '<button type="button" class="btn btn-sm" id="btn-rm-skin">Видалити</button>' : ''}
+                      <button type="button" class="btn btn-green btn-sm" id="btn-up-skin">${esc(T.saveSkin)}</button>
+                      ${acc.hasSkin ? `<button type="button" class="btn btn-sm" id="btn-rm-skin">${esc(T.removeBtn)}</button>` : ''}
                     </div>
                   </div>
                   <div class="upload-card">
-                    <div class="kicker">ПЛАЩ PNG (64x32 / 22x17)</div>
+                    <div class="kicker">${esc(T.capeKicker)}</div>
                     <div class="upload-preview-row">
                       ${acc.capeUrl ? `<img id="thumb-cape" class="upload-thumb" src="${esc(acc.capeUrl)}" alt="Cape" />` : `<div class="upload-thumb"></div>`}
                       <div style="min-width:0;flex:1;">
-                        <label class="file-label" for="ms-cape-file">Вибрати файл</label>
+                        <label class="file-label" for="ms-cape-file">${esc(T.chooseFile)}</label>
                         <input id="ms-cape-file" class="file-hidden" type="file" accept="image/png" />
-                        <div class="file-name" id="name-cape">Файл не вибрано</div>
+                        <div class="file-name" id="name-cape">${esc(T.noFile)}</div>
                       </div>
                     </div>
                     <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-                      <button type="button" class="btn btn-green btn-sm" id="btn-up-cape">Зберегти плащ</button>
-                      ${acc.hasCape ? '<button type="button" class="btn btn-sm" id="btn-rm-cape">Видалити</button>' : ''}
+                      <button type="button" class="btn btn-green btn-sm" id="btn-up-cape">${esc(T.saveCape)}</button>
+                      ${acc.hasCape ? `<button type="button" class="btn btn-sm" id="btn-rm-cape">${esc(T.removeBtn)}</button>` : ''}
                     </div>
                   </div>
                 </div>
                 <div class="twofa-box">
                   <div class="twofa-head">
                     <div>
-                      <div class="kicker">ДВОФАКТОРНИЙ ЗАХИСТ (2FA)</div>
-                      <div class="sub" style="font-size:0.8rem;">Для входу у лаунчер вводь логін як <strong>${esc(acc.nickname)}-КОД</strong>. Код багаторазовий, поки не зміниш пароль або не видалиш дані.</div>
+                      <div class="kicker">${esc(T.twofaKicker)}</div>
+                      <div class="sub" style="font-size:0.8rem;">${esc(T.twofaDesc)}</div>
                     </div>
-                    <span class="twofa-badge${acc.twofaEnabled ? ' is-on' : ''}">${acc.twofaEnabled ? '2FA: УВІМКНЕНО' : '2FA: ВИМКНЕНО'}</span>
+                    <span class="twofa-badge${acc.twofaEnabled ? ' is-on' : ''}">${esc(acc.twofaEnabled ? T.twofaOn : T.twofaOff)}</span>
                   </div>
                   <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.65rem;">
                     ${acc.twofaEnabled ? `
-                      <button type="button" class="btn btn-accent btn-sm" id="btn-2fa-regen">Згенерувати новий код</button>
-                      <button type="button" class="btn btn-sm" id="btn-2fa-disable">Вимкнути 2FA</button>
+                      <button type="button" class="btn btn-accent btn-sm" id="btn-2fa-regen">${esc(T.twofaRegen)}</button>
+                      <button type="button" class="btn btn-sm" id="btn-2fa-disable">${esc(T.twofaDisable)}</button>
                     ` : `
-                      <button type="button" class="btn btn-accent btn-sm" id="btn-2fa-enable">Увімкнути 2FA</button>
+                      <button type="button" class="btn btn-accent btn-sm" id="btn-2fa-enable">${esc(T.twofaEnable)}</button>
                     `}
-                    <button type="button" class="btn btn-danger btn-sm" id="btn-delete-account" style="margin-left:auto;">Видалити всі дані акаунта</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="btn-delete-account" style="margin-left:auto;">${esc(T.deleteAcc)}</button>
                   </div>
                   <div id="twofa-once-wrap"></div>
                 </div>
@@ -1088,12 +1137,12 @@
                     <span class="twofa-login-val" id="twofa-login-text">${esc(loginStr)}</span>
                     <button type="button" class="btn btn-sm btn-accent" id="btn-copy-2fa">Copy</button>
                   </div>
-                  <div class="pw-note">Збережи цей логін зараз — він показується лише один раз і зберігається виключно як хеш.</div>
+                  <div class="pw-note">${esc(T.twofaOnceNote)}</div>
                 </div>
               `;
               document.getElementById('btn-copy-2fa')?.addEventListener('click', (ev) => {
                 navigator.clipboard?.writeText(loginStr);
-                ev.target.textContent = 'Copied!';
+                ev.target.textContent = T.copiedBtn;
                 setTimeout(() => { ev.target.textContent = 'Copy'; }, 1500);
               });
             }
@@ -1105,10 +1154,10 @@
                 body: JSON.stringify({ action }),
               });
               const d = await r.json();
-              if (!r.ok || !d.ok) { msg(`Помилка 2FA: ${d.error || r.status}`, true); return; }
+              if (!r.ok || !d.ok) { msg(`2FA Error: ${d.error || r.status}`, true); return; }
               if (d.loginFormat) {
-                window.__pendingTwofa = { login: d.loginFormat, note: action === 'enable' ? '2FA УВІМКНЕНО — ТВІЙ ЛОГІН ДЛЯ ЛАУНЧЕРА' : 'НОВИЙ 2FA КОД — ПОПЕРЕДНІЙ НЕДІЙСНИЙ' };
-                msg('2FA оновлено! Скопіюй новий логін нижче (він показується лише один раз).', false);
+                window.__pendingTwofa = { login: d.loginFormat, note: action === 'enable' ? T.twofaOnceTitleOn : T.twofaOnceTitleNew };
+                msg(T.twofaOnceNote, false);
               } else {
                 window.__pendingTwofa = null;
                 msg('2FA вимкнено. Тепер для входу достатньо нікнейму й пароля.', false);
@@ -1125,7 +1174,7 @@
             document.getElementById('btn-2fa-regen')?.addEventListener('click', () => callTwoFa('regenerate'));
             document.getElementById('btn-2fa-disable')?.addEventListener('click', () => callTwoFa('disable'));
             document.getElementById('btn-delete-account')?.addEventListener('click', async () => {
-              if (!confirm('Точно видалити акаунт, пароль, 2FA код та всі активні сесії?')) return;
+              if (!confirm(T.deleteConfirm)) return;
               const r = await fetch('/api/skins/me/account', { method: 'DELETE' });
               const d = await r.json();
               if (!r.ok || !d.ok) { msg(`Помилка видалення: ${d.error || r.status}`, true); return; }
@@ -1211,7 +1260,7 @@
               loadRegistered();
             });
           } catch (_) {
-            box.innerHTML = `<a href="https://meowlab.fun/api/skins/auth/discord" class="btn btn-accent">Увійти через Discord (працює на meowlab.fun)</a>`;
+            box.innerHTML = `<a href="https://meowlab.fun/api/skins/auth/discord" class="btn btn-accent">${esc(T.discordLogin)}</a>`;
           }
         }
 
@@ -1258,6 +1307,7 @@
             buildRig();
           }
         });
+        applyLang(curLang);
         buildRig();
         loadAuth();
         loadRegistered();

@@ -1,5 +1,6 @@
 ---
 import { PROJECTS } from '../data/projects';
+import SiteSubHeader from '../components/SiteSubHeader.astro';
 
 const projectIndex = Object.fromEntries(
   PROJECTS.map((p) => [
@@ -169,19 +170,15 @@ const projectIndex = Object.fromEntries(
     </style>
   </head>
   <body>
+    <SiteSubHeader lang="uk" activeNav="other" />
     <div class="wrap">
-      <header class="topbar">
-        <a href="/" class="brand">
-          <img src="/favicon.svg" alt="MeowLab" width="28" height="28" />
-          <span>MeowLab</span>
-          <span class="secret-pill mono">/meowmeow</span>
-        </a>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin:1rem 0;">
+        <span class="secret-pill mono">/meowmeow</span>
         <div class="controls">
           <span id="mm-updated" class="status-text mono">Завантаження…</span>
           <button type="button" id="mm-refresh-btn" class="btn">↻ Оновити</button>
-          <a href="/" class="btn">← На сайт</a>
         </div>
-      </header>
+      </div>
 
       <section class="kpi-grid">
         <div class="kpi-card is-live">

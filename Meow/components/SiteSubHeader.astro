@@ -1,0 +1,650 @@
+---
+import LangFlag from './icons/LangFlag.astro';
+import { LANGUAGES, UI_TRANSLATIONS, type LangCode } from '../i18n/translations';
+import { SITE_REPO_URL } from '../data/projects';
+import repoStatsData from '../../public/data/repo-stats.json';
+
+interface Props {
+  lang?: LangCode;
+  activeNav?: 'catalog' | 'skins' | 'tools' | 'guides' | 'tierlist' | 'team' | 'supporters' | 'api' | 'compare' | 'library' | 'about' | 'privacy' | 'other';
+  langUrls?: Partial<Record<LangCode, string>>;
+  dynamicLang?: boolean;
+}
+
+const {
+  lang = 'uk',
+  activeNav = 'other',
+  langUrls,
+  dynamicLang = true,
+} = Astro.props;
+
+const langList = Object.values(LANGUAGES);
+const currentLangMeta = LANGUAGES[lang] || LANGUAGES.uk;
+const t = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.uk;
+const initialFluffies = typeof repoStatsData?.stars === 'number' ? repoStatsData.stars : 0;
+
+const MORE_MAP: Record<LangCode, {
+  more: string;
+  tools: string;
+  compare: string;
+  news: string;
+  tierlist: string;
+  team: string;
+  supporters: string;
+  library: string;
+}> = {
+  uk: { more: 'Ще', tools: 'Інструменти', compare: 'Порівняння', news: 'Новини та статті', tierlist: 'Tier List', team: 'Команда і моди', supporters: 'Донатери', library: 'Бібліотека' },
+  en: { more: 'More', tools: 'Tools', compare: 'Compare', news: 'News & Articles', tierlist: 'Tier List', team: 'Team & Mods', supporters: 'Supporters', library: 'Library' },
+  'en-ca': { more: 'More', tools: 'Tools', compare: 'Compare', news: 'News & Articles', tierlist: 'Tier List', team: 'Team & Mods', supporters: 'Supporters', library: 'Library' },
+  'en-sg': { more: 'More', tools: 'Tools', compare: 'Compare', news: 'News & Articles', tierlist: 'Tier List', team: 'Team & Mods', supporters: 'Supporters', library: 'Library' },
+  'pt-br': { more: 'Mais', tools: 'Ferramentas', compare: 'Comparar', news: 'Notícias e artigos', tierlist: 'Tier List', team: 'Equipe e mods', supporters: 'Apoiadores', library: 'Biblioteca' },
+  de: { more: 'Mehr', tools: 'Tools', compare: 'Vergleich', news: 'News & Artikel', tierlist: 'Tier List', team: 'Team & Mods', supporters: 'Unterstützer', library: 'Bibliothek' },
+  pl: { more: 'Więcej', tools: 'Narzędzia', compare: 'Porównaj', news: 'Wiadomości i artykuły', tierlist: 'Tier List', team: 'Zespół i modzi', supporters: 'Wspierający', library: 'Biblioteka' },
+  be: { more: 'Яшчэ', tools: 'Інструменты', compare: 'Параўнанне', news: 'Навіны і артыкулы', tierlist: 'Tier List', team: 'Каманда і моды', supporters: 'Донатары', library: 'Бібліятэка' },
+  kk: { more: 'Тағы', tools: 'Құралдар', compare: 'Салыстыру', news: 'Жаңалықтар мен мақалалар', tierlist: 'Tier List', team: 'Команда және модтар', supporters: 'Қолдаушылар', library: 'Кітапхана' },
+  cs: { more: 'Více', tools: 'Nástroje', compare: 'Porovnání', news: 'Novinky a články', tierlist: 'Tier List', team: 'Tým a modi', supporters: 'Podporovatelé', library: 'Knihovna' },
+  ro: { more: 'Mai mult', tools: 'Unelte', compare: 'Comparație', news: 'Știri și articole', tierlist: 'Tier List', team: 'Echipă și mozi', supporters: 'Susținători', library: 'Bibliotecă' },
+  mo: { more: 'Mai mult', tools: 'Unelte', compare: 'Comparație', news: 'Știri și articole', tierlist: 'Tier List', team: 'Echipă și mozi', supporters: 'Susținători', library: 'Bibliotecă' },
+  hu: { more: 'Továbbiak', tools: 'Eszközök', compare: 'Összehasonlítás', news: 'Hírek és cikkek', tierlist: 'Tier List', team: 'Csapat és modok', supporters: 'Támogatók', library: 'Könyvtár' },
+  fr: { more: 'Plus', tools: 'Outils', compare: 'Comparer', news: 'Actualités et articles', tierlist: 'Tier List', team: 'Équipe et mods', supporters: 'Soutiens', library: 'Bibliothèque' },
+  es: { more: 'Más', tools: 'Herramientas', compare: 'Comparar', news: 'Noticias y artículos', tierlist: 'Tier List', team: 'Equipo y mods', supporters: 'Donadores', library: 'Biblioteca' },
+  tr: { more: 'Diğer', tools: 'Araçlar', compare: 'Karşılaştır', news: 'Haberler ve makaleler', tierlist: 'Tier List', team: 'Ekip ve modlar', supporters: 'Destekçiler', library: 'Kütüphane' },
+  zh: { more: '更多', tools: '工具箱', compare: '对比', news: '新闻与文章', tierlist: '排行榜', team: '团队与版主', supporters: '赞助者', library: '资源库' },
+  ja: { more: 'その他', tools: 'ツール', compare: '比較', news: 'ニュース・記事', tierlist: 'ティアリスト', team: 'チーム・管理人', supporters: '支援者', library: 'ライブラリ' },
+};
+
+const clientDict = Object.fromEntries(
+  langList.map((l) => {
+    const tr = UI_TRANSLATIONS[l.code as LangCode] || UI_TRANSLATIONS.en;
+    const m = MORE_MAP[l.code as LangCode] || MORE_MAP.en;
+    return [
+      l.code,
+      {
+        short: l.short,
+        brand: (l.code === 'uk' || l.code === 'be') ? 'МяуЛаб' : 'MeowLab',
+        home: l.code === 'uk' ? '/' : `/${l.code}/`,
+        guides: l.code === 'uk' ? '/guides/' : `/${l.code}/guides/`,
+        newsBtn: tr.newsBtn,
+        catalog: tr.navCatalog,
+        submit: tr.navSubmit,
+        discussions: tr.navDiscussions,
+        i10n: tr.navI10n,
+        howItWorks: tr.navHowItWorks,
+        expenses: tr.navExpenses,
+        report: tr.navReport,
+        more: m.more,
+        tools: m.tools,
+        compare: m.compare,
+        news: m.news,
+        tierlist: m.tierlist,
+        team: m.team,
+        supporters: m.supporters,
+        library: m.library,
+      },
+    ];
+  })
+);
+
+const ml = MORE_MAP[lang] || MORE_MAP.en;
+const brandDisplay = (lang === 'uk' || lang === 'be') ? 'МяуЛаб' : 'MeowLab';
+const homeHref = lang === 'uk' ? '/' : `/${lang}/`;
+const guidesHref = lang === 'uk' ? '/guides/' : `/${lang}/guides/`;
+const isMoreActive = ['guides', 'tierlist', 'team', 'supporters', 'tools', 'api', 'compare', 'library'].includes(activeNav);
+---
+<header class="ml-sub-hdr" data-mlsh-dynamic={dynamicLang ? '1' : '0'} data-mlsh-lang={lang}>
+  <div class="ml-sub-hdr-inner">
+    <div class="ml-sub-top">
+      <div class="ml-sub-brand-group">
+        <a href={homeHref} class="ml-sub-brand" data-mlsh-href="home">
+          <img src="/favicon.svg" alt={brandDisplay} class="ml-sub-logo" width="32" height="32" />
+          <span class="ml-sub-title" data-mlsh-text="brand">{brandDisplay}</span>
+        </a>
+        <div class="ml-sub-eco" role="navigation" aria-label="MeowLab Ecosystem">
+          <span class="ml-sub-eco-pill is-active">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <polygon points="8,1.5 14,5 8,8.5 2,5" fill="currentColor" opacity="0.95" />
+              <polygon points="2,5 8,8.5 8,14.5 2,11" fill="currentColor" opacity="0.6" />
+              <polygon points="14,5 8,8.5 8,14.5 14,11" fill="currentColor" opacity="0.35" />
+            </svg>
+            <span>Minecraft</span>
+          </span>
+          <a href="https://tech.meowlab.fun/?from=mc" class="ml-sub-eco-pill ml-sub-eco-tech" title="MeowLab Tech">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+              <rect x="4" y="4" width="8" height="8" />
+              <path d="M6.5 1.5V4M9.5 1.5V4M6.5 12v2.5M9.5 12v2.5M1.5 6.5H4M1.5 9.5H4M12 6.5h2.5M12 9.5h2.5" />
+            </svg>
+            <span>Tech</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="ml-sub-utils">
+        <div class="ml-sub-lang-dd" id="mlsh-lang-dd">
+          <button type="button" class="ml-sub-pill" id="mlsh-lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+            <span class="ml-sub-flag-slot" id="mlsh-active-flag" aria-hidden="true"><LangFlag code={lang} /></span>
+            <span id="mlsh-lang-code">{currentLangMeta.short}</span>
+            <svg width="9" height="9" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <polygon points="3,5 13,5 8,11"></polygon>
+            </svg>
+          </button>
+          <div class="ml-sub-menu ml-sub-lang-menu" id="mlsh-lang-menu" role="listbox" aria-hidden="true">
+            {langList.map((l) => {
+              const isActive = l.code === lang;
+              const targetHref = langUrls?.[l.code as LangCode];
+              return targetHref ? (
+                <a
+                  href={targetHref}
+                  class={`ml-sub-menu-item${isActive ? ' is-active' : ''}`}
+                  data-mlsh-lang-opt={l.code}
+                  role="option"
+                  aria-selected={isActive ? 'true' : 'false'}
+                >
+                  <span class="ml-sub-flag" aria-hidden="true"><LangFlag code={l.code} /></span>
+                  <span class="ml-sub-code">{l.short}</span>
+                  <span class="ml-sub-sep">—</span>
+                  <span class="ml-sub-lbl">{l.label}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  class={`ml-sub-menu-item${isActive ? ' is-active' : ''}`}
+                  data-mlsh-lang-opt={l.code}
+                  role="option"
+                  aria-selected={isActive ? 'true' : 'false'}
+                >
+                  <span class="ml-sub-flag" aria-hidden="true"><LangFlag code={l.code} /></span>
+                  <span class="ml-sub-code">{l.short}</span>
+                  <span class="ml-sub-sep">—</span>
+                  <span class="ml-sub-lbl">{l.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <a href={`${SITE_REPO_URL}/stargazers`} target="_blank" rel="noopener noreferrer" class="ml-sub-pill" title="GitHub Stars">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color:var(--mlsh-accent)">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span>{initialFluffies.toLocaleString()}</span>
+        </a>
+
+        <a href={guidesHref} class={`ml-sub-pill${activeNav === 'guides' ? ' is-active' : ''}`} data-mlsh-href="guides" title={ml.news}>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="ml-sub-hide-xs" data-mlsh-text="newsBtn">{t.newsBtn}</span>
+        </a>
+
+        <button type="button" id="mlsh-theme-toggle" class="ml-sub-pill ml-sub-ico-btn" aria-label="Toggle theme" title="Switch Theme">
+          <svg class="mlsh-moon" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M6 1a7 7 0 1 0 9 9 6 6 0 0 1-9-9z" />
+          </svg>
+          <svg class="mlsh-sun" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="5" y="5" width="6" height="6" />
+            <rect x="7" y="1" width="2" height="2" />
+            <rect x="7" y="13" width="2" height="2" />
+            <rect x="1" y="7" width="2" height="2" />
+            <rect x="13" y="7" width="2" height="2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="ml-sub-nav" aria-label="Main Navigation">
+      <a href={homeHref} class={`ml-sub-tab${activeNav === 'catalog' ? ' is-active' : ''}`} data-mlsh-href="home">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <rect x="1" y="1" width="6" height="6" rx="1"></rect>
+          <rect x="9" y="1" width="6" height="6" rx="1"></rect>
+          <rect x="1" y="9" width="6" height="6" rx="1"></rect>
+          <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+        </svg>
+        <span data-mlsh-text="catalog">{t.navCatalog}</span>
+      </a>
+
+      <a href={`${homeHref}#submit`} class="ml-sub-tab" data-mlsh-href="submit">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span data-mlsh-text="submit">{t.navSubmit}</span>
+      </a>
+
+      <a href={`${homeHref}#discussions`} class="ml-sub-tab" data-mlsh-href="discussions">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span data-mlsh-text="discussions">{t.navDiscussions}</span>
+      </a>
+
+      <a href="/skins/" class={`ml-sub-tab${activeNav === 'skins' ? ' is-active' : ''}`}>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <rect x="4" y="1" width="8" height="7" />
+          <rect x="3" y="9" width="10" height="6" />
+        </svg>
+        <span>Skins</span>
+      </a>
+
+      <a href="/i10n/" class="ml-sub-tab">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+        </svg>
+        <span data-mlsh-text="i10n">{t.navI10n}</span>
+      </a>
+
+      <div class="ml-sub-more-wrap" id="mlsh-more-wrap">
+        <button type="button" id="mlsh-more-trigger" class={`ml-sub-tab${isMoreActive ? ' is-active' : ''}`} aria-haspopup="menu" aria-expanded="false">
+          <span data-mlsh-text="more">{ml.more}</span>
+          <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <polygon points="3,5 13,5 8,11"></polygon>
+          </svg>
+        </button>
+
+        <div class="ml-sub-menu ml-sub-more-menu" id="mlsh-more-menu" role="menu" aria-hidden="true">
+          <a href={`${homeHref}#guide`} class="ml-sub-menu-item" role="menuitem" data-mlsh-href="guide">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span data-mlsh-text="howItWorks">{t.navHowItWorks}</span>
+          </a>
+          <a href={`${homeHref}#expenses`} class="ml-sub-menu-item" role="menuitem" data-mlsh-href="expenses">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span data-mlsh-text="expenses">{t.navExpenses}</span>
+          </a>
+          <a href={`${homeHref}#report`} class="ml-sub-menu-item ml-sub-danger" role="menuitem" data-mlsh-href="report">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span data-mlsh-text="report">{t.navReport}</span>
+          </a>
+          <div class="ml-sub-menu-sep" role="separator"></div>
+          <a href={guidesHref} class={`ml-sub-menu-item${activeNav === 'guides' ? ' is-active' : ''}`} role="menuitem" data-mlsh-href="guides">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h12v12H2V2zm2 2v8h8V4H4zm1 1h6v1.5H5V5zm0 3h6v1.2H5V8zm0 2.5h4v1.2H5v-1.2z"/></svg>
+            <span data-mlsh-text="news">{ml.news}</span>
+          </a>
+          <a href="/tierlist/" class={`ml-sub-menu-item${activeNav === 'tierlist' ? ' is-active' : ''}`} role="menuitem">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="14" height="3"/><rect x="1" y="6.5" width="10" height="3"/><rect x="1" y="11" width="6.5" height="3"/></svg>
+            <span data-mlsh-text="tierlist">{ml.tierlist}</span>
+          </a>
+          <a href="/library/" class={`ml-sub-menu-item${activeNav === 'library' ? ' is-active' : ''}`} role="menuitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-mlsh-text="library">{ml.library}</span>
+          </a>
+          <a href="/team/" class={`ml-sub-menu-item${activeNav === 'team' ? ' is-active' : ''}`} role="menuitem">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><path d="M1.5 13c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4H1.5z"/><circle cx="11.5" cy="6" r="2"/><path d="M11 9.5c2 0 3.5 1.2 3.5 3.5h-2.5c0-1.4-.4-2.6-1-3.5z"/></svg>
+            <span data-mlsh-text="team">{ml.team}</span>
+          </a>
+          <a href="/supporters/" class={`ml-sub-menu-item${activeNav === 'supporters' ? ' is-active' : ''}`} role="menuitem">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 14s-6-3.7-6-8a3.4 3.4 0 0 1 6-2.2A3.4 3.4 0 0 1 14 6c0 4.3-6 8-6 8z"/></svg>
+            <span data-mlsh-text="supporters">{ml.supporters}</span>
+          </a>
+          <a href="/tools/" class={`ml-sub-menu-item${activeNav === 'tools' ? ' is-active' : ''}`} role="menuitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span data-mlsh-text="tools">{ml.tools}</span>
+          </a>
+          <a href="/api/" class={`ml-sub-menu-item${activeNav === 'api' ? ' is-active' : ''}`} role="menuitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Open API</span>
+          </a>
+          <a href="/compare/" class={`ml-sub-menu-item${activeNav === 'compare' ? ' is-active' : ''}`} role="menuitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18"/><path d="M5 9l7-6 7 6"/><path d="M5 15l7 6 7-6"/></svg>
+            <span data-mlsh-text="compare">{ml.compare}</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style is:inline>
+  .ml-sub-hdr {
+    --mlsh-paper: #f6f2e8;
+    --mlsh-paper-2: #ede7d6;
+    --mlsh-ink: #1b1814;
+    --mlsh-muted: #5a5347;
+    --mlsh-line: #cfc6b2;
+    --mlsh-line-strong: #2c2720;
+    --mlsh-accent: #d97706;
+    --mlsh-accent-ink: #14120e;
+    --mlsh-shadow: #1b1814;
+    position: sticky;
+    top: 0;
+    z-index: 140;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--mlsh-paper);
+    color: var(--mlsh-ink);
+    border-bottom: 3px double var(--mlsh-line-strong);
+    box-shadow: 0 3px 0 rgba(24, 21, 17, 0.14);
+    font-family: 'e-Ukraine', system-ui, -apple-system, sans-serif;
+  }
+  html[data-theme="dark"] .ml-sub-hdr,
+  :root:not([data-theme="light"]) .ml-sub-hdr.mlsh-default-dark {
+    --mlsh-paper: #191612;
+    --mlsh-paper-2: #24201a;
+    --mlsh-ink: #f4efe2;
+    --mlsh-muted: #b8af9c;
+    --mlsh-line: #3c352b;
+    --mlsh-line-strong: #5c5142;
+    --mlsh-accent: #f59e0b;
+    --mlsh-accent-ink: #14120e;
+    --mlsh-shadow: #050504;
+  }
+  .ml-sub-hdr * { box-sizing: border-box; }
+  .ml-sub-hdr-inner {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0.65rem clamp(0.85rem, 2.2vw, 1.75rem) 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .ml-sub-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .ml-sub-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .ml-sub-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.58rem;
+    text-decoration: none;
+    color: var(--mlsh-ink);
+  }
+  .ml-sub-logo { width: 32px; height: 32px; display: block; border-radius: 4px; }
+  .ml-sub-title {
+    font-size: 1.32rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--mlsh-ink);
+  }
+  .ml-sub-eco {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.2rem;
+    background: var(--mlsh-paper-2);
+    border: 2px solid var(--mlsh-line-strong);
+    border-radius: 3px;
+    box-shadow: 2px 2px 0 var(--mlsh-shadow);
+  }
+  .ml-sub-eco-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
+    padding: 0.24rem 0.62rem;
+    border-radius: 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--mlsh-muted);
+    border: 1.5px solid transparent;
+    background: transparent;
+  }
+  .ml-sub-eco-pill.is-active {
+    background: var(--mlsh-accent);
+    color: var(--mlsh-accent-ink);
+    border-color: var(--mlsh-shadow);
+    box-shadow: 1px 1px 0 var(--mlsh-shadow);
+  }
+  .ml-sub-eco-tech:hover {
+    background: var(--mlsh-ink);
+    color: var(--mlsh-paper);
+    border-color: var(--mlsh-ink);
+  }
+  .ml-sub-utils {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  .ml-sub-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    height: 34px;
+    padding: 0 0.7rem;
+    background: var(--mlsh-paper-2);
+    color: var(--mlsh-ink);
+    border: 1.5px solid var(--mlsh-line-strong);
+    border-radius: 2px;
+    box-shadow: 2px 2px 0 var(--mlsh-shadow);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .ml-sub-pill:hover { border-color: var(--mlsh-accent); }
+  .ml-sub-pill.is-active {
+    background: var(--mlsh-ink);
+    color: var(--mlsh-paper);
+    border-color: var(--mlsh-ink);
+  }
+  .ml-sub-ico-btn { width: 34px; padding: 0; justify-content: center; }
+  html[data-theme="dark"] .mlsh-moon { display: none; }
+  html:not([data-theme="dark"]) .mlsh-sun { display: none; }
+  .ml-sub-flag-slot, .ml-sub-flag { display: inline-flex; align-items: center; }
+  .ml-sub-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--mlsh-line);
+    padding-top: 0.42rem;
+  }
+  .ml-sub-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: 2px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: var(--mlsh-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .ml-sub-tab:hover {
+    border-color: var(--mlsh-line-strong);
+    background: var(--mlsh-paper-2);
+  }
+  .ml-sub-tab.is-active {
+    background: var(--mlsh-ink);
+    color: var(--mlsh-paper);
+    border-color: var(--mlsh-ink);
+    box-shadow: 2px 2px 0 var(--mlsh-accent);
+  }
+  .ml-sub-lang-dd, .ml-sub-more-wrap { position: relative; }
+  .ml-sub-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    min-width: 245px;
+    max-height: 68vh;
+    overflow-y: auto;
+    background: var(--mlsh-paper);
+    border: 2px solid var(--mlsh-line-strong);
+    border-radius: 2px;
+    box-shadow: 5px 5px 0 var(--mlsh-shadow);
+    padding: 0.3rem;
+    z-index: 260;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ml-sub-lang-menu { right: 0; }
+  .ml-sub-more-menu { left: 0; min-width: 255px; }
+  .ml-sub-menu.is-open { display: flex; }
+  .ml-sub-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.46rem 0.62rem;
+    border: none;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--mlsh-ink);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .ml-sub-menu-item:hover {
+    background: var(--mlsh-paper-2);
+    color: var(--mlsh-accent);
+  }
+  .ml-sub-menu-item.is-active {
+    background: var(--mlsh-paper-2);
+    color: var(--mlsh-accent);
+  }
+  .ml-sub-danger { color: #dc2626; }
+  html[data-theme="dark"] .ml-sub-danger { color: #f87171; }
+  .ml-sub-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 900;
+    min-width: 22px;
+  }
+  .ml-sub-sep { opacity: 0.45; }
+  .ml-sub-lbl { white-space: nowrap; }
+  .ml-sub-menu-sep { height: 1px; background: var(--mlsh-line); margin: 0.25rem 0.35rem; }
+  @media (max-width: 640px) {
+    .ml-sub-hide-xs { display: none; }
+    .ml-sub-tab { padding: 0.34rem 0.52rem; font-size: 0.68rem; }
+    .ml-sub-more-menu { right: 0; left: auto; }
+  }
+</style>
+
+<script is:inline define:vars={{ clientDict }}>
+  (function () {
+    const hdr = document.querySelector('.ml-sub-hdr');
+    if (!hdr) return;
+    const isDynamic = hdr.getAttribute('data-mlsh-dynamic') === '1';
+    const langTrigger = document.getElementById('mlsh-lang-trigger');
+    const langMenu = document.getElementById('mlsh-lang-menu');
+    const moreTrigger = document.getElementById('mlsh-more-trigger');
+    const moreMenu = document.getElementById('mlsh-more-menu');
+    const themeBtn = document.getElementById('mlsh-theme-toggle');
+    const codeEl = document.getElementById('mlsh-lang-code');
+    const activeFlagSlot = document.getElementById('mlsh-active-flag');
+
+    function closeMenus() {
+      langMenu?.classList.remove('is-open');
+      langTrigger?.setAttribute('aria-expanded', 'false');
+      moreMenu?.classList.remove('is-open');
+      moreTrigger?.setAttribute('aria-expanded', 'false');
+    }
+
+    langTrigger?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !langMenu?.classList.contains('is-open');
+      closeMenus();
+      if (willOpen) {
+        langMenu?.classList.add('is-open');
+        langTrigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    moreTrigger?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !moreMenu?.classList.contains('is-open');
+      closeMenus();
+      if (willOpen) {
+        moreMenu?.classList.add('is-open');
+        moreTrigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    document.addEventListener('click', closeMenus);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
+
+    themeBtn?.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('meow_theme', next); } catch (_) {}
+    });
+
+    function applyLangToHeader(lc) {
+      const pack = clientDict[lc] || clientDict.en;
+      if (!pack) return;
+      if (codeEl) codeEl.textContent = pack.short;
+      hdr.querySelectorAll('[data-mlsh-text]').forEach((el) => {
+        const key = el.getAttribute('data-mlsh-text');
+        if (key && pack[key]) el.textContent = pack[key];
+      });
+      hdr.querySelectorAll('[data-mlsh-href]').forEach((el) => {
+        const key = el.getAttribute('data-mlsh-href');
+        if (key === 'home') el.setAttribute('href', pack.home);
+        else if (key === 'guides') el.setAttribute('href', pack.guides);
+        else if (key === 'submit') el.setAttribute('href', pack.home + '#submit');
+        else if (key === 'discussions') el.setAttribute('href', pack.home + '#discussions');
+        else if (key === 'guide') el.setAttribute('href', pack.home + '#guide');
+        else if (key === 'expenses') el.setAttribute('href', pack.home + '#expenses');
+        else if (key === 'report') el.setAttribute('href', pack.home + '#report');
+      });
+      hdr.querySelectorAll('[data-mlsh-lang-opt]').forEach((opt) => {
+        const match = opt.getAttribute('data-mlsh-lang-opt') === lc;
+        opt.classList.toggle('is-active', match);
+        opt.setAttribute('aria-selected', match ? 'true' : 'false');
+        if (match && activeFlagSlot) {
+          const fl = opt.querySelector('.ml-sub-flag');
+          if (fl) activeFlagSlot.innerHTML = fl.innerHTML;
+        }
+      });
+    }
+
+    if (isDynamic) {
+      hdr.querySelectorAll('button[data-mlsh-lang-opt]').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const lc = opt.getAttribute('data-mlsh-lang-opt') || 'en';
+          closeMenus();
+          try { localStorage.setItem('meow_lang', lc); } catch (_) {}
+          document.documentElement.lang = lc;
+          applyLangToHeader(lc);
+          window.dispatchEvent(new CustomEvent('meow:langchange', { detail: { lang: lc } }));
+        });
+      });
+
+      let saved = null;
+      try { saved = localStorage.getItem('meow_lang'); } catch (_) {}
+      const initLang = saved && clientDict[saved] ? saved : (hdr.getAttribute('data-mlsh-lang') || 'uk');
+      if (saved && clientDict[saved]) {
+        applyLangToHeader(saved);
+        document.documentElement.lang = saved;
+        setTimeout(() => {
+          window.dispatchEvent(new CustomEvent('meow:langchange', { detail: { lang: saved } }));
+        }, 0);
+      } else {
+        applyLangToHeader(initLang);
+      }
+    }
+
+    window.addEventListener('meow:sync-header-lang', (e) => {
+      const lc = e && e.detail && e.detail.lang;
+      if (lc && clientDict[lc]) applyLangToHeader(lc);
+    });
+  })();
+</script>

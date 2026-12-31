@@ -1,5 +1,6 @@
 ---
 import { SITE_REPO_URL } from '../data/projects';
+import SiteSubHeader from '../components/SiteSubHeader.astro';
 
 const siteOrigin = Astro.site?.origin || 'https://meowlab.fun';
 const canonicalUrl = `${siteOrigin}/privacy/`;
@@ -81,19 +82,8 @@ const description =
     </style>
   </head>
   <body>
+    <SiteSubHeader lang="en" activeNav="privacy" />
     <div class="wrap">
-      <header class="topbar">
-        <a href="/" class="brand">
-          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
-          <span>MeowLab</span>
-        </a>
-        <nav class="nav-links" aria-label="Site navigation">
-          <a href="/en/" class="btn">Catalog</a>
-          <a href="/about/" class="btn">About &amp; Contact</a>
-          <a href="/compare/" class="btn">Compare</a>
-        </nav>
-      </header>
-
       <main>
         <article class="card">
           <span class="kicker">LEGAL // PRIVACY POLICY</span>

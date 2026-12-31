@@ -10,6 +10,7 @@
       </button>
     </div>
     <div id="ml-dl-meta" class="ml-dl-meta"></div>
+    <div id="ml-dl-filters" class="ml-dl-filters" style="display:none;"></div>
     <div id="ml-dl-body" class="ml-dl-body"></div>
   </div>
 </div>
@@ -24,11 +25,11 @@
   }
   .ml-dl-sheet {
     box-sizing: border-box; margin: 0 auto;
-    width: min(660px, calc(100vw - 2rem)); max-height: 84vh;
+    width: min(690px, calc(100vw - 2rem)); max-height: 85vh;
     display: flex; flex-direction: column;
     background: #191813; color: #f4efe1;
     border: 2px solid #555041; border-top: 4px solid #f59e0b;
-    border-radius: 6px; box-shadow: 6px 6px 0 #050504;
+    border-radius: 4px; box-shadow: 6px 6px 0 #050504;
     overflow: hidden;
   }
   .ml-dl-head {
@@ -43,31 +44,59 @@
   .ml-dl-title { margin: 0.2rem 0 0; font-size: 1.2rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
   .ml-dl-close {
     width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
-    border: 1.5px solid #3d392e; border-radius: 4px; background: #222019; color: #f4efe1;
+    border: 1.5px solid #3d392e; border-radius: 3px; background: #222019; color: #f4efe1;
     cursor: pointer; flex-shrink: 0;
   }
   .ml-dl-close:hover { border-color: #f59e0b; color: #f59e0b; }
   .ml-dl-meta {
     display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;
-    padding: 0.65rem 1.15rem; background: #14130f; border-bottom: 1px solid #2f2c23;
+    padding: 0.6rem 1.15rem; background: #14130f; border-bottom: 1px solid #2f2c23;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; color: #aaa290;
   }
-  .ml-dl-body { padding: 1rem 1.15rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; }
+  .ml-dl-filters {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+    padding: 0.6rem 1.15rem; background: #171510; border-bottom: 1.5px solid #2f2c23;
+  }
+  .ml-dl-filter-btn {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    height: 28px; padding: 0 0.68rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em;
+    color: #d6cfbe; background: #222019;
+    border: 1.5px solid #3d392e; border-radius: 3px;
+    cursor: pointer; transition: border-color 0.12s, background 0.12s, color 0.12s;
+  }
+  .ml-dl-filter-btn:hover { border-color: #f59e0b; color: #f4efe1; }
+  .ml-dl-filter-btn.is-active {
+    background: #f59e0b; color: #11100d; border-color: #b47306;
+    box-shadow: 2px 2px 0 #050504;
+  }
+  .ml-dl-filter-cnt {
+    font-size: 0.66rem; padding: 0.04rem 0.3rem; border-radius: 2px;
+    background: rgba(255,255,255,0.08); color: inherit;
+  }
+  .ml-dl-filter-btn.is-active .ml-dl-filter-cnt { background: rgba(17,16,13,0.18); }
+  .ml-dl-body { padding: 0.9rem 1.15rem 1.1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.55rem; }
   .ml-dl-row {
     display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-    padding: 0.7rem 0.85rem; background: #222019; border: 1.5px solid #3d392e; border-radius: 5px;
+    padding: 0.68rem 0.85rem; background: #222019; border: 1.5px solid #3d392e; border-radius: 4px;
     box-shadow: 2px 2px 0 #050504;
   }
   .ml-dl-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; font-weight: 700; word-break: break-all; }
   .ml-dl-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.7rem; color: #aaa290; margin-top: 0.18rem; }
   .ml-dl-os {
     display: inline-block; padding: 0.1rem 0.42rem; border-radius: 3px; font-size: 0.66rem; font-weight: 800;
-    border: 1px solid rgba(245,158,11,0.5); color: #f59e0b; background: rgba(245,158,11,0.1); margin-right: 0.35rem;
+    border: 1px solid rgba(245,158,11,0.5); color: #f59e0b; background: rgba(245,158,11,0.1); margin-right: 0.38rem;
   }
+  .ml-dl-os[data-os="Windows"] { border-color: rgba(96,165,250,0.5); color: #93c5fd; background: rgba(59,130,246,0.12); }
+  .ml-dl-os[data-os="macOS"] { border-color: rgba(212,212,216,0.45); color: #e4e4e7; background: rgba(228,228,231,0.1); }
+  .ml-dl-os[data-os="Linux"] { border-color: rgba(74,222,128,0.45); color: #86efac; background: rgba(34,197,94,0.12); }
+  .ml-dl-os[data-os="Android"] { border-color: rgba(163,230,53,0.45); color: #bef264; background: rgba(132,204,22,0.12); }
+  .ml-dl-os[data-os="Other"] { border-color: rgba(161,161,170,0.35); color: #a1a1aa; background: rgba(161,161,170,0.08); }
   .ml-dl-btn {
-    display: inline-flex; align-items: center; height: 30px; padding: 0 0.75rem;
+    display: inline-flex; align-items: center; height: 30px; padding: 0 0.78rem;
     background: #f59e0b; color: #11100d; font-weight: 800; font-size: 0.76rem;
-    border: 2px solid #b47306; border-radius: 4px; text-decoration: none; white-space: nowrap;
+    border: 2px solid #b47306; border-radius: 3px; text-decoration: none; white-space: nowrap;
     box-shadow: 2px 2px 0 #050504;
   }
   .ml-dl-btn:hover { background: #fbbf24; }
@@ -81,30 +110,39 @@
     const titleEl = document.getElementById('ml-dl-title');
     const sourceEl = document.getElementById('ml-dl-source');
     const metaEl = document.getElementById('ml-dl-meta');
+    const filtersEl = document.getElementById('ml-dl-filters');
     const bodyEl = document.getElementById('ml-dl-body');
     const closeBtn = document.getElementById('ml-dl-close');
 
     const DL_I18N = {
-      uk: { loadingMr: 'Завантажую останні версії з Modrinth...', loadingGh: 'Завантажую останній реліз із GitHub...', noFiles: 'Файли для завантаження не знайдено.', dl: 'Завантажити', openGh: 'Відкрити реліз на GitHub ↗', source: 'Джерело', latest: 'Версія', files: 'файлів', dlCount: 'зав.' },
-      en: { loadingMr: 'Loading latest versions from Modrinth...', loadingGh: 'Loading latest release from GitHub...', noFiles: 'No downloadable files found.', dl: 'Download', openGh: 'Open Release on GitHub ↗', source: 'Source', latest: 'Latest', files: 'files', dlCount: 'dl' },
-      de: { loadingMr: 'Lade neueste Versionen von Modrinth...', loadingGh: 'Lade neuestes Release von GitHub...', noFiles: 'Keine Dateien gefunden.', dl: 'Herunterladen', openGh: 'Release auf GitHub öffnen ↗', source: 'Quelle', latest: 'Aktuell', files: 'Dateien', dlCount: 'DL' },
-      pl: { loadingMr: 'Ładowanie najnowszych wersji z Modrinth...', loadingGh: 'Ładowanie najnowszego wydania z GitHub...', noFiles: 'Brak plików do pobrania.', dl: 'Pobierz', openGh: 'Otwórz wydanie na GitHub ↗', source: 'Źródło', latest: 'Najnowsza', files: 'plików', dlCount: 'pob.' },
-      be: { loadingMr: 'Загружаю апошнія версіі з Modrinth...', loadingGh: 'Загружаю апошні рэліз з GitHub...', noFiles: 'Файлы не знойдзены.', dl: 'Спампаваць', openGh: 'Адкрыць рэліз на GitHub ↗', source: 'Крыніца', latest: 'Версія', files: 'файлаў', dlCount: 'спамп.' },
-      kk: { loadingMr: 'Modrinth соңғы нұсқалары жүктелуде...', loadingGh: 'GitHub соңғы релизі жүктелуде...', noFiles: 'Файлдар табылмады.', dl: 'Жүктеу', openGh: 'GitHub релизін ашу ↗', source: 'Дереккөз', latest: 'Нұсқа', files: 'файл', dlCount: 'жүкт.' },
-      cs: { loadingMr: 'Načítám nejnovější verze z Modrinth...', loadingGh: 'Načítám nejnovější vydání z GitHub...', noFiles: 'Žádné soubory nenalezeny.', dl: 'Stáhnout', openGh: 'Otevřít vydání na GitHub ↗', source: 'Zdroj', latest: 'Nejnovější', files: 'souborů', dlCount: 'st.' },
-      ro: { loadingMr: 'Se încarcă ultimele versiuni de pe Modrinth...', loadingGh: 'Se încarcă ultima lansare de pe GitHub...', noFiles: 'Nu s-au găsit fișiere.', dl: 'Descarcă', openGh: 'Deschide pe GitHub ↗', source: 'Sursă', latest: 'Ultima', files: 'fișiere', dlCount: 'desc.' },
-      mo: { loadingMr: 'Se încarcă ultimele versiuni de pe Modrinth...', loadingGh: 'Se încarcă ultima lansare de pe GitHub...', noFiles: 'Nu s-au găsit fișiere.', dl: 'Descarcă', openGh: 'Deschide pe GitHub ↗', source: 'Sursă', latest: 'Ultima', files: 'fișiere', dlCount: 'desc.' },
-      hu: { loadingMr: 'Legújabb verziók betöltése a Modrinth-ról...', loadingGh: 'Legújabb kiadás betöltése a GitHub-ról...', noFiles: 'Nincsenek fájlok.', dl: 'Letöltés', openGh: 'Megnyitás GitHub-on ↗', source: 'Forrás', latest: 'Legújabb', files: 'fájl', dlCount: 'let.' },
-      fr: { loadingMr: 'Chargement des dernières versions Modrinth...', loadingGh: 'Chargement de la dernière release GitHub...', noFiles: 'Aucun fichier disponible.', dl: 'Télécharger', openGh: 'Ouvrir sur GitHub ↗', source: 'Source', latest: 'Dernière', files: 'fichiers', dlCount: 'tél.' },
-      es: { loadingMr: 'Cargando últimas versiones de Modrinth...', loadingGh: 'Cargando último lanzamiento de GitHub...', noFiles: 'No se encontraron archivos.', dl: 'Descargar', openGh: 'Abrir en GitHub ↗', source: 'Fuente', latest: 'Última', files: 'archivos', dlCount: 'desc.' },
-      tr: { loadingMr: 'Modrinth son sürümleri yükleniyor...', loadingGh: 'GitHub son sürümü yükleniyor...', noFiles: 'İndirilebilir dosya yok.', dl: 'İndir', openGh: 'GitHub’da aç ↗', source: 'Kaynak', latest: 'Son', files: 'dosya', dlCount: 'ind.' },
-      zh: { loadingMr: '正在从 Modrinth 获取最新版本...', loadingGh: '正在从 GitHub 获取最新发布...', noFiles: '未找到可下载文件。', dl: '下载', openGh: '在 GitHub 打开 ↗', source: '来源', latest: '最新', files: '个文件', dlCount: '下载' },
-      ja: { loadingMr: 'Modrinth から最新バージョンを取得中...', loadingGh: 'GitHub から最新リリースを取得中...', noFiles: 'ファイルが見つかりません。', dl: 'ダウンロード', openGh: 'GitHub で開く ↗', source: '配布元', latest: '最新', files: '件', dlCount: 'DL' },
+      uk: { loadingMr: 'Завантажую останні версії з Modrinth...', loadingGh: 'Завантажую останній реліз із GitHub...', noFiles: 'Файли для завантаження не знайдено.', noMatch: 'Немає файлів для обраної платформи.', dl: 'Завантажити', openGh: 'Відкрити реліз на GitHub ↗', source: 'Джерело', latest: 'Версія', files: 'файлів', dlCount: 'зав.', all: 'Усі', other: 'Інше', universal: 'Універсальні' },
+      en: { loadingMr: 'Loading latest versions from Modrinth...', loadingGh: 'Loading latest release from GitHub...', noFiles: 'No downloadable files found.', noMatch: 'No files for the selected OS.', dl: 'Download', openGh: 'Open Release on GitHub ↗', source: 'Source', latest: 'Latest', files: 'files', dlCount: 'dl', all: 'All', other: 'Other', universal: 'Universal' },
+      'en-ca': { loadingMr: 'Loading latest versions from Modrinth...', loadingGh: 'Loading latest release from GitHub...', noFiles: 'No downloadable files found.', noMatch: 'No files for the selected OS.', dl: 'Download', openGh: 'Open Release on GitHub ↗', source: 'Source', latest: 'Latest', files: 'files', dlCount: 'dl', all: 'All', other: 'Other', universal: 'Universal' },
+      'en-sg': { loadingMr: 'Loading latest versions from Modrinth...', loadingGh: 'Loading latest release from GitHub...', noFiles: 'No downloadable files found.', noMatch: 'No files for the selected OS.', dl: 'Download', openGh: 'Open Release on GitHub ↗', source: 'Source', latest: 'Latest', files: 'files', dlCount: 'dl', all: 'All', other: 'Other', universal: 'Universal' },
+      'pt-br': { loadingMr: 'Carregando últimas versões do Modrinth...', loadingGh: 'Carregando último lançamento do GitHub...', noFiles: 'Nenhum arquivo encontrado.', noMatch: 'Nenhum arquivo para este sistema.', dl: 'Baixar', openGh: 'Abrir no GitHub ↗', source: 'Fonte', latest: 'Última', files: 'arquivos', dlCount: 'dl', all: 'Todos', other: 'Outros', universal: 'Universal' },
+      de: { loadingMr: 'Lade neueste Versionen von Modrinth...', loadingGh: 'Lade neuestes Release von GitHub...', noFiles: 'Keine Dateien gefunden.', noMatch: 'Keine Dateien für dieses OS.', dl: 'Herunterladen', openGh: 'Release auf GitHub öffnen ↗', source: 'Quelle', latest: 'Aktuell', files: 'Dateien', dlCount: 'DL', all: 'Alle', other: 'Sonstige', universal: 'Universal' },
+      pl: { loadingMr: 'Ładowanie najnowszych wersji z Modrinth...', loadingGh: 'Ładowanie najnowszego wydania z GitHub...', noFiles: 'Brak plików do pobrania.', noMatch: 'Brak plików dla tego systemu.', dl: 'Pobierz', openGh: 'Otwórz wydanie na GitHub ↗', source: 'Źródło', latest: 'Najnowsza', files: 'plików', dlCount: 'pob.', all: 'Wszystkie', other: 'Inne', universal: 'Uniwersalne' },
+      be: { loadingMr: 'Загружаю апошнія версіі з Modrinth...', loadingGh: 'Загружаю апошні рэліз з GitHub...', noFiles: 'Файлы не знойдзены.', noMatch: 'Няма файлаў для гэтай АС.', dl: 'Спампаваць', openGh: 'Адкрыць рэліз на GitHub ↗', source: 'Крыніца', latest: 'Версія', files: 'файлаў', dlCount: 'спамп.', all: 'Усе', other: 'Іншае', universal: 'Універсальныя' },
+      kk: { loadingMr: 'Modrinth соңғы нұсқалары жүктелуде...', loadingGh: 'GitHub соңғы релизі жүктелуде...', noFiles: 'Файлдар табылмады.', noMatch: 'Бұл ЖЖ үшін файлдар жоқ.', dl: 'Жүктеу', openGh: 'GitHub релизін ашу ↗', source: 'Дереккөз', latest: 'Нұсқа', files: 'файл', dlCount: 'жүкт.', all: 'Барлығы', other: 'Басқа', universal: 'Әмбебап' },
+      cs: { loadingMr: 'Načítám nejnovější verze z Modrinth...', loadingGh: 'Načítám nejnovější vydání z GitHub...', noFiles: 'Žádné soubory nenalezeny.', noMatch: 'Žádné soubory pro tento OS.', dl: 'Stáhnout', openGh: 'Otevřít vydání na GitHub ↗', source: 'Zdroj', latest: 'Nejnovější', files: 'souborů', dlCount: 'st.', all: 'Vše', other: 'Ostatní', universal: 'Univerzální' },
+      ro: { loadingMr: 'Se încarcă ultimele versiuni de pe Modrinth...', loadingGh: 'Se încarcă ultima lansare de pe GitHub...', noFiles: 'Nu s-au găsit fișiere.', noMatch: 'Niciun fișier pentru acest OS.', dl: 'Descarcă', openGh: 'Deschide pe GitHub ↗', source: 'Sursă', latest: 'Ultima', files: 'fișiere', dlCount: 'desc.', all: 'Toate', other: 'Altele', universal: 'Universal' },
+      mo: { loadingMr: 'Se încarcă ultimele versiuni de pe Modrinth...', loadingGh: 'Se încarcă ultima lansare de pe GitHub...', noFiles: 'Nu s-au găsit fișiere.', noMatch: 'Niciun fișier pentru acest OS.', dl: 'Descarcă', openGh: 'Deschide pe GitHub ↗', source: 'Sursă', latest: 'Ultima', files: 'fișiere', dlCount: 'desc.', all: 'Toate', other: 'Altele', universal: 'Universal' },
+      hu: { loadingMr: 'Legújabb verziók betöltése a Modrinth-ról...', loadingGh: 'Legújabb kiadás betöltése a GitHub-ról...', noFiles: 'Nincsenek fájlok.', noMatch: 'Nincs fájl ehhez az OS-hez.', dl: 'Letöltés', openGh: 'Megnyitás GitHub-on ↗', source: 'Forrás', latest: 'Legújabb', files: 'fájl', dlCount: 'let.', all: 'Mind', other: 'Egyéb', universal: 'Univerzális' },
+      fr: { loadingMr: 'Chargement des dernières versions Modrinth...', loadingGh: 'Chargement de la dernière release GitHub...', noFiles: 'Aucun fichier disponible.', noMatch: 'Aucun fichier pour cet OS.', dl: 'Télécharger', openGh: 'Ouvrir sur GitHub ↗', source: 'Source', latest: 'Dernière', files: 'fichiers', dlCount: 'tél.', all: 'Tous', other: 'Autres', universal: 'Universel' },
+      es: { loadingMr: 'Cargando últimas versiones de Modrinth...', loadingGh: 'Cargando último lanzamiento de GitHub...', noFiles: 'No se encontraron archivos.', noMatch: 'Sin archivos para este OS.', dl: 'Descargar', openGh: 'Abrir en GitHub ↗', source: 'Fuente', latest: 'Última', files: 'archivos', dlCount: 'desc.', all: 'Todos', other: 'Otros', universal: 'Universal' },
+      tr: { loadingMr: 'Modrinth son sürümleri yükleniyor...', loadingGh: 'GitHub son sürümü yükleniyor...', noFiles: 'İndirilebilir dosya yok.', noMatch: 'Bu işletim sistemi için dosya yok.', dl: 'İndir', openGh: 'GitHub’da aç ↗', source: 'Kaynak', latest: 'Son', files: 'dosya', dlCount: 'ind.', all: 'Tümü', other: 'Diğer', universal: 'Evrensel' },
+      zh: { loadingMr: '正在从 Modrinth 获取最新版本...', loadingGh: '正在从 GitHub 获取最新发布...', noFiles: '未找到可下载文件。', noMatch: '该系统暂无对应文件。', dl: '下载', openGh: '在 GitHub 打开 ↗', source: '来源', latest: '最新', files: '个文件', dlCount: '下载', all: '全部', other: '其他', universal: '通用' },
+      ja: { loadingMr: 'Modrinth から最新バージョンを取得中...', loadingGh: 'GitHub から最新リリースを取得中...', noFiles: 'ファイルが見つかりません。', noMatch: 'このOS向けのファイルがありません。', dl: 'ダウンロード', openGh: 'GitHub で開く ↗', source: '配布元', latest: '最新', files: '件', dlCount: 'DL', all: 'すべて', other: 'その他', universal: '汎用' },
     };
 
+    let currentItems = [];
+    let activeOs = 'All';
+
     function tr() {
-      const lc = String(document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
-      return DL_I18N[lc] || DL_I18N.en;
+      const full = String(document.documentElement.lang || 'en').toLowerCase();
+      if (DL_I18N[full]) return DL_I18N[full];
+      const base = full.slice(0, 2);
+      return DL_I18N[base] || DL_I18N.en;
     }
     function esc(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -118,12 +156,65 @@
     }
     function detectOs(filename) {
       const f = String(filename || '').toLowerCase();
-      if (/\.exe$|\.msi$|win(dows|32|64)/i.test(f)) return 'Windows';
-      if (/\.dmg$|\.pkg$|mac(os)?|darwin|osx/i.test(f)) return 'macOS';
-      if (/\.appimage$|\.deb$|\.rpm$|\.flatpak$|\.tar\.gz$|linux/i.test(f)) return 'Linux';
-      if (/\.apk$|android/i.test(f)) return 'Android';
-      if (/\.jar$|\.zip$/i.test(f)) return 'Universal';
-      return 'File';
+      if (/\.sha256$|\.sha512$|\.sha1$|\.md5$|\.sig$|\.asc$|\.blockmap$|\.yml$|\.yaml$|\.json$|\.zsync$/.test(f)) return 'Other';
+      if (/\.exe$|\.msi$|\.appx$|\.msix$|\bwin(dows|32|64)?\b|[-_.]win[-_.]/i.test(f)) return 'Windows';
+      if (/\.dmg$|\.pkg$|\bmac(os)?\b|darwin|osx/i.test(f)) return 'macOS';
+      if (/\.appimage$|\.deb$|\.rpm$|\.flatpak$|\.snap$|\.pacman$|\.tar\.gz$|\.tar\.xz$|\.asar(\.gz)?$|\blinux\b/i.test(f)) return 'Linux';
+      if (/\.apk$|\.aab$|android/i.test(f)) return 'Android';
+      if (/\.jar$|\.zip$|\.mrpack$/.test(f)) return 'Universal';
+      return 'Other';
+    }
+    function osLabel(os, t) {
+      if (os === 'All') return t.all;
+      if (os === 'Other') return t.other;
+      if (os === 'Universal') return t.universal;
+      return os;
+    }
+    function renderFiltered() {
+      const t = tr();
+      const filtered = activeOs === 'All'
+        ? currentItems.filter((it) => it.os !== 'Other')
+        : currentItems.filter((it) => it.os === activeOs);
+      const list = filtered.length ? filtered : (activeOs === 'All' ? currentItems : []);
+      if (!list.length) {
+        bodyEl.innerHTML = `<div class="ml-dl-status">${esc(t.noMatch)}</div>`;
+        return;
+      }
+      bodyEl.innerHTML = list.map((it) => `
+        <div class="ml-dl-row">
+          <div style="min-width:0;flex:1;">
+            <div class="ml-dl-name"><span class="ml-dl-os" data-os="${esc(it.os)}">${esc(osLabel(it.os, t))}</span>${esc(it.name)}</div>
+            <div class="ml-dl-sub">${esc(it.sub)}</div>
+          </div>
+          <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${esc(it.btnLabel || t.dl)}</a>
+        </div>`).join('');
+    }
+    function renderFilters(items) {
+      const t = tr();
+      const order = ['Windows', 'macOS', 'Linux', 'Android', 'Universal', 'Other'];
+      const counts = {};
+      for (const it of items) counts[it.os] = (counts[it.os] || 0) + 1;
+      const present = order.filter((k) => counts[k] > 0);
+      if (present.length <= 1) {
+        filtersEl.style.display = 'none';
+        filtersEl.innerHTML = '';
+        return;
+      }
+      const primaryCount = items.filter((it) => it.os !== 'Other').length || items.length;
+      const tabs = [{ key: 'All', count: primaryCount }].concat(present.map((k) => ({ key: k, count: counts[k] })));
+      filtersEl.style.display = 'flex';
+      filtersEl.innerHTML = tabs.map((tab) => `
+        <button type="button" class="ml-dl-filter-btn${tab.key === activeOs ? ' is-active' : ''}" data-dl-os="${esc(tab.key)}">
+          <span>${esc(osLabel(tab.key, t))}</span>
+          <span class="ml-dl-filter-cnt">${tab.count}</span>
+        </button>`).join('');
+      filtersEl.querySelectorAll('[data-dl-os]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeOs = btn.getAttribute('data-dl-os') || 'All';
+          filtersEl.querySelectorAll('[data-dl-os]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderFiltered();
+        });
+      });
     }
     function close() { modal.style.display = 'none'; }
     closeBtn?.addEventListener('click', close);
@@ -136,31 +227,36 @@
       titleEl.textContent = name || slug;
       sourceEl.textContent = 'MODRINTH OFFICIAL RELEASES';
       metaEl.innerHTML = '';
+      filtersEl.style.display = 'none';
       bodyEl.innerHTML = `<div class="ml-dl-status">${esc(t.loadingMr)}</div>`;
+      currentItems = [];
+      activeOs = 'All';
       try {
         const res = await fetch(`https://api.modrinth.com/v2/project/${encodeURIComponent(slug)}/version`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const versions = await res.json();
-        const latest = Array.isArray(versions) ? versions.slice(0, 8) : [];
+        const latest = Array.isArray(versions) ? versions.slice(0, 12) : [];
         if (!latest.length) throw new Error(t.noFiles);
         const v0 = latest[0];
         const pub = v0.date_published ? String(v0.date_published).slice(0, 10) : '';
         metaEl.innerHTML = `<span>${esc(t.latest)}: <strong>${esc(v0.version_number)}</strong></span>${pub ? `<span>· ${esc(pub)}</span>` : ''}${v0.loaders?.length ? `<span>· ${esc(v0.loaders.join('/'))}</span>` : ''}<span>· ${esc(t.source)}: Modrinth CDN</span>`;
-        bodyEl.innerHTML = latest.map((v) => {
+        currentItems = latest.map((v) => {
           const f = (v.files && (v.files.find((x) => x.primary) || v.files[0])) || null;
-          if (!f) return '';
+          if (!f) return null;
           const os = detectOs(f.filename);
           const sz = fmtBytes(f.size);
           const mc = Array.isArray(v.game_versions) && v.game_versions.length ? v.game_versions.slice(-3).join(', ') : '';
           const dl = Number(v.downloads || 0).toLocaleString();
-          return `<div class="ml-dl-row">
-            <div style="min-width:0;flex:1;">
-              <div class="ml-dl-name"><span class="ml-dl-os">${esc(os)}</span>${esc(f.filename)}</div>
-              <div class="ml-dl-sub">v${esc(v.version_number)}${mc ? ` · MC ${esc(mc)}` : ''}${sz ? ` · ${sz}` : ''} · ${dl} ${esc(t.dlCount)} · ${esc(String(v.date_published || '').slice(0, 10))}</div>
-            </div>
-            <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${esc(t.dl)}</a>
-          </div>`;
-        }).join('');
+          return {
+            os,
+            name: f.filename,
+            sub: `v${v.version_number}${mc ? ` · MC ${mc}` : ''}${sz ? ` · ${sz}` : ''} · ${dl} ${t.dlCount} · ${String(v.date_published || '').slice(0, 10)}`,
+            url: f.url,
+            btnLabel: t.dl,
+          };
+        }).filter(Boolean);
+        renderFilters(currentItems);
+        renderFiltered();
       } catch (err) {
         bodyEl.innerHTML = `<div class="ml-dl-status">${esc(err?.message || 'Error')}</div>`;
       }
@@ -172,7 +268,10 @@
       titleEl.textContent = name || repo;
       sourceEl.textContent = `GITHUB RELEASES // ${repo}`;
       metaEl.innerHTML = '';
+      filtersEl.style.display = 'none';
       bodyEl.innerHTML = `<div class="ml-dl-status">${esc(t.loadingGh)}</div>`;
+      currentItems = [];
+      activeOs = 'All';
       const fallbackUrl = `https://github.com/${repo}/releases/latest`;
       try {
         const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
@@ -185,18 +284,15 @@
           bodyEl.innerHTML = `<div class="ml-dl-status"><a href="${esc(rel.html_url || fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${esc(t.openGh)}</a></div>`;
           return;
         }
-        bodyEl.innerHTML = assets.slice(0, 14).map((a) => {
-          const os = detectOs(a.name);
-          const sz = fmtBytes(a.size);
-          const dl = Number(a.download_count || 0).toLocaleString();
-          return `<div class="ml-dl-row">
-            <div style="min-width:0;flex:1;">
-              <div class="ml-dl-name"><span class="ml-dl-os">${esc(os)}</span>${esc(a.name)}</div>
-              <div class="ml-dl-sub">${sz} · ${dl} ${esc(t.dlCount)}</div>
-            </div>
-            <a href="${esc(a.browser_download_url)}" target="_blank" rel="noopener noreferrer" class="ml-dl-btn">${esc(t.dl)}</a>
-          </div>`;
-        }).join('');
+        currentItems = assets.map((a) => ({
+          os: detectOs(a.name),
+          name: a.name,
+          sub: `${fmtBytes(a.size)} · ${Number(a.download_count || 0).toLocaleString()} ${t.dlCount}`,
+          url: a.browser_download_url,
+          btnLabel: t.dl,
+        }));
+        renderFilters(currentItems);
+        renderFiltered();
       } catch (_) {
         try {
           const cacheRes = await fetch('/data/releases.json');
