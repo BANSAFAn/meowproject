@@ -6,10 +6,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MeowSkins — 3D Skin &amp; Cape Studio for XMCL, Ely.by, LittleSkin &amp; Mojang</title>
+    <title>MeowSkins — 3D Skin &amp; Cape System | MeowLab</title>
     <meta
       name="description"
-      content="Create your protected MeowSkins account, upload PNG skins and capes with live interactive 3D preview, connect XMCL via https://meowlab.fun/api/skins, and inspect Ely.by, LittleSkin, and Mojang players."
+      content="Create your protected MeowSkins account, upload PNG skins and capes with live interactive 3D preview, and connect any authlib-compatible Minecraft launcher via https://meowlab.fun/api/skins."
     />
     <link rel="canonical" href="https://meowlab.fun/skins/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -545,15 +545,16 @@
 
         <div class="stack">
           <section class="sheet">
-            <div class="kicker">MEOWSKINS // OWN API FOR XMCL</div>
+            <div class="kicker">MEOWSKINS // LAUNCHER API</div>
             <h1>MeowSkins Studio</h1>
             <p class="sub">
-              Керуй своїм скіном і плащем із живим 3D-переглядом, підключай <strong>XMCL</strong> через власний API MeowLab
-              та переглядай скіни гравців з <strong>MeowSkins, Mojang, Ely.by та LittleSkin</strong>.
+              Керуй своїм скіном і плащем із живим 3D-переглядом та підключай <strong>MeowSkins</strong> у будь-який лаунчер із підтримкою
+              сторонніх акаунт-сервісів (<code>authlib-injector</code>). У грі автоматично підтягуються скіни та плащі гравців із
+              <strong>MeowSkins, Ely.by, LittleSkin та Mojang</strong>!
             </p>
             <div class="api-strip">
               <div>
-                <div class="field-lbl" style="margin:0;">XMCL Third-party User Services URL</div>
+                <div class="field-lbl" style="margin:0;">Custom Auth / Skin Service Base URL</div>
                 <div class="api-url" id="ms-api-url">https://meowlab.fun/api/skins</div>
               </div>
               <button type="button" class="btn btn-accent btn-sm" id="ms-copy-api">Copy URL</button>
@@ -569,12 +570,12 @@
           </section>
 
           <section class="sheet">
-            <div class="kicker">CROSS-SERVICE VIEWER // ELY.BY · LITTLESKIN · MOJANG</div>
-            <h2>Пошук скінів та плащів з усіх сервісів</h2>
-            <p class="sub">Введи будь-який нікнейм — покажемо профілі з MeowSkins, Ely.by, LittleSkin і Mojang прямо на 3D-моделі.</p>
+            <div class="kicker">PLAYER LOOKUP</div>
+            <h2>Перевірити скін гравця</h2>
+            <p class="sub">Звичайний пошук гравця за нікнеймом із показом скіна й плаща прямо на 3D-моделі.</p>
             <form id="lookup-form" class="lookup-row">
-              <input id="lookup-nick" type="text" class="field-input" placeholder="BANSA, Notch, Jeb_..." autocomplete="off" />
-              <button type="submit" class="btn btn-accent" style="height:40px;padding:0 1.25rem;">Знайти в 3D</button>
+              <input id="lookup-nick" type="text" class="field-input" placeholder="BANSA, Notch, jeb_..." autocomplete="off" />
+              <button type="submit" class="btn btn-accent" style="height:40px;padding:0 1.25rem;">Переглянути в 3D</button>
             </form>
             <div class="player-chips">
               <button type="button" class="btn btn-sm" data-quick="Notch">Notch</button>
@@ -583,7 +584,7 @@
               <button type="button" class="btn btn-sm" data-quick="BANSA">BANSA</button>
             </div>
             <div id="lookup-status" class="status-bar" style="display:none;margin-top:0.75rem;"></div>
-            <div id="services-list" class="services-grid"></div>
+            <div id="services-list" class="services-grid" style="display:none;"></div>
           </section>
 
           <section class="sheet">
@@ -602,7 +603,7 @@
               <li><strong>Паролі:</strong> ніколи не зберігаються у відкритому вигляді — хешуються через <strong>PBKDF2-SHA256 (100 000 ітерацій) + випадкова сіль</strong>. Жоден API-ендпоінт не повертає хеш або сіль.</li>
               <li><strong>Захист власника:</strong> веб-керування працює тільки через підписану <strong>HttpOnly; Secure</strong> cookie після входу через Discord. Токен Discord одразу відкликається і не зберігається.</li>
               <li><strong>Захист від підбору:</strong> на <code>/authserver/authenticate</code> діє ліміт спроб входу (10 помилок / 5 хв → HTTP 429).</li>
-              <li><strong>Публічні дані:</strong> видимі тільки нік, UUID, модель і PNG скіна/плаща — це потрібно, щоб Minecraft і XMCL могли їх відображати.</li>
+              <li><strong>Публічні дані:</strong> видимі тільки нік, UUID, модель і PNG скіна/плаща — це потрібно, щоб Minecraft та лаунчери могли їх відображати.</li>
             </ul>
           </section>
         </div>
@@ -846,23 +847,8 @@
               return;
             }
             st.style.display = 'none';
-            listBox.innerHTML = sources.map((s, idx) => `
-              <button type="button" class="svc-card${idx === 0 ? ' is-active' : ''}" data-svc-idx="${idx}">
-                ${s.proxySkinUrl || s.skinUrl ? `<img src="${esc(s.proxySkinUrl || s.skinUrl)}" alt="${esc(s.service)}" />` : ''}
-                <div style="min-width:0;">
-                  <strong style="display:block;font-size:0.84rem;">${esc(s.service)}</strong>
-                  <span style="font-family:var(--mono);font-size:0.68rem;color:var(--muted);">${esc(s.model || 'classic')}${s.capeUrl ? ' · CAPE' : ''}</span>
-                </div>
-              </button>
-            `).join('');
-            const pick = (idx) => {
-              const s = sources[idx];
-              if (!s) return;
-              listBox.querySelectorAll('.svc-card').forEach((c) => c.classList.toggle('is-active', Number(c.dataset.svcIdx) === idx));
-              showOnStage(s.nickname || clean, s.service.toUpperCase(), s.proxySkinUrl || s.skinUrl, s.proxyCapeUrl || s.capeUrl || '', s.model);
-            };
-            listBox.querySelectorAll('.svc-card').forEach((btn) => btn.addEventListener('click', () => pick(Number(btn.dataset.svcIdx))));
-            pick(0);
+            const pick = sources.find((s) => s.skinUrl || s.capeUrl) || sources[0];
+            showOnStage(pick.nickname || clean, pick.service.toUpperCase(), pick.proxySkinUrl || pick.skinUrl, pick.proxyCapeUrl || pick.capeUrl || '', pick.model);
           } catch (_) {
             st.className = 'status-bar is-err';
             st.textContent = 'Не вдалося звернутися до /api/skins/resolve.';
@@ -920,7 +906,7 @@
               box.innerHTML = `
                 <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
                   <a href="/api/skins/auth/discord" class="btn btn-accent">Увійти через Discord (перевірка власника)</a>
-                  <span class="sub">1 Discord акаунт = 1 захищений нікнейм та пароль для XMCL</span>
+                  <span class="sub">1 Discord акаунт = 1 захищений нікнейм та пароль для лаунчера</span>
                 </div>
               `;
               return;
@@ -942,7 +928,7 @@
                     <input id="ms-nick" class="field-input" type="text" required pattern="[A-Za-z0-9_]{3,16}" value="${esc(acc ? acc.nickname : '')}" placeholder="BANSA" />
                   </div>
                   <div>
-                    <label class="field-lbl" for="ms-pass">Пароль для XMCL</label>
+                    <label class="field-lbl" for="ms-pass">Пароль для лаунчера</label>
                     <input id="ms-pass" class="field-input" type="password" ${acc ? '' : 'required'} minlength="6" autocomplete="new-password" placeholder="${acc ? 'Залиш порожнім, щоб не змінювати' : 'Мінімум 6 символів'}" />
                   </div>
                 </div>
@@ -1019,7 +1005,7 @@
               });
               const d = await r.json();
               if (!r.ok || !d.ok) { msg(`Помилка: ${d.error || r.status}`, true); return; }
-              msg(`Збережено акаунт ${d.account.nickname}. Можна входити в XMCL!`, false);
+              msg(`Збережено акаунт ${d.account.nickname}. Можна входити у лаунчер!`, false);
               loadAuth();
               loadRegistered();
             });

@@ -272,6 +272,18 @@ export function ensureSkinsSchema(sql) {
       private_jwk TEXT NOT NULL
     )
   `);
+  sql.exec(`
+    CREATE TABLE IF NOT EXISTS skin_ext_cache (
+      uuid TEXT PRIMARY KEY,
+      nickname TEXT NOT NULL,
+      nick_lower TEXT NOT NULL,
+      skin_url TEXT NOT NULL DEFAULT '',
+      cape_url TEXT NOT NULL DEFAULT '',
+      model TEXT NOT NULL DEFAULT 'classic',
+      service TEXT NOT NULL DEFAULT '',
+      expires_at INTEGER NOT NULL
+    )
+  `);
 }
 
 async function getOrCreateSigningKeys(sql) {
@@ -724,6 +736,94 @@ export async function handleSkinsDO(request, sql) {
     return corsJson(await buildSignedProfile(sql, row, origin, false));
   }
 
+  if (url.pathname === '/skins/cache-put' && request.method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch {}
+    const uuid = cleanUuid(body.uuid || '');
+    const nickname = String(body.nickname || '').trim();
+    if (!UUID_CLEAN_RE.test(uuid) || !nickname) return corsJson({ ok: false }, 400);
+    sql.exec(
+      `INSERT OR REPLACE INTO skin_ext_cache
+       (uuid, nickname, nick_lower, skin_url, cape_url, model, service, expires_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      uuid,
+      nickname,
+      nickname.toLowerCase(),
+      String(body.skinUrl || ''),
+      String(body.capeUrl || ''),
+      body.model === 'slim' ? 'slim' : 'classic',
+      String(body.service || ''),
+      now + 1000 * 60 * 30
+    );
+    return corsJson({ ok: true });
+  }
+
+  if (url.pathname === '/skins/cache-get' && request.method === 'GET') {
+    const uuid = cleanUuid(url.searchParams.get('uuid') || '');
+    const nick = String(url.searchParams.get('nick') || '').trim().toLowerCase();
+    const rows = uuid
+      ? sql.exec('SELECT uuid, nickname, skin_url, cape_url, model, service, expires_at FROM skin_ext_cache WHERE uuid = ? LIMIT 1', uuid).toArray()
+      : sql.exec('SELECT uuid, nickname, skin_url, cape_url, model, service, expires_at FROM skin_ext_cache WHERE nick_lower = ? LIMIT 1', nick).toArray();
+    if (!rows.length || Number(rows[0].expires_at) < now) return corsJson({ ok: false }, 404);
+    const r = rows[0];
+    const unsigned = url.searchParams.get('unsigned') === 'true';
+    const textures = {};
+    if (r.skin_url) {
+      textures.SKIN = { url: String(r.skin_url), metadata: { model: r.model === 'slim' ? 'slim' : 'default' } };
+    }
+    if (r.cape_url) {
+      textures.CAPE = { url: String(r.cape_url) };
+    }
+    const value = bufToB64(
+      enc.encode(
+        JSON.stringify({
+          timestamp: now,
+          profileId: String(r.uuid),
+          profileName: String(r.nickname),
+          textures,
+        })
+      )
+    );
+    const prop = { name: 'textures', value };
+    if (!unsigned) prop.signature = await signTextureValue(sql, value);
+    return corsJson({
+      ok: true,
+      id: String(r.uuid),
+      name: String(r.nickname),
+      service: String(r.service || ''),
+      profile: { id: String(r.uuid), name: String(r.nickname), properties: [prop] },
+    });
+  }
+
+  if (url.pathname === '/skins/sign-external' && request.method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch {}
+    const uuid = cleanUuid(body.uuid || '');
+    const nickname = String(body.nickname || '').trim();
+    if (!UUID_CLEAN_RE.test(uuid) || !nickname) return corsJson({ ok: false }, 400);
+    const unsigned = Boolean(body.unsigned);
+    const textures = {};
+    if (body.skinUrl) {
+      textures.SKIN = { url: String(body.skinUrl), metadata: { model: body.model === 'slim' ? 'slim' : 'default' } };
+    }
+    if (body.capeUrl) {
+      textures.CAPE = { url: String(body.capeUrl) };
+    }
+    const value = bufToB64(
+      enc.encode(
+        JSON.stringify({
+          timestamp: now,
+          profileId: uuid,
+          profileName: nickname,
+          textures,
+        })
+      )
+    );
+    const prop = { name: 'textures', value };
+    if (!unsigned) prop.signature = await signTextureValue(sql, value);
+    return corsJson({ ok: true, profile: { id: uuid, name: nickname, properties: [prop] } });
+  }
+
   if (url.pathname === '/skins/bulk-profiles' && request.method === 'POST') {
     let list = [];
     try { list = await request.json(); } catch {}
@@ -1103,23 +1203,114 @@ export async function handleSkinsHttp(request, env, url, stub) {
     return stub.fetch(`https://stats.internal/skins/hasJoined?${qs}&${originParam}`, { method: 'GET' });
   }
   if (p === '/api/profiles/minecraft' && request.method === 'POST') {
-    return stub.fetch(`https://stats.internal/skins/bulk-profiles?${originParam}`, { method: 'POST', body: request.body, headers: request.headers });
+    let list = [];
+    try { list = await request.json(); } catch {}
+    if (!Array.isArray(list)) return corsJson([]);
+    const localRes = await stub.fetch(`https://stats.internal/skins/bulk-profiles?${originParam}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(list),
+    });
+    const found = localRes.ok ? await localRes.json() : [];
+    const seen = new Set(found.map((f) => String(f.name || '').toLowerCase()));
+    for (const rawName of list.slice(0, 12)) {
+      const n = String(rawName || '').trim();
+      if (!NICK_RE.test(n) || seen.has(n.toLowerCase())) continue;
+      const cached = await stub.fetch(`https://stats.internal/skins/cache-get?nick=${encodeURIComponent(n)}`);
+      if (cached.ok) {
+        const cData = await cached.json();
+        found.push({ id: cData.id, name: cData.name });
+        seen.add(n.toLowerCase());
+        continue;
+      }
+      const ext = await resolveFromExternal(n, '', url.origin);
+      const best = ext.find((s) => s.skinUrl || s.capeUrl);
+      if (best) {
+        const extUuid = best.uuid && UUID_CLEAN_RE.test(best.uuid) ? best.uuid : await deterministicUuid(best.nickname || n);
+        await stub.fetch('https://stats.internal/skins/cache-put', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            uuid: extUuid,
+            nickname: best.nickname || n,
+            skinUrl: best.skinUrl,
+            capeUrl: best.capeUrl,
+            model: best.model,
+            service: best.service,
+          }),
+        });
+        found.push({ id: extUuid, name: best.nickname || n });
+        seen.add(n.toLowerCase());
+      }
+    }
+    return corsJson(found);
   }
   const singleProfileMatch = p.match(/^\/api\/users\/profiles\/minecraft\/([A-Za-z0-9_]{3,16})$/);
   if (singleProfileMatch && request.method === 'GET') {
-    const res = await stub.fetch(`https://stats.internal/skins/lookup?nick=${encodeURIComponent(singleProfileMatch[1])}&${originParam}`);
-    if (!res.ok) return new Response(null, { status: 204 });
-    const data = await res.json();
-    return corsJson({ id: data.account.uuid, name: data.account.nickname });
+    const nick = singleProfileMatch[1];
+    const res = await stub.fetch(`https://stats.internal/skins/lookup?nick=${encodeURIComponent(nick)}&${originParam}`);
+    if (res.ok) {
+      const data = await res.json();
+      return corsJson({ id: data.account.uuid, name: data.account.nickname });
+    }
+    const cached = await stub.fetch(`https://stats.internal/skins/cache-get?nick=${encodeURIComponent(nick)}`);
+    if (cached.ok) {
+      const cData = await cached.json();
+      return corsJson({ id: cData.id, name: cData.name });
+    }
+    const ext = await resolveFromExternal(nick, '', url.origin);
+    const best = ext.find((s) => s.skinUrl || s.capeUrl);
+    if (!best) return new Response(null, { status: 204 });
+    const extUuid = best.uuid && UUID_CLEAN_RE.test(best.uuid) ? best.uuid : await deterministicUuid(best.nickname || nick);
+    await stub.fetch('https://stats.internal/skins/cache-put', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        uuid: extUuid,
+        nickname: best.nickname || nick,
+        skinUrl: best.skinUrl,
+        capeUrl: best.capeUrl,
+        model: best.model,
+        service: best.service,
+      }),
+    });
+    return corsJson({ id: extUuid, name: best.nickname || nick });
   }
   const sessProfMatch = p.match(/^\/sessionserver\/session\/minecraft\/profile\/([0-9a-f-]{32,36})$/i);
   if (sessProfMatch && request.method === 'GET') {
     const unsigned = url.searchParams.get('unsigned') === 'true';
     const uuid = sessProfMatch[1];
     const res = await stub.fetch(`https://stats.internal/skins/lookup?uuid=${encodeURIComponent(uuid)}&unsigned=${unsigned}&${originParam}`);
-    if (!res.ok) return new Response(null, { status: 204 });
-    const data = await res.json();
-    return corsJson(data.profile);
+    if (res.ok) {
+      const data = await res.json();
+      return corsJson(data.profile);
+    }
+    const cached = await stub.fetch(`https://stats.internal/skins/cache-get?uuid=${encodeURIComponent(uuid)}&unsigned=${unsigned}`);
+    if (cached.ok) {
+      const cData = await cached.json();
+      return corsJson(cData.profile);
+    }
+    const mojangProf = await fetchJsonSafe(`https://sessionserver.mojang.com/session/minecraft/profile/${encodeURIComponent(cleanUuid(uuid))}`);
+    const mojangTex = decodeTexturesProp(mojangProf);
+    if (mojangProf?.name && mojangTex) {
+      const signRes = await stub.fetch('https://stats.internal/skins/sign-external', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          uuid: cleanUuid(uuid),
+          nickname: mojangProf.name,
+          skinUrl: mojangTex.skinUrl,
+          capeUrl: mojangTex.capeUrl,
+          model: mojangTex.model,
+          unsigned,
+        }),
+      });
+      if (signRes.ok) {
+        const sd = await signRes.json();
+        return corsJson(sd.profile);
+      }
+    }
+    return new Response(null, { status: 204 });
   }
 
   return corsJson({ ok: false, error: 'not_found' }, 404);
