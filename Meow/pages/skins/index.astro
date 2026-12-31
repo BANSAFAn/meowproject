@@ -717,15 +717,18 @@ const langEntries = Object.entries(SKINS_I18N).map(([code, v]) => ({ code, label
         }
         langSel?.addEventListener('change', (e) => {
           applyLang(e.target.value);
-        });
-        window.addEventListener('meow:langchange', (e) => {
-          const next = e && e.detail && e.detail.lang;
-          if (next) applyLang(next);
-        });
-        window.dispatchEvent(new CustomEvent('meow:sync-header-lang', { detail: { lang: curLang } }));
           loadAuth();
           loadRegistered();
         });
+        window.addEventListener('meow:langchange', (e) => {
+          const next = e && e.detail && e.detail.lang;
+          if (next) {
+            applyLang(next);
+            loadAuth();
+            loadRegistered();
+          }
+        });
+        window.dispatchEvent(new CustomEvent('meow:sync-header-lang', { detail: { lang: curLang } }));
 
         const themeBtn = document.getElementById('ms-theme-btn');
         themeBtn?.addEventListener('click', () => {
