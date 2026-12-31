@@ -287,8 +287,8 @@ const langEntries = Object.entries(SKINS_I18N).map(([code, v]) => ({ code, label
         50% { transform: rotateX(18deg); }
       }
       @keyframes capeWave {
-        0%, 100% { transform: rotateX(12deg); }
-        50% { transform: rotateX(24deg); }
+        0%, 100% { transform: rotateX(-8deg); }
+        50% { transform: rotateX(-20deg); }
       }
       .rig-wrap.is-anim #arm-r { animation: armSwingA 1.4s ease-in-out infinite; }
       .rig-wrap.is-anim #arm-l { animation: armSwingB 1.4s ease-in-out infinite; }
@@ -884,22 +884,44 @@ const langEntries = Object.entries(SKINS_I18N).map(([code, v]) => ({ code, label
           rig.appendChild(makeBox('leg-l', 4, 12, 4, -6, 2, 12, 0, leftLegUv, curSkinImg, isLegacy));
 
           if (showCape && curCapeImg) {
-            const cw = curCapeImg.width === 22 ? 10 : 10;
+            const cw = 10;
             const ch = 16;
+            const cd = 1;
+            const anchor = document.createElement('div');
+            anchor.className = 'mc-part';
+            anchor.id = 'cape-anchor';
+            anchor.style.left = '0px';
+            anchor.style.top = `${-6 * S}px`;
+            anchor.style.transform = `translateZ(${-2.6 * S}px)`;
+
             const cape = document.createElement('div');
             cape.className = 'mc-part';
             cape.id = 'cape-part';
             cape.style.left = '0px';
-            cape.style.top = `${-5.5 * S}px`;
-            cape.style.transformOrigin = `0px ${-8 * S}px 0px`;
-            cape.style.transform = `translateZ(${-2.6 * S}px) rotateX(12deg)`;
-            const backFace = makeFace(cw, ch, sliceTex(curCapeImg, 1, 1, 10, 16, false), `translateZ(${-0.5 * S}px) rotateY(180deg)`, '#b71c1c');
+            cape.style.top = '0px';
+            cape.style.transformOrigin = '0px 0px 0px';
+            cape.style.transform = 'rotateX(-8deg)';
+
+            const backFace = makeFace(cw, ch, sliceTex(curCapeImg, 1, 1, 10, 16, false), `rotateY(180deg) translateZ(${0.5 * S}px)`, '#b71c1c');
             const frontFace = makeFace(cw, ch, sliceTex(curCapeImg, 12, 1, 10, 16, false), `translateZ(${0.5 * S}px)`, '#8e0000');
-            frontFace.style.top = '0px';
+            const rightFace = makeFace(cd, ch, sliceTex(curCapeImg, 0, 1, 1, 16, false), `rotateY(-90deg) translateZ(${5 * S}px)`, '#7f1d1d');
+            const leftFace = makeFace(cd, ch, sliceTex(curCapeImg, 11, 1, 1, 16, false), `rotateY(90deg) translateZ(${5 * S}px)`, '#7f1d1d');
+            const topFace = makeFace(cw, cd, sliceTex(curCapeImg, 1, 0, 10, 1, false), 'rotateX(90deg)', '#7f1d1d');
+            const bottomFace = makeFace(cw, cd, sliceTex(curCapeImg, 11, 0, 10, 1, false), 'rotateX(-90deg)', '#7f1d1d');
+
             backFace.style.top = '0px';
-            cape.appendChild(frontFace);
-            cape.appendChild(backFace);
-            rig.appendChild(cape);
+            frontFace.style.top = '0px';
+            rightFace.style.top = '0px';
+            leftFace.style.top = '0px';
+            topFace.style.top = `${-0.5 * S}px`;
+            bottomFace.style.top = `${15.5 * S}px`;
+
+            [backFace, frontFace, rightFace, leftFace, topFace, bottomFace].forEach((f) => {
+              f.style.backfaceVisibility = 'hidden';
+              cape.appendChild(f);
+            });
+            anchor.appendChild(cape);
+            rig.appendChild(anchor);
           }
 
           applyRigRot();

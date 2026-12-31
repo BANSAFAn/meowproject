@@ -677,6 +677,75 @@
         "Праверыць статус любога IP (/tools/)",
         "MeowLab Open API"
       ]
+    },
+    "meowskins-launch": {
+      "category": "Навіны і рэлізы",
+      "title": "MeowSkins 2.0: поўны гід — акаўнт, лаўнчары, плагіны і injecs-skinmeow",
+      "summary": "Як працуе MeowSkins, што ўводзіць для акаўнта (Discord, нік, пароль, 2FA), як падключыць любы лаўнчар, паставіць універсальныя плагіны на сервер з injecs-skinmeow.jar і запусціць API на Go.",
+      "sections": [
+        {
+          "heading": "Як працуе MeowSkins",
+          "paragraphs": [
+            "MeowSkins — бясплатная сістэма скінаў і плашчоў на meowlab.fun/skins/ з API https://meowlab.fun/api/skins.",
+            "У гульні скіны аўтаматычна шукаюцца ў ланцужку MeowSkins → Mojang → Ely.by → LittleSkin і падпісваюцца RSA-2048."
+          ],
+          "images": [
+            {
+              "src": "/images/news-meowskins-guide-cover.jpg",
+              "alt": "MeowSkins 2.0 guide cover illustration",
+              "caption": "MeowSkins 2.0: 3D-студыя, плагіны, injecs-skinmeow.jar і 2FA."
+            }
+          ]
+        },
+        {
+          "heading": "Што ўводзіць для акаўнта",
+          "paragraphs": [
+            "Адкрый https://meowlab.fun/skins/:"
+          ],
+          "bullets": [
+            "Уваход праз Discord (1 акаўнт = 1 нік).",
+            "Нік Minecraft: 3–16 сімвалаў (A–Z, a–z, 0–9, _).",
+            "Пароль: ад 6 сімвалаў (PBKDF2-SHA256, праглядзець немагчыма).",
+            "PNG скіна (64×64 / 64×32) і плашча (64×32 / 22×17).",
+            "2FA: уваход у фармаце нік-КОД + пароль."
+          ]
+        },
+        {
+          "heading": "Як дадаць у лаўнчар",
+          "paragraphs": [
+            "У любым лаўнчары з authlib-injector:"
+          ],
+          "bullets": [
+            "Дадай сторонні сэрвіс аўтарызацыі.",
+            "Устаў https://meowlab.fun/api/skins",
+            "Увайдзі з нікам (ці нік-КОД) і паролем."
+          ]
+        },
+        {
+          "heading": "Як дадаць на сервер",
+          "paragraphs": [
+            "Універсальныя .jar-плагіны (Java 8+, MC 1.7.10 – 1.21.11 & 26.x (26.1–26.4.1, Java 25)) і injecs-skinmeow.jar:"
+          ],
+          "bullets": [
+            "Paper / Purpur / Spigot / Folia 26.x (26.1–26.4.1, Java 25): MeowSkins-Paper-Spigot-26.x.jar (paper-plugin.yml + plugin.yml, api-version: 26.1).",
+            "Paper/Spigot/Bukkit/Purpur/Folia: MeowSkins-Paper-Spigot-Universal.jar у plugins/.",
+            "Velocity 3.x: MeowSkins-Velocity-Universal.jar у plugins/.",
+            "BungeeCord/Waterfall: MeowSkins-BungeeCord-Universal.jar у plugins/.",
+            "Агент JVM: -javaagent:injecs-skinmeow.jar=https://meowlab.fun/api/skins"
+          ]
+        },
+        {
+          "heading": "API на Go",
+          "paragraphs": [
+            "Папка api-go/ змяшчае аўтаномную версію API на чыстым Go з Dockerfile і аўтазборкай рэлізаў у GitHub Actions."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Адкрыць MeowSkins Studio",
+        "Рэлізы (GitHub)",
+        "Рэпазіторый meow-skins"
+      ]
     }
   }
 }

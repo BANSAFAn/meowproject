@@ -677,6 +677,74 @@
         "Comprobar el estado de cualquier IP (/tools/)",
         "MeowLab Open API"
       ]
+    },
+    "meowskins-launch": {
+      "category": "Noticias y lanzamientos",
+      "title": "Guía completa de MeowSkins 2.0: cuenta, launchers, plugins y injecs-skinmeow",
+      "summary": "Cómo funciona MeowSkins, qué introducir para la cuenta (Discord, nick, contraseña, 2FA), añadirlo a cualquier launcher, plugins universales con injecs-skinmeow.jar y la API en Go.",
+      "sections": [
+        {
+          "heading": "Cómo funciona MeowSkins",
+          "paragraphs": [
+            "MeowSkins es el sistema gratuito de skins y capas de MeowLab en meowlab.fun/skins/ (API: https://meowlab.fun/api/skins).",
+            "En el juego resuelve texturas automáticamente entre MeowSkins → Mojang → Ely.by → LittleSkin con firma RSA-2048."
+          ],
+          "images": [
+            {
+              "src": "/images/news-meowskins-guide-cover.jpg",
+              "alt": "MeowSkins 2.0 guide cover illustration",
+              "caption": "MeowSkins 2.0: estudio 3D, plugins universales, injecs-skinmeow.jar y 2FA."
+            }
+          ]
+        },
+        {
+          "heading": "Qué introducir para tu cuenta",
+          "paragraphs": [
+            "Abre https://meowlab.fun/skins/:"
+          ],
+          "bullets": [
+            "Inicia sesión con Discord (1 cuenta = 1 nick protegido).",
+            "Nick de Minecraft: 3–16 caracteres.",
+            "Contraseña: mín. 6 caracteres (hash PBKDF2-SHA256).",
+            "PNG de skin (64×64 / 64×32) y capa (64×32 / 22×17).",
+            "2FA opcional: formato nick-CÓDIGO + contraseña."
+          ]
+        },
+        {
+          "heading": "Añadir a tu launcher",
+          "paragraphs": [
+            "Añade un servidor authlib-injector:"
+          ],
+          "bullets": [
+            "URL: https://meowlab.fun/api/skins",
+            "Entra con tu nick (o nick-CÓDIGO) y contraseña."
+          ]
+        },
+        {
+          "heading": "Instalar en un servidor Minecraft",
+          "paragraphs": [
+            "Plugins .jar universales (Java 8+, 1.7.10 – 1.21.11 & 26.x (26.1–26.4.1, Java 25)) y injecs-skinmeow.jar:"
+          ],
+          "bullets": [
+            "Paper / Purpur / Spigot / Folia 26.x (26.1–26.4.1, Java 25): MeowSkins-Paper-Spigot-26.x.jar (paper-plugin.yml + plugin.yml, api-version: 26.1).",
+            "Paper/Spigot/Purpur/Folia: MeowSkins-Paper-Spigot-Universal.jar.",
+            "Velocity 3.x: MeowSkins-Velocity-Universal.jar.",
+            "BungeeCord: MeowSkins-BungeeCord-Universal.jar.",
+            "Agente JVM: -javaagent:injecs-skinmeow.jar=https://meowlab.fun/api/skins"
+          ]
+        },
+        {
+          "heading": "API en Go",
+          "paragraphs": [
+            "La carpeta api-go/ incluye la API en Go puro con Dockerfile y compilaciones automáticas en GitHub Actions."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Abrir MeowSkins Studio",
+        "Lanzamientos (GitHub)",
+        "Repositorio meow-skins"
+      ]
     }
   }
 }

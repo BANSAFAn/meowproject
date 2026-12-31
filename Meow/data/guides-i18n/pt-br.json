@@ -17,57 +17,75 @@
   },
   "guides": {
     "meowskins-launch": {
-      "category": "Notícias e Lançamentos",
-      "title": "Apresentando o MeowSkins 1.0: Sistema Próprio de Skins e Capas, 2FA e Ponte Zig",
-      "summary": "O MeowLab lança seu estúdio gratuito e aberto de skins e capas com prévia 3D ao vivo, 2FA opcional no formato nick-CÓDIGO, resolução automática de Ely.by/LittleSkin/Mojang no jogo e ponte universal para servidores em Zig v1.0.0.",
+      "category": "Notícias e lançamentos",
+      "title": "Guia completo do MeowSkins 2.0: como funciona, conta, launchers, plugins e injecs-skinmeow",
+      "summary": "Guia passo a passo do MeowSkins: resolução entre serviços, o que preencher na conta (Discord, nick, senha, 2FA), como conectar qualquer launcher, instalar plugins universais com injecs-skinmeow.jar e hospedar a API em Go.",
       "sections": [
         {
-          "heading": "O que é o MeowSkins",
+          "heading": "Como o MeowSkins funciona",
           "paragraphs": [
-            "O MeowSkins é o sistema aberto de skins, capas e authlib-injector do MeowLab, disponível em meowlab.fun/skins/. Conecte qualquer launcher compatível usando a URL base https://meowlab.fun/api/skins.",
-            "O repositório oficial BANSAFAn/meow-skins reúne o registro alternativo no GitHub e o primeiro lançamento v1.0.0 da ponte para servidores."
+            "MeowSkins é o sistema gratuito e aberto de skins, capas e autenticação da MeowLab em meowlab.fun/skins/, compatível com authlib-injector em https://meowlab.fun/api/skins.",
+            "No jogo, as texturas são resolvidas automaticamente em MeowSkins → Mojang → Ely.by → LittleSkin, com cache de 30 minutos e assinatura RSA-2048."
           ],
           "images": [
             {
-              "src": "/images/news-meowskins-cover.jpg",
-              "caption": "Ecossistema MeowSkins 1.0: prévia 3D de skins e capas, proteção de conta e ponte de servidor em Zig.",
-              "alt": "Ilustração de capa do MeowSkins 1.0"
+              "src": "/images/news-meowskins-guide-cover.jpg",
+              "alt": "MeowSkins 2.0 guide cover illustration",
+              "caption": "MeowSkins 2.0: estúdio 3D de skins e capas, plugins universais, injecs-skinmeow.jar e 2FA."
             }
           ]
         },
         {
-          "heading": "1. Skins de Ely.by, LittleSkin e Mojang direto no jogo",
+          "heading": "Conta — o que preencher",
           "paragraphs": [
-            "Ao jogar pelo MeowSkins, os endpoints resolvem automaticamente MeowSkins → Mojang → Ely.by → LittleSkin, armazenam em cache por 30 minutos e reassinam as texturas com RSA-2048."
+            "Abra https://meowlab.fun/skins/ e preencha:"
+          ],
+          "bullets": [
+            "Login com Discord: 1 conta Discord = 1 nick protegido.",
+            "Nick do Minecraft: 3–16 caracteres (A–Z, a–z, 0–9, _).",
+            "Senha do launcher: mínimo 6 caracteres (hash PBKDF2-SHA256 com 100.000 iterações; nunca pode ser visualizada).",
+            "PNG de skin (64×64 ou 64×32) e capa (64×32 ou 22×17) com prévia 3D.",
+            "2FA opcional: entre usando nick-CÓDIGO + senha.",
+            "Excluir conta remove todos os dados e sessões permanentemente."
           ]
         },
         {
-          "heading": "2. Proteção do dono, senhas sem visualização e 2FA (nick-CÓDIGO)",
+          "heading": "Como adicionar ao seu launcher",
           "paragraphs": [
-            "Cada nick é verificado via Discord (1 conta Discord = 1 nick protegido)."
+            "Em qualquer launcher compatível com authlib-injector:"
           ],
           "bullets": [
-            "As senhas são armazenadas apenas como hash PBKDF2-SHA256 (100.000 iterações + salt) e nunca podem ser visualizadas novamente.",
-            "2FA opcional: entre no launcher usando nick-CÓDIGO. O código reutilizável é exibido apenas uma vez.",
-            "Trocar a senha revoga tokens ativos e gera um novo código 2FA automaticamente.",
-            "O botão de exclusão remove permanentemente conta, senha, 2FA e sessões."
+            "Adicione um servidor de autenticação personalizado (authlib-injector).",
+            "Informe a URL base: https://meowlab.fun/api/skins",
+            "Entre com seu nick (ou nick-CÓDIGO com 2FA) e senha."
           ]
         },
         {
-          "heading": "3. Ponte universal para servidores em Zig v1.0.0",
+          "heading": "Como adicionar ao servidor Minecraft",
           "paragraphs": [
-            "Feita em Zig sem dependências externas, a ponte meowskins-server funciona fora da JVM via authlib-injector com Vanilla, Paper, Spigot, Purpur, Folia, Fabric, Forge, NeoForge e Velocity (1.7.2 – 1.21.x+)."
+            "Plugins universais .jar (Java 8+, MC 1.7.10 – 1.21.11 & 26.x (26.1–26.4.1, Java 25)) e injecs-skinmeow.jar nos Releases:"
           ],
           "bullets": [
-            "Binários prontos: Windows x86_64 (922 KB), Linux x86_64 (592 KB) e Linux aarch64 (539 KB).",
-            "meowskins-server start --jar server.jar baixa o authlib-injector automaticamente e inicia o servidor.",
-            "meowskins-server proxy executa um proxy HTTP local com /healthz."
+            "Paper / Purpur / Spigot / Folia 26.x (26.1–26.4.1, Java 25): MeowSkins-Paper-Spigot-26.x.jar (paper-plugin.yml + plugin.yml, api-version: 26.1).",
+            "Paper/Spigot/Bukkit/Purpur/Folia: MeowSkins-Paper-Spigot-Universal.jar em plugins/.",
+            "Velocity 3.x: MeowSkins-Velocity-Universal.jar em plugins/.",
+            "BungeeCord/Waterfall: MeowSkins-BungeeCord-Universal.jar em plugins/.",
+            "Agente JVM: java -Xmx4G -javaagent:injecs-skinmeow.jar=https://meowlab.fun/api/skins -jar server.jar nogui."
+          ]
+        },
+        {
+          "heading": "API em Go (self-hosting)",
+          "paragraphs": [
+            "A pasta api-go/ traz a API reescrita em Go puro sem dependências externas, com Dockerfile e binários automáticos no GitHub Actions."
+          ],
+          "bullets": [
+            "cd api-go && go build -o meowskins-api-go ."
           ]
         }
       ],
       "relatedLinks": [
         "Abrir MeowSkins Studio",
-        "Baixar v1.0.0 (GitHub)",
+        "Releases (GitHub)",
         "Repositório meow-skins"
       ]
     },

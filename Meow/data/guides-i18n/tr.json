@@ -677,6 +677,74 @@
         "Herhangi bir IP'nin durumunu kontrol et (/tools/)",
         "MeowLab Open API"
       ]
+    },
+    "meowskins-launch": {
+      "category": "Haberler ve sürümler",
+      "title": "MeowSkins 2.0 rehberi: hesap, başlatıcı, sunucu eklentileri ve injecs-skinmeow",
+      "summary": "MeowSkins nasıl çalışır, hesap için ne girilir (Discord, kullanıcı adı, şifre, 2FA), başlatıcı ve injecs-skinmeow.jar destekli sunucu eklentileri kurulumu ve Go API.",
+      "sections": [
+        {
+          "heading": "MeowSkins nasıl çalışır",
+          "paragraphs": [
+            "MeowSkins, meowlab.fun/skins/ adresindeki ücretsiz skin ve pelerin sistemidir (API: https://meowlab.fun/api/skins).",
+            "Oyun içinde dokular MeowSkins → Mojang → Ely.by → LittleSkin sırasıyla RSA-2048 imzasıyla yüklenir."
+          ],
+          "images": [
+            {
+              "src": "/images/news-meowskins-guide-cover.jpg",
+              "alt": "MeowSkins 2.0 guide cover illustration",
+              "caption": "MeowSkins 2.0: 3D stüdyo, evrensel eklentiler, injecs-skinmeow.jar ve 2FA."
+            }
+          ]
+        },
+        {
+          "heading": "Hesap için girilecekler",
+          "paragraphs": [
+            "https://meowlab.fun/skins/ adresini aç:"
+          ],
+          "bullets": [
+            "Discord ile giriş (1 hesap = 1 korumalı nick).",
+            "Minecraft nicki: 3–16 karakter.",
+            "Şifre: en az 6 karakter (PBKDF2-SHA256).",
+            "PNG skin (64×64 / 64×32) ve pelerin (64×32 / 22×17).",
+            "İsteğe bağlı 2FA: nick-KOD + şifre."
+          ]
+        },
+        {
+          "heading": "Başlatıcıya ekleme",
+          "paragraphs": [
+            "authlib-injector destekli başlatıcıda:"
+          ],
+          "bullets": [
+            "URL: https://meowlab.fun/api/skins",
+            "Nick (veya nick-KOD) ve şifrenle giriş yap."
+          ]
+        },
+        {
+          "heading": "Sunucuya kurulum",
+          "paragraphs": [
+            "Evrensel .jar eklentileri (Java 8+, 1.7.10 – 1.21.11 & 26.x (26.1–26.4.1, Java 25)) ve injecs-skinmeow.jar:"
+          ],
+          "bullets": [
+            "Paper / Purpur / Spigot / Folia 26.x (26.1–26.4.1, Java 25): MeowSkins-Paper-Spigot-26.x.jar (paper-plugin.yml + plugin.yml, api-version: 26.1).",
+            "Paper/Spigot/Purpur/Folia: MeowSkins-Paper-Spigot-Universal.jar.",
+            "Velocity 3.x: MeowSkins-Velocity-Universal.jar.",
+            "BungeeCord: MeowSkins-BungeeCord-Universal.jar.",
+            "JVM ajanı: -javaagent:injecs-skinmeow.jar=https://meowlab.fun/api/skins"
+          ]
+        },
+        {
+          "heading": "Go API",
+          "paragraphs": [
+            "api-go/ klasörü bağımlılıksız Go API sunucusu, Dockerfile ve GitHub Actions otomatik sürüm derlemelerini içerir."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "MeowSkins Studio’yu aç",
+        "Sürümler (GitHub)",
+        "meow-skins deposu"
+      ]
     }
   }
 }

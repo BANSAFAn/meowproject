@@ -677,6 +677,74 @@
         "Bármely IP állapotának ellenőrzése (/tools/)",
         "MeowLab Open API"
       ]
+    },
+    "meowskins-launch": {
+      "category": "Hírek és kiadások",
+      "title": "MeowSkins 2.0 útmutató: fiók, launcherek, szerverpluginek és injecs-skinmeow",
+      "summary": "Hogyan működik a MeowSkins, mit kell megadni a fiókhoz (Discord, név, jelszó, 2FA), hogyan csatlakoztasd a launchert, univerzális pluginok injecs-skinmeow.jar-ral és Go API.",
+      "sections": [
+        {
+          "heading": "Hogyan működik a MeowSkins",
+          "paragraphs": [
+            "A MeowSkins a MeowLab ingyenes skin- és köpenyrendszere (meowlab.fun/skins/, API: https://meowlab.fun/api/skins).",
+            "Játék közben automatikusan feloldja a textúrákat: MeowSkins → Mojang → Ely.by → LittleSkin, RSA-2048 aláírással."
+          ],
+          "images": [
+            {
+              "src": "/images/news-meowskins-guide-cover.jpg",
+              "alt": "MeowSkins 2.0 guide cover illustration",
+              "caption": "MeowSkins 2.0: 3D stúdió, szerverpluginek, injecs-skinmeow.jar és 2FA."
+            }
+          ]
+        },
+        {
+          "heading": "Mit adj meg a fiókhoz",
+          "paragraphs": [
+            "Nyisd meg: https://meowlab.fun/skins/"
+          ],
+          "bullets": [
+            "Discord belépés (1 fiók = 1 védett név).",
+            "Minecraft név: 3–16 karakter.",
+            "Jelszó: legalább 6 karakter (PBKDF2-SHA256 hash).",
+            "PNG skin (64×64 / 64×32) és köpeny (64×32 / 22×17).",
+            "Opcionális 2FA: név-KÓD + jelszó formátum."
+          ]
+        },
+        {
+          "heading": "Launcher csatlakoztatása",
+          "paragraphs": [
+            "Adj hozzá authlib-injector szervert:"
+          ],
+          "bullets": [
+            "URL: https://meowlab.fun/api/skins",
+            "Lépj be névvel (vagy név-KÓD) és jelszóval."
+          ]
+        },
+        {
+          "heading": "Telepítés szerverre",
+          "paragraphs": [
+            "Univerzális .jar pluginok (Java 8+, 1.7.10 – 1.21.11 & 26.x (26.1–26.4.1, Java 25)) és injecs-skinmeow.jar:"
+          ],
+          "bullets": [
+            "Paper / Purpur / Spigot / Folia 26.x (26.1–26.4.1, Java 25): MeowSkins-Paper-Spigot-26.x.jar (paper-plugin.yml + plugin.yml, api-version: 26.1).",
+            "Paper/Spigot/Purpur/Folia: MeowSkins-Paper-Spigot-Universal.jar.",
+            "Velocity 3.x: MeowSkins-Velocity-Universal.jar.",
+            "BungeeCord: MeowSkins-BungeeCord-Universal.jar.",
+            "JVM agent: -javaagent:injecs-skinmeow.jar=https://meowlab.fun/api/skins"
+          ]
+        },
+        {
+          "heading": "Go API",
+          "paragraphs": [
+            "Az api-go/ mappában található a függőségmentes Go API Dockerfile-lal és automatikus GitHub Actions kiadásokkal."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "MeowSkins Studio megnyitása",
+        "Kiadások (GitHub)",
+        "meow-skins repó"
+      ]
     }
   }
 }

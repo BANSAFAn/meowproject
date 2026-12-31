@@ -677,6 +677,75 @@
         "Status beliebiger Server-IPs prüfen (/tools/)",
         "MeowLab Open API"
       ]
+    },
+    "meowskins-launch": {
+      "category": "News & Releases",
+      "title": "MeowSkins 2.0 Guide: Funktionsweise, Konto, Launcher, Server-Plugins & injecs-skinmeow",
+      "summary": "Vollständige Anleitung zu MeowSkins: Konto einrichten (Discord, Nick, Passwort, 2FA), jeden Launcher verbinden, universelle Plugins mit injecs-skinmeow.jar installieren und Go-API selbst hosten.",
+      "sections": [
+        {
+          "heading": "Wie MeowSkins funktioniert",
+          "paragraphs": [
+            "MeowSkins ist das kostenlose Skin-, Cape- und Auth-System von MeowLab unter meowlab.fun/skins/ mit authlib-injector-API unter https://meowlab.fun/api/skins.",
+            "Im Spiel werden Skins automatisch über MeowSkins → Mojang → Ely.by → LittleSkin geladen, 30 Minuten gecacht und mit RSA-2048 signiert."
+          ],
+          "images": [
+            {
+              "src": "/images/news-meowskins-guide-cover.jpg",
+              "alt": "MeowSkins 2.0 guide cover illustration",
+              "caption": "MeowSkins 2.0: 3D-Skin-Studio, Server-Plugins, injecs-skinmeow.jar und 2FA."
+            }
+          ]
+        },
+        {
+          "heading": "Konto einrichten — Was eingeben?",
+          "paragraphs": [
+            "Öffne https://meowlab.fun/skins/:"
+          ],
+          "bullets": [
+            "Mit Discord anmelden (1 Discord-Konto = 1 geschützter Nickname).",
+            "Minecraft-Nickname: 3–16 Zeichen (A–Z, a–z, 0–9, _).",
+            "Launcher-Passwort: mind. 6 Zeichen (nur PBKDF2-SHA256-Hash, niemals einsehbar).",
+            "PNG-Skin (64×64 / 64×32) & Cape (64×32 / 22×17) mit Live-3D-Vorschau.",
+            "Optionale 2FA: Login als Nickname-CODE + Passwort."
+          ]
+        },
+        {
+          "heading": "Launcher verbinden",
+          "paragraphs": [
+            "In jedem authlib-injector-kompatiblen Launcher:"
+          ],
+          "bullets": [
+            "Benutzerdefinierten Auth-Server hinzufügen.",
+            "URL eintragen: https://meowlab.fun/api/skins",
+            "Mit Nickname (oder Nickname-CODE) und Passwort anmelden."
+          ]
+        },
+        {
+          "heading": "Server einrichten (alle Versionen)",
+          "paragraphs": [
+            "Universelle .jar-Plugins (Java 8+, MC 1.7.10 – 1.21.11 & 26.x (26.1–26.4.1, Java 25)) und injecs-skinmeow.jar:"
+          ],
+          "bullets": [
+            "Paper / Purpur / Spigot / Folia 26.x (26.1–26.4.1, Java 25): MeowSkins-Paper-Spigot-26.x.jar (paper-plugin.yml + plugin.yml, api-version: 26.1).",
+            "Paper/Spigot/Bukkit/Purpur/Folia: MeowSkins-Paper-Spigot-Universal.jar in plugins/.",
+            "Velocity 3.x: MeowSkins-Velocity-Universal.jar in plugins/.",
+            "BungeeCord/Waterfall: MeowSkins-BungeeCord-Universal.jar in plugins/.",
+            "JVM-Agent: -javaagent:injecs-skinmeow.jar=https://meowlab.fun/api/skins"
+          ]
+        },
+        {
+          "heading": "Go-API selbst hosten",
+          "paragraphs": [
+            "Im Ordner api-go/ liegt die komplette API in reinem Go ohne externe Abhängigkeiten inkl. Dockerfile und GitHub-Actions-Release-Builds."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "MeowSkins Studio öffnen",
+        "Releases (GitHub)",
+        "meow-skins Repository"
+      ]
     }
   }
 }

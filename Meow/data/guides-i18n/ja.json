@@ -677,6 +677,74 @@
         "任意の IP の稼働状況を確認 (/tools/)",
         "MeowLab Open API"
       ]
+    },
+    "meowskins-launch": {
+      "category": "ニュース・リリース",
+      "title": "MeowSkins 2.0 完全ガイド：仕組み、アカウント設定、ランチャー、プラグイン、injecs-skinmeow",
+      "summary": "MeowSkins の仕組み、アカウント入力項目（Discord・ニックネーム・パスワード・2FA）、ランチャー接続方法、injecs-skinmeow.jar 対応サーバープラグイン、Go API のセルフホスト手順。",
+      "sections": [
+        {
+          "heading": "MeowSkins の仕組み",
+          "paragraphs": [
+            "MeowSkins は meowlab.fun/skins/ で使える無料のスキン・マント・authlib-injector 認証システムです（API：https://meowlab.fun/api/skins）。",
+            "ゲーム内では MeowSkins → Mojang → Ely.by → LittleSkin の順で自動解決し、RSA-2048 で署名します。"
+          ],
+          "images": [
+            {
+              "src": "/images/news-meowskins-guide-cover.jpg",
+              "alt": "MeowSkins 2.0 guide cover illustration",
+              "caption": "MeowSkins 2.0：3D スタジオ、汎用サーバープラグイン、injecs-skinmeow.jar、2FA。"
+            }
+          ]
+        },
+        {
+          "heading": "アカウントで入力する内容",
+          "paragraphs": [
+            "https://meowlab.fun/skins/ を開きます："
+          ],
+          "bullets": [
+            "Discord ログイン（1 アカウント = 1 ニックネーム保護）。",
+            "Minecraft ニックネーム：3〜16 文字（A–Z、a–z、0–9、_）。",
+            "ランチャーパスワード：6 文字以上（PBKDF2-SHA256 ハッシュ保存）。",
+            "PNG スキン（64×64 / 64×32）とマント（64×32 / 22×17）。",
+            "任意の 2FA：ニックネーム-CODE + パスワードでログイン。"
+          ]
+        },
+        {
+          "heading": "ランチャーに追加する",
+          "paragraphs": [
+            "authlib-injector 対応ランチャーで設定："
+          ],
+          "bullets": [
+            "カスタム認証 URL に https://meowlab.fun/api/skins を入力。",
+            "ニックネーム（2FA 有効時は ニックネーム-CODE）とパスワードでログイン。"
+          ]
+        },
+        {
+          "heading": "Minecraft サーバーへの導入",
+          "paragraphs": [
+            "汎用 .jar プラグイン（Java 8+、1.7.10 – 1.21.11 & 26.x (26.1–26.4.1, Java 25)）と injecs-skinmeow.jar："
+          ],
+          "bullets": [
+            "Paper / Purpur / Spigot / Folia 26.x (26.1–26.4.1, Java 25): MeowSkins-Paper-Spigot-26.x.jar (paper-plugin.yml + plugin.yml, api-version: 26.1).",
+            "Paper/Spigot/Purpur/Folia：MeowSkins-Paper-Spigot-Universal.jar を plugins/ へ。",
+            "Velocity 3.x：MeowSkins-Velocity-Universal.jar。",
+            "BungeeCord：MeowSkins-BungeeCord-Universal.jar。",
+            "JVM エージェント：-javaagent:injecs-skinmeow.jar=https://meowlab.fun/api/skins"
+          ]
+        },
+        {
+          "heading": "Go API セルフホスト",
+          "paragraphs": [
+            "api-go/ に依存ゼロの Go API と Dockerfile があり、GitHub Actions で自動ビルドされます。"
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "MeowSkins Studio を開く",
+        "Releases (GitHub)",
+        "meow-skins リポジトリ"
+      ]
     }
   }
 }

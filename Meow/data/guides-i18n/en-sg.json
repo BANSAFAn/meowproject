@@ -18,68 +18,76 @@
   "guides": {
     "meowskins-launch": {
       "category": "News & Releases",
-      "title": "Introducing MeowSkins 1.0: Own Skin & Cape System, 2FA, and Zig Server Bridge",
-      "summary": "MeowLab launches its free open skin and cape studio with live 3D preview, optional reusable nickname-CODE 2FA, automatic in-game Ely.by/LittleSkin/Mojang resolution, and a zero-dependency Zig server bridge v1.0.0.",
+      "title": "MeowSkins 2.0 Complete Guide: How It Works, Account Setup, Launchers, Plugins & injecs-skinmeow",
+      "summary": "Full step-by-step guide to MeowSkins: cross-service skin/cape resolution, what to enter when creating your account (Discord, nickname, password, 2FA), connecting any authlib-compatible launcher, installing universal server plugins with injecs-skinmeow.jar, and self-hosting the Go API.",
       "sections": [
         {
-          "heading": "What MeowSkins Is",
+          "heading": "How MeowSkins Works",
           "paragraphs": [
-            "MeowSkins is MeowLab's own open Minecraft skin, cape, and authlib-injector system available at meowlab.fun/skins/. Connect any compatible launcher using the base URL https://meowlab.fun/api/skins.",
-            "The companion repository BANSAFAn/meow-skins now includes the GitHub fallback registry and the v1.0.0 server bridge release."
+            "MeowSkins is MeowLab’s free open skin, cape, and authentication system at meowlab.fun/skins/. It speaks the authlib-injector protocol at https://meowlab.fun/api/skins.",
+            "In game, profiles and textures resolve automatically across MeowSkins → Mojang → Ely.by → LittleSkin, cache for 30 minutes, and get re-signed with RSA-2048 so players see friends’ skins and capes across services."
           ],
           "images": [
             {
-              "src": "/images/news-meowskins-cover.jpg",
-              "caption": "MeowSkins 1.0 ecosystem: 3D skin & cape preview, account protection, and Zig server bridge.",
-              "alt": "MeowSkins 1.0 cover illustration"
+              "src": "/images/news-meowskins-guide-cover.jpg",
+              "alt": "MeowSkins 2.0 guide cover illustration",
+              "caption": "MeowSkins 2.0: 3D skin & cape studio, universal server plugins, injecs-skinmeow.jar, and 2FA security."
             }
           ]
         },
         {
-          "heading": "1. Automatic In-Game Ely.by, LittleSkin & Mojang Skins",
+          "heading": "Account Setup — What to Enter",
           "paragraphs": [
-            "When playing through MeowSkins, profile and session endpoints automatically fall back across MeowSkins → Mojang → Ely.by → LittleSkin, cache results for 30 minutes, and re-sign textures with MeowSkins' RSA-2048 key so you see friends' skins and capes right inside Minecraft."
+            "Open https://meowlab.fun/skins/ and complete these fields:"
+          ],
+          "bullets": [
+            "Sign in with Discord: 1 Discord account = 1 protected Minecraft nickname.",
+            "Minecraft Nickname: 3–16 characters (A–Z, a–z, 0–9, _).",
+            "Launcher Password: at least 6 characters. Stored strictly as PBKDF2-SHA256 (100,000 iterations + salt) — never viewable again.",
+            "Skin & Cape PNG: skins 64×64 or 64×32, capes 64×32 or 22×17. Supports classic and slim models with live 3D preview.",
+            "Optional 2FA: once enabled, log in to launchers using nickname-CODE + password. Changing your password automatically rotates the code.",
+            "Delete Account Data permanently removes your profile, password hash, 2FA code, and sessions."
           ]
         },
         {
-          "heading": "2. Owner Protection, One-Way Passwords & 2FA (nickname-CODE)",
+          "heading": "How to Add MeowSkins to Any Launcher",
           "paragraphs": [
-            "Every nickname is verified once through Discord (1 Discord account = 1 protected Minecraft nickname)."
+            "Setup takes under a minute in any authlib-injector compatible launcher:"
           ],
           "bullets": [
-            "Launcher passwords are stored only as PBKDF2-SHA256 hashes (100,000 iterations + random salt) and can never be viewed again.",
-            "Optional 2FA: once enabled, sign in to your launcher using nickname-CODE. The reusable code is shown only once when generated.",
-            "Changing your password automatically revokes active tokens and rotates your 2FA code.",
-            "A Delete Account Data button permanently removes your profile, password, 2FA code, and sessions."
+            "Open your launcher’s account settings and add a custom authentication server (authlib-injector / Custom Auth).",
+            "Enter the base API URL: https://meowlab.fun/api/skins",
+            "Sign in with your nickname (or nickname-CODE if 2FA is enabled) and launcher password.",
+            "Your skin, cape, and Mojang/Ely.by/LittleSkin textures load automatically in game."
           ]
         },
         {
-          "heading": "3. Universal Zig Server Bridge v1.0.0",
+          "heading": "How to Add MeowSkins to Any Minecraft Server",
           "paragraphs": [
-            "Instead of version-locked JVM plugins, meowskins-server is built in Zig with zero external dependencies and runs outside the JVM via authlib-injector — compatible with Vanilla, Paper, Spigot, Purpur, Folia, Fabric, Forge, NeoForge, and Velocity across Minecraft 1.7.2 – 1.21.x+."
+            "Universal .jar plugins (Java 8+, Minecraft 1.7.10 – 1.21.11 & 26.x (26.1–26.4.1, Java 25)) and injecs-skinmeow.jar are published in BANSAFAn/meow-skins Releases:"
           ],
           "bullets": [
-            "Prebuilt static binaries: Windows x86_64 (922 KB), Linux x86_64 (592 KB), and Linux aarch64 (539 KB).",
-            "meowskins-server start --jar server.jar downloads authlib-injector automatically and attaches MeowSkins.",
-            "meowskins-server proxy runs a local HTTP pass-through proxy with /healthz."
+            "Paper / Purpur / Spigot / Folia 26.x (26.1–26.4.1, Java 25): MeowSkins-Paper-Spigot-26.x.jar (paper-plugin.yml + plugin.yml, api-version: 26.1).",
+            "Paper / Spigot / Bukkit / Purpur / Folia: drop MeowSkins-Paper-Spigot-Universal.jar into plugins/. Commands: /meowskins status, check <nick>, apply <nick>, fetch-injector, reload.",
+            "Velocity 3.x: drop MeowSkins-Velocity-Universal.jar into plugins/.",
+            "BungeeCord / Waterfall / FlameCord: drop MeowSkins-BungeeCord-Universal.jar into plugins/.",
+            "Direct JVM agent: java -Xmx4G -javaagent:injecs-skinmeow.jar=https://meowlab.fun/api/skins -jar server.jar nogui (also accepts injecs-skinmeow and authlib-injector.jar)."
           ]
         },
         {
-          "heading": "How to Connect Any Compatible Launcher",
+          "heading": "Self-Hosting the Go API",
           "paragraphs": [
-            "Setup takes less than a minute:"
+            "Alongside the live Cloudflare Workers API, api-go/ in BANSAFAn/meow-skins provides a zero-dependency Go rewrite with a Dockerfile and prebuilt Linux/Windows binaries."
           ],
           "bullets": [
-            "Open https://meowlab.fun/skins/, sign in with Discord, claim your nickname, set a launcher password, and upload your PNG skin or cape.",
-            "In your launcher's account settings, add a custom authlib-injector service.",
-            "Paste https://meowlab.fun/api/skins as the base URL.",
-            "Log in with your nickname (or nickname-CODE if 2FA is enabled) and launcher password."
+            "GitHub Actions (.github/workflows/release.yml) automatically builds all 3 .jar plugins, injecs-skinmeow.jar, Go API binaries, and SHA256SUMS.txt.",
+            "Build locally: cd api-go && go build -o meowskins-api-go ."
           ]
         }
       ],
       "relatedLinks": [
         "Open MeowSkins Studio",
-        "Download v1.0.0 (GitHub)",
+        "Releases (GitHub)",
         "meow-skins Repository"
       ]
     },

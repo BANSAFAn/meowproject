@@ -677,6 +677,75 @@
         "Кез келген IP мәртебесін тексеру (/tools/)",
         "MeowLab Open API"
       ]
+    },
+    "meowskins-launch": {
+      "category": "Жаңалықтар мен релиздер",
+      "title": "MeowSkins 2.0 толық нұсқаулығы: аккаунт, лаунчер, плагиндер және injecs-skinmeow",
+      "summary": "MeowSkins қалай жұмыс істейді, аккаунтқа не енгізу керек (Discord, ник, құпиясөз, 2FA), лаунчер мен сервер плагиндерін injecs-skinmeow.jar арқылы қосу және Go API.",
+      "sections": [
+        {
+          "heading": "MeowSkins қалай жұмыс істейді",
+          "paragraphs": [
+            "MeowSkins — meowlab.fun/skins/ мекенжайындағы ақысыз скин, плащ және authlib-injector жүйесі (API: https://meowlab.fun/api/skins).",
+            "Ойында скиндер MeowSkins → Mojang → Ely.by → LittleSkin тізбегімен автоматты түрде алынады және RSA-2048 кілтімен қол қойылады."
+          ],
+          "images": [
+            {
+              "src": "/images/news-meowskins-guide-cover.jpg",
+              "alt": "MeowSkins 2.0 guide cover illustration",
+              "caption": "MeowSkins 2.0: 3D студия, сервер плагиндері, injecs-skinmeow.jar және 2FA."
+            }
+          ]
+        },
+        {
+          "heading": "Аккаунт үшін не енгізу керек",
+          "paragraphs": [
+            "https://meowlab.fun/skins/ ашыңыз:"
+          ],
+          "bullets": [
+            "Discord арқылы кіру (1 аккаунт = 1 қорғалған ник).",
+            "Minecraft никі: 3–16 таңба (A–Z, a–z, 0–9, _).",
+            "Құпиясөз: кемі 6 таңба (PBKDF2-SHA256 хэші, қарауға болмайды).",
+            "Скин (64×64 / 64×32) және плащ (64×32 / 22×17) PNG.",
+            "Қосымша 2FA: ник-КОД + құпиясөз форматы."
+          ]
+        },
+        {
+          "heading": "Лаунчерге қосу",
+          "paragraphs": [
+            "authlib-injector қолдайтын кез келген лаунчерде:"
+          ],
+          "bullets": [
+            "Қосымша аутентификация серверін қосыңыз.",
+            "URL енгізіңіз: https://meowlab.fun/api/skins",
+            "Ник (немесе ник-КОД) және құпиясөзбен кіріңіз."
+          ]
+        },
+        {
+          "heading": "Серверге қосу",
+          "paragraphs": [
+            "Әмбебап .jar плагиндер (Java 8+, MC 1.7.10 – 1.21.11 & 26.x (26.1–26.4.1, Java 25)) және injecs-skinmeow.jar:"
+          ],
+          "bullets": [
+            "Paper / Purpur / Spigot / Folia 26.x (26.1–26.4.1, Java 25): MeowSkins-Paper-Spigot-26.x.jar (paper-plugin.yml + plugin.yml, api-version: 26.1).",
+            "Paper/Spigot/Purpur/Folia: MeowSkins-Paper-Spigot-Universal.jar → plugins/.",
+            "Velocity 3.x: MeowSkins-Velocity-Universal.jar → plugins/.",
+            "BungeeCord: MeowSkins-BungeeCord-Universal.jar → plugins/.",
+            "JVM агенті: -javaagent:injecs-skinmeow.jar=https://meowlab.fun/api/skins"
+          ]
+        },
+        {
+          "heading": "Go API",
+          "paragraphs": [
+            "api-go/ қалтасында тәуелсіз Go API сервері, Dockerfile және GitHub Actions авто-релиз жинауы бар."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "MeowSkins Studio ашу",
+        "Релиздер (GitHub)",
+        "meow-skins репозиторийі"
+      ]
     }
   }
 }

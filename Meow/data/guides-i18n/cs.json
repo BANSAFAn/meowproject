@@ -677,6 +677,74 @@
         "Ověřit stav libovolné IP adresy (/tools/)",
         "MeowLab Open API"
       ]
+    },
+    "meowskins-launch": {
+      "category": "Novinky a vydání",
+      "title": "MeowSkins 2.0 průvodce: účet, launchery, serverové pluginy a injecs-skinmeow",
+      "summary": "Jak funguje MeowSkins, co vyplnit pro účet (Discord, nick, heslo, 2FA), jak připojit launcher, nainstalovat univerzální pluginy s injecs-skinmeow.jar a spustit Go API.",
+      "sections": [
+        {
+          "heading": "Jak MeowSkins funguje",
+          "paragraphs": [
+            "MeowSkins je bezplatný systém skinů a plášťů na meowlab.fun/skins/ s authlib-injector API https://meowlab.fun/api/skins.",
+            "Textury se ve hře načítají z MeowSkins → Mojang → Ely.by → LittleSkin s podpisem RSA-2048."
+          ],
+          "images": [
+            {
+              "src": "/images/news-meowskins-guide-cover.jpg",
+              "alt": "MeowSkins 2.0 guide cover illustration",
+              "caption": "MeowSkins 2.0: 3D studio, serverové pluginy, injecs-skinmeow.jar a 2FA."
+            }
+          ]
+        },
+        {
+          "heading": "Co zadat pro účet",
+          "paragraphs": [
+            "Otevři https://meowlab.fun/skins/:"
+          ],
+          "bullets": [
+            "Přihlášení přes Discord (1 účet = 1 nick).",
+            "Minecraft nick: 3–16 znaků.",
+            "Heslo: min. 6 znaků (PBKDF2-SHA256 hash).",
+            "PNG skin (64×64 / 64×32) a plášť (64×32 / 22×17).",
+            "Volitelné 2FA: nick-KÓD + heslo."
+          ]
+        },
+        {
+          "heading": "Připojení k launcheru",
+          "paragraphs": [
+            "Přidej authlib-injector server:"
+          ],
+          "bullets": [
+            "URL: https://meowlab.fun/api/skins",
+            "Přihlas se nickem (nebo nick-KÓD) a heslem."
+          ]
+        },
+        {
+          "heading": "Instalace na server",
+          "paragraphs": [
+            "Univerzální .jar pluginy (Java 8+, 1.7.10 – 1.21.11 & 26.x (26.1–26.4.1, Java 25)) a injecs-skinmeow.jar:"
+          ],
+          "bullets": [
+            "Paper / Purpur / Spigot / Folia 26.x (26.1–26.4.1, Java 25): MeowSkins-Paper-Spigot-26.x.jar (paper-plugin.yml + plugin.yml, api-version: 26.1).",
+            "Paper/Spigot/Purpur/Folia: MeowSkins-Paper-Spigot-Universal.jar.",
+            "Velocity 3.x: MeowSkins-Velocity-Universal.jar.",
+            "BungeeCord: MeowSkins-BungeeCord-Universal.jar.",
+            "JVM agent: -javaagent:injecs-skinmeow.jar=https://meowlab.fun/api/skins"
+          ]
+        },
+        {
+          "heading": "Go API (self-hosting)",
+          "paragraphs": [
+            "Ve složce api-go/ je kompletní API v čistém Go s Dockerfile a GitHub Actions vydáními."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        "Otevřít MeowSkins Studio",
+        "Vydání (GitHub)",
+        "Repozitář meow-skins"
+      ]
     }
   }
 }
