@@ -232,6 +232,7 @@ function corsJson(data, status = 200, extraHeaders = {}) {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      'Access-Control-Expose-Headers': 'X-Authlib-Injector-API-Location',
       ...extraHeaders,
     },
   });
@@ -1138,13 +1139,22 @@ export async function handleSkinsHttp(request, env, url, stub) {
     });
   }
 
-  const p = url.pathname.replace(/^\/api\/skins/, '') || '/';
+  const p = (url.pathname.replace(/^\/api\/skins/, '') || '/').replace(/\/+/g, '/');
   const originParam = `origin=${encodeURIComponent(url.origin)}`;
+  const aliHeader = `${url.origin}/api/skins/`;
 
   if (!stub) return corsJson({ ok: false, error: 'storage_unavailable' }, 503);
 
   if (p === '/' || p === '') {
-    return stub.fetch(`https://stats.internal/skins/meta?${originParam}`, { method: 'GET' });
+    const metaRes = await stub.fetch(`https://stats.internal/skins/meta?${originParam}`, { method: 'GET' });
+    const headers = new Headers(metaRes.headers);
+    headers.set('X-Authlib-Injector-API-Location', aliHeader);
+    headers.set('Access-Control-Expose-Headers', 'X-Authlib-Injector-API-Location');
+    headers.set('Cache-Control', 'public, max-age=300');
+    return new Response(request.method === 'HEAD' ? null : metaRes.body, {
+      status: metaRes.status,
+      headers,
+    });
   }
 
   if (p === '/auth/discord' && request.method === 'GET') {
