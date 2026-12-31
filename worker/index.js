@@ -290,7 +290,7 @@ async function handleCallback(request, env, url) {
       avatar: typeof user.avatar === 'string' && /^(a_)?[0-9a-f]{32}$/.test(user.avatar) ? user.avatar : '',
     });
     const headers = new Headers({
-      Location: '/skin-editor/?skinlogin=ok#meowskins',
+      Location: '/skins/?skinlogin=ok',
       'Cache-Control': 'no-store',
     });
     headers.append('Set-Cookie', `${DRAFT_COOKIE}=; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);

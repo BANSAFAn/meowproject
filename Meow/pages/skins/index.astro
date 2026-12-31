@@ -1,0 +1,1134 @@
+---
+---
+
+<!doctype html>
+<html lang="uk" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeowSkins — 3D Skin &amp; Cape Studio for XMCL, Ely.by, LittleSkin &amp; Mojang</title>
+    <meta
+      name="description"
+      content="Create your protected MeowSkins account, upload PNG skins and capes with live interactive 3D preview, connect XMCL via https://meowlab.fun/api/skins, and inspect Ely.by, LittleSkin, and Mojang players."
+    />
+    <link rel="canonical" href="https://meowlab.fun/skins/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('meow_theme');
+        document.documentElement.setAttribute('data-theme', t || 'light');
+      } catch (_) {}
+    </script>
+    <style is:inline>
+      @font-face { font-family: 'Literata'; src: url('/fonts/Literata-Latin-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/IBMPlexSans-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'e-Ukraine'; src: url('/fonts/e-Ukraine-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'e-UkraineHead'; src: url('/fonts/e-UkraineHead-Bold.otf') format('opentype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+
+      :root, html[data-theme="light"] {
+        --bg: #ede6d4;
+        --paper: #fffdf7;
+        --paper-2: #f4ede0;
+        --inset: #eae1ce;
+        --ink: #181511;
+        --muted: #564e3f;
+        --accent: #c84b28;
+        --accent-ink: #fffdf7;
+        --green: #166534;
+        --green-bg: rgba(22, 101, 52, 0.1);
+        --red: #991b1b;
+        --line: #c9bfaa;
+        --border: #181511;
+        --shadow: #181511;
+        --grid: rgba(24, 21, 17, 0.055);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --body: 'IBM Plex Sans', 'e-Ukraine', system-ui, sans-serif;
+        --head: 'Literata', 'e-UkraineHead', 'e-Ukraine', Georgia, serif;
+      }
+      html[data-theme="dark"] {
+        --bg: #12110d;
+        --paper: #1c1a15;
+        --paper-2: #25221b;
+        --inset: #15140f;
+        --ink: #f4efe2;
+        --muted: #b5ad9a;
+        --accent: #f59e0b;
+        --accent-ink: #12110d;
+        --green: #4ade80;
+        --green-bg: rgba(74, 222, 128, 0.12);
+        --red: #f87171;
+        --line: #3e392e;
+        --border: #665e4d;
+        --shadow: #050504;
+        --grid: rgba(244, 239, 226, 0.04);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--body);
+        background-color: var(--bg);
+        color: var(--ink);
+        background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 26px 26px;
+        line-height: 1.5;
+        min-height: 100vh;
+      }
+      a { color: inherit; text-decoration: none; }
+
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 1rem 1.25rem 3.5rem;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        padding: 0.65rem 0.9rem;
+        background: var(--paper);
+        border: 2px solid var(--border);
+        border-bottom: 3px double var(--border);
+        border-radius: 3px;
+        box-shadow: 4px 4px 0 var(--shadow);
+        margin-bottom: 1.25rem;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--head);
+        font-weight: 900;
+        font-size: 1.15rem;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        height: 36px;
+        padding: 0 0.85rem;
+        border: 2px solid var(--border);
+        border-radius: 2px;
+        background: var(--paper-2);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 2px 2px 0 var(--shadow);
+        transition: transform 0.08s, box-shadow 0.08s, background 0.1s;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0 0 0 var(--shadow);
+      }
+      .btn-accent {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--shadow);
+      }
+      .btn-accent:hover {
+        background: var(--accent);
+        color: var(--accent-ink);
+        opacity: 0.9;
+      }
+      .btn-green {
+        background: var(--green-bg);
+        border-color: var(--green);
+        color: var(--green);
+      }
+      .btn-green:hover {
+        background: var(--green);
+        color: var(--paper);
+      }
+      .btn-sm {
+        height: 30px;
+        padding: 0 0.65rem;
+        font-size: 0.74rem;
+      }
+
+      .studio-grid {
+        display: grid;
+        grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: start;
+      }
+      @media (max-width: 920px) {
+        .studio-grid { grid-template-columns: 1fr; }
+      }
+
+      .sheet {
+        background: var(--paper);
+        border: 2px solid var(--border);
+        border-top: 5px solid var(--accent);
+        border-radius: 3px;
+        padding: 1.25rem;
+        box-shadow: 5px 5px 0 var(--shadow);
+      }
+      .sheet-sticky {
+        position: sticky;
+        top: 1rem;
+      }
+      @media (max-width: 920px) {
+        .sheet-sticky { position: static; }
+      }
+
+      .kicker {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        font-weight: 900;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      h1 {
+        font-family: var(--head);
+        font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+        line-height: 1.12;
+        margin: 0.25rem 0 0.45rem;
+      }
+      h2 {
+        font-family: var(--head);
+        font-size: 1.2rem;
+        margin: 0.2rem 0 0.4rem;
+      }
+      .sub {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .stage {
+        position: relative;
+        height: 380px;
+        margin: 0.85rem 0;
+        background: var(--inset);
+        border: 2px solid var(--border);
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 900px;
+        overflow: hidden;
+        cursor: grab;
+        user-select: none;
+        touch-action: none;
+      }
+      .stage:active { cursor: grabbing; }
+      .stage-hint {
+        position: absolute;
+        bottom: 8px;
+        left: 10px;
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        color: var(--muted);
+        pointer-events: none;
+      }
+      .stage-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        padding: 0.16rem 0.5rem;
+        border: 1.5px solid var(--border);
+        background: var(--paper);
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        font-weight: 800;
+      }
+
+      .rig-wrap {
+        transform-style: preserve-3d;
+        transform: rotateX(-12deg) rotateY(28deg);
+        position: relative;
+        width: 1px;
+        height: 1px;
+      }
+      .mc-part {
+        position: absolute;
+        transform-style: preserve-3d;
+      }
+      .mc-face {
+        position: absolute;
+        background-size: 100% 100%;
+        image-rendering: pixelated;
+        backface-visibility: visible;
+      }
+
+      @keyframes armSwingA {
+        0%, 100% { transform: rotateX(18deg); }
+        50% { transform: rotateX(-18deg); }
+      }
+      @keyframes armSwingB {
+        0%, 100% { transform: rotateX(-18deg); }
+        50% { transform: rotateX(18deg); }
+      }
+      @keyframes capeWave {
+        0%, 100% { transform: rotateX(12deg); }
+        50% { transform: rotateX(24deg); }
+      }
+      .rig-wrap.is-anim #arm-r { animation: armSwingA 1.4s ease-in-out infinite; }
+      .rig-wrap.is-anim #arm-l { animation: armSwingB 1.4s ease-in-out infinite; }
+      .rig-wrap.is-anim #leg-r { animation: armSwingB 1.4s ease-in-out infinite; }
+      .rig-wrap.is-anim #leg-l { animation: armSwingA 1.4s ease-in-out infinite; }
+      .rig-wrap.is-anim #cape-part { animation: capeWave 1.6s ease-in-out infinite; }
+
+      .stage-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+      }
+
+      .field-input,
+      .field-select {
+        width: 100%;
+        height: 40px;
+        padding: 0 0.75rem;
+        border: 2px solid var(--border);
+        border-radius: 2px;
+        background: var(--paper-2);
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 0.85rem;
+      }
+      .field-input:focus,
+      .field-select:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      .field-input:-webkit-autofill,
+      .field-input:-webkit-autofill:hover,
+      .field-input:-webkit-autofill:focus {
+        -webkit-box-shadow: 0 0 0 1000px var(--paper-2) inset !important;
+        -webkit-text-fill-color: var(--ink) !important;
+        caret-color: var(--ink);
+      }
+
+      .field-lbl {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.25rem;
+      }
+
+      .api-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        padding: 0.7rem 0.9rem;
+        background: var(--inset);
+        border: 2px solid var(--border);
+        border-radius: 2px;
+        margin-top: 0.85rem;
+      }
+      .api-url {
+        font-family: var(--mono);
+        font-size: 0.86rem;
+        font-weight: 900;
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 0.85rem;
+      }
+      @media (max-width: 600px) {
+        .form-grid { grid-template-columns: 1fr; }
+      }
+
+      .upload-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+        margin-top: 0.9rem;
+      }
+      @media (max-width: 600px) {
+        .upload-grid { grid-template-columns: 1fr; }
+      }
+      .upload-card {
+        padding: 0.9rem;
+        background: var(--paper-2);
+        border: 1.5px solid var(--border);
+        border-radius: 2px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+      .upload-preview-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .upload-thumb {
+        width: 56px;
+        height: 56px;
+        border: 1.5px solid var(--border);
+        background: var(--inset);
+        image-rendering: pixelated;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+      .file-label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        height: 34px;
+        padding: 0 0.75rem;
+        border: 1.5px dashed var(--border);
+        background: var(--paper);
+        color: var(--ink);
+        font-size: 0.76rem;
+        font-weight: 800;
+        cursor: pointer;
+        border-radius: 2px;
+      }
+      .file-label:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .file-hidden { display: none; }
+      .file-name {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .status-bar {
+        padding: 0.6rem 0.8rem;
+        border: 1.5px solid var(--green);
+        background: var(--green-bg);
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        border-radius: 2px;
+        margin-bottom: 0.75rem;
+      }
+      .status-bar.is-err {
+        border-color: var(--red);
+        background: rgba(185, 28, 28, 0.1);
+        color: var(--red);
+      }
+
+      .lookup-row {
+        display: flex;
+        gap: 0.55rem;
+        flex-wrap: wrap;
+        margin-top: 0.8rem;
+      }
+      .lookup-row input {
+        flex: 1 1 220px;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 0.65rem;
+        margin-top: 0.85rem;
+      }
+      .svc-card {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.65rem;
+        background: var(--paper-2);
+        border: 1.5px solid var(--border);
+        border-radius: 2px;
+        cursor: pointer;
+        text-align: left;
+        transition: border-color 0.1s, transform 0.08s;
+      }
+      .svc-card:hover,
+      .svc-card.is-active {
+        border-color: var(--accent);
+        transform: translate(-1px, -1px);
+        box-shadow: 2px 2px 0 var(--shadow);
+      }
+      .svc-card img {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--border);
+        image-rendering: pixelated;
+        background: var(--inset);
+        flex-shrink: 0;
+      }
+
+      .player-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.65rem;
+      }
+      .sec-list {
+        margin: 0.55rem 0 0;
+        padding-left: 1.15rem;
+        color: var(--muted);
+        font-size: 0.84rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .sec-list strong { color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="MeowLab" width="26" height="26" />
+          <span>MeowSkins</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="/" class="btn">Catalog</a>
+          <a href="/tools/" class="btn">Tools</a>
+          <a href="/library/" class="btn">Library</a>
+          <button type="button" id="ms-theme-btn" class="btn" aria-label="Toggle theme">Theme</button>
+        </nav>
+      </header>
+
+      <div class="studio-grid">
+        <aside class="sheet sheet-sticky">
+          <div class="kicker">LIVE 3D PREVIEW</div>
+          <h2 id="stage-name">Steve</h2>
+          <p class="sub" id="stage-sub">Drag to rotate 360° · Live cape &amp; skin</p>
+
+          <div class="stage" id="ms-stage">
+            <span class="stage-badge" id="stage-src-badge">DEFAULT</span>
+            <div class="rig-wrap is-anim" id="ms-rig"></div>
+            <span class="stage-hint">Drag to rotate · Scroll off</span>
+          </div>
+
+          <div class="stage-controls">
+            <button type="button" class="btn btn-sm" id="btn-view-front">Front</button>
+            <button type="button" class="btn btn-sm" id="btn-view-back">Back (Cape)</button>
+            <button type="button" class="btn btn-sm" id="btn-toggle-anim">Walk: ON</button>
+            <button type="button" class="btn btn-sm" id="btn-toggle-cape">Cape: ON</button>
+            <button type="button" class="btn btn-sm" id="btn-toggle-model">Model: classic</button>
+          </div>
+        </aside>
+
+        <div class="stack">
+          <section class="sheet">
+            <div class="kicker">MEOWSKINS // OWN API FOR XMCL</div>
+            <h1>MeowSkins Studio</h1>
+            <p class="sub">
+              Керуй своїм скіном і плащем із живим 3D-переглядом, підключай <strong>XMCL</strong> через власний API MeowLab
+              та переглядай скіни гравців з <strong>MeowSkins, Mojang, Ely.by та LittleSkin</strong>.
+            </p>
+            <div class="api-strip">
+              <div>
+                <div class="field-lbl" style="margin:0;">XMCL Third-party User Services URL</div>
+                <div class="api-url" id="ms-api-url">https://meowlab.fun/api/skins</div>
+              </div>
+              <button type="button" class="btn btn-accent btn-sm" id="ms-copy-api">Copy URL</button>
+            </div>
+          </section>
+
+          <section class="sheet" id="account-card">
+            <div class="kicker">ACCOUNT &amp; TEXTURES // OWNER PROTECTED</div>
+            <h2>Мій акаунт MeowSkins</h2>
+            <div id="ms-auth-box" style="margin-top:0.75rem;">
+              <p class="sub">Завантаження сесії...</p>
+            </div>
+          </section>
+
+          <section class="sheet">
+            <div class="kicker">CROSS-SERVICE VIEWER // ELY.BY · LITTLESKIN · MOJANG</div>
+            <h2>Пошук скінів та плащів з усіх сервісів</h2>
+            <p class="sub">Введи будь-який нікнейм — покажемо профілі з MeowSkins, Ely.by, LittleSkin і Mojang прямо на 3D-моделі.</p>
+            <form id="lookup-form" class="lookup-row">
+              <input id="lookup-nick" type="text" class="field-input" placeholder="BANSA, Notch, Jeb_..." autocomplete="off" />
+              <button type="submit" class="btn btn-accent" style="height:40px;padding:0 1.25rem;">Знайти в 3D</button>
+            </form>
+            <div class="player-chips">
+              <button type="button" class="btn btn-sm" data-quick="Notch">Notch</button>
+              <button type="button" class="btn btn-sm" data-quick="jeb_">jeb_</button>
+              <button type="button" class="btn btn-sm" data-quick="Dinnerbone">Dinnerbone</button>
+              <button type="button" class="btn btn-sm" data-quick="BANSA">BANSA</button>
+            </div>
+            <div id="lookup-status" class="status-bar" style="display:none;margin-top:0.75rem;"></div>
+            <div id="services-list" class="services-grid"></div>
+          </section>
+
+          <section class="sheet">
+            <div class="kicker">COMMUNITY REGISTRY</div>
+            <h2>Зареєстровані гравці MeowSkins</h2>
+            <div id="registered-list" class="player-chips">
+              <span class="sub">Завантаження списку...</span>
+            </div>
+          </section>
+
+          <section class="sheet">
+            <div class="kicker">SECURITY &amp; STORAGE</div>
+            <h2>Де зберігаються дані та чи безпечний API?</h2>
+            <ul class="sec-list">
+              <li><strong>Де зберігаються:</strong> в ізольованій SQLite-базі <strong>Cloudflare Durable Object</strong> (не в публічному GitHub-репозиторії).</li>
+              <li><strong>Паролі:</strong> ніколи не зберігаються у відкритому вигляді — хешуються через <strong>PBKDF2-SHA256 (100 000 ітерацій) + випадкова сіль</strong>. Жоден API-ендпоінт не повертає хеш або сіль.</li>
+              <li><strong>Захист власника:</strong> веб-керування працює тільки через підписану <strong>HttpOnly; Secure</strong> cookie після входу через Discord. Токен Discord одразу відкликається і не зберігається.</li>
+              <li><strong>Захист від підбору:</strong> на <code>/authserver/authenticate</code> діє ліміт спроб входу (10 помилок / 5 хв → HTTP 429).</li>
+              <li><strong>Публічні дані:</strong> видимі тільки нік, UUID, модель і PNG скіна/плаща — це потрібно, щоб Minecraft і XMCL могли їх відображати.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline>
+      (function () {
+        const themeBtn = document.getElementById('ms-theme-btn');
+        themeBtn?.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', cur);
+          try { localStorage.setItem('meow_theme', cur); } catch (_) {}
+        });
+
+        const copyBtn = document.getElementById('ms-copy-api');
+        copyBtn?.addEventListener('click', () => {
+          navigator.clipboard?.writeText('https://meowlab.fun/api/skins');
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = 'Copy URL'; }, 1600);
+        });
+
+        let rotX = -12;
+        let rotY = 28;
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let curModel = 'classic';
+        let showCape = true;
+        let curSkinImg = null;
+        let curCapeImg = null;
+        const rig = document.getElementById('ms-rig');
+        const stage = document.getElementById('ms-stage');
+
+        function applyRigRot() {
+          if (rig) rig.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        }
+
+        stage?.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          stage.setPointerCapture(e.pointerId);
+        });
+        stage?.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          rotY += (e.clientX - startX) * 0.65;
+          rotX = Math.max(-70, Math.min(70, rotX - (e.clientY - startY) * 0.5));
+          startX = e.clientX;
+          startY = e.clientY;
+          applyRigRot();
+        });
+        stage?.addEventListener('pointerup', () => { dragging = false; });
+        stage?.addEventListener('pointercancel', () => { dragging = false; });
+
+        document.getElementById('btn-view-front')?.addEventListener('click', () => { rotX = -10; rotY = 20; applyRigRot(); });
+        document.getElementById('btn-view-back')?.addEventListener('click', () => { rotX = -12; rotY = 162; applyRigRot(); });
+        document.getElementById('btn-toggle-anim')?.addEventListener('click', (e) => {
+          const on = rig.classList.toggle('is-anim');
+          e.target.textContent = `Walk: ${on ? 'ON' : 'OFF'}`;
+        });
+        document.getElementById('btn-toggle-cape')?.addEventListener('click', (e) => {
+          showCape = !showCape;
+          e.target.textContent = `Cape: ${showCape ? 'ON' : 'OFF'}`;
+          buildRig();
+        });
+        document.getElementById('btn-toggle-model')?.addEventListener('click', (e) => {
+          curModel = curModel === 'classic' ? 'slim' : 'classic';
+          e.target.textContent = `Model: ${curModel}`;
+          buildRig();
+        });
+
+        const S = 7;
+
+        function sliceTex(img, sx, sy, sw, sh, flipX) {
+          const c = document.createElement('canvas');
+          c.width = sw;
+          c.height = sh;
+          const ctx = c.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+          if (flipX) {
+            ctx.translate(sw, 0);
+            ctx.scale(-1, 1);
+          }
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+          return c.toDataURL('image/png');
+        }
+
+        function makeFace(w, h, dataUrl, transform, bg) {
+          const d = document.createElement('div');
+          d.className = 'mc-face';
+          d.style.width = `${w * S}px`;
+          d.style.height = `${h * S}px`;
+          d.style.left = `${(-w * S) / 2}px`;
+          d.style.top = `${(-h * S) / 2}px`;
+          d.style.transform = transform;
+          if (dataUrl) d.style.backgroundImage = `url(${dataUrl})`;
+          else if (bg) d.style.background = bg;
+          return d;
+        }
+
+        function makeBox(id, w, h, d, originY, posX, posY, posZ, uv, img, isLegacy) {
+          const wrap = document.createElement('div');
+          wrap.className = 'mc-part';
+          if (id) wrap.id = id;
+          wrap.style.transformOrigin = `0px ${originY * S}px 0px`;
+          wrap.style.left = `${posX * S}px`;
+          wrap.style.top = `${posY * S}px`;
+          wrap.style.transform = `translateZ(${posZ * S}px)`;
+
+          const [u, v] = uv;
+          const hasImg = Boolean(img);
+          const fUrl = hasImg ? sliceTex(img, u + d, v + d, w, h, isLegacy && uv.flip) : '';
+          const bUrl = hasImg ? sliceTex(img, u + d + w + d, v + d, w, h, isLegacy && uv.flip) : '';
+          const rUrl = hasImg ? sliceTex(img, u, v + d, d, h, isLegacy && uv.flip) : '';
+          const lUrl = hasImg ? sliceTex(img, u + d + w, v + d, d, h, isLegacy && uv.flip) : '';
+          const tUrl = hasImg ? sliceTex(img, u + d, v, w, d, isLegacy && uv.flip) : '';
+          const btUrl = hasImg ? sliceTex(img, u + d + w, v, w, d, isLegacy && uv.flip) : '';
+
+          const fallback = '#8d6e63';
+          const hw = (w * S) / 2;
+          const hh = (h * S) / 2;
+          const hd = (d * S) / 2;
+          wrap.appendChild(makeFace(w, h, fUrl, `translateZ(${hd}px)`, fallback));
+          wrap.appendChild(makeFace(w, h, bUrl, `rotateY(180deg) translateZ(${hd}px)`, '#795548'));
+          wrap.appendChild(makeFace(d, h, rUrl, `rotateY(-90deg) translateZ(${hw}px)`, '#6d4c41'));
+          wrap.appendChild(makeFace(d, h, lUrl, `rotateY(90deg) translateZ(${hw}px)`, '#6d4c41'));
+          wrap.appendChild(makeFace(w, d, tUrl, `rotateX(90deg) translateZ(${hh}px)`, '#5d4037'));
+          wrap.appendChild(makeFace(w, d, btUrl, `rotateX(-90deg) translateZ(${hh}px)`, '#4e342e'));
+          return wrap;
+        }
+
+        function buildRig() {
+          if (!rig) return;
+          rig.innerHTML = '';
+          const isLegacy = curSkinImg && curSkinImg.height === 32;
+          const aw = curModel === 'slim' ? 3 : 4;
+          const armOffset = 4 + aw / 2;
+
+          rig.appendChild(makeBox('head', 8, 8, 8, 4, 0, -10, 0, [0, 0], curSkinImg, false));
+          if (curSkinImg) {
+            const hat = makeBox('hat', 8, 8, 8, 4, 0, -10, 0, [32, 0], curSkinImg, false);
+            hat.style.transform = 'scale(1.11)';
+            rig.appendChild(hat);
+          }
+
+          rig.appendChild(makeBox('body', 8, 12, 4, 0, 0, 0, 0, [16, 16], curSkinImg, false));
+          if (curSkinImg && !isLegacy) {
+            const jacket = makeBox('jacket', 8, 12, 4, 0, 0, 0, 0, [16, 32], curSkinImg, false);
+            jacket.style.transform = 'scale(1.06)';
+            rig.appendChild(jacket);
+          }
+
+          rig.appendChild(makeBox('arm-r', aw, 12, 4, -5, -armOffset, 0, 0, [40, 16], curSkinImg, false));
+          const leftArmUv = isLegacy ? Object.assign([40, 16], { flip: true }) : [32, 48];
+          rig.appendChild(makeBox('arm-l', aw, 12, 4, -5, armOffset, 0, 0, leftArmUv, curSkinImg, isLegacy));
+
+          rig.appendChild(makeBox('leg-r', 4, 12, 4, -6, -2, 12, 0, [0, 16], curSkinImg, false));
+          const leftLegUv = isLegacy ? Object.assign([0, 16], { flip: true }) : [16, 48];
+          rig.appendChild(makeBox('leg-l', 4, 12, 4, -6, 2, 12, 0, leftLegUv, curSkinImg, isLegacy));
+
+          if (showCape && curCapeImg) {
+            const cw = curCapeImg.width === 22 ? 10 : 10;
+            const ch = 16;
+            const cape = document.createElement('div');
+            cape.className = 'mc-part';
+            cape.id = 'cape-part';
+            cape.style.left = '0px';
+            cape.style.top = `${-5.5 * S}px`;
+            cape.style.transformOrigin = `0px ${-8 * S}px 0px`;
+            cape.style.transform = `translateZ(${-2.6 * S}px) rotateX(12deg)`;
+            const backFace = makeFace(cw, ch, sliceTex(curCapeImg, 1, 1, 10, 16, false), `translateZ(${-0.5 * S}px) rotateY(180deg)`, '#b71c1c');
+            const frontFace = makeFace(cw, ch, sliceTex(curCapeImg, 12, 1, 10, 16, false), `translateZ(${0.5 * S}px)`, '#8e0000');
+            frontFace.style.top = '0px';
+            backFace.style.top = '0px';
+            cape.appendChild(frontFace);
+            cape.appendChild(backFace);
+            rig.appendChild(cape);
+          }
+
+          applyRigRot();
+        }
+
+        function loadImg(src) {
+          return new Promise((resolve) => {
+            if (!src) return resolve(null);
+            const im = new Image();
+            im.crossOrigin = 'anonymous';
+            im.onload = () => resolve(im);
+            im.onerror = () => resolve(null);
+            im.src = src;
+          });
+        }
+
+        async function showOnStage(name, sourceLabel, skinSrc, capeSrc, model) {
+          const nm = document.getElementById('stage-name');
+          const bd = document.getElementById('stage-src-badge');
+          if (nm) nm.textContent = name || 'Player';
+          if (bd) bd.textContent = sourceLabel || 'CUSTOM';
+          if (model === 'slim' || model === 'classic') {
+            curModel = model;
+            const btn = document.getElementById('btn-toggle-model');
+            if (btn) btn.textContent = `Model: ${curModel}`;
+          }
+          const [sImg, cImg] = await Promise.all([loadImg(skinSrc), loadImg(capeSrc)]);
+          if (skinSrc) curSkinImg = sImg;
+          if (capeSrc !== undefined) curCapeImg = cImg;
+          buildRig();
+        }
+
+        function esc(s) {
+          return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function fileToDataUrl(file) {
+          return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result || ''));
+            reader.onerror = () => reject(new Error('read_failed'));
+            reader.readAsDataURL(file);
+          });
+        }
+
+        async function resolvePlayer(nick) {
+          const clean = String(nick || '').trim();
+          if (!clean) return;
+          const st = document.getElementById('lookup-status');
+          const listBox = document.getElementById('services-list');
+          st.style.display = 'block';
+          st.className = 'status-bar';
+          st.textContent = `Шукаю ${clean} у MeowSkins, Ely.by, LittleSkin і Mojang...`;
+          listBox.innerHTML = '';
+          try {
+            const res = await fetch(`/api/skins/resolve/${encodeURIComponent(clean)}`);
+            if (!res.ok) throw new Error('API offline');
+            const data = await res.json();
+            const sources = Array.isArray(data.sources) ? data.sources : [];
+            if (!sources.length) {
+              st.className = 'status-bar is-err';
+              st.textContent = `Гравця ${clean} не знайдено на жодному сервісі.`;
+              return;
+            }
+            st.style.display = 'none';
+            listBox.innerHTML = sources.map((s, idx) => `
+              <button type="button" class="svc-card${idx === 0 ? ' is-active' : ''}" data-svc-idx="${idx}">
+                ${s.proxySkinUrl || s.skinUrl ? `<img src="${esc(s.proxySkinUrl || s.skinUrl)}" alt="${esc(s.service)}" />` : ''}
+                <div style="min-width:0;">
+                  <strong style="display:block;font-size:0.84rem;">${esc(s.service)}</strong>
+                  <span style="font-family:var(--mono);font-size:0.68rem;color:var(--muted);">${esc(s.model || 'classic')}${s.capeUrl ? ' · CAPE' : ''}</span>
+                </div>
+              </button>
+            `).join('');
+            const pick = (idx) => {
+              const s = sources[idx];
+              if (!s) return;
+              listBox.querySelectorAll('.svc-card').forEach((c) => c.classList.toggle('is-active', Number(c.dataset.svcIdx) === idx));
+              showOnStage(s.nickname || clean, s.service.toUpperCase(), s.proxySkinUrl || s.skinUrl, s.proxyCapeUrl || s.capeUrl || '', s.model);
+            };
+            listBox.querySelectorAll('.svc-card').forEach((btn) => btn.addEventListener('click', () => pick(Number(btn.dataset.svcIdx))));
+            pick(0);
+          } catch (_) {
+            st.className = 'status-bar is-err';
+            st.textContent = 'Не вдалося звернутися до /api/skins/resolve.';
+          }
+        }
+
+        document.getElementById('lookup-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          resolvePlayer(document.getElementById('lookup-nick').value);
+        });
+        document.querySelectorAll('[data-quick]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const n = b.getAttribute('data-quick');
+            document.getElementById('lookup-nick').value = n;
+            resolvePlayer(n);
+          });
+        });
+
+        async function loadRegistered() {
+          const box = document.getElementById('registered-list');
+          if (!box) return;
+          try {
+            const r = await fetch('/api/skins/accounts');
+            if (!r.ok) throw new Error();
+            const data = await r.json();
+            const list = Array.isArray(data.accounts) ? data.accounts : [];
+            if (!list.length) {
+              box.innerHTML = '<span class="sub">Ще немає зареєстрованих гравців.</span>';
+              return;
+            }
+            box.innerHTML = list.map((u) => {
+              const tag = [u.hasSkin ? 'SKIN' : '', u.hasCape ? 'CAPE' : ''].filter(Boolean).join(' + ') || 'NO PNG';
+              return `<button type="button" class="btn btn-sm" data-reg-pick="${esc(u.nickname)}"><strong>${esc(u.nickname)}</strong> <span style="opacity:0.75;font-family:var(--mono);">[${esc(u.model)} · ${tag}]</span></button>`;
+            }).join('');
+            box.querySelectorAll('[data-reg-pick]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const n = btn.getAttribute('data-reg-pick');
+                document.getElementById('lookup-nick').value = n;
+                resolvePlayer(n);
+              });
+            });
+          } catch (_) {
+            box.innerHTML = '<span class="sub">Список доступний на живому meowlab.fun.</span>';
+          }
+        }
+
+        async function loadAuth() {
+          const box = document.getElementById('ms-auth-box');
+          if (!box) return;
+          try {
+            const res = await fetch('/api/skins/me');
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            if (!data.authenticated) {
+              box.innerHTML = `
+                <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                  <a href="/api/skins/auth/discord" class="btn btn-accent">Увійти через Discord (перевірка власника)</a>
+                  <span class="sub">1 Discord акаунт = 1 захищений нікнейм та пароль для XMCL</span>
+                </div>
+              `;
+              return;
+            }
+            const acc = data.account;
+            if (acc && (acc.skinUrl || acc.capeUrl)) {
+              showOnStage(acc.nickname, 'MEOWSKINS', acc.skinUrl, acc.capeUrl || '', acc.model);
+            }
+            box.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap;padding:0.65rem 0.8rem;background:var(--paper-2);border:1.5px solid var(--border);border-radius:2px;margin-bottom:0.85rem;">
+                <span style="font-family:var(--mono);font-size:0.8rem;">Discord: <strong>${esc(data.user.name)}</strong>${acc ? ` · Акаунт: <strong style="color:var(--accent);">${esc(acc.nickname)}</strong>` : ''}</span>
+                <button type="button" class="btn btn-sm" id="ms-logout">Вийти</button>
+              </div>
+              <div id="ms-status" class="status-bar" style="display:none;"></div>
+              <form id="ms-acc-form">
+                <div class="form-grid">
+                  <div>
+                    <label class="field-lbl" for="ms-nick">Нікнейм Minecraft</label>
+                    <input id="ms-nick" class="field-input" type="text" required pattern="[A-Za-z0-9_]{3,16}" value="${esc(acc ? acc.nickname : '')}" placeholder="BANSA" />
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="ms-pass">Пароль для XMCL</label>
+                    <input id="ms-pass" class="field-input" type="password" ${acc ? '' : 'required'} minlength="6" autocomplete="new-password" placeholder="${acc ? 'Залиш порожнім, щоб не змінювати' : 'Мінімум 6 символів'}" />
+                  </div>
+                </div>
+                <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:flex-end;">
+                  <div style="flex:1 1 180px;">
+                    <label class="field-lbl" for="ms-model">Модель</label>
+                    <select id="ms-model" class="field-select">
+                      <option value="classic"${acc?.model === 'slim' ? '' : ' selected'}>classic (Steve — 4px arms)</option>
+                      <option value="slim"${acc?.model === 'slim' ? ' selected' : ''}>slim (Alex — 3px arms)</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-accent" style="height:40px;padding:0 1.25rem;">${acc ? 'Оновити акаунт' : 'Створити акаунт'}</button>
+                </div>
+              </form>
+              ${acc ? `
+                <div class="upload-grid">
+                  <div class="upload-card">
+                    <div class="kicker">СКІН PNG (64x64 / 64x32)</div>
+                    <div class="upload-preview-row">
+                      ${acc.skinUrl ? `<img id="thumb-skin" class="upload-thumb" src="${esc(acc.skinUrl)}" alt="Skin" />` : `<div class="upload-thumb"></div>`}
+                      <div style="min-width:0;flex:1;">
+                        <label class="file-label" for="ms-skin-file">Вибрати файл</label>
+                        <input id="ms-skin-file" class="file-hidden" type="file" accept="image/png" />
+                        <div class="file-name" id="name-skin">Файл не вибрано</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-green btn-sm" id="btn-up-skin">Зберегти скін</button>
+                      ${acc.hasSkin ? '<button type="button" class="btn btn-sm" id="btn-rm-skin">Видалити</button>' : ''}
+                    </div>
+                  </div>
+                  <div class="upload-card">
+                    <div class="kicker">ПЛАЩ PNG (64x32 / 22x17)</div>
+                    <div class="upload-preview-row">
+                      ${acc.capeUrl ? `<img id="thumb-cape" class="upload-thumb" src="${esc(acc.capeUrl)}" alt="Cape" />` : `<div class="upload-thumb"></div>`}
+                      <div style="min-width:0;flex:1;">
+                        <label class="file-label" for="ms-cape-file">Вибрати файл</label>
+                        <input id="ms-cape-file" class="file-hidden" type="file" accept="image/png" />
+                        <div class="file-name" id="name-cape">Файл не вибрано</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-green btn-sm" id="btn-up-cape">Зберегти плащ</button>
+                      ${acc.hasCape ? '<button type="button" class="btn btn-sm" id="btn-rm-cape">Видалити</button>' : ''}
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+            `;
+
+            const st = document.getElementById('ms-status');
+            function msg(text, isErr) {
+              if (!st) return;
+              st.style.display = 'block';
+              st.className = isErr ? 'status-bar is-err' : 'status-bar';
+              st.textContent = text;
+            }
+
+            document.getElementById('ms-logout')?.addEventListener('click', async () => {
+              await fetch('/api/skins/auth/logout', { method: 'POST' });
+              loadAuth();
+            });
+
+            document.getElementById('ms-acc-form')?.addEventListener('submit', async (e) => {
+              e.preventDefault();
+              const r = await fetch('/api/skins/me/account', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  nickname: document.getElementById('ms-nick').value.trim(),
+                  password: document.getElementById('ms-pass').value,
+                  model: document.getElementById('ms-model').value,
+                }),
+              });
+              const d = await r.json();
+              if (!r.ok || !d.ok) { msg(`Помилка: ${d.error || r.status}`, true); return; }
+              msg(`Збережено акаунт ${d.account.nickname}. Можна входити в XMCL!`, false);
+              loadAuth();
+              loadRegistered();
+            });
+
+            const skinInput = document.getElementById('ms-skin-file');
+            skinInput?.addEventListener('change', async () => {
+              const f = skinInput.files?.[0];
+              if (!f) return;
+              document.getElementById('name-skin').textContent = f.name;
+              const dataUrl = await fileToDataUrl(f);
+              const th = document.getElementById('thumb-skin');
+              if (th && th.tagName === 'IMG') th.src = dataUrl;
+              showOnStage(acc.nickname, 'LOCAL PREVIEW', dataUrl, undefined, document.getElementById('ms-model').value);
+            });
+
+            const capeInput = document.getElementById('ms-cape-file');
+            capeInput?.addEventListener('change', async () => {
+              const f = capeInput.files?.[0];
+              if (!f) return;
+              document.getElementById('name-cape').textContent = f.name;
+              const dataUrl = await fileToDataUrl(f);
+              const th = document.getElementById('thumb-cape');
+              if (th && th.tagName === 'IMG') th.src = dataUrl;
+              showOnStage(acc.nickname, 'CAPE PREVIEW', undefined, dataUrl, undefined);
+              rotX = -12;
+              rotY = 162;
+              applyRigRot();
+            });
+
+            async function upload(kind, id) {
+              const f = document.getElementById(id)?.files?.[0];
+              if (!f) { msg('Спочатку вибери PNG-файл.', true); return; }
+              const b64 = await fileToDataUrl(f);
+              const r = await fetch('/api/skins/me/texture', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ kind, dataB64: b64 }),
+              });
+              const d = await r.json();
+              if (!r.ok || !d.ok) { msg(`Помилка завантаження: ${d.error || r.status}`, true); return; }
+              msg(`${kind.toUpperCase()} успішно збережено!`, false);
+              loadAuth();
+              loadRegistered();
+            }
+
+            document.getElementById('btn-up-skin')?.addEventListener('click', () => upload('skin', 'ms-skin-file'));
+            document.getElementById('btn-up-cape')?.addEventListener('click', () => upload('cape', 'ms-cape-file'));
+            document.getElementById('btn-rm-skin')?.addEventListener('click', async () => {
+              await fetch('/api/skins/me/texture?type=skin', { method: 'DELETE' });
+              loadAuth();
+              loadRegistered();
+            });
+            document.getElementById('btn-rm-cape')?.addEventListener('click', async () => {
+              await fetch('/api/skins/me/texture?type=cape', { method: 'DELETE' });
+              loadAuth();
+              loadRegistered();
+            });
+          } catch (_) {
+            box.innerHTML = `<a href="https://meowlab.fun/api/skins/auth/discord" class="btn btn-accent">Увійти через Discord (працює на meowlab.fun)</a>`;
+          }
+        }
+
+        function createDefaultSteve() {
+          const c = document.createElement('canvas');
+          c.width = 64;
+          c.height = 64;
+          const x = c.getContext('2d');
+          const r = (px, py, w, h, col) => { x.fillStyle = col; x.fillRect(px, py, w, h); };
+          r(8, 0, 8, 8, '#3f291c');
+          r(0, 8, 32, 8, '#c6906c');
+          r(0, 8, 8, 4, '#3f291c');
+          r(16, 8, 16, 4, '#3f291c');
+          r(8, 8, 8, 2, '#3f291c');
+          r(8, 10, 1, 1, '#3f291c');
+          r(15, 10, 1, 1, '#3f291c');
+          r(9, 12, 2, 1, '#ffffff');
+          r(10, 12, 1, 1, '#4c3e9c');
+          r(13, 12, 2, 1, '#ffffff');
+          r(13, 12, 1, 1, '#4c3e9c');
+          r(11, 13, 2, 1, '#a86b4a');
+          r(10, 14, 4, 1, '#7c4533');
+          r(16, 16, 24, 16, '#00a3ad');
+          r(22, 20, 4, 2, '#c6906c');
+          r(16, 28, 24, 4, '#3e47a3');
+          r(40, 16, 16, 4, '#00a3ad');
+          r(40, 20, 16, 4, '#00a3ad');
+          r(40, 24, 16, 8, '#c6906c');
+          r(32, 48, 16, 4, '#00a3ad');
+          r(32, 52, 16, 4, '#00a3ad');
+          r(32, 56, 16, 8, '#c6906c');
+          r(0, 16, 16, 14, '#3e47a3');
+          r(0, 30, 16, 2, '#4a4a4a');
+          r(16, 48, 16, 14, '#3e47a3');
+          r(16, 62, 16, 2, '#4a4a4a');
+          const img = new Image();
+          img.src = c.toDataURL('image/png');
+          return new Promise((res) => { img.onload = () => res(img); });
+        }
+
+        createDefaultSteve().then((stImg) => {
+          if (!curSkinImg) {
+            curSkinImg = stImg;
+            buildRig();
+          }
+        });
+        buildRig();
+        loadAuth();
+        loadRegistered();
+      })();
+    </script>
+  </body>
+</html>

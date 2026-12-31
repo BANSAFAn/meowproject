@@ -11,6 +11,36 @@ const PNG_SIG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
 const NICK_RE = /^[A-Za-z0-9_]{3,16}$/;
 const UUID_CLEAN_RE = /^[0-9a-f]{32}$/i;
 const GITHUB_SKINS_CDN = 'https://cdn.jsdelivr.net/gh/BANSAFAn/meow-skins@main';
+const ALLOWED_TEX_HOSTS = new Set([
+  'textures.minecraft.net',
+  'skinsystem.ely.by',
+  'ely.by',
+  'littleskin.cn',
+  'cdn.jsdelivr.net',
+  'raw.githubusercontent.com',
+]);
+const AUTH_ATTEMPTS = new Map();
+const AUTH_WINDOW_MS = 5 * 60 * 1000;
+const AUTH_MAX_FAILS = 10;
+
+function isAuthRateLimited(key, now) {
+  const rec = AUTH_ATTEMPTS.get(key);
+  if (!rec || now > rec.resetAt) return false;
+  return rec.fails >= AUTH_MAX_FAILS;
+}
+
+function recordAuthFail(key, now) {
+  const rec = AUTH_ATTEMPTS.get(key);
+  if (!rec || now > rec.resetAt) {
+    AUTH_ATTEMPTS.set(key, { fails: 1, resetAt: now + AUTH_WINDOW_MS });
+  } else {
+    rec.fails += 1;
+  }
+}
+
+function clearAuthFails(key) {
+  AUTH_ATTEMPTS.delete(key);
+}
 
 function b64urlEncode(input) {
   const bytes = typeof input === 'string' ? enc.encode(input) : new Uint8Array(input);
@@ -350,8 +380,8 @@ export async function handleSkinsDO(request, sql) {
         implementationName: 'meow-skins-api',
         implementationVersion: '1.0.0',
         links: {
-          homepage: `${origin}/skin-editor/`,
-          register: `${origin}/skin-editor/#meowskins`,
+          homepage: `${origin}/skins/`,
+          register: `${origin}/skins/`,
         },
         'feature.non_email_login': true,
       },
@@ -554,16 +584,25 @@ export async function handleSkinsDO(request, sql) {
     const username = String(body.username || '').trim().toLowerCase();
     const password = String(body.password || '');
     const clientToken = String(body.clientToken || randomHex(16));
+    const rateKey = `nick:${username}`;
+    if (isAuthRateLimited(rateKey, now)) {
+      return yggError('ForbiddenOperationException', 'Too many failed login attempts. Try again in 5 minutes.', 429);
+    }
     const rows = sql.exec(
       'SELECT uuid, nickname, password_salt, password_hash, model, skin_hash, cape_hash, updated_at FROM skin_accounts WHERE nick_lower = ? LIMIT 1',
       username
     ).toArray();
-    if (!rows.length) return yggError('ForbiddenOperationException', 'Invalid credentials. Invalid username or password.', 403);
+    if (!rows.length) {
+      recordAuthFail(rateKey, now);
+      return yggError('ForbiddenOperationException', 'Invalid credentials. Invalid username or password.', 403);
+    }
     const row = rows[0];
     const check = await hashPassword(password, String(row.password_salt));
     if (!timingSafeEq(check.hashHex, String(row.password_hash))) {
+      recordAuthFail(rateKey, now);
       return yggError('ForbiddenOperationException', 'Invalid credentials. Invalid username or password.', 403);
     }
+    clearAuthFails(rateKey);
     const accessToken = randomHex(24);
     sql.exec('DELETE FROM skin_tokens WHERE expires_at < ?', now);
     sql.exec(
@@ -735,20 +774,24 @@ function decodeTexturesProp(profile) {
   }
 }
 
-async function resolveFromExternal(nick, customRoot) {
+async function resolveFromExternal(nick, customRoot, origin) {
   const encoded = encodeURIComponent(nick);
   const sources = [];
+  const wrapProxy = (u) => (u ? `${origin}/api/skins/proxy-tex?url=${encodeURIComponent(u)}` : '');
 
   const ghData = await fetchJsonSafe(`${GITHUB_SKINS_CDN}/api/customskinloader/${encodeURIComponent(nick.toLowerCase())}.json`);
   if (ghData && (ghData.skins?.default || ghData.skins?.slim || ghData.cape)) {
     const skinUrl = ghData.skins?.slim || ghData.skins?.default || '';
+    const capeUrl = ghData.cape || '';
     sources.push({
       service: 'MeowSkins (GitHub)',
       uuid: '',
       nickname: ghData.username || nick,
       model: ghData.skins?.slim ? 'slim' : 'classic',
       skinUrl,
-      capeUrl: ghData.cape || '',
+      capeUrl,
+      proxySkinUrl: wrapProxy(skinUrl),
+      proxyCapeUrl: wrapProxy(capeUrl),
     });
   }
 
@@ -763,6 +806,8 @@ async function resolveFromExternal(nick, customRoot) {
         formattedUuid: formatUuid(mojangId.id),
         nickname: mojangId.name || nick,
         ...tex,
+        proxySkinUrl: wrapProxy(tex.skinUrl),
+        proxyCapeUrl: wrapProxy(tex.capeUrl),
       });
     }
   }
@@ -776,25 +821,64 @@ async function resolveFromExternal(nick, customRoot) {
       formattedUuid: elyProf.id ? formatUuid(elyProf.id) : '',
       nickname: elyProf.name || nick,
       ...elyTex,
+      proxySkinUrl: wrapProxy(elyTex.skinUrl),
+      proxyCapeUrl: wrapProxy(elyTex.capeUrl),
     });
+  } else {
+    const elyCsl = await fetchJsonSafe(`https://skinsystem.ely.by/textures/${encoded}`);
+    if (elyCsl && (elyCsl.SKIN?.url || elyCsl.CAPE?.url)) {
+      const sUrl = elyCsl.SKIN?.url || '';
+      const cUrl = elyCsl.CAPE?.url || '';
+      sources.push({
+        service: 'Ely.by',
+        uuid: '',
+        formattedUuid: '',
+        nickname: nick,
+        model: elyCsl.SKIN?.metadata?.model === 'slim' ? 'slim' : 'classic',
+        skinUrl: sUrl,
+        capeUrl: cUrl,
+        proxySkinUrl: wrapProxy(sUrl),
+        proxyCapeUrl: wrapProxy(cUrl),
+      });
+    }
   }
 
-  const lsIds = await fetchJsonSafe('https://littleskin.cn/api/yggdrasil/api/profiles/minecraft', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify([nick]),
-  });
-  if (Array.isArray(lsIds) && lsIds[0]?.id) {
-    const lsProf = await fetchJsonSafe(`https://littleskin.cn/api/yggdrasil/sessionserver/session/minecraft/profile/${encodeURIComponent(lsIds[0].id)}`);
-    const lsTex = decodeTexturesProp(lsProf);
-    if (lsTex) {
-      sources.push({
-        service: 'LittleSkin',
-        uuid: cleanUuid(lsIds[0].id),
-        formattedUuid: formatUuid(lsIds[0].id),
-        nickname: lsIds[0].name || nick,
-        ...lsTex,
-      });
+  const lsCsl = await fetchJsonSafe(`https://littleskin.cn/csl/${encoded}.json`);
+  if (lsCsl && (lsCsl.skins?.default || lsCsl.skins?.slim || lsCsl.cape)) {
+    const skinHash = lsCsl.skins?.slim || lsCsl.skins?.default || '';
+    const skinUrl = skinHash ? (skinHash.startsWith('http') ? skinHash : `https://littleskin.cn/textures/${skinHash}`) : '';
+    const capeUrl = lsCsl.cape ? (lsCsl.cape.startsWith('http') ? lsCsl.cape : `https://littleskin.cn/textures/${lsCsl.cape}`) : '';
+    sources.push({
+      service: 'LittleSkin',
+      uuid: '',
+      formattedUuid: '',
+      nickname: lsCsl.username || nick,
+      model: lsCsl.skins?.slim ? 'slim' : 'classic',
+      skinUrl,
+      capeUrl,
+      proxySkinUrl: wrapProxy(skinUrl),
+      proxyCapeUrl: wrapProxy(capeUrl),
+    });
+  } else {
+    const lsIds = await fetchJsonSafe('https://littleskin.cn/api/yggdrasil/api/profiles/minecraft', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify([nick]),
+    });
+    if (Array.isArray(lsIds) && lsIds[0]?.id) {
+      const lsProf = await fetchJsonSafe(`https://littleskin.cn/api/yggdrasil/sessionserver/session/minecraft/profile/${encodeURIComponent(lsIds[0].id)}`);
+      const lsTex = decodeTexturesProp(lsProf);
+      if (lsTex) {
+        sources.push({
+          service: 'LittleSkin',
+          uuid: cleanUuid(lsIds[0].id),
+          formattedUuid: formatUuid(lsIds[0].id),
+          nickname: lsIds[0].name || nick,
+          ...lsTex,
+          proxySkinUrl: wrapProxy(lsTex.skinUrl),
+          proxyCapeUrl: wrapProxy(lsTex.capeUrl),
+        });
+      }
     }
   }
 
@@ -810,11 +894,13 @@ async function resolveFromExternal(nick, customRoot) {
       const cTex = decodeTexturesProp(cProf);
       if (cTex) {
         sources.push({
-          service: 'Custom (Yggdrasil)',
+          service: 'Custom',
           uuid: cleanUuid(customIds[0].id),
           formattedUuid: formatUuid(customIds[0].id),
           nickname: customIds[0].name || nick,
           ...cTex,
+          proxySkinUrl: wrapProxy(cTex.skinUrl),
+          proxyCapeUrl: wrapProxy(cTex.capeUrl),
         });
       }
     }
@@ -853,7 +939,7 @@ export async function handleSkinsHttp(request, env, url, stub) {
       JSON.stringify({
         m: 'skin',
         n: nonce,
-        b: '/skin-editor/',
+        b: '/skins/',
         e: Date.now() + 600000,
       })
     );
@@ -941,6 +1027,27 @@ export async function handleSkinsHttp(request, env, url, stub) {
     return stub.fetch(`https://stats.internal/skins/texture-get?hash=${encodeURIComponent(texMatch[1].toLowerCase())}`);
   }
 
+  if (p === '/proxy-tex' && request.method === 'GET') {
+    const targetRaw = url.searchParams.get('url') || '';
+    let target;
+    try { target = new URL(targetRaw); } catch { return new Response('Bad url', { status: 400 }); }
+    if (target.protocol !== 'https:' && target.protocol !== 'http:') return new Response('Bad protocol', { status: 400 });
+    if (!ALLOWED_TEX_HOSTS.has(target.hostname.toLowerCase())) return new Response('Forbidden host', { status: 403 });
+    target.protocol = 'https:';
+    const upstream = await fetch(target.toString(), { redirect: 'follow' });
+    if (!upstream.ok) return new Response('Not found', { status: 404 });
+    const buf = new Uint8Array(await upstream.arrayBuffer());
+    if (!buf.length || buf.length > MAX_PNG_BYTES * 2) return new Response('Invalid image', { status: 400 });
+    return new Response(buf, {
+      status: 200,
+      headers: {
+        'Content-Type': 'image/png',
+        'Cache-Control': 'public, max-age=3600',
+        'Access-Control-Allow-Origin': '*',
+      },
+    });
+  }
+
   const resolveMatch = p.match(/^\/resolve\/([A-Za-z0-9_]{3,16})$/);
   if (resolveMatch && request.method === 'GET') {
     const nick = resolveMatch[1];
@@ -958,10 +1065,12 @@ export async function handleSkinsHttp(request, env, url, stub) {
           model: localData.account.model,
           skinUrl: localData.account.skinUrl,
           capeUrl: localData.account.capeUrl,
+          proxySkinUrl: localData.account.skinUrl,
+          proxyCapeUrl: localData.account.capeUrl,
         });
       }
     }
-    const ext = await resolveFromExternal(nick, customRoot);
+    const ext = await resolveFromExternal(nick, customRoot, url.origin);
     sources.push(...ext);
     return corsJson({
       ok: true,

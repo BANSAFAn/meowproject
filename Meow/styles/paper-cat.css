@@ -106,7 +106,9 @@ html[data-theme="dark"] .gm-bg {
 main.container,
 .site-header .container,
 .site-footer .container {
+  width: 100% !important;
   max-width: 1400px !important;
+  margin-inline: auto !important;
   padding-inline: clamp(0.85rem, 2.2vw, 1.75rem) !important;
 }
 
@@ -183,8 +185,8 @@ main.container,
 
 
 .hero-wrap {
-  margin-top: 1.1rem !important;
-  margin-bottom: 1.25rem !important;
+  margin-top: 0.7rem !important;
+  margin-bottom: 0.85rem !important;
 }
 .paper-sheet-box.hero-dossier.hero-v2 {
   position: relative !important;
@@ -221,9 +223,9 @@ main.container,
 }
 .hero-v2-layout {
   display: grid !important;
-  grid-template-columns: minmax(0, 1.5fr) minmax(290px, 0.9fr) !important;
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.85fr) !important;
   gap: 0 !important;
-  padding: 1.55rem 1.85rem !important;
+  padding: 1.05rem 1.35rem !important;
 }
 .hero-main-col {
   padding-right: 1.8rem !important;
@@ -255,31 +257,31 @@ main.container,
 }
 .hero-title-v2 {
   font-family: var(--pc-font-display) !important;
-  font-size: clamp(1.85rem, 3.6vw, 2.85rem) !important;
-  line-height: 1.05 !important;
+  font-size: clamp(1.55rem, 2.8vw, 2.25rem) !important;
+  line-height: 1.08 !important;
   font-weight: 900 !important;
-  letter-spacing: -0.03em !important;
+  letter-spacing: -0.025em !important;
   color: var(--pc-ink) !important;
-  margin: 0 0 0.65rem 0 !important;
+  margin: 0 0 0.45rem 0 !important;
 }
 .hero-subtitle-v2 {
-  font-size: 1rem !important;
-  line-height: 1.55 !important;
+  font-size: 0.92rem !important;
+  line-height: 1.48 !important;
   color: var(--pc-muted) !important;
-  max-width: 58ch !important;
-  margin: 0 0 1.15rem 0 !important;
+  max-width: 60ch !important;
+  margin: 0 0 0.85rem 0 !important;
 }
 .hero-actions-v2 {
   display: flex !important;
   flex-wrap: wrap !important;
-  gap: 0.65rem !important;
-  margin-bottom: 0.9rem !important;
+  gap: 0.55rem !important;
+  margin-bottom: 0.65rem !important;
 }
 .hero-sub-actions {
   display: flex !important;
   flex-wrap: wrap !important;
-  gap: 0.42rem !important;
-  padding-top: 0.8rem !important;
+  gap: 0.36rem !important;
+  padding-top: 0.6rem !important;
   border-top: 1.5px dashed var(--pc-line) !important;
 }
 .hero-pill-link {
@@ -420,18 +422,17 @@ main.container,
 .catalog-workspace {
   display: flex !important;
   flex-direction: column !important;
-  gap: 1rem !important;
+  gap: 0.72rem !important;
   grid-template-columns: none !important;
   width: 100% !important;
 }
-
 
 .catalog-sidebar-left {
   order: 1 !important;
   position: static !important;
   width: 100% !important;
   max-height: none !important;
-  padding: 0.75rem 0.95rem !important;
+  padding: 0.6rem 0.85rem !important;
   background: var(--pc-paper) !important;
   border: 2px solid var(--pc-line-strong) !important;
   border-radius: 2px !important;
@@ -545,9 +546,9 @@ main.container,
   flex-direction: row !important;
   flex-wrap: wrap !important;
   gap: 0.35rem !important;
-  max-height: 70px !important;
+  max-height: 88px !important;
   overflow-y: auto !important;
-  padding-bottom: 0.35rem !important;
+  padding: 0.25rem 0.1rem 0.35rem !important;
   align-content: flex-start !important;
 }
 .catalog-sidebar-right .tags-scroll-container.is-expanded {
@@ -622,7 +623,7 @@ main.container,
 .projects-stack {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 1.05rem !important;
+  gap: 1rem !important;
   align-items: start !important;
 }
 .is-single-project-page .projects-stack {
@@ -632,6 +633,8 @@ main.container,
 }
 
 .project-dossier {
+  display: flex !important;
+  flex-direction: column !important;
   background: var(--pc-paper) !important;
   border: 2px solid var(--pc-line-strong) !important;
   border-radius: 2px !important;
@@ -658,11 +661,17 @@ main.container,
   letter-spacing: 0.08em !important;
 }
 .project-dossier .dossier-body {
-  padding: 0.95rem 1rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  padding: 0.88rem 1rem 0.95rem !important;
   color: var(--pc-ink) !important;
 }
 .dossier-header {
-  padding: 0.9rem 1rem 0.4rem !important;
+  padding: 0.88rem 1rem 0.35rem !important;
+}
+.ml-tag-row {
+  margin-top: auto !important;
 }
 .dossier-title {
   font-family: var(--pc-font-display) !important;
