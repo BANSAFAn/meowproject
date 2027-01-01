@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T09:42:50.491Z",
+  "updatedAt": "2027-01-01T17:45:23.093Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -2988,7 +2988,7 @@
       "url": "https://github.com/WER-CORE/CL-OpenSource"
     },
     "fluenlauncher": {
-      "count": 417,
+      "count": 416,
       "platform": "github",
       "url": "https://github.com/Xcube-Studio/Natsurainko.FluentLauncher"
     },
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11365,
+      "count": 11371,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3063,7 +3063,7 @@
       "url": "https://github.com/tr7zw/EntityCulling"
     },
     "fabulously-optimized": {
-      "count": 1197,
+      "count": 1199,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2654,
+      "count": 2655,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12923,
+      "count": 12924,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3218,7 +3218,7 @@
       "url": "https://github.com/emilyploszaj/emi"
     },
     "fabric-api": {
-      "count": 3249,
+      "count": 3250,
       "platform": "github",
       "url": "https://github.com/FabricMC/fabric-api"
     },
@@ -3233,7 +3233,7 @@
       "url": "https://github.com/vectorwing/FarmersDelight"
     },
     "fast-better-grass": {
-      "count": 1197,
+      "count": 1199,
       "platform": "github",
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
@@ -3273,7 +3273,7 @@
       "url": "https://github.com/caffeinemc/lithium-fabric"
     },
     "makeup-ultra-fast": {
-      "count": 281,
+      "count": 280,
       "platform": "github",
       "url": "https://github.com/javiergcim/MakeUpUltraFast"
     },
@@ -3293,7 +3293,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1977,
+      "count": 1976,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
@@ -3303,7 +3303,7 @@
       "url": "https://github.com/ReplayMod/ReplayMod"
     },
     "rethinking-voxels": {
-      "count": 449,
+      "count": 450,
       "platform": "github",
       "url": "https://github.com/gri573/rethinking-voxels"
     },

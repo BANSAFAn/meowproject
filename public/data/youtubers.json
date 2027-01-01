@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T21:32:01.973Z",
+  "updatedAt": "2027-01-01T17:44:25.195Z",
   "channels": {
     "yt-baneronetwo": {
       "youtubeChannelId": "UCUdk5CZfmvSIu9wmI-gx2wQ",
@@ -12,7 +12,7 @@
         {
           "id": "cR1gWh6KLyY",
           "title": "Правда про Minecraft індустрію",
-          "published": "2026-12-31"
+          "published": "2027-01-01"
         },
         {
           "id": "qpuVYiVovSE",
@@ -85,6 +85,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "oUvm4ZbX1Qw",
+          "title": "МАЙНКРАФТ, але Я МАЮ СТОЯТИ НА КОЛЬОРІ",
+          "published": "2027-01-01"
+        },
+        {
           "id": "XnF1LnxbdlQ",
           "title": "МАЙНКРАФТ, але Я МАЮ СТОЯТИ НА ЛІТЕРІ",
           "published": "2026-12-23"
@@ -93,11 +98,6 @@
           "id": "nV0nwKVKBxU",
           "title": "Я Додав УСІ ХОРРОР МОДИ але з БЛОКІВ ВИПАДАЄ ЗБРОЯ",
           "published": "2026-12-20"
-        },
-        {
-          "id": "w5OXViV9jYk",
-          "title": "МАЙНКРАФТ, але ЦЕ 100% СТРУКТУРИ",
-          "published": "2026-12-17"
         }
       ]
     },
@@ -185,6 +185,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "_4B-ugQbhVc",
+          "title": "🇺🇦 ПИВІТАННЯ З НОВИМ 2027 РОКОМ!",
+          "published": "2027-01-01"
+        },
+        {
           "id": "zWPh89Yb82E",
           "title": "🇺🇦 МИ ПОТОВСТІШАЛИ ЩОБ ВТЕКТИ З В'ЯЗНИЦІ В МАЙНКРАФТІ! БАКІ І МІКА",
           "published": "2026-12-31"
@@ -193,11 +198,6 @@
           "id": "CJbOvFohku0",
           "title": "🇺🇦 МИ ЗНАЙШЛИ ПОКИНУТИЙ ТАНК В МАЙНКРАФТІ! БАКІ І МІКА",
           "published": "2026-12-29"
-        },
-        {
-          "id": "YfKyYtI9RL4",
-          "title": "🇺🇦 МАЙНКРАФТ АЛЕ МИ СТАЛИ ЖЕЛЕЙНИМИ! БАКІ І МІКА",
-          "published": "2026-12-27"
         }
       ]
     },
@@ -465,6 +465,11 @@
       "liveTitle": null,
       "latestVideos": [
         {
+          "id": "ROBzfbxQJ7E",
+          "title": "A ANGEL GIRLS Kidnapped JJ & Mikey!",
+          "published": "2027-01-01"
+        },
+        {
           "id": "UaCWpNeMmCM",
           "title": "Minecraft, But All MOBS Are GIRLS!",
           "published": "2026-12-30"
@@ -473,11 +478,6 @@
           "id": "jmyBkdhDVew",
           "title": "A BULLY GIRL Fell in LOVE with JJ!",
           "published": "2026-12-28"
-        },
-        {
-          "id": "495SREA9ynk",
-          "title": "JJ's Body Became REALISTIC in Minecraft!",
-          "published": "2026-12-27"
         }
       ]
     }
