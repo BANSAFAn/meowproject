@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T17:45:23.093Z",
+  "updatedAt": "2027-01-01T22:55:44.055Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3023,12 +3023,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11540,
+      "count": 11542,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1762,
+      "count": 1763,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2655,
+      "count": 2654,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3108,7 +3108,7 @@
       "url": "https://github.com/SkyblockerMod/Skyblocker-modpack"
     },
     "sodium": {
-      "count": 5913,
+      "count": 5915,
       "platform": "github",
       "url": "https://github.com/CaffeineMC/sodium"
     },
@@ -3118,7 +3118,7 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6024,
+      "count": 6025,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
@@ -3133,7 +3133,7 @@
       "url": "https://github.com/PurpurMC/Purpur"
     },
     "viaversion": {
-      "count": 1676,
+      "count": 1675,
       "platform": "github",
       "url": "https://github.com/ViaVersion/ViaVersion"
     },
@@ -3148,7 +3148,7 @@
       "url": "https://github.com/GeForceLegend/Minecraft-3D-Default"
     },
     "3dskinlayers": {
-      "count": 245,
+      "count": 246,
       "platform": "github",
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
@@ -3343,7 +3343,7 @@
       "url": "https://github.com/isXander/Zoomify"
     },
     "fjordlauncher": {
-      "count": 432,
+      "count": 433,
       "platform": "github",
       "url": "https://github.com/unmojang/FjordLauncher"
     }
