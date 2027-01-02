@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T03:01:41.476Z",
+  "updatedAt": "2027-01-02T10:15:26.451Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11372,
+      "count": 11374,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,7 +3023,7 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11543,
+      "count": 11544,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
@@ -3093,7 +3093,7 @@
       "url": "https://github.com/TerraformersMC/ModMenu"
     },
     "modrinth": {
-      "count": 2654,
+      "count": 2656,
       "platform": "github",
       "url": "https://github.com/modrinth/code"
     },
@@ -3113,7 +3113,7 @@
       "url": "https://github.com/CaffeineMC/sodium"
     },
     "amulet-map-editor": {
-      "count": 2274,
+      "count": 2275,
       "platform": "github",
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
@@ -3123,7 +3123,7 @@
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12927,
+      "count": 12929,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3153,7 +3153,7 @@
       "url": "https://github.com/tr7zw/3d-skin-layers"
     },
     "ae2": {
-      "count": 1865,
+      "count": 1866,
       "platform": "github",
       "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2"
     },
@@ -3198,12 +3198,12 @@
       "url": "https://github.com/PepperCode1/Continuity"
     },
     "create": {
-      "count": 4696,
+      "count": 4697,
       "platform": "github",
       "url": "https://github.com/Creators-of-Create/Create"
     },
     "distant-horizons": {
-      "count": 431,
+      "count": 430,
       "platform": "gitlab",
       "url": "https://gitlab.com/distant-horizons-team/distant-horizons"
     },
@@ -3293,7 +3293,7 @@
       "url": "https://github.com/YaLTeR/MouseTweaks"
     },
     "photon-shader": {
-      "count": 1976,
+      "count": 1978,
       "platform": "github",
       "url": "https://github.com/sixthsurge/photon"
     },
