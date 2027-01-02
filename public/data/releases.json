@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T22:55:44.055Z",
+  "updatedAt": "2027-01-02T03:01:41.476Z",
   "releases": {
     "fluenlauncher": {
       "repo": "Xcube-Studio/Natsurainko.FluentLauncher",
@@ -1094,6 +1094,15 @@
       "changelog": "## What's Changed\n* Backport: Use AE-style slot highlight (#9145) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9148\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.1.15-beta...v26.1.16-beta",
       "history": [
         {
+          "tag": "v26.4.2-alpha",
+          "name": "26.4.2-alpha for Minecraft 26.4.1",
+          "publishedAt": "2027-01-02",
+          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.4.2-alpha",
+          "prerelease": true,
+          "changelog": "## What's Changed\n* Add sky stone styled variants of blocks and parts (#9147)\n  * Adds `sky_stone_` variants of most blocks and parts using the dark textures from the AE2 dark mode asset pack. Sky stone dust converts a block or part to its sky-stone variant, and certus quartz dust converts it back (in a crafting grid or in-world, keeping contents).\n* Update JEI to 32.5.0.16 (#9149)\n\n**Full Changelog**: https://github.com/AppliedEnergistics/Applied-Energistics-2/compare/v26.4.1-alpha...v26.4.2-alpha",
+          "source": "github"
+        },
+        {
           "tag": "v26.1.16-beta",
           "name": "26.1.16-beta for Minecraft 26.1.2",
           "publishedAt": "2026-12-20",
@@ -1136,15 +1145,6 @@
           "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.3.2-alpha",
           "prerelease": true,
           "changelog": "## What's Changed\n* Generate the guide website with GuideME by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9023\n* Update Github Actions by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9043\n* (#8988) Fix closest meteorite cache lookups by @dajiaohuang in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9042\n* Update NeoForge to 26.3.0.100 by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9057\n* Fix storage cell LEDs when shader packs are enabled by rendering them as spider eyes by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9056\n* Use light_emission for emissive model faces by @embeddedt in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9053\n* Rely on standard behavior to clear blocks for tiny tnt by @voidsipp in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9061\n* Allow the guide on a bookshelf by @Mithi83 in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9075\n* Fix NetworkStatusScreen tooltip offset by @Mithi83 in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9020\n* Fix energy providers being dropped when extracting tiny amounts by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9078\n* Pass the pushed tag's version to Gradle in gradle",
-          "source": "github"
-        },
-        {
-          "tag": "v26.1.14-beta",
-          "name": "26.1.14-beta for Minecraft 26.1.2",
-          "publishedAt": "2026-11-18",
-          "url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/tag/v26.1.14-beta",
-          "prerelease": false,
-          "changelog": "## What's Changed\n* Fix invisible unit label in NumberEntryWidget by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9013\n* Fix cache for closest meteorite lookups by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9046\n* Use a minimal physics simulation for the compass needle by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9049\n* Fix storage cell LEDs when shader packs are enabled by rendering them as spider eyes by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9051\n* Use light_emission for emissive model faces by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9059\n* Allow the guide on a bookshelf by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9076\n* Fix energy providers being dropped when extracting tiny amounts by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9080\n* Skip unrelated key-space extraction probes in basic cells by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9081\n* Backport: Fix NetworkStatusScreen tooltip offset (#9020) by @shartte in https://github.com/AppliedEnergistics/Applied-Energistics-2/pull/9086\n* Keep ingredient data components when encoding JEI crafting recipes by @shartte in https://github.com/AppliedEnergist",
           "source": "github"
         }
       ]
@@ -2983,7 +2983,7 @@
   },
   "stars": {
     "clegendary-launcher": {
-      "count": 13,
+      "count": 14,
       "platform": "github",
       "url": "https://github.com/WER-CORE/CL-OpenSource"
     },
@@ -3008,7 +3008,7 @@
       "url": "https://github.com/MOJI6416/grubielauncher"
     },
     "hmcl": {
-      "count": 11371,
+      "count": 11372,
       "platform": "github",
       "url": "https://github.com/HMCL-dev/HMCL"
     },
@@ -3023,12 +3023,12 @@
       "url": "https://github.com/Kryp-s/PaxLauncher"
     },
     "prismlauncher": {
-      "count": 11542,
+      "count": 11543,
       "platform": "github",
       "url": "https://github.com/PrismLauncher/PrismLauncher"
     },
     "xmcl": {
-      "count": 1763,
+      "count": 1764,
       "platform": "github",
       "url": "https://github.com/Voxelum/x-minecraft-launcher"
     },
@@ -3118,12 +3118,12 @@
       "url": "https://github.com/Amulet-Team/Amulet-Map-Editor"
     },
     "geysermc": {
-      "count": 6025,
+      "count": 6026,
       "platform": "github",
       "url": "https://github.com/GeyserMC/Geyser"
     },
     "papermc": {
-      "count": 12924,
+      "count": 12927,
       "platform": "github",
       "url": "https://github.com/PaperMC/Paper"
     },
@@ -3228,7 +3228,7 @@
       "url": "https://github.com/Faithful-Resource-Pack/Faithful-Java-32x"
     },
     "farmers-delight": {
-      "count": 503,
+      "count": 502,
       "platform": "github",
       "url": "https://github.com/vectorwing/FarmersDelight"
     },
@@ -3238,7 +3238,7 @@
       "url": "https://github.com/Fabulously-Optimized/fabulously-optimized"
     },
     "immediatelyfast": {
-      "count": 350,
+      "count": 351,
       "platform": "github",
       "url": "https://github.com/RaphiMC/ImmediatelyFast"
     },
@@ -3298,7 +3298,7 @@
       "url": "https://github.com/sixthsurge/photon"
     },
     "replaymod": {
-      "count": 1035,
+      "count": 1036,
       "platform": "github",
       "url": "https://github.com/ReplayMod/ReplayMod"
     },
@@ -3313,7 +3313,7 @@
       "url": "https://github.com/henkelmax/simple-voice-chat"
     },
     "solas-shader": {
-      "count": 165,
+      "count": 166,
       "platform": "github",
       "url": "https://github.com/Septonious/Solas-Shader"
     },
